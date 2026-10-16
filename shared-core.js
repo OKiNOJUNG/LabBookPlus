@@ -35,7 +35,7 @@
         ],
         buildings: [
             { id: 5, name: "Fermentation unit" },
-            { id: 6, name: "Production Trial Unit (P16)" },
+            { id: 6, name: "PP2_Production Trial Unit (P16)" },
             { id: 7, name: "Analytical Lab" },
             { id: 8, name: "General Micro Lab" },
             { id: 9, name: "Preparation room" },
@@ -160,23 +160,23 @@
             { id: "EQ-090", name: "pH & CD meter", building_id: 6, serial: "PH-CD", custodian: "Admin" }
         ],
         records: [
-            { id: 1770458821533, equipment_name: "Pilot Spray Dry", building: "Production Trial Unit", type: "calibration", service_date: "2024-07-16", next_service_date: "2026-07-16", maintenance_cost: "8000", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "", additional_files: ["Demo_Manual_v1.pdf", "Calibration_Cert.pdf"] },
+            { id: 1770458821533, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-07-16", next_service_date: "2026-07-16", maintenance_cost: "8000", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "", additional_files: ["Demo_Manual_v1.pdf", "Calibration_Cert.pdf"] },
             { id: 1770459393734, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2024-07-24", next_service_date: "2025-08-07", maintenance_cost: "15300", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770459648390, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-08-07", next_service_date: "", maintenance_cost: "29200", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770459871942, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-03-31", next_service_date: "", maintenance_cost: "51100", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770460540632, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-11-17", next_service_date: "", maintenance_cost: "6650", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770460788184, equipment_name: "Separator (Alfa Laval)", building: "Production Trial Unit", type: "calibration", service_date: "2024-06-18", next_service_date: "2026-06-18", maintenance_cost: "93000", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770460788184, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-06-18", next_service_date: "2026-06-18", maintenance_cost: "93000", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770461421061, equipment_name: "Spray dry (ฺB-290)", building: "Micro Lab", type: "repair", service_date: "2025-07-09", next_service_date: "", maintenance_cost: "5200", technicians: ["บริษัท บูชิ (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770461915055, equipment_name: "Refrigerator, Panasonic", building: "Micro Lab", type: "repair", service_date: "2025-04-03", next_service_date: "", maintenance_cost: "3400", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462031456, equipment_name: "3-Door Refrigerator (4C), Natural (no.2)", building: "Production Trial Unit", type: "repair", service_date: "2025-03-13", next_service_date: "", maintenance_cost: "9000", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462031456, equipment_name: "3-Door Refrigerator (4C), Natural (no.2)", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-03-13", next_service_date: "", maintenance_cost: "9000", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462398376, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "General Micro Lab", type: "repair", service_date: "2024-08-07", next_service_date: "", maintenance_cost: "290000", technicians: ["ห้างหุ้นส่วนจำกัด เอ็น.วาย.อาร์"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462497841, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "General Micro Lab", type: "repair", service_date: "2024-08-09", next_service_date: "", maintenance_cost: "349245", technicians: ["บริษัท เอ็นวิชั่น แล็บซิสเต็ม จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462803655, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2024-12-12", next_service_date: "", maintenance_cost: "28000", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462917214, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2025-06-19", next_service_date: "", maintenance_cost: "14800", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770463587072, equipment_name: "pH & CD meter", building: "Production Trial Unit", type: "repair", service_date: "2025-01-31", next_service_date: "", maintenance_cost: "1475", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770463587072, equipment_name: "pH & CD meter", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-01-31", next_service_date: "", maintenance_cost: "1475", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770464269413, equipment_name: "Moisture analyzer", building: "General Micro Lab", type: "calibration", service_date: "2025-10-16", next_service_date: "2026-10-16", maintenance_cost: "14590", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770464690031, equipment_name: "Pilot Spray Dry", building: "Production Trial Unit", type: "calibration", service_date: "2023-07-06", next_service_date: "2024-07-06", maintenance_cost: "16500", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770465149396, equipment_name: "Separator (Alfa Laval)", building: "Production Trial Unit", type: "calibration", service_date: "2023-02-16", next_service_date: "2024-02-16", maintenance_cost: "99278", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" }
+            { id: 1770464690031, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-07-06", next_service_date: "2024-07-06", maintenance_cost: "16500", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770465149396, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-02-16", next_service_date: "2024-02-16", maintenance_cost: "99278", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" }
         ],
         bookings: [
             {
@@ -740,10 +740,19 @@
                     state.buildings = JSON.parse(JSON.stringify(SEED_DATA.buildings));
                     modified = true;
                 } else {
-                    const b6 = state.buildings.find(b => b.id === 6 || String(b.id) === '6' || (b.name && b.name.includes('Production Trial Unit')));
-                    if (b6 && b6.name !== 'Production Trial Unit (P16)') {
-                        b6.name = 'Production Trial Unit (P16)';
+                    // One-time upgrade legacy default names for building 6 without locking user edits
+                    const b6 = state.buildings.find(b => b.id === 6 || String(b.id) === '6');
+                    if (b6 && (b6.name === 'Production Trial Unit' || b6.name === 'Production Trial Unit (P16)')) {
+                        b6.name = 'PP2_Production Trial Unit (P16)';
                         modified = true;
+                        if (Array.isArray(state.records)) {
+                            state.records.forEach(r => {
+                                if (r && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) {
+                                    r.building = 'PP2_Production Trial Unit (P16)';
+                                    modified = true;
+                                }
+                            });
+                        }
                     }
                 }
                 // Handle equipment / equipments synonym & deduplicate

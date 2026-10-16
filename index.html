@@ -3918,7 +3918,7 @@
                     deletedEquipmentIds: deletedList,
                     equipments: this.state.equipments,
                     equipment: this.state.equipments,
-                    records: currentState.records || []
+                    records: this.state.records || currentState.records || []
                 };
                 const saved = LabStateBridge.saveState(merged);
                 if (saved) {
@@ -4371,7 +4371,8 @@
                 </tr>`).join('');
             },
             adminEditLocation(id) {
-                const b = this.state.buildings.find(x => x.id == id);
+                const b = this.state.buildings.find(x => String(x.id) === String(id));
+                if (!b) return;
                 document.getElementById('adminLocId').value = b.id;
                 document.getElementById('adminLocName').value = b.name;
                 document.getElementById('btnSaveLoc').textContent = 'Update';
@@ -4383,12 +4384,37 @@
             },
             adminSaveLocation() {
                 const id = document.getElementById('adminLocId').value;
-                const name = document.getElementById('adminLocName').value;
+                const name = (document.getElementById('adminLocName').value || '').trim();
                 if (name) {
                     if (id) {
-                        const b = this.state.buildings.find(x => x.id == id);
-                        if (b) b.name = name;
+                        if ((this.state.buildings || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+                            if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                            return;
+                        }
+                        const b = this.state.buildings.find(x => String(x.id) === String(id));
+                        if (b) {
+                            const oldName = b.name;
+                            b.name = name;
+                            (this.state.equipments || []).forEach(e => {
+                                if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
+                                    e.location = name;
+                                }
+                            });
+                            const recList = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+                            recList.forEach(r => {
+                                if (r.building === oldName || 
+                                    (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
+                                    (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
+                                    r.building = name;
+                                }
+                            });
+                            this.state.records = recList;
+                        }
                     } else {
+                        if ((this.state.buildings || []).some(x => (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+                            if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                            return;
+                        }
                         this.state.buildings.push({ id: Date.now(), name });
                     }
                     this.saveState();
@@ -4403,7 +4429,7 @@
                 document.getElementById('btnCancelLoc').classList.add('hidden');
             },
             adminDeleteLocation(id) {
-                this.state.buildings = this.state.buildings.filter(b => b.id != id);
+                this.state.buildings = this.state.buildings.filter(b => String(b.id) !== String(id));
                 this.saveState();
                 this.renderAdminLocations();
             },
@@ -8309,7 +8335,7 @@
                     (b.name && (locVal.toLowerCase().includes(b.name.toLowerCase()) || b.name.toLowerCase().includes(locVal.toLowerCase())))
                 );
                 if (!matchedBuilding && (/production\s*trial|p16/i.test(locVal))) {
-                    matchedBuilding = (this.state.buildings || []).find(b => String(b.id) === '6') || { id: 6, name: 'Production Trial Unit (P16)' };
+                    matchedBuilding = (this.state.buildings || []).find(b => String(b.id) === '6') || { id: 6, name: 'PP2_Production Trial Unit (P16)' };
                 }
 
                 const resolvedBuildingId = matchedBuilding ? matchedBuilding.id : (existing?.building_id || 1);

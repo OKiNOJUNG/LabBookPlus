@@ -5215,12 +5215,25 @@ function renderCharts(data) {
                 return;
             }
             if (id) {
+                if (buildings.some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+                    LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                    return;
+                }
                 const b = buildings.find(x => String(x.id) === String(id));
                 if (b) {
                     const oldName = b.name;
                     b.name = name;
                     records.forEach(r => {
-                        if (r.building === oldName) r.building = name;
+                        if (r.building === oldName || 
+                            (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
+                            (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
+                            r.building = name;
+                        }
+                    });
+                    equipment.forEach(e => {
+                        if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
+                            e.location = name;
+                        }
                     });
                 }
                 saveCarePlusState();
