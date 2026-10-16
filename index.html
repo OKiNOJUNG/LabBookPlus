@@ -3250,6 +3250,62 @@
         </div>
     </div>
 
+    <!-- Modal Extend Usage -->
+    <div id="modal-extend" class="modal hidden">
+        <div class="modal-content" style="max-width: 500px; border-radius: 20px;">
+            <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.85rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; color: #0284c7;">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage (ขอขยายเวลาใช้งาน)
+                </h3>
+                <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;" onclick="app.closeModal('extend')">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="app.submitExtend(event)">
+                <input type="hidden" id="extend-bk-id">
+
+                <div id="extend-current-info" class="p-3.5 mb-3.5 rounded-xl border" style="background: rgba(2, 132, 199, 0.08); border-color: rgba(2, 132, 199, 0.3);">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem; display: block; color: var(--text-main);">
+                        ⚡ Quick Add Duration (เพิ่มเวลาด่วน)
+                    </label>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline text-xs py-1.5 px-3 font-bold" onclick="app.applyQuickExtend(15)">+15 Mins</button>
+                        <button type="button" class="btn btn-outline text-xs py-1.5 px-3 font-bold" onclick="app.applyQuickExtend(30)">+30 Mins</button>
+                        <button type="button" class="btn btn-outline text-xs py-1.5 px-3 font-bold" onclick="app.applyQuickExtend(60)">+1 Hour</button>
+                        <button type="button" class="btn btn-outline text-xs py-1.5 px-3 font-bold" onclick="app.applyQuickExtend(120)">+2 Hours</button>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="extend-new-end" style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem; display: block; color: var(--text-main);">
+                        New End Time (กำหนดเวลาสิ้นสุดใหม่) *
+                    </label>
+                    <input type="datetime-local" id="extend-new-end" required class="glass-input w-full" onchange="app.validateExtendEnd()" style="padding: 0.55rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="extend-reason" style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.35rem; display: block; color: var(--text-muted);">
+                        Extension Reason / Note (เหตุผลการขอขยายเวลาเพิ่มเติม)
+                    </label>
+                    <input type="text" id="extend-reason" class="glass-input w-full" placeholder="e.g. Processing additional test runs..." style="padding: 0.5rem 0.75rem; font-size: 0.85rem; border-radius: 8px;">
+                </div>
+
+                <div id="extend-conflict-box" class="hidden p-3 rounded-xl mb-3 text-xs" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: #dc2626;">
+                </div>
+
+                <div class="flex justify-end gap-2 mt-4" style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <button type="button" class="btn btn-outline" onclick="app.closeModal('extend')">Cancel</button>
+                    <button type="submit" id="btn-confirm-extend" class="btn" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: white; font-weight: 700; padding: 0.55rem 1.25rem; border-radius: 8px; border: none; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+                        <i class="fa-solid fa-clock-rotate-left mr-1"></i> Confirm Extension
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="modal-history" class="modal hidden">
         <div class="modal-content wide">
             <div class="modal-header">
@@ -3350,32 +3406,55 @@
                     onclick="app.closeModal('user-warnings')"><i class="fa-solid fa-times"></i></button>
             </div>
 
-            <div style="margin-bottom: 1.5rem;">
-                <div class="flex justify-between items-center mb-2">
-                    <h4
-                        style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger, #ef4444);"></i>
-                        Overdue Bookings
-                    </h4>
-                    <span id="notify-overdue-count" class="badge badge-danger">0</span>
-                </div>
-                <ul id="user-warnings-list"
-                    style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; max-height: 220px; overflow-y: auto;">
-                </ul>
+            <!-- Notifications Segmented Tabs -->
+            <div class="flex items-center gap-1.5 p-1 bg-gray-100/90 dark:bg-slate-800/90 rounded-xl mb-4 border border-gray-200/60 dark:border-slate-700/60 select-none">
+                <button type="button" id="notify-tab-mine" onclick="app.setNotificationTab('mine')"
+                    class="flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-400 shadow-xs">
+                    <i class="fa-solid fa-user-tag text-teal-600 dark:text-teal-400"></i>
+                    <span>ของฉัน (My Alerts)</span>
+                    <span id="badge-tab-mine" class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 font-extrabold hidden">0</span>
+                </button>
+                <button type="button" id="notify-tab-others" onclick="app.setNotificationTab('others')"
+                    class="flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-users text-amber-500"></i>
+                    <span>ของบุคคลอื่น (Others)</span>
+                    <span id="badge-tab-others" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 font-extrabold hidden">0</span>
+                </button>
+                <button type="button" id="notify-tab-all" onclick="app.setNotificationTab('all')"
+                    class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>ทั้งหมด</span>
+                </button>
             </div>
 
-            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
-                <div class="flex justify-between items-center mb-2">
-                    <h4
-                        style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-                        <i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i>
-                        Today's Bookings
-                    </h4>
-                    <span id="notify-today-count" class="badge badge-booked">0</span>
+            <div id="notify-content-wrap" style="max-height: 380px; overflow-y: auto; padding-right: 4px;">
+                <div style="margin-bottom: 1.25rem;">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 id="notify-overdue-title"
+                            style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger, #ef4444);"></i>
+                            Overdue Bookings (รายการค้างส่งคืน)
+                        </h4>
+                        <span id="notify-overdue-count" class="badge badge-danger">0</span>
+                    </div>
+                    <ul id="user-warnings-list"
+                        style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem;">
+                    </ul>
                 </div>
-                <ul id="user-today-list"
-                    style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; max-height: 180px; overflow-y: auto;">
-                </ul>
+
+                <div style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 id="notify-today-title"
+                            style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i>
+                            Today's Bookings (คิวใช้งานวันนี้)
+                        </h4>
+                        <span id="notify-today-count" class="badge badge-booked">0</span>
+                    </div>
+                    <ul id="user-today-list"
+                        style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;">
+                    </ul>
+                </div>
             </div>
 
             <div class="flex justify-between items-center mt-4"
@@ -4060,82 +4139,208 @@
                 }
             },
 
-            showWarningsModal() {
+            setNotificationTab(tab) {
                 if (window.LabAudio) LabAudio.playClick();
+                this._activeNotifyTab = tab;
+                this.showWarningsModal(false);
+            },
+
+            showWarningsModal(playSound = true) {
+                if (playSound && window.LabAudio) LabAudio.playClick();
                 const warnings = this.checkWarnings();
                 const list = document.getElementById('user-warnings-list');
                 const todayList = document.getElementById('user-today-list');
+                const overdueTitle = document.getElementById('notify-overdue-title');
+                const todayTitle = document.getElementById('notify-today-title');
                 const overdueCount = document.getElementById('notify-overdue-count');
                 const todayCount = document.getElementById('notify-today-count');
 
-                if (overdueCount) overdueCount.textContent = warnings.globalWarnings.length;
-
-                if (warnings.globalWarnings.length === 0) {
-                    if (list) {
-                        list.innerHTML = `
-                        <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success, #10b981); padding: 12px 16px; border-radius: 8px;">
-                            <div style="font-weight: 700; color: #10B981; display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fa-solid fa-circle-check"></i> No overdue returns (All Clear)
-                            </div>
-                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
-                                All users have returned equipment on schedule.
-                            </div>
-                        </div>`;
-                    }
-                } else if (list) {
-                    list.innerHTML = warnings.globalWarnings.map(b => {
-                        const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                        const eqName = eq ? eq.name : 'Unknown Equipment';
-                        const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
-                        const isMe = this.state.user ? (
-                            b.creatorUsername === this.state.user.username ||
-                            b.userEmail === this.state.user.username ||
-                            b.user === this.state.user.name
-                        ) : false;
-                        const borderCol = isMe ? '#ef4444' : '#f59e0b';
-                        const bgCol = isMe ? 'rgba(239, 68, 68, 0.08)' : 'rgba(245, 158, 11, 0.08)';
-
-                        return `<li style="background: ${bgCol}; padding: 12px 14px; border-radius: 8px; border-left: 4px solid ${borderCol}; transition: all 0.2s;" class="hover:shadow-sm">
-                        <div class="flex justify-between items-start gap-2">
-                            <div>
-                                <strong style="color: var(--text-main); font-size: 0.95rem;">${eqName}</strong>
-                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
-                                    📍 Location: <span style="font-weight: 600; color: var(--text-main);">${locName}</span> &bull; Booked by: <span style="font-weight: 600; color: var(--text-main);">${b.user}</span>
-                                </div>
-                            </div>
-                            <span class="badge ${isMe ? 'badge-danger' : 'badge-warning'}" style="font-size: 0.7rem; white-space: nowrap;">${isMe ? 'Your Booking' : 'Other User'}</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">
-                            <span><i class="fa-regular fa-clock"></i> Ended: ${moment(b.end).format('DD/MM/YYYY HH:mm')}</span>
-                            <button type="button" onclick="event.stopPropagation(); app.manageOverdueBooking('${b.id}')" class="px-2.5 py-1 text-xs font-bold rounded bg-red-600 hover:bg-red-700 text-white shadow-xs transition inline-flex items-center gap-1 cursor-pointer">
-                                <span>Manage</span> <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
-                    </li>`;
-                    }).join('');
+                const currentUser = this.state.user;
+                if (!this._activeNotifyTab) {
+                    this._activeNotifyTab = currentUser ? 'mine' : 'all';
                 }
 
-                if (todayList) {
-                    const todayStr = moment().format('YYYY-MM-DD');
-                    const todayBookings = (this.state.bookings || []).filter(b => !b.deleted && b.start && String(b.start).startsWith(todayStr));
-                    if (todayCount) todayCount.textContent = todayBookings.length;
-
-                    if (todayBookings.length === 0) {
-                        todayList.innerHTML = `<li style="font-size: 0.85rem; color: var(--text-muted); padding: 0.5rem; text-align: center;">No bookings scheduled for today.</li>`;
+                // Update Tab navigation styles
+                ['mine', 'others', 'all'].forEach(t => {
+                    const btn = document.getElementById(`notify-tab-${t}`);
+                    if (!btn) return;
+                    if (t === this._activeNotifyTab) {
+                        btn.className = 'flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-400 shadow-xs border border-teal-200/50 dark:border-teal-800/50';
                     } else {
-                        todayList.innerHTML = todayBookings.map(b => {
+                        btn.className = 'flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200';
+                    }
+                });
+
+                const isMe = (b) => {
+                    if (!currentUser) return false;
+                    return b.creatorUsername === currentUser.username ||
+                        b.userEmail === currentUser.username ||
+                        b.user === currentUser.name;
+                };
+
+                const myOverdue = warnings.globalWarnings.filter(b => isMe(b));
+                const otherOverdue = warnings.globalWarnings.filter(b => !isMe(b));
+
+                const todayStr = moment().format('YYYY-MM-DD');
+                const allToday = (this.state.bookings || []).filter(b => !b.deleted && b.start && String(b.start).startsWith(todayStr));
+                const myToday = allToday.filter(b => isMe(b));
+                const otherToday = allToday.filter(b => !isMe(b));
+
+                // Update Tab badges
+                const badgeMine = document.getElementById('badge-tab-mine');
+                if (badgeMine) {
+                    if (myOverdue.length > 0) {
+                        badgeMine.textContent = myOverdue.length;
+                        badgeMine.classList.remove('hidden');
+                    } else {
+                        badgeMine.classList.add('hidden');
+                    }
+                }
+                const badgeOthers = document.getElementById('badge-tab-others');
+                if (badgeOthers) {
+                    if (otherOverdue.length > 0) {
+                        badgeOthers.textContent = otherOverdue.length;
+                        badgeOthers.classList.remove('hidden');
+                    } else {
+                        badgeOthers.classList.add('hidden');
+                    }
+                }
+
+                // Determine data sets for current tab
+                let targetOverdue = [];
+                let targetToday = [];
+
+                if (this._activeNotifyTab === 'mine') {
+                    targetOverdue = myOverdue;
+                    targetToday = myToday;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> My Overdue Returns (รายการค้างส่งคืนของฉัน)`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i> My Bookings Today (คิวใช้งานของฉันวันนี้)`;
+                } else if (this._activeNotifyTab === 'others') {
+                    targetOverdue = otherOverdue;
+                    targetToday = otherToday;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-users text-amber-500"></i> Other Users' Overdue (รายการค้างส่งคืนของผู้อื่น)`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-users" style="color: var(--primary, #0f766e);"></i> Other Users' Bookings Today (คิวของผู้อื่นวันนี้)`;
+                } else {
+                    targetOverdue = warnings.globalWarnings;
+                    targetToday = allToday;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-layer-group" style="color: #ef4444;"></i> All Overdue Bookings (รายการค้างส่งคืนทั้งหมด)`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-days" style="color: var(--primary, #0f766e);"></i> All Bookings Today (คิวใช้งานทั้งหมดวันนี้)`;
+                }
+
+                if (overdueCount) overdueCount.textContent = targetOverdue.length;
+                if (todayCount) todayCount.textContent = targetToday.length;
+
+                // Render Overdue List
+                if (list) {
+                    if (targetOverdue.length === 0) {
+                        const emptyMsg = this._activeNotifyTab === 'mine' 
+                            ? 'คุณไม่มีรายการเครื่องมือที่เกินกำหนดส่งคืนในขณะนี้ (All clear)' 
+                            : (this._activeNotifyTab === 'others' ? 'ไม่มีผู้ใช้งานคนอื่นค้างส่งคืนเครื่องมือ' : 'ไม่มีรายการค้างส่งคืนในระบบ');
+                        list.innerHTML = `
+                            <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success, #10b981); padding: 12px 16px; border-radius: 8px;">
+                                <div style="font-weight: 700; color: #10B981; display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem;">
+                                    <i class="fa-solid fa-circle-check"></i> No overdue returns
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                    ${emptyMsg}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        list.innerHTML = targetOverdue.map(b => {
+                            const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
+                            const eqName = eq ? eq.name : 'Unknown Equipment';
+                            const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
+                            const bookingIsMe = isMe(b);
+                            const borderCol = bookingIsMe ? '#ef4444' : '#f59e0b';
+                            const bgCol = bookingIsMe ? 'rgba(239, 68, 68, 0.08)' : 'rgba(245, 158, 11, 0.08)';
+
+                            return `<li style="background: ${bgCol}; padding: 12px 14px; border-radius: 10px; border-left: 4px solid ${borderCol}; transition: all 0.2s;" class="hover:shadow-xs">
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <strong style="color: var(--text-main); font-size: 0.95rem;">${escapeHtml(eqName)}</strong>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                            📍 <span style="font-weight: 600; color: var(--text-main);">${escapeHtml(locName)}</span> &bull; By: <span style="font-weight: 600; color: var(--text-main);">${escapeHtml(b.user)}</span>
+                                        </div>
+                                    </div>
+                                    <span class="badge ${bookingIsMe ? 'badge-danger' : 'badge-warning'}" style="font-size: 0.7rem; white-space: nowrap;">
+                                        ${bookingIsMe ? 'Your Booking (ของคุณ)' : 'Other User (ผู้อื่น)'}
+                                    </span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.4rem;">
+                                    <span style="color: #ef4444; font-weight: 600;">
+                                        <i class="fa-regular fa-clock"></i> Ended: ${moment(b.end).format('DD/MM/YYYY HH:mm')} (${moment(b.end).fromNow()})
+                                    </span>
+                                    <div style="display: flex; gap: 0.4rem; align-items: center;">
+                                        ${bookingIsMe ? `
+                                            <button type="button" onclick="event.stopPropagation(); app.manageOverdueBooking('${b.id}')" 
+                                                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer">
+                                                <i class="fa-solid fa-flag-checkered"></i> Finish Usage
+                                            </button>
+                                        ` : `
+                                            <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')" 
+                                                class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition inline-flex items-center gap-1 cursor-pointer">
+                                                <span>View Details</span> <i class="fa-solid fa-arrow-right"></i>
+                                            </button>
+                                        `}
+                                    </div>
+                                </div>
+                            </li>`;
+                        }).join('');
+                    }
+                }
+
+                // Render Today's List
+                if (todayList) {
+                    if (targetToday.length === 0) {
+                        const emptyMsg = this._activeNotifyTab === 'mine' 
+                            ? 'คุณไม่มีคิวจองใช้งานในวันนี้ (No bookings scheduled for you today)' 
+                            : (this._activeNotifyTab === 'others' ? 'ไม่มีผู้ใช้งานคนอื่นมีคิวจองในวันนี้' : 'ไม่มีรายการจองในวันนี้');
+                        todayList.innerHTML = `<li style="font-size: 0.85rem; color: var(--text-muted); padding: 0.75rem; text-align: center;">${emptyMsg}</li>`;
+                    } else {
+                        const now = new Date();
+                        todayList.innerHTML = targetToday.map(b => {
                             const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
                             const eqName = eq ? eq.name : 'Unknown Equipment';
                             const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
                             const status = this.getBookingStatus(b);
-                            return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')" style="background: var(--color-bg-subtle, rgba(0,0,0,0.03)); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer;">
-                                <div class="flex justify-between items-center">
-                                    <strong>${eqName}</strong>
-                                    ${this.getBadgeHTML(status)}
+                            const bookingIsMe = isMe(b);
+                            const startTime = new Date(b.start);
+                            const endTime = new Date(b.end);
+                            const isCurrentlyInUse = now >= startTime && now <= endTime && !b.finishDetails;
+
+                            return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')" 
+                                style="background: ${isCurrentlyInUse ? 'rgba(2, 132, 199, 0.07)' : 'var(--color-bg-subtle, rgba(0,0,0,0.03))'}; padding: 11px 14px; border-radius: 10px; border: 1px solid ${isCurrentlyInUse ? '#0284c7' : 'var(--border-color)'}; cursor: pointer; transition: all 0.15s;" class="hover:shadow-xs">
+                                <div class="flex justify-between items-center gap-2">
+                                    <div style="font-weight: 700; color: var(--text-main); font-size: 0.9rem;">
+                                        ${isCurrentlyInUse ? '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1"></span>' : ''}
+                                        ${escapeHtml(eqName)}
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        ${this.getBadgeHTML(status)}
+                                        ${this._activeNotifyTab === 'all' ? `<span class="badge ${bookingIsMe ? 'badge-info' : 'badge-outline'}" style="font-size: 0.68rem;">${bookingIsMe ? 'Mine' : 'Other'}</span>` : ''}
+                                    </div>
                                 </div>
-                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
-                                    📍 ${locName} &bull; ${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')} | ${b.user}
+                                <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+                                    📍 ${escapeHtml(locName)} &bull; ⏰ <strong>${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')}</strong> | By: ${escapeHtml(b.user)}
                                 </div>
+                                ${isCurrentlyInUse && bookingIsMe ? `
+                                    <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(2, 132, 199, 0.3); padding-top: 0.4rem;" onclick="event.stopPropagation()">
+                                        <span style="font-size: 0.75rem; color: #0284c7; font-weight: 600;">
+                                            <i class="fa-solid fa-spinner fa-spin mr-1"></i> Active now (${moment(b.end).fromNow()})
+                                        </span>
+                                        <div style="display: flex; gap: 0.4rem;">
+                                            <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.openExtendModal('${b.id}')" 
+                                                style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(37,99,235,0.3);">
+                                                <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
+                                            </button>
+                                            <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.openFinishModal('${b.id}')" 
+                                                class="btn btn-success text-xs py-1 px-2.5 font-bold" style="font-size: 0.75rem;">
+                                                <i class="fa-solid fa-flag-checkered mr-1"></i> Finish
+                                            </button>
+                                        </div>
+                                    </div>
+                                ` : ''}
                             </li>`;
                         }).join('');
                     }
@@ -6794,21 +6999,63 @@
                 const durRemMins = totalMins % 60;
                 const durStr = durHours > 0 ? `${durHours} hr ${durRemMins > 0 ? durRemMins + ' min' : ''}` : `${durRemMins} min`;
 
+                const now = new Date();
+                const startTime = new Date(b.start);
+                const endTime = new Date(b.end);
+                const hasStarted = now >= startTime;
+                const isCurrentlyInUse = hasStarted && now <= endTime && !b.finishDetails && !b.deleted;
+
+                const isBookingOwner = this.state.user ? (
+                    this.state.user.username === b.creatorUsername ||
+                    this.state.user.username === b.userEmail ||
+                    this.state.user.name === b.user
+                ) : false;
+
+                const isOwnerOrAdmin = this.state.user ? (
+                    this.state.user.role === 'admin' || isBookingOwner
+                ) : false;
+
+                let inUseBanner = '';
+                if (isCurrentlyInUse) {
+                    const remMins = Math.max(0, Math.round((endTime - now) / 60000));
+                    inUseBanner = `
+                        <div style="background: linear-gradient(135deg, rgba(2, 132, 199, 0.1) 0%, rgba(37, 99, 235, 0.12) 100%); border: 1.5px solid #0284c7; border-radius: 12px; padding: 12px 16px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <div style="font-weight: 800; color: #0284c7; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;">
+                                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    In Use Right Now (กำลังอยู่ในระยะเวลาใช้งาน)
+                                </div>
+                                <div style="font-size: 0.8rem; color: #475569; margin-top: 2px;">
+                                    Scheduled End: <strong>${moment(b.end).format('HH:mm')}</strong> (เหลือเวลาอีก <strong>${remMins} นาที</strong>)
+                                </div>
+                            </div>
+                            ${isBookingOwner ? `
+                                <button type="button" class="btn" onclick="app.openExtendModal('${b.id}')"
+                                    style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 0.5rem 1.15rem; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 14px rgba(37,99,235,0.4); transition: transform 0.15s;"
+                                    onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
+                                    <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+
                 let html = `
+                ${inUseBanner}
                 <div style="display:flex; justify-content:space-between; margin-bottom:1rem; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                    <h4 style="font-size: 1.1rem; color: var(--primary); margin:0;">${eq ? eq.name : 'Unknown Equipment'}</h4>
+                    <h4 style="font-size: 1.1rem; color: var(--primary); margin:0;">${eq ? escapeHtml(eq.name) : 'Unknown Equipment'}</h4>
                     ${this.getBadgeHTML(status)}
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size:0.9rem;">
-                    <div><strong>Project:</strong> ${b.project || '-'}</div>
-                    <div><strong>User:</strong> ${b.user || '-'}</div>
-                    <div><strong>Location:</strong> ${locName}</div>
+                    <div><strong>Project:</strong> ${escapeHtml(b.project || '-')}</div>
+                    <div><strong>User:</strong> ${escapeHtml(b.user || '-')}</div>
+                    <div><strong>Location:</strong> ${escapeHtml(locName)}</div>
                     <div><strong>Duration:</strong> ${durStr}</div>
                     <div><strong>Start:</strong> ${moment(b.start).format('DD MMM YYYY, HH:mm')}</div>
                     <div><strong>End:</strong> ${moment(b.end).format('DD MMM YYYY, HH:mm')}</div>
-                    <div><strong>Type:</strong> ${b.type || '-'}</div>
-                    <div><strong>Confirm:</strong> ${b.confirmStatus || '-'}</div>
-                    <div style="grid-column:span 2;"><strong>Description/Purpose:</strong> ${b.desc || b.purpose || '-'}</div>
+                    <div><strong>Type:</strong> ${escapeHtml(b.type || '-')}</div>
+                    <div><strong>Confirm:</strong> ${escapeHtml(b.confirmStatus || '-')}</div>
+                    <div style="grid-column:span 2;"><strong>Description/Purpose:</strong> ${escapeHtml(b.desc || b.purpose || '-')}</div>
                 </div>
             `;
 
@@ -6816,13 +7063,14 @@
                     html += `<hr style="margin:1rem 0; border:0; border-top:1px solid var(--border-color);">
                 <h5 style="color:var(--success); margin-bottom:0.5rem;"><i class="fa-solid fa-flag-checkered"></i> Finished Details</h5>
                 <div style="font-size:0.9rem;">
-                    <div><strong>Usage Details:</strong> ${b.finishDetails.details || '-'}</div>
-                    <div><strong>Remarks:</strong> ${b.finishDetails.remarks || '-'}</div>
+                    <div><strong>Usage Details:</strong> ${escapeHtml(b.finishDetails.details || '-')}</div>
+                    <div><strong>Remarks:</strong> ${escapeHtml(b.finishDetails.remarks || '-')}</div>
+                    ${b.finishDetails.earlyReleased ? `<div style="margin-top:0.4rem; color:#059669; font-weight:600; font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> Released early at ${moment(b.end).format('HH:mm')} (Original End: ${moment(b.finishDetails.originalEnd || b.originalEnd).format('HH:mm')})</div>` : ''}
                 </div>`;
                     if (b.finishDetails.dynamicData) {
                         html += `<div style="background:#f9fafb; padding:0.5rem; margin-top:0.5rem; border-radius:4px; font-size:0.85rem;">`;
                         for (const [k, v] of Object.entries(b.finishDetails.dynamicData)) {
-                            html += `<div><strong>${k}:</strong> ${v}</div>`;
+                            html += `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`;
                         }
                         html += `</div>`;
                     }
@@ -6834,8 +7082,8 @@
                 if (histList) {
                     histList.innerHTML = (b.history && b.history.length > 0) ? b.history.map(h => `
                     <div class="history-item">
-                        <span style="font-weight:600;">${h.action}</span> 
-                        <br><small style="color:var(--text-muted);">by <span style="color:var(--primary);">${h.by || 'System'}</span> &bull; <i class="fa-solid fa-clock"></i> ${moment(h.timestamp).format('DD MMM YYYY HH:mm:ss')}</small>
+                        <span style="font-weight:600;">${escapeHtml(h.action)}</span> 
+                        <br><small style="color:var(--text-muted);">by <span style="color:var(--primary);">${escapeHtml(h.by || 'System')}</span> &bull; <i class="fa-solid fa-clock"></i> ${moment(h.timestamp).format('DD MMM YYYY HH:mm:ss')}</small>
                     </div>
                     `).join('') : '<div class="text-muted text-xs p-2">No modification history (Initial Booking)</div>';
                 }
@@ -6844,54 +7092,60 @@
                 if (actions) {
                     actions.innerHTML = '';
 
-                    const isOwnerOrAdmin = this.state.user ? (
-                        this.state.user.role === 'admin' ||
-                        this.state.user.username === b.creatorUsername ||
-                        this.state.user.username === b.userEmail ||
-                        this.state.user.name === b.user
-                    ) : false;
-
                     if (isOwnerOrAdmin && status !== 'Deleted') {
                         const btnDelete = `<button class="btn btn-danger" onclick="app.deleteBooking('${b.id}')"><i class="fa-solid fa-trash"></i> Cancel/Delete</button>`;
                         const btnEdit = `<button class="btn btn-outline" onclick="app.editBooking('${b.id}')"><i class="fa-solid fa-edit"></i> Edit</button>`;
                         const btnFinish = `<button class="btn btn-success" onclick="app.openFinishModal('${b.id}')"><i class="fa-solid fa-flag-checkered"></i> Finish Usage</button>`;
 
-                        const now = new Date();
-                        const startTime = new Date(b.start);
-                        const hasStarted = now >= startTime;
+                        // Extend button: prominent English label, visible only during active usage period, only for the booking owner
+                        const canExtend = isBookingOwner && isCurrentlyInUse;
+                        const btnExtend = canExtend ? `
+                            <button class="btn btn-extend-usage" onclick="app.openExtendModal('${b.id}')"
+                                style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 800; font-size: 0.85rem; padding: 0.55rem 1.15rem; border-radius: 8px; border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; transition: all 0.2s;"
+                                onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 6px 18px rgba(37, 99, 235, 0.5)'"
+                                onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 14px rgba(37, 99, 235, 0.4)'">
+                                <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
+                            </button>
+                        ` : '';
 
                         if (status === 'Booked') {
                             if (!hasStarted) {
                                 actions.innerHTML = `
-                                ${btnDelete}
-                                <div style="margin-left:auto; display:flex; gap:0.5rem;">
-                                    ${btnEdit}
-                                </div>
-                            `;
+                                    ${btnDelete}
+                                    <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
+                                        ${btnEdit}
+                                    </div>
+                                `;
                             } else {
                                 actions.innerHTML = `
-                                ${btnDelete}
-                                <div style="margin-left:auto; display:flex; gap:0.5rem;">
-                                    ${btnEdit}
-                                    ${btnFinish}
-                                </div>
-                            `;
+                                    ${btnDelete}
+                                    <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                                        ${btnEdit}
+                                        ${btnExtend}
+                                        ${btnFinish}
+                                    </div>
+                                `;
                             }
                         } else if (status === 'InUse') {
                             if (!hasStarted) {
                                 actions.innerHTML = `
-                                ${btnDelete}
-                                <div style="margin-left:auto; display:flex; gap:0.5rem;">
-                                    ${btnEdit}
-                                    ${btnFinish}
-                                </div>
-                            `;
+                                    ${btnDelete}
+                                    <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
+                                        ${btnEdit}
+                                        ${btnFinish}
+                                    </div>
+                                `;
                             } else {
                                 actions.innerHTML = `
-                                <div style="margin-left:auto; display:flex; gap:0.5rem;">
-                                    ${btnFinish}
-                                </div>
-                            `;
+                                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                                        ${btnDelete}
+                                        ${btnEdit}
+                                    </div>
+                                    <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                                        ${btnExtend}
+                                        ${btnFinish}
+                                    </div>
+                                `;
                             }
                         }
                     } else if (!isOwnerOrAdmin) {
@@ -7004,26 +7258,294 @@
                     });
                 }
 
+                const now = new Date();
+                const origEnd = new Date(b.end);
+                const startTime = new Date(b.start);
+                let earlyReleased = false;
+                const originalEndStr = b.end;
+
+                // When user finishes early before scheduled end time:
+                // Cut the booking end time to the finish time so slot is freed immediately for others to book
+                if (now < origEnd) {
+                    b.originalEnd = b.originalEnd || originalEndStr;
+                    let newEndMoment = moment(now);
+                    if (newEndMoment.isBefore(moment(startTime))) {
+                        newEndMoment = moment(startTime).add(1, 'minute');
+                    }
+                    b.end = newEndMoment.format('YYYY-MM-DDTHH:mm');
+                    // Recalculate duration in minutes for Dashboard, Charts & Reports
+                    b.durationMins = Math.max(1, Math.round(moment.duration(newEndMoment.diff(moment(startTime))).asMinutes()));
+                    earlyReleased = true;
+                }
+
                 b.finishDetails = {
                     details: document.getElementById('finish-details').value,
                     remarks: document.getElementById('finish-remarks').value,
-                    dynamicData: dynData
+                    dynamicData: dynData,
+                    finishedAt: now.toISOString(),
+                    originalEnd: b.originalEnd || originalEndStr,
+                    earlyReleased: earlyReleased
                 };
+
                 if (!b.history) b.history = [];
                 b.history.push({
-                    action: 'Finished Usage',
-                    by: this.state.user.name,
-                    timestamp: new Date().toISOString()
+                    action: earlyReleased 
+                        ? `Finished Usage Early (Slot released: ${moment(b.end).format('HH:mm')} instead of ${moment(b.originalEnd || originalEndStr).format('HH:mm')})`
+                        : 'Finished Usage',
+                    by: this.state.user ? this.state.user.name : 'User',
+                    timestamp: now.toISOString()
                 });
 
                 this.saveState();
                 this.closeModal('finish');
 
-                Swal.fire('Complete!', 'Usage marked as finished.', 'success');
+                const successMsg = earlyReleased
+                    ? `คืนเครื่องเรียบร้อยแล้ว! ตัดรอบการใช้งานและคืนช่วงเวลาว่างตั้งแต่ ${moment(b.end).format('HH:mm')} น. ให้ผู้อื่นจองต่อได้ทันที`
+                    : 'บันทึกการส่งคืนเครื่องมือเรียบร้อยแล้ว (Usage marked as finished)';
 
-                if (window.location.hash === '#calendar') this.initCalendar();
-                if (window.location.hash === '#datatable') this.renderDataTable();
-                if (window.location.hash === '') { this.renderCharts(); this.updateDashboardMetrics(); this.initCalendar(); }
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Finish Usage Complete!',
+                    text: successMsg,
+                    timer: 2500,
+                    showConfirmButton: false
+                });
+
+                this.initCalendar();
+                this.renderDataTable();
+                this.renderEquipmentGrid();
+                if (this.renderCharts) this.renderCharts();
+                if (this.updateDashboardMetrics) this.updateDashboardMetrics();
+                this.checkWarnings();
+            },
+
+            openExtendModal(bkId) {
+                if (window.LabAudio) LabAudio.playClick();
+                this._returnToCalDay = false;
+                this.closeModal('booking');
+                this.closeModal('user-warnings');
+
+                const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                if (!b) return;
+
+                const isBookingOwner = this.state.user ? (
+                    this.state.user.username === b.creatorUsername ||
+                    this.state.user.username === b.userEmail ||
+                    this.state.user.name === b.user
+                ) : false;
+
+                if (!isBookingOwner && this.state.user?.role !== 'admin') {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Permission Denied',
+                        text: 'เฉพาะผู้ที่จองเท่านั้นที่สามารถกดปุ่มขอขยายระยะเวลาการใช้งานได้ (Only the booking owner can extend usage)'
+                    });
+                    return;
+                }
+
+                const now = new Date();
+                const startTime = new Date(b.start);
+                const endTime = new Date(b.end);
+                const isCurrentlyInUse = now >= startTime && now <= endTime && !b.finishDetails && !b.deleted;
+
+                if (!isCurrentlyInUse) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Cannot Extend',
+                        text: 'สามารถขอขยายระยะเวลาได้เฉพาะในช่วงที่กำลังอยู่ในระยะเวลาใช้งานเท่านั้น (Only permitted during active usage period)'
+                    });
+                    return;
+                }
+
+                const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
+                const eqName = eq ? eq.name : (b.equipment || 'Unknown Equipment');
+
+                document.getElementById('extend-bk-id').value = bkId;
+                document.getElementById('extend-reason').value = '';
+
+                // Default extension +30 mins from current b.end
+                const defaultNewEnd = moment(b.end).add(30, 'minutes').format('YYYY-MM-DDTHH:mm');
+                const endInput = document.getElementById('extend-new-end');
+                endInput.value = defaultNewEnd;
+                endInput.min = moment(b.end).format('YYYY-MM-DDTHH:mm');
+
+                // Info card
+                const infoBox = document.getElementById('extend-current-info');
+                const remMins = Math.max(0, Math.round((endTime - now) / 60000));
+                infoBox.innerHTML = `
+                    <div style="font-weight: 800; font-size: 0.95rem; color: #0284c7; margin-bottom: 0.35rem;">
+                        <i class="fa-solid fa-microchip mr-1"></i> ${escapeHtml(eqName)}
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.8rem; color: var(--text-main);">
+                        <div><strong>Current Slot:</strong> ${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')}</div>
+                        <div><strong>Remaining:</strong> <span style="color: #059669; font-weight: 700;">${remMins} mins</span></div>
+                        <div><strong>Project:</strong> ${escapeHtml(b.project || '-')}</div>
+                        <div><strong>Booked by:</strong> ${escapeHtml(b.user || '-')}</div>
+                    </div>
+                `;
+
+                this.validateExtendEnd();
+                this.openModal('extend');
+            },
+
+            applyQuickExtend(mins) {
+                if (window.LabAudio) LabAudio.playClick();
+                const bkId = document.getElementById('extend-bk-id').value;
+                const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                if (!b) return;
+
+                const newEndMoment = moment(b.end).add(mins, 'minutes');
+                const endInput = document.getElementById('extend-new-end');
+                endInput.value = newEndMoment.format('YYYY-MM-DDTHH:mm');
+                this.validateExtendEnd();
+            },
+
+            validateExtendEnd() {
+                const bkId = document.getElementById('extend-bk-id').value;
+                const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                if (!b) return false;
+
+                const newEndStr = document.getElementById('extend-new-end').value;
+                const conflictBox = document.getElementById('extend-conflict-box');
+                const submitBtn = document.getElementById('btn-confirm-extend');
+
+                if (!newEndStr) {
+                    if (conflictBox) { conflictBox.classList.remove('hidden'); conflictBox.innerHTML = 'กรุณาเลือกเวลาสิ้นสุดใหม่ (Please select a new end time)'; }
+                    if (submitBtn) submitBtn.disabled = true;
+                    return false;
+                }
+
+                const currentEnd = moment(b.end);
+                const proposedEnd = moment(newEndStr);
+
+                if (!proposedEnd.isAfter(currentEnd)) {
+                    if (conflictBox) {
+                        conflictBox.classList.remove('hidden');
+                        conflictBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> เวลาสิ้นสุดใหม่ต้องมากกว่าเวลาสิ้นสุดเดิม (${currentEnd.format('DD/MM/YYYY HH:mm')})`;
+                    }
+                    if (submitBtn) submitBtn.disabled = true;
+                    return false;
+                }
+
+                // Check conflict with other bookings during extended window: [b.end, proposedEnd]
+                const eqId = b.eqId || b.equipmentId;
+                const conflicting = (this.state.bookings || []).find(other => {
+                    if (String(other.id) === String(b.id) || other.deleted) return false;
+                    if (String(other.eqId || other.equipmentId) !== String(eqId)) return false;
+                    const oStart = moment(other.start);
+                    const oEnd = moment(other.end);
+                    return currentEnd.isBefore(oEnd) && proposedEnd.isAfter(oStart);
+                });
+
+                if (conflicting) {
+                    if (conflictBox) {
+                        conflictBox.classList.remove('hidden');
+                        conflictBox.innerHTML = `
+                            <strong><i class="fa-solid fa-triangle-exclamation mr-1"></i> ไม่สามารถขยายเวลาได้ (มีคิวจองถัดไป):</strong>
+                            <div style="margin-top: 0.25rem;">
+                                ติดการจองของ <strong>${escapeHtml(conflicting.user || 'Unknown')}</strong> 
+                                (${moment(conflicting.start).format('DD/MM HH:mm')} - ${moment(conflicting.end).format('HH:mm')})
+                            </div>
+                        `;
+                    }
+                    if (submitBtn) submitBtn.disabled = true;
+                    return false;
+                }
+
+                // Check conflict with Lab Care+ maintenance
+                const allState = LabStateBridge.getState() || {};
+                const maintenanceRecords = allState.records || this.state.records || [];
+                const eq = (this.state.equipments || []).find(e => String(e.id) === String(eqId));
+                const eqName = eq ? eq.name : '';
+                const conflictingMaint = maintenanceRecords.find(r => {
+                    const matchEq = (r.equipment_name && eqName && r.equipment_name.trim().toLowerCase() === eqName.trim().toLowerCase()) ||
+                                   (r.equipment_id && eqId && String(r.equipment_id) === String(eqId));
+                    if (!matchEq || r.calendar_status === 'complete' || r.deleted) return false;
+                    const sDateStr = r.service_date;
+                    const eDateStr = r.end_date || r.service_date;
+                    if (sDateStr) {
+                        const svcStart = moment(sDateStr, 'YYYY-MM-DD').startOf('day');
+                        const svcEnd = moment(eDateStr, 'YYYY-MM-DD').endOf('day');
+                        return currentEnd.isBefore(svcEnd) && proposedEnd.isAfter(svcStart);
+                    }
+                    return false;
+                });
+
+                if (conflictingMaint) {
+                    if (conflictBox) {
+                        conflictBox.classList.remove('hidden');
+                        conflictBox.innerHTML = `
+                            <strong><i class="fa-solid fa-screwdriver-wrench mr-1"></i> ไม่สามารถขยายเวลาได้ (ติดแผนบำรุงรักษา Lab Care+):</strong>
+                            <div style="margin-top: 0.25rem;">
+                                ${escapeHtml(conflictingMaint.type || 'Maintenance')} (${conflictingMaint.service_date})
+                            </div>
+                        `;
+                    }
+                    if (submitBtn) submitBtn.disabled = true;
+                    return false;
+                }
+
+                // All clear
+                if (conflictBox) {
+                    conflictBox.classList.add('hidden');
+                    conflictBox.innerHTML = '';
+                }
+                if (submitBtn) submitBtn.disabled = false;
+                return true;
+            },
+
+            submitExtend(e) {
+                e.preventDefault();
+                if (!this.validateExtendEnd()) return;
+
+                const bkId = document.getElementById('extend-bk-id').value;
+                const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                if (!b) return;
+
+                const isBookingOwner = this.state.user ? (
+                    this.state.user.username === b.creatorUsername ||
+                    this.state.user.username === b.userEmail ||
+                    this.state.user.name === b.user
+                ) : false;
+
+                if (!isBookingOwner && this.state.user?.role !== 'admin') {
+                    Swal.fire('Unauthorized', 'เฉพาะผู้ที่จองเท่านั้นที่สามารถขยายเวลาได้', 'error');
+                    return;
+                }
+
+                const newEndStr = document.getElementById('extend-new-end').value;
+                const reason = (document.getElementById('extend-reason').value || '').trim();
+                const oldEndStr = b.end;
+
+                const addedMins = Math.round(moment.duration(moment(newEndStr).diff(moment(oldEndStr))).asMinutes());
+
+                b.end = newEndStr;
+                b.durationMins = Math.round(moment.duration(moment(b.end).diff(moment(b.start))).asMinutes());
+
+                if (!b.history) b.history = [];
+                b.history.push({
+                    action: `Extended Usage: ${moment(oldEndStr).format('HH:mm')} -> ${moment(newEndStr).format('HH:mm')} (+${addedMins} mins)${reason ? ` (${reason})` : ''}`,
+                    by: this.state.user ? this.state.user.name : 'User',
+                    timestamp: new Date().toISOString()
+                });
+
+                this.saveState();
+                this.closeModal('extend');
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Extension Confirmed!',
+                    text: `ขยายเวลาสำเร็จ! สิ้นสุดการใช้งานเวลา ${moment(newEndStr).format('HH:mm')} น. (+${addedMins} นาที)`,
+                    timer: 2500,
+                    showConfirmButton: false
+                });
+
+                this.initCalendar();
+                this.renderDataTable();
+                this.renderEquipmentGrid();
+                if (this.renderCharts) this.renderCharts();
+                if (this.updateDashboardMetrics) this.updateDashboardMetrics();
+                this.checkWarnings();
             },
 
             async backupData() {
