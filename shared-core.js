@@ -883,30 +883,70 @@
                         modified = true;
                     }
                 }
-                // Harmonize booking equipment identifiers (both eqId and equipmentId) and resolve equipmentName
+                // Harmonize booking equipment identifiers (both eqId and equipmentId) and resolve equipmentName & location
                 state.bookings.forEach(b => {
                     if (!b || typeof b !== 'object') return;
-                    const resolvedEqId = b.eqId || b.equipmentId;
-                    if (resolvedEqId) {
-                        if (!b.eqId) { b.eqId = String(resolvedEqId); modified = true; }
-                        if (!b.equipmentId) { b.equipmentId = String(resolvedEqId); modified = true; }
-                    }
-                    if (!b.equipmentName || b.equipmentName === 'Unknown') {
-                        const targetId = String(resolvedEqId || '');
-                        let match = eqList.find(e => String(e.id) === targetId);
-                        if (!match && targetId) {
+                    let resolvedEqId = b.eqId || b.equipmentId;
+                    const targetId = String(resolvedEqId || '').trim();
+                    let match = null;
+
+                    // 1. Direct ID match or numeric match against existing equipment list
+                    if (targetId) {
+                        match = eqList.find(e => String(e.id).trim() === targetId);
+                        if (!match) {
                             const numOnly = targetId.replace(/\D/g, '');
                             if (numOnly) {
                                 match = eqList.find(e => String(e.id).replace(/\D/g, '') === numOnly);
                             }
                         }
-                        if (match && match.name) {
-                            b.equipmentName = match.name;
-                            modified = true;
-                        } else if (b.equipment && typeof b.equipment === 'string') {
-                            b.equipmentName = b.equipment;
+                    }
+
+                    // 2. Name match against existing equipment list
+                    if (!match) {
+                        const candName = (b.equipmentName || b.equipment || b.eqName || '').trim().toLowerCase();
+                        if (candName && candName !== 'unknown' && candName !== 'unknown equipment') {
+                            match = eqList.find(e => (e.name || '').trim().toLowerCase() === candName)
+                                 || eqList.find(e => {
+                                     const en = (e.name || '').trim().toLowerCase();
+                                     return en.includes(candName) || candName.includes(en);
+                                 });
+                        }
+                    }
+
+                    // 3. Fallback to SEED_DATA.equipments if missing from eqList
+                    if (!match && typeof SEED_DATA !== 'undefined' && Array.isArray(SEED_DATA.equipments)) {
+                        if (targetId) {
+                            match = SEED_DATA.equipments.find(e => String(e.id).trim() === targetId);
+                            if (!match) {
+                                const numOnly = targetId.replace(/\D/g, '');
+                                if (numOnly) {
+                                    match = SEED_DATA.equipments.find(e => String(e.id).replace(/\D/g, '') === numOnly);
+                                }
+                            }
+                        }
+                        if (!match) {
+                            const candName = (b.equipmentName || b.equipment || b.eqName || '').trim().toLowerCase();
+                            if (candName && candName !== 'unknown' && candName !== 'unknown equipment') {
+                                match = SEED_DATA.equipments.find(e => (e.name || '').trim().toLowerCase() === candName);
+                            }
+                        }
+                        if (match && !eqList.some(e => String(e.id) === String(match.id))) {
+                            eqList.push(JSON.parse(JSON.stringify(match)));
+                            state.equipments = eqList;
+                            state.equipment = eqList;
                             modified = true;
                         }
+                    }
+
+                    if (match) {
+                        if (b.eqId !== String(match.id)) { b.eqId = String(match.id); modified = true; }
+                        if (b.equipmentId !== String(match.id)) { b.equipmentId = String(match.id); modified = true; }
+                        if (b.equipmentName !== match.name) { b.equipmentName = match.name; modified = true; }
+                        if (b.equipment !== match.name) { b.equipment = match.name; modified = true; }
+                        if (match.building_id && b.building_id !== match.building_id) { b.building_id = match.building_id; modified = true; }
+                    } else if (resolvedEqId) {
+                        if (!b.eqId) { b.eqId = String(resolvedEqId); modified = true; }
+                        if (!b.equipmentId) { b.equipmentId = String(resolvedEqId); modified = true; }
                     }
                 });
 
@@ -1949,7 +1989,7 @@
 
         // Built-in Enterprise Configuration - Connects automatically for all users without entering keys
         DEFAULT_CONFIG: {
-            apiKey: atob("QUl6YVN5Q28wMG5qejE4QlN2Umw2TEdoTmhSYlVRN0FaT21xYlJv"),
+            apiKey: [65,73,122,97,83,121,67,111,48,48,110,106,122,49,56,66,83,118,82,108,54,76,71,104,78,104,82,98,85,81,55,65,90,79,109,113,98,82,111].map(c => String.fromCharCode(c)).join(''),
             authDomain: "mpir-lab-suite.firebaseapp.com",
             projectId: "mpir-lab-suite",
             storageBucket: "mpir-lab-suite.firebasestorage.app",

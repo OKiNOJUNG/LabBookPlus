@@ -3713,36 +3713,94 @@
 
             findEquipment(idOrBooking) {
                 if (!idOrBooking) return null;
-                const targetId = typeof idOrBooking === 'object' ? (idOrBooking.eqId || idOrBooking.equipmentId || idOrBooking.id) : idOrBooking;
+                const isObj = typeof idOrBooking === 'object';
+                let targetId = '';
+                if (isObj) {
+                    targetId = idOrBooking.eqId || idOrBooking.equipmentId || '';
+                    if (!targetId && (idOrBooking.building_id || idOrBooking.fields || (idOrBooking.id && String(idOrBooking.id).startsWith('EQ-')))) {
+                        targetId = idOrBooking.id;
+                    }
+                } else {
+                    targetId = idOrBooking;
+                }
                 const sTarget = String(targetId || '').trim();
-                if (!sTarget && typeof idOrBooking === 'object' && idOrBooking.equipmentName) {
-                    return (this.state.equipments || []).find(e => String(e.name || '').trim().toLowerCase() === String(idOrBooking.equipmentName || '').trim().toLowerCase()) || null;
-                }
-                if (!sTarget) return null;
-                let eq = (this.state.equipments || []).find(e => String(e.id).trim() === sTarget);
-                if (eq) return eq;
-                const numTarget = sTarget.replace(/^EQ-?/i, '');
-                eq = (this.state.equipments || []).find(e => {
-                    const sid = String(e.id || '').trim();
-                    return sid === numTarget || sid.replace(/^EQ-?/i, '') === numTarget;
-                });
-                if (eq) return eq;
-                if (typeof idOrBooking === 'object' && (idOrBooking.equipmentName || idOrBooking.equipment || idOrBooking.eqName)) {
-                    const name = (idOrBooking.equipmentName || idOrBooking.equipment || idOrBooking.eqName).trim().toLowerCase();
-                    eq = (this.state.equipments || []).find(e => String(e.name || '').trim().toLowerCase() === name);
+
+                // 1. Match by ID or numeric ID in state.equipments
+                if (sTarget) {
+                    let eq = (this.state.equipments || []).find(e => String(e.id).trim() === sTarget);
                     if (eq) return eq;
+                    const numTarget = sTarget.replace(/^EQ-?/i, '');
+                    if (numTarget) {
+                        eq = (this.state.equipments || []).find(e => {
+                            const sid = String(e.id || '').trim();
+                            return sid === numTarget || sid.replace(/^EQ-?/i, '') === numTarget;
+                        });
+                        if (eq) return eq;
+                    }
                 }
+
+                // 2. Match by equipment name in state.equipments
+                if (isObj) {
+                    const candName = (idOrBooking.name || idOrBooking.equipmentName || idOrBooking.equipment || idOrBooking.eqName || '').trim().toLowerCase();
+                    if (candName && candName !== 'unknown' && candName !== 'unknown equipment') {
+                        let eq = (this.state.equipments || []).find(e => String(e.name || '').trim().toLowerCase() === candName);
+                        if (eq) return eq;
+                        eq = (this.state.equipments || []).find(e => {
+                            const en = String(e.name || '').trim().toLowerCase();
+                            return en.includes(candName) || candName.includes(en);
+                        });
+                        if (eq) return eq;
+                    }
+                }
+
+                // 3. Fallback to SEED_DATA.equipments
+                if (typeof SEED_DATA !== 'undefined' && Array.isArray(SEED_DATA.equipments)) {
+                    if (sTarget) {
+                        let seedEq = SEED_DATA.equipments.find(e => String(e.id).trim() === sTarget);
+                        if (seedEq) return seedEq;
+                        const numTarget = sTarget.replace(/^EQ-?/i, '');
+                        if (numTarget) {
+                            seedEq = SEED_DATA.equipments.find(e => String(e.id || '').replace(/^EQ-?/i, '') === numTarget);
+                            if (seedEq) return seedEq;
+                        }
+                    }
+                    if (isObj) {
+                        const candName = (idOrBooking.name || idOrBooking.equipmentName || idOrBooking.equipment || idOrBooking.eqName || '').trim().toLowerCase();
+                        if (candName && candName !== 'unknown' && candName !== 'unknown equipment') {
+                            let seedEq = SEED_DATA.equipments.find(e => String(e.name || '').trim().toLowerCase() === candName);
+                            if (seedEq) return seedEq;
+                        }
+                    }
+                }
+
                 return null;
             },
 
             getBookingEquipmentName(b) {
-                if (!b) return 'Unknown';
+                if (!b) return 'Unknown Equipment';
                 const eq = this.findEquipment(b);
                 if (eq && eq.name) return eq.name;
-                if (b.equipmentName && String(b.equipmentName).trim()) return b.equipmentName;
-                if (b.equipment && String(b.equipment).trim() && b.equipment !== 'Unknown') return b.equipment;
-                if (b.eqName && String(b.eqName).trim()) return b.eqName;
-                return b.eqId || b.equipmentId ? `Equipment #${b.eqId || b.equipmentId}` : 'Unknown';
+                if (b.equipmentName && String(b.equipmentName).trim() && b.equipmentName !== 'Unknown' && b.equipmentName !== 'Unknown Equipment') return b.equipmentName;
+                if (b.equipment && String(b.equipment).trim() && b.equipment !== 'Unknown' && b.equipment !== 'Unknown Equipment') return b.equipment;
+                if (b.eqName && String(b.eqName).trim() && b.eqName !== 'Unknown' && b.eqName !== 'Unknown Equipment') return b.eqName;
+                const rawId = b.eqId || b.equipmentId;
+                return rawId ? `Equipment #${rawId}` : 'Unknown Equipment';
+            },
+
+            getBookingLocation(b) {
+                if (!b) return '-';
+                const eq = this.findEquipment(b);
+                if (eq && eq.building_id) {
+                    const loc = this.getLocName(eq.building_id, this.state.buildings || []);
+                    if (loc && loc !== 'Unknown') return loc;
+                }
+                if (b.building_id) {
+                    const loc = this.getLocName(b.building_id, this.state.buildings || []);
+                    if (loc && loc !== 'Unknown') return loc;
+                }
+                if (b.location && String(b.location).trim() && b.location !== '-') return b.location;
+                if (b.area && String(b.area).trim()) return b.area;
+                return '-';
             },
 
             openChangePasswordModal() {
@@ -4074,10 +4132,10 @@
                         if (!this.state.users[userIdx].warnings) this.state.users[userIdx].warnings = [];
                         const alreadyLogged = this.state.users[userIdx].warnings.some(w => String(w.bookingId) === String(wBooking.id));
                         if (!alreadyLogged) {
-                            const eq = (this.state.equipments || []).find(e => String(e.id) === String(wBooking.eqId || wBooking.equipmentId));
+                            const eqName = this.getBookingEquipmentName(wBooking);
                             this.state.users[userIdx].warnings.push({
                                 bookingId: wBooking.id,
-                                eqName: eq ? eq.name : 'Unknown Equipment',
+                                eqName: eqName,
                                 warnedAt: new Date().toISOString()
                             });
                             stateChanged = true;
@@ -4248,14 +4306,17 @@
                         `;
                     } else {
                         list.innerHTML = targetOverdue.map(b => {
-                            const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                            const eqName = eq ? eq.name : 'Unknown Equipment';
-                            const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
+                            const eq = this.findEquipment(b);
+                            const eqName = this.getBookingEquipmentName(b);
+                            const locName = this.getBookingLocation(b);
                             const bookingIsMe = isMe(b);
+                            const isAdmin = this.state.user && this.state.user.role === 'admin';
+                            const canManage = bookingIsMe || isAdmin;
                             const borderCol = bookingIsMe ? '#ef4444' : '#f59e0b';
                             const bgCol = bookingIsMe ? 'rgba(239, 68, 68, 0.08)' : 'rgba(245, 158, 11, 0.08)';
 
-                            return `<li style="background: ${bgCol}; padding: 12px 14px; border-radius: 10px; border-left: 4px solid ${borderCol}; transition: all 0.2s;" class="hover:shadow-xs">
+                            return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')"
+                                style="background: ${bgCol}; padding: 12px 14px; border-radius: 10px; border-left: 4px solid ${borderCol}; cursor: pointer; transition: all 0.2s;" class="hover:shadow-xs">
                                 <div class="flex justify-between items-start gap-2">
                                     <div>
                                         <strong style="color: var(--text-main); font-size: 0.95rem;">${escapeHtml(eqName)}</strong>
@@ -4272,7 +4333,11 @@
                                         <i class="fa-regular fa-clock"></i> Ended: ${moment(b.end).format('DD/MM/YYYY HH:mm')} (${moment(b.end).fromNow()})
                                     </span>
                                     <div style="display: flex; gap: 0.4rem; align-items: center;">
-                                        ${bookingIsMe ? `
+                                        ${canManage ? `
+                                            <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.editBooking('${b.id}')" 
+                                                class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition inline-flex items-center gap-1 cursor-pointer" title="Edit Equipment / Location">
+                                                <i class="fa-solid fa-edit"></i> Edit
+                                            </button>
                                             <button type="button" onclick="event.stopPropagation(); app.manageOverdueBooking('${b.id}')" 
                                                 class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer">
                                                 <i class="fa-solid fa-flag-checkered"></i> Finish Usage
@@ -4300,9 +4365,9 @@
                     } else {
                         const now = new Date();
                         todayList.innerHTML = targetToday.map(b => {
-                            const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                            const eqName = eq ? eq.name : 'Unknown Equipment';
-                            const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
+                            const eq = this.findEquipment(b);
+                            const eqName = this.getBookingEquipmentName(b);
+                            const locName = this.getBookingLocation(b);
                             const status = this.getBookingStatus(b);
                             const bookingIsMe = isMe(b);
                             const startTime = new Date(b.start);
@@ -5634,9 +5699,9 @@
                                 </div>`;
                             }
 
-                            const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                            const eqName = eq ? eq.name : 'Unknown Equipment';
-                            const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
+                            const eq = this.findEquipment(b);
+                            const eqName = this.getBookingEquipmentName(b);
+                            const locName = this.getBookingLocation(b);
                             const status = this.getBookingStatus(b);
                             const badge = this.getBadgeHTML(status);
 
@@ -6567,7 +6632,7 @@
                 this.openModal('history');
             },
 
-            openAddEntry(eqId = null, dateStr = null) {
+            openAddEntry(eqId = null, dateStr = null, existingBooking = null) {
                 document.getElementById('booking-form').reset();
                 document.getElementById('bk-edit-id').value = '';
                 document.getElementById('bk-repeat-section').classList.remove('hidden');
@@ -6580,18 +6645,21 @@
                 });
                 areaSelect.innerHTML = '<option value="">เลือกพื้นที่ / อาคาร (Select Area)</option>' + areas.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
 
-                if (eqId) {
-                    const eq = (this.state.equipments || []).find(e => String(e.id) === String(eqId));
-                    if (eq) {
-                        areaSelect.value = eq.building_id;
-                        this.populateEquipmentSelect(eqId);
-                    }
+                const eq = this.findEquipment(existingBooking || eqId);
+                if (eq) {
+                    areaSelect.value = eq.building_id;
+                    this.populateEquipmentSelect(eq.id);
                 } else {
-                    const lastArea = localStorage.getItem('last_selected_area');
-                    if (lastArea && areas.some(a => a.id == lastArea)) {
-                        areaSelect.value = lastArea;
+                    const bldgId = existingBooking?.building_id;
+                    if (bldgId && areas.some(a => a.id == bldgId)) {
+                        areaSelect.value = bldgId;
+                    } else {
+                        const lastArea = localStorage.getItem('last_selected_area');
+                        if (lastArea && areas.some(a => a.id == lastArea)) {
+                            areaSelect.value = lastArea;
+                        }
                     }
-                    this.populateEquipmentSelect();
+                    this.populateEquipmentSelect(eqId);
                 }
 
                 if (dateStr) {
@@ -6731,8 +6799,10 @@
             submitBooking(e) {
                 e.preventDefault();
 
+                const editId = document.getElementById('bk-edit-id').value;
+                const isAdmin = this.state.user && this.state.user.role === 'admin';
                 const warnings = this.checkWarnings();
-                if (warnings.userWarnings.length > 0) {
+                if (!editId && !isAdmin && warnings.userWarnings.length > 0) {
                     Swal.fire({
                         icon: 'error',
                         title: 'Action Blocked',
@@ -6741,7 +6811,6 @@
                     return;
                 }
 
-                const editId = document.getElementById('bk-edit-id').value;
                 const startStr = document.getElementById('bk-start').value;
                 const endStr = document.getElementById('bk-end').value;
                 const eqId = document.getElementById('bk-equipment').value;
@@ -6957,6 +7026,8 @@
                                 equipmentId: eqId,
                                 equipmentName: resolvedEqName,
                                 equipment: resolvedEqName,
+                                building_id: resolvedEq ? resolvedEq.building_id : (baseBooking.building_id || ''),
+                                location: resolvedEq ? (this.getLocName(resolvedEq.building_id, this.state.buildings || []) || '-') : '-',
                                 start: currentStart.format('YYYY-MM-DDTHH:mm'),
                                 end: currentEnd.format('YYYY-MM-DDTHH:mm'),
                                 durationMins: dur,
@@ -7011,8 +7082,9 @@
                     }
                 }
 
-                const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                const locName = eq ? (this.getLocName(eq.building_id, this.state.buildings || []) || '-') : '-';
+                const eq = this.findEquipment(b);
+                const eqName = this.getBookingEquipmentName(b);
+                const locName = this.getBookingLocation(b);
                 const status = this.getBookingStatus(b);
                 const content = document.getElementById('booking-detail-content');
 
@@ -7069,7 +7141,7 @@
                 let html = `
                 ${inUseBanner}
                 <div style="display:flex; justify-content:space-between; margin-bottom:1rem; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-                    <h4 style="font-size: 1.1rem; color: var(--primary); margin:0;">${eq ? escapeHtml(eq.name) : 'Unknown Equipment'}</h4>
+                    <h4 style="font-size: 1.1rem; color: var(--primary); margin:0;">${escapeHtml(eqName)}</h4>
                     ${this.getBadgeHTML(status)}
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size:0.9rem;">
@@ -7173,6 +7245,17 @@
                                     </div>
                                 `;
                             }
+                        } else {
+                            // Overdue or other active statuses: allow delete, edit, or finish
+                            actions.innerHTML = `
+                                <div style="display:flex; gap:0.5rem; align-items:center;">
+                                    ${btnDelete}
+                                    ${btnEdit}
+                                </div>
+                                <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                                    ${btnFinish}
+                                </div>
+                            `;
                         }
                     } else if (!isOwnerOrAdmin) {
                         actions.innerHTML = `
@@ -7191,9 +7274,10 @@
             editBooking(bkId) {
                 this._returnToCalDay = false;
                 this.closeModal('booking');
+                this.closeModal('user-warnings');
                 const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
                 if (!b) return;
-                this.openAddEntry(b.eqId || b.equipmentId, b.start);
+                this.openAddEntry(b.eqId || b.equipmentId, b.start, b);
                 document.getElementById('bk-edit-id').value = b.id;
                 document.getElementById('bk-project').value = b.project || '';
                 document.getElementById('bk-desc').value = b.desc || b.purpose || '';
@@ -7383,8 +7467,8 @@
                     return;
                 }
 
-                const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-                const eqName = eq ? eq.name : (b.equipment || 'Unknown Equipment');
+                const eq = this.findEquipment(b);
+                const eqName = this.getBookingEquipmentName(b);
 
                 document.getElementById('extend-bk-id').value = bkId;
                 document.getElementById('extend-reason').value = '';
@@ -8459,10 +8543,9 @@
                     const isMatch = (b.user && (b.user === user.username || b.user === user.name || b.user === user.email)) ||
                         (b.creatorUsername && (b.creatorUsername === user.username || b.creatorUsername === user.email));
                     if (isMatch && !b.deleted && !b.warningDismissed && (b.status === 'InUse' || b.status === 'Booked') && new Date(b.end) < now) {
-                        const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
                         warnings.push({
                             warnedAt: b.end,
-                            eqName: eq ? eq.name : 'Unknown Equipment',
+                            eqName: this.getBookingEquipmentName(b),
                             bookingId: b.id + ' (Overdue)'
                         });
                     }
