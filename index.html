@@ -3984,6 +3984,8 @@
                     this.state.equipments = saved.equipments || saved.equipment || [];
                     this.state.equipment = this.state.equipments;
                     this.state.deletedEquipmentIds = saved.deletedEquipmentIds || deletedList;
+                    this.state.buildings = saved.buildings || [];
+                    this.state.deletedBuildingIds = saved.deletedBuildingIds || [];
                 }
                 if (typeof LabStateBridge.flushSync === 'function') {
                     LabStateBridge.flushSync();
@@ -4428,10 +4430,10 @@
                 }
                 tbody.innerHTML = filtered.map(b => `
                 <tr style="border-bottom: 1px solid var(--border-color);">
-                    <td style="padding: 1rem;">${b.name}</td>
+                    <td style="padding: 1rem;">${escapeHtml(b.name)}</td>
                     <td style="padding: 1rem; text-align: right; white-space: nowrap;">
-                        <button onclick="app.adminEditLocation(${b.id})" class="btn btn-outline btn-icon-only" style="margin-right: 0.5rem;" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="app.adminDeleteLocation(${b.id})" class="btn btn-outline btn-icon-only text-danger" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+                        <button onclick="app.adminEditLocation('${escapeHtml(String(b.id))}')" class="btn btn-outline btn-icon-only" style="margin-right: 0.5rem;" title="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button onclick="app.adminDeleteLocation('${escapeHtml(String(b.id))}')" class="btn btn-outline btn-icon-only text-danger" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
                     </td>
                 </tr>`).join('');
             },
@@ -4449,43 +4451,57 @@
             },
             adminSaveLocation() {
                 const id = document.getElementById('adminLocId').value;
-                const name = (document.getElementById('adminLocName').value || '').trim();
-                if (name) {
-                    if (id) {
-                        if ((this.state.buildings || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
-                            if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
-                            return;
-                        }
-                        const b = this.state.buildings.find(x => String(x.id) === String(id));
-                        if (b) {
-                            const oldName = b.name;
-                            b.name = name;
-                            (this.state.equipments || []).forEach(e => {
-                                if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
-                                    e.location = name;
-                                }
-                            });
-                            const recList = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
-                            recList.forEach(r => {
-                                if (r.building === oldName || 
-                                    (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
-                                    (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
-                                    r.building = name;
-                                }
-                            });
-                            this.state.records = recList;
-                        }
-                    } else {
-                        if ((this.state.buildings || []).some(x => (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
-                            if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
-                            return;
-                        }
-                        this.state.buildings.push({ id: Date.now(), name });
+                const rawName = (document.getElementById('adminLocName').value || '').trim();
+                if (!rawName) {
+                    if (window.LabAlert && typeof LabAlert.warning === 'function') {
+                        LabAlert.warning('กรุณากรอกชื่อสถานที่');
                     }
-                    this.saveState();
-                    this.renderAdminLocations();
-                    this.adminCancelLocation();
+                    return;
                 }
+                const name = window.LabStateBridge && typeof LabStateBridge.normalizeBuildingName === 'function'
+                    ? LabStateBridge.normalizeBuildingName(rawName)
+                    : rawName;
+
+                if (id) {
+                    if ((this.state.buildings || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+                        if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                        return;
+                    }
+                    const b = this.state.buildings.find(x => String(x.id) === String(id));
+                    if (b) {
+                        const oldName = b.name;
+                        b.name = name;
+                        b.updatedAt = Date.now();
+                        (this.state.equipments || []).forEach(e => {
+                            if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
+                                e.location = name;
+                            }
+                        });
+                        const recList = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+                        recList.forEach(r => {
+                            if (r.building === oldName || 
+                                (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
+                                (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
+                                r.building = name;
+                            }
+                        });
+                        this.state.records = recList;
+                    }
+                    if (window.LabAlert) LabAlert.toast('success', 'แก้ไขข้อมูลสถานที่เรียบร้อย');
+                } else {
+                    if ((this.state.buildings || []).some(x => (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+                        if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                        return;
+                    }
+                    this.state.buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
+                    if (window.LabAlert) LabAlert.toast('success', 'เพิ่มสถานที่ใหม่เรียบร้อย');
+                }
+                this.saveState();
+                if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
+                this.renderAdminLocations();
+                this.adminCancelLocation();
             },
             adminCancelLocation() {
                 document.getElementById('adminLocId').value = '';
@@ -4494,9 +4510,31 @@
                 document.getElementById('btnCancelLoc').classList.add('hidden');
             },
             adminDeleteLocation(id) {
-                this.state.buildings = this.state.buildings.filter(b => String(b.id) !== String(id));
-                this.saveState();
-                this.renderAdminLocations();
+                const b = (this.state.buildings || []).find(x => String(x.id) === String(id));
+                if (!b) return;
+                const inUseCount = (this.state.equipments || []).filter(e => String(e.building_id) === String(id)).length;
+                const msg = inUseCount > 0 
+                    ? `ต้องการลบสถานที่ "${b.name}" หรือไม่?\n(มีเครื่องมืออยู่ในสถานที่นี้ ${inUseCount} รายการ)` 
+                    : `ต้องการลบสถานที่ "${b.name}" หรือไม่?`;
+                const doDelete = () => {
+                    this.state.buildings = this.state.buildings.filter(x => String(x.id) !== String(id));
+                    if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
+                        LabStateBridge.trackDeletedBuildingId(id);
+                    }
+                    this.saveState();
+                    if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
+                        LabStateBridge.flushSync();
+                    }
+                    this.renderAdminLocations();
+                    if (window.LabAlert) LabAlert.toast('success', 'ลบสถานที่เรียบร้อย');
+                };
+                if (window.LabAlert && typeof LabAlert.confirm === 'function') {
+                    LabAlert.confirm(msg, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบสถานที่', 'ยกเลิก').then(confirmed => {
+                        if (confirmed) doDelete();
+                    });
+                } else if (confirm(msg)) {
+                    doDelete();
+                }
             },
 
             renderAdminEquipments(resetPage = false) {

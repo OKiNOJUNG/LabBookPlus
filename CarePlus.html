@@ -5208,12 +5208,16 @@ function renderCharts(data) {
         }
 
         function adminSaveLocation() {
-            const name = document.getElementById('adminLocName').value.trim();
+            const rawName = document.getElementById('adminLocName').value.trim();
             const id = document.getElementById('adminLocId').value;
-            if (!name) {
+            if (!rawName) {
                 LabAlert.warning('กรุณากรอกชื่อสถานที่');
                 return;
             }
+            const name = window.LabStateBridge && typeof LabStateBridge.normalizeBuildingName === 'function'
+                ? LabStateBridge.normalizeBuildingName(rawName)
+                : rawName;
+
             if (id) {
                 if (buildings.some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
                     LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
@@ -5223,6 +5227,7 @@ function renderCharts(data) {
                 if (b) {
                     const oldName = b.name;
                     b.name = name;
+                    b.updatedAt = Date.now();
                     records.forEach(r => {
                         if (r.building === oldName || 
                             (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
@@ -5237,6 +5242,9 @@ function renderCharts(data) {
                     });
                 }
                 saveCarePlusState();
+                if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
                 addCarePlusAudit('Update Location', `แก้ไขสถานที่ "${id}" เป็น "${name}"`);
                 LabAlert.toast('success', 'แก้ไขข้อมูลสถานที่เรียบร้อย');
             } else {
@@ -5244,8 +5252,11 @@ function renderCharts(data) {
                     LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
                     return;
                 }
-                buildings.push({ id: Date.now(), name });
+                buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
                 saveCarePlusState();
+                if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
                 addCarePlusAudit('Add Location', `เพิ่มสถานที่ใหม่ "${name}"`);
                 LabAlert.toast('success', 'เพิ่มสถานที่ใหม่เรียบร้อย');
             }
@@ -5273,7 +5284,13 @@ function renderCharts(data) {
             LabAlert.confirm(msg, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบสถานที่', 'ยกเลิก').then(confirmed => {
                 if (confirmed) {
                     buildings = buildings.filter(x => String(x.id) !== String(id));
+                    if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
+                        LabStateBridge.trackDeletedBuildingId(id);
+                    }
                     saveCarePlusState();
+                    if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                        LabStateBridge.flushSync();
+                    }
                     addCarePlusAudit('Delete Location', `ลบสถานที่ "${b.name}"`);
                     renderAdminLocations();
                     renderAdminEquipment();

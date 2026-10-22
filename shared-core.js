@@ -34,14 +34,14 @@
             { id: "U-010", username: "Jirachayak@mitrphol.com", password: "user123", role: "user", name: "Jirachaya Klinsumalee" }
         ],
         buildings: [
-            { id: 5, name: "Fermentation unit" },
+            { id: 5, name: "PP2_Fermentation unit" },
             { id: 6, name: "PP2_Production Trial Unit (P16)" },
-            { id: 7, name: "Analytical Lab" },
-            { id: 8, name: "General Micro Lab" },
-            { id: 9, name: "Preparation room" },
-            { id: 10, name: "Utility" },
-            { id: 11, name: "Washing room" },
-            { id: 12, name: "Biosafety Level 2 (BSL2)" },
+            { id: 7, name: "PP2_Analytical Lab" },
+            { id: 8, name: "PP2_General Micro Lab" },
+            { id: 9, name: "PP2_Preparation room" },
+            { id: 10, name: "PP2_Utility" },
+            { id: 11, name: "PP2_Washing room" },
+            { id: 12, name: "PP2_Biosafety Level 2 (BSL2)" },
             { id: 1770461142946, name: "Micro Lab" }
         ],
         technicians: [
@@ -161,20 +161,20 @@
         ],
         records: [
             { id: 1770458821533, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-07-16", next_service_date: "2026-07-16", maintenance_cost: "8000", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "", additional_files: ["Demo_Manual_v1.pdf", "Calibration_Cert.pdf"] },
-            { id: 1770459393734, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2024-07-24", next_service_date: "2025-08-07", maintenance_cost: "15300", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770459648390, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-08-07", next_service_date: "", maintenance_cost: "29200", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770459871942, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-03-31", next_service_date: "", maintenance_cost: "51100", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770460540632, equipment_name: "Water Purifier (Arioso UP900))", building: "Washing room", type: "repair", service_date: "2025-11-17", next_service_date: "", maintenance_cost: "6650", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770459393734, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2024-07-24", next_service_date: "2025-08-07", maintenance_cost: "15300", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770459648390, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-08-07", next_service_date: "", maintenance_cost: "29200", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770459871942, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-03-31", next_service_date: "", maintenance_cost: "51100", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770460540632, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-11-17", next_service_date: "", maintenance_cost: "6650", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770460788184, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-06-18", next_service_date: "2026-06-18", maintenance_cost: "93000", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770461421061, equipment_name: "Spray dry (ฺB-290)", building: "Micro Lab", type: "repair", service_date: "2025-07-09", next_service_date: "", maintenance_cost: "5200", technicians: ["บริษัท บูชิ (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770461915055, equipment_name: "Refrigerator, Panasonic", building: "Micro Lab", type: "repair", service_date: "2025-04-03", next_service_date: "", maintenance_cost: "3400", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462031456, equipment_name: "3-Door Refrigerator (4C), Natural (no.2)", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-03-13", next_service_date: "", maintenance_cost: "9000", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462398376, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "General Micro Lab", type: "repair", service_date: "2024-08-07", next_service_date: "", maintenance_cost: "290000", technicians: ["ห้างหุ้นส่วนจำกัด เอ็น.วาย.อาร์"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462497841, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "General Micro Lab", type: "repair", service_date: "2024-08-09", next_service_date: "", maintenance_cost: "349245", technicians: ["บริษัท เอ็นวิชั่น แล็บซิสเต็ม จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462398376, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-07", next_service_date: "", maintenance_cost: "290000", technicians: ["ห้างหุ้นส่วนจำกัด เอ็น.วาย.อาร์"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462497841, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-09", next_service_date: "", maintenance_cost: "349245", technicians: ["บริษัท เอ็นวิชั่น แล็บซิสเต็ม จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462803655, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2024-12-12", next_service_date: "", maintenance_cost: "28000", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770462917214, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2025-06-19", next_service_date: "", maintenance_cost: "14800", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770463587072, equipment_name: "pH & CD meter", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-01-31", next_service_date: "", maintenance_cost: "1475", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770464269413, equipment_name: "Moisture analyzer", building: "General Micro Lab", type: "calibration", service_date: "2025-10-16", next_service_date: "2026-10-16", maintenance_cost: "14590", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770464269413, equipment_name: "Moisture analyzer", building: "PP2_General Micro Lab", type: "calibration", service_date: "2025-10-16", next_service_date: "2026-10-16", maintenance_cost: "14590", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770464690031, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-07-06", next_service_date: "2024-07-06", maintenance_cost: "16500", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
             { id: 1770465149396, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-02-16", next_service_date: "2024-02-16", maintenance_cost: "99278", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" }
         ],
@@ -505,6 +505,60 @@
             return JSON.parse(JSON.stringify(SEED_DATA));
         },
 
+        normalizeBuildingName(name) {
+            if (!name || typeof name !== 'string') return '';
+            const trimmed = name.trim();
+            if (!trimmed) return '';
+
+            // Exceptions: Micro Lab and Micro Analytical Lab must NEVER have PP2_ prefix
+            // Strip any prefix like PP2_, PP2-, PP2 to test canonical name
+            const stripped = trimmed.replace(/^PP2[_\s-]+/i, '').trim();
+            const lowerStripped = stripped.toLowerCase();
+
+            if (lowerStripped === 'micro lab') {
+                return 'Micro Lab';
+            }
+            if (lowerStripped === 'micro analytical lab') {
+                return 'Micro Analytical Lab';
+            }
+
+            // All other locations must have PP2_ prefix
+            if (trimmed.startsWith('PP2_')) {
+                return trimmed;
+            }
+            if (/^PP2[_\s-]/i.test(trimmed)) {
+                return 'PP2_' + stripped;
+            }
+            return 'PP2_' + trimmed;
+        },
+
+        trackDeletedBuildingId(id) {
+            if (id === undefined || id === null) return;
+            const strId = String(id).trim();
+            if (!strId) return;
+            try {
+                const state = this.getStateInternal();
+                let deletedIds = Array.isArray(state.deletedBuildingIds) ? [...state.deletedBuildingIds] : [];
+                if (!deletedIds.includes(strId)) {
+                    deletedIds.push(strId);
+                }
+                const curBuildings = state.buildings || [];
+                const remaining = curBuildings.filter(b => b && String(b.id).trim() !== strId);
+                const updated = {
+                    ...state,
+                    deletedBuildingIds: deletedIds,
+                    buildings: remaining
+                };
+                const saved = this.saveState(updated);
+                if (typeof this.flushSync === 'function') {
+                    this.flushSync();
+                }
+                return saved;
+            } catch (e) {
+                console.warn("[LabStateBridge] trackDeletedBuildingId error:", e);
+            }
+        },
+
         isEquipmentDeleted(itemOrId, deletedIdsList) {
             if (!itemOrId || !Array.isArray(deletedIdsList) || deletedIdsList.length === 0) return false;
             const rawId = typeof itemOrId === 'object' ? String(itemOrId.id || '').trim() : String(itemOrId).trim();
@@ -701,6 +755,48 @@
             return result;
         },
 
+        normalizeBuildingName(name) {
+            if (!name || typeof name !== 'string') return '';
+            const trimmed = name.trim();
+            const lower = trimmed.toLowerCase();
+
+            // Explicit exceptions: Micro Lab and Micro Analytical Lab (case-insensitive)
+            if (lower === 'micro lab' || lower === 'pp2_micro lab') {
+                return 'Micro Lab';
+            }
+            if (lower === 'micro analytical lab' || lower === 'pp2_micro analytical lab') {
+                return 'Micro Analytical Lab';
+            }
+
+            // Legacy rename for Production Trial Unit
+            if (trimmed === 'Production Trial Unit' || trimmed === 'Production Trial Unit (P16)') {
+                return 'PP2_Production Trial Unit (P16)';
+            }
+
+            // Already prefixed with PP2_ (case-insensitive check, normalize to PP2_)
+            if (/^PP2_/i.test(trimmed)) {
+                return 'PP2_' + trimmed.replace(/^PP2_/i, '').trim();
+            }
+
+            // All other locations must have PP2_ prefix
+            return 'PP2_' + trimmed;
+        },
+
+        trackDeletedBuildingId(id) {
+            if (!id) return;
+            const strId = String(id).trim();
+            try {
+                const current = this.getStateInternal();
+                if (!Array.isArray(current.deletedBuildingIds)) {
+                    current.deletedBuildingIds = [];
+                }
+                if (!current.deletedBuildingIds.includes(strId)) {
+                    current.deletedBuildingIds.push(strId);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+                }
+            } catch (e) {}
+        },
+
         getState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -736,24 +832,73 @@
                 } else {
                     state.users.forEach(u => { if (u && u.activeSession) { delete u.activeSession; modified = true; } });
                 }
+                // Filter and normalize buildings
+                const deletedBuildingIds = Array.isArray(state.deletedBuildingIds) ? state.deletedBuildingIds.map(x => String(x).trim()) : [];
                 if (!Array.isArray(state.buildings) || state.buildings.length === 0) {
                     state.buildings = JSON.parse(JSON.stringify(SEED_DATA.buildings));
                     modified = true;
                 } else {
-                    // One-time upgrade legacy default names for building 6 without locking user edits
-                    const b6 = state.buildings.find(b => b.id === 6 || String(b.id) === '6');
-                    if (b6 && (b6.name === 'Production Trial Unit' || b6.name === 'Production Trial Unit (P16)')) {
-                        b6.name = 'PP2_Production Trial Unit (P16)';
-                        modified = true;
-                        if (Array.isArray(state.records)) {
-                            state.records.forEach(r => {
-                                if (r && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) {
-                                    r.building = 'PP2_Production Trial Unit (P16)';
-                                    modified = true;
-                                }
-                            });
+                    const beforeBldLen = state.buildings.length;
+                    if (deletedBuildingIds.length > 0) {
+                        state.buildings = state.buildings.filter(b => b && !deletedBuildingIds.includes(String(b.id).trim()));
+                        if (state.buildings.length !== beforeBldLen) {
+                            modified = true;
                         }
                     }
+
+                    // Universal migration to PP2_ (except Micro Lab and Micro Analytical Lab)
+                    state.buildings.forEach(b => {
+                        if (!b || !b.name) return;
+                        const oldName = b.name;
+                        const newName = this.normalizeBuildingName(oldName);
+                        if (newName !== oldName) {
+                            b.name = newName;
+                            modified = true;
+
+                            // Cascade rename to records
+                            if (Array.isArray(state.records)) {
+                                state.records.forEach(r => {
+                                    if (r && (r.building === oldName || (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase()))) {
+                                        r.building = newName;
+                                        modified = true;
+                                    }
+                                });
+                            }
+
+                            // Cascade rename to equipments / equipment
+                            if (Array.isArray(state.equipments)) {
+                                state.equipments.forEach(e => {
+                                    if (e && (String(e.building_id) === String(b.id) || e.location === oldName || e.building === oldName)) {
+                                        e.location = newName;
+                                        if (e.building) e.building = newName;
+                                        modified = true;
+                                    }
+                                });
+                            }
+                            if (Array.isArray(state.equipment)) {
+                                state.equipment.forEach(e => {
+                                    if (e && (String(e.building_id) === String(b.id) || e.location === oldName || e.building === oldName)) {
+                                        e.location = newName;
+                                        if (e.building) e.building = newName;
+                                        modified = true;
+                                    }
+                                });
+                            }
+                        }
+                    });
+                }
+
+                // Also normalize building names in existing records (except Micro Lab & Micro Analytical Lab)
+                if (Array.isArray(state.records)) {
+                    state.records.forEach(r => {
+                        if (r && r.building) {
+                            const normBld = this.normalizeBuildingName(r.building);
+                            if (normBld !== r.building) {
+                                r.building = normBld;
+                                modified = true;
+                            }
+                        }
+                    });
                 }
                 // Handle equipment / equipments synonym & deduplicate
                 let eqList = state.equipments || state.equipment;
@@ -1005,6 +1150,42 @@
                 merged.deletedRecordIds = combinedDeletedRecords;
                 if (Array.isArray(merged.records)) {
                     merged.records = merged.records.filter(r => r && !combinedDeletedRecords.includes(String(r.id).trim()));
+                }
+
+                // Combine deletedBuildingIds so deleted locations never get lost or resurrected
+                let combinedDeletedBuildings = Array.from(new Set(
+                    (Array.isArray(current.deletedBuildingIds) ? current.deletedBuildingIds : [])
+                    .concat(Array.isArray(partialOrFull.deletedBuildingIds) ? partialOrFull.deletedBuildingIds : [])
+                    .map(x => String(x || '').trim())
+                    .filter(Boolean)
+                ));
+
+                let targetBuildings = partialOrFull.buildings || merged.buildings;
+                if (Array.isArray(targetBuildings)) {
+                    // Un-delete any building actively being saved
+                    const explicitlyPresent = new Set();
+                    targetBuildings.forEach(b => {
+                        if (!b) return;
+                        if (b.id !== undefined && b.id !== null) explicitlyPresent.add(String(b.id).trim());
+                    });
+                    combinedDeletedBuildings = combinedDeletedBuildings.filter(del => !explicitlyPresent.has(del));
+                    merged.deletedBuildingIds = combinedDeletedBuildings;
+
+                    let cleanBuildings = [];
+                    targetBuildings.forEach(b => {
+                        if (!b || combinedDeletedBuildings.includes(String(b.id).trim())) return;
+                        const copyB = Object.assign({}, b);
+                        if (copyB.name) {
+                            copyB.name = this.normalizeBuildingName(copyB.name);
+                        }
+                        cleanBuildings.push(copyB);
+                    });
+                    merged.buildings = cleanBuildings;
+                } else {
+                    merged.deletedBuildingIds = combinedDeletedBuildings;
+                    if (Array.isArray(merged.buildings)) {
+                        merged.buildings = merged.buildings.filter(b => b && !combinedDeletedBuildings.includes(String(b.id).trim()));
+                    }
                 }
 
                 // Ensure equipment synonym stays bidirectional, deduplicated, and free of deleted items
@@ -1312,7 +1493,16 @@
                 importedEquip = this.deduplicateEquipments(importedEquip);
 
                 // 3. Buildings, Techs, Reporters
-                const importedBuildings = payload.buildings || currentState.buildings || [];
+                let rawImportedBuildings = payload.buildings || currentState.buildings || [];
+                let importedBuildings = [];
+                if (Array.isArray(rawImportedBuildings)) {
+                    importedBuildings = rawImportedBuildings.map(b => {
+                        if (!b) return b;
+                        const copy = Object.assign({}, b);
+                        if (copy.name) copy.name = this.normalizeBuildingName(copy.name);
+                        return copy;
+                    });
+                }
                 const importedTechs = payload.technicians || currentState.technicians || [];
                 const importedReps = payload.reporters || currentState.reporters || [];
                 const importedTimeSlots = payload.timeSlots || currentState.timeSlots || [];
@@ -2355,18 +2545,22 @@
             const r = (data.records || []).map(x => `${x.id}:${x.type || ''}:${x.service_date || ''}:${x.next_service_date || ''}:${x.calendar_status || ''}:${x.maintenance_cost || ''}:${(x.technicians || []).join(',')}:${x.reporter || ''}:${(x.po_files || []).join(',')}:${x.po_file || ''}`).join('|');
             const u = (data.users || []).map(x => `${x.id}:${x.username}:${x.name}:${x.role}:${x.password}`).join('|');
             const e = (data.equipments || data.equipment || []).map(x => `${x.id}:${x.name}:${x.building_id || ''}:${x.model || ''}:${x.serial || ''}`).join('|');
-            const loc = (data.buildings || []).map(x => `${x.id}:${x.name || ''}`).join('|');
+            const loc = (data.buildings || []).map(x => `${x.id}:${x.name || ''}:${x.updatedAt || ''}`).join('|');
             const tech = (data.technicians || []).join('|');
             const rep = (data.reporters || []).join('|');
             const a = (data.auditLogs || []).slice(0, 20).map(x => `${x.id}:${x.action || ''}:${x.timestamp || ''}`).join('|');
             const delRec = (data.deletedRecordIds || []).join('|');
-            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delRec}`;
+            const delBld = (data.deletedBuildingIds || []).join('|');
+            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delRec}##${delBld}`;
         },
 
         listenToRemote() {
             if (!this.db) return;
             try {
                 this.db.collection('lab_suite').doc('current_state').onSnapshot((doc) => {
+                    if (doc.metadata && doc.metadata.hasPendingWrites) {
+                        return; // Ignore local write echoes to avoid reverting in-flight user edits
+                    }
                     if (doc.exists) {
                         const remoteData = doc.data();
                         if (remoteData) {
@@ -2422,6 +2616,52 @@
                                 const combinedEquip = LabStateBridge.deduplicateEquipments([...curEquip, ...rawRemEquip]);
                                 const mergedEquip = combinedEquip.filter(e => !LabStateBridge.isEquipmentDeleted(e, combinedDeletedIds));
 
+                                // Smart merge deletedBuildingIds
+                                const combinedDeletedBuildingIds = Array.from(new Set(
+                                    (Array.isArray(current.deletedBuildingIds) ? current.deletedBuildingIds : [])
+                                    .concat(Array.isArray(remoteData.deletedBuildingIds) ? remoteData.deletedBuildingIds : [])
+                                    .map(x => String(x || '').trim())
+                                    .filter(Boolean)
+                                ));
+
+                                // Smart merge buildings by id with normalization and timestamp preservation
+                                const curBuildings = (current.buildings || []).filter(b => b && b.id !== undefined && !combinedDeletedBuildingIds.includes(String(b.id).trim()));
+                                const remBuildings = (Array.isArray(remoteData.buildings) ? remoteData.buildings : []).filter(b => b && b.id !== undefined && !combinedDeletedBuildingIds.includes(String(b.id).trim()));
+                                const mergedBuildingsMap = new Map();
+
+                                curBuildings.forEach(b => {
+                                    if (b && b.id !== undefined) {
+                                        const copy = { ...b };
+                                        if (copy.name) copy.name = LabStateBridge.normalizeBuildingName(copy.name);
+                                        mergedBuildingsMap.set(String(b.id), copy);
+                                    }
+                                });
+
+                                let remoteHasOlderBuildings = false;
+                                remBuildings.forEach(rb => {
+                                    if (!rb || rb.id === undefined) return;
+                                    const idStr = String(rb.id);
+                                    const normRemoteName = LabStateBridge.normalizeBuildingName(rb.name || '');
+                                    if (rb.name && rb.name !== normRemoteName) {
+                                        remoteHasOlderBuildings = true;
+                                    }
+                                    if (!mergedBuildingsMap.has(idStr)) {
+                                        mergedBuildingsMap.set(idStr, { ...rb, name: normRemoteName });
+                                    } else {
+                                        const localB = mergedBuildingsMap.get(idStr);
+                                        const localTime = Number(localB.updatedAt || 0);
+                                        const remoteTime = Number(rb.updatedAt || 0);
+                                        if (remoteTime > localTime) {
+                                            mergedBuildingsMap.set(idStr, { ...localB, ...rb, name: normRemoteName });
+                                        } else {
+                                            if (rb.name !== localB.name) {
+                                                remoteHasOlderBuildings = true;
+                                            }
+                                        }
+                                    }
+                                });
+                                const finalBuildings = Array.from(mergedBuildingsMap.values());
+
                                 // Smart merge auditLogs
                                 const curAudit = Array.isArray(current.auditLogs) ? current.auditLogs : [];
                                 const remAudit = Array.isArray(remoteData.auditLogs) ? remoteData.auditLogs : [];
@@ -2440,7 +2680,8 @@
                                     deletedEquipmentIds: combinedDeletedIds,
                                     equipments: mergedEquip,
                                     equipment: mergedEquip,
-                                    buildings: Array.isArray(remoteData.buildings) && remoteData.buildings.length > 0 ? remoteData.buildings : (current.buildings || []),
+                                    deletedBuildingIds: combinedDeletedBuildingIds,
+                                    buildings: finalBuildings,
                                     technicians: Array.isArray(remoteData.technicians) && remoteData.technicians.length > 0 ? remoteData.technicians : (current.technicians || []),
                                     reporters: Array.isArray(remoteData.reporters) && remoteData.reporters.length > 0 ? remoteData.reporters : (current.reporters || []),
                                     auditLogs: finalAudit
@@ -2448,10 +2689,15 @@
                                 LabStateBridge.saveStateFromRemote(merged);
                                 window.dispatchEvent(new CustomEvent('labRemoteSync', { detail: merged }));
 
-                                // If remote cloud still had deleted equipments, deleted records or duplicates, push cleaned state to cloud once
+                                // If remote cloud still had deleted equipments, deleted records, deleted buildings or unnormalized building names, push cleaned state to cloud once
                                 const remoteDeletedCount = (Array.isArray(remoteData.deletedEquipmentIds) ? remoteData.deletedEquipmentIds : []).length;
                                 const remoteDeletedRecordCount = (Array.isArray(remoteData.deletedRecordIds) ? remoteData.deletedRecordIds : []).length;
-                                if (rawRemEquip.length > mergedEquip.length || remoteDeletedCount < combinedDeletedIds.length || remoteDeletedRecordCount < combinedDeletedRecordIds.length) {
+                                const remoteDeletedBuildingCount = (Array.isArray(remoteData.deletedBuildingIds) ? remoteData.deletedBuildingIds : []).length;
+                                if (rawRemEquip.length > mergedEquip.length || 
+                                    remoteDeletedCount < combinedDeletedIds.length || 
+                                    remoteDeletedRecordCount < combinedDeletedRecordIds.length ||
+                                    remoteDeletedBuildingCount < combinedDeletedBuildingIds.length ||
+                                    remoteHasOlderBuildings) {
                                     if (this._cloudCleanTimeout) clearTimeout(this._cloudCleanTimeout);
                                     this._cloudCleanTimeout = setTimeout(() => {
                                         this.syncToCloud(merged);
