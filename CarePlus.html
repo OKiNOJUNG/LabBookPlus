@@ -5473,6 +5473,8 @@ function renderCharts(data) {
                 LabAlert.warning('กรุณาเลือกสถานที่ของเครื่องมือ');
                 return;
             }
+            const bObj = (buildings || []).find(b => String(b.id) === String(bid));
+            const locName = bObj ? bObj.name : '';
             if (id) {
                 const index = equipment.findIndex(x => String(x.id) === String(id));
                 if (index !== -1) {
@@ -5480,6 +5482,10 @@ function renderCharts(data) {
                     equipment[index].name = name;
                     equipment[index].model = model;
                     equipment[index].building_id = bid;
+                    equipment[index].location = locName || equipment[index].location || '';
+                    if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+                        LabStateBridge.unblockEquipment(id);
+                    }
                     // Keep records in sync with updated name and model
                     records.forEach(r => {
                         if (r.equipment_name === oldName || String(r.equipment_id) === String(id)) {
@@ -5492,7 +5498,10 @@ function renderCharts(data) {
                 }
             } else {
                 const newId = 'EQ-' + String(Date.now()).slice(-6);
-                equipment.unshift({ id: newId, name: name, model: model, building_id: bid, serial: 'N/A', custodian: 'Admin' });
+                equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin' });
+                if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+                    LabStateBridge.unblockEquipment(newId);
+                }
                 saveCarePlusState();
                 addCarePlusAudit('Add Equipment', `เพิ่มเครื่องมือใหม่ ${name} (รุ่น: ${model})`);
             }
@@ -5906,7 +5915,8 @@ function renderCharts(data) {
 
                 const overlappingBookings = bookings.filter(b => {
                     if (b.deleted) return false;
-                    if (String(b.eqId) !== String(eqId)) return false;
+                    if (b.finishDetails || b.status === 'Finished' || b.status === 'completed') return false;
+                    if (String(b.eqId || b.equipmentId) !== String(eqId)) return false;
                     const bStart = new Date(b.start).getTime();
                     const bEnd = new Date(b.end).getTime();
                     return svcStart < bEnd && svcEnd > bStart;

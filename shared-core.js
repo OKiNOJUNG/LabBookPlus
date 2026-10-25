@@ -616,6 +616,31 @@
             return saved;
         },
 
+        unblockEquipment(id) {
+            const targetId = String(id || '').trim();
+            if (!targetId) return;
+            try {
+                const state = this.getStateInternal();
+                let deletedIds = Array.isArray(state.deletedEquipmentIds) ? [...state.deletedEquipmentIds] : [];
+                const targetLower = targetId.toLowerCase();
+                const m = targetLower.match(/^(?:eq-)?(\d+)$/);
+                const num = m ? parseInt(m[1], 10) : null;
+                deletedIds = deletedIds.filter(del => {
+                    const d = String(del || '').trim().toLowerCase();
+                    if (d === targetLower) return false;
+                    if (num !== null) {
+                        const dm = d.match(/^(?:eq-)?(\d+)$/);
+                        if (dm && parseInt(dm[1], 10) === num) return false;
+                    }
+                    return true;
+                });
+                state.deletedEquipmentIds = deletedIds;
+                this.saveState(state);
+            } catch (e) {
+                console.warn("[LabStateBridge] unblockEquipment error:", e);
+            }
+        },
+
         deleteRecordById(id) {
             const state = this.getStateInternal();
             let deletedIds = Array.isArray(state.deletedRecordIds) ? [...state.deletedRecordIds] : [];
@@ -2541,17 +2566,21 @@
 
         getSignature(data) {
             if (!data) return '';
-            const b = (data.bookings || []).map(x => `${x.id}:${x.status || ''}:${x.start || ''}:${x.end || ''}:${x.eqId || x.equipmentId || ''}:${x.project || ''}:${x.desc || ''}:${x.user || ''}:${x.deleted ? 1 : 0}`).join('|');
-            const r = (data.records || []).map(x => `${x.id}:${x.type || ''}:${x.service_date || ''}:${x.next_service_date || ''}:${x.calendar_status || ''}:${x.maintenance_cost || ''}:${(x.technicians || []).join(',')}:${x.reporter || ''}:${(x.po_files || []).join(',')}:${x.po_file || ''}`).join('|');
-            const u = (data.users || []).map(x => `${x.id}:${x.username}:${x.name}:${x.role}:${x.password}`).join('|');
-            const e = (data.equipments || data.equipment || []).map(x => `${x.id}:${x.name}:${x.building_id || ''}:${x.model || ''}:${x.serial || ''}`).join('|');
+            const b = (data.bookings || []).map(x => {
+                const fin = x.finishDetails ? (x.finishDetails.finishedAt || 'fin') : '';
+                return `${x.id}:${x.status || ''}:${x.start || ''}:${x.end || ''}:${x.originalEnd || ''}:${x.eqId || x.equipmentId || ''}:${x.project || ''}:${x.desc || ''}:${x.user || ''}:${x.deleted ? 1 : 0}:${fin}:${x.updatedAt || ''}`;
+            }).join('|');
+            const r = (data.records || []).map(x => `${x.id}:${x.type || ''}:${x.service_date || ''}:${x.end_date || ''}:${x.next_service_date || ''}:${x.calendar_status || ''}:${x.maintenance_cost || ''}:${(x.technicians || []).join(',')}:${x.reporter || ''}:${x.building || ''}:${x.model || ''}:${(x.po_files || []).join(',')}:${x.po_file || ''}`).join('|');
+            const u = (data.users || []).map(x => `${x.id}:${x.username}:${x.name}:${x.role}:${x.password}:${(x.warnings || []).length}`).join('|');
+            const e = (data.equipments || data.equipment || []).map(x => `${x.id}:${x.name || ''}:${x.building_id || ''}:${x.model || ''}:${x.serial || ''}:${x.custodian || ''}:${x.location || ''}`).join('|');
             const loc = (data.buildings || []).map(x => `${x.id}:${x.name || ''}:${x.updatedAt || ''}`).join('|');
             const tech = (data.technicians || []).join('|');
             const rep = (data.reporters || []).join('|');
             const a = (data.auditLogs || []).slice(0, 20).map(x => `${x.id}:${x.action || ''}:${x.timestamp || ''}`).join('|');
             const delRec = (data.deletedRecordIds || []).join('|');
             const delBld = (data.deletedBuildingIds || []).join('|');
-            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delRec}##${delBld}`;
+            const delEq = (data.deletedEquipmentIds || []).join('|');
+            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delRec}##${delBld}##${delEq}`;
         },
 
         listenToRemote() {
@@ -2571,15 +2600,55 @@
                             const remSig = this.getSignature(remoteData);
 
                             if (curSig !== remSig) {
-                                // Smart merge bookings without dropping concurrent or offline entries
+                                // Smart merge bookings without dropping concurrent or offline entries, and protect finishDetails
                                 const curBookings = current.bookings || [];
                                 const remBookings = Array.isArray(remoteData.bookings) ? remoteData.bookings : [];
                                 const mergedBookingsMap = new Map();
-                                curBookings.forEach(b => { if (b && b.id) mergedBookingsMap.set(String(b.id), b); });
-                                remBookings.forEach(b => {
-                                    if (b && b.id) {
-                                        const existing = mergedBookingsMap.get(String(b.id)) || {};
-                                        mergedBookingsMap.set(String(b.id), { ...existing, ...b });
+                                let cloudMissingFinishDetails = false;
+
+                                curBookings.forEach(b => { if (b && b.id) mergedBookingsMap.set(String(b.id), { ...b }); });
+                                remBookings.forEach(rb => {
+                                    if (!rb || !rb.id) return;
+                                    const idStr = String(rb.id);
+                                    if (!mergedBookingsMap.has(idStr)) {
+                                        mergedBookingsMap.set(idStr, { ...rb });
+                                    } else {
+                                        const localB = mergedBookingsMap.get(idStr);
+                                        const mergedB = { ...localB, ...rb };
+
+                                        // Safeguard finishDetails: Never allow a stale remote client to revert a finished booking
+                                        if (localB.finishDetails && !rb.finishDetails) {
+                                            mergedB.finishDetails = localB.finishDetails;
+                                            mergedB.status = 'Finished';
+                                            if (localB.end) mergedB.end = localB.end;
+                                            if (localB.originalEnd) mergedB.originalEnd = localB.originalEnd;
+                                            if (localB.durationMins) mergedB.durationMins = localB.durationMins;
+                                            cloudMissingFinishDetails = true;
+                                        } else if (rb.finishDetails && !localB.finishDetails) {
+                                            mergedB.finishDetails = rb.finishDetails;
+                                            mergedB.status = 'Finished';
+                                        } else if (rb.finishDetails && localB.finishDetails) {
+                                            mergedB.finishDetails = { ...localB.finishDetails, ...rb.finishDetails };
+                                            mergedB.status = 'Finished';
+                                        }
+
+                                        // Merge history without duplicate actions
+                                        if (Array.isArray(localB.history) || Array.isArray(rb.history)) {
+                                            const histMap = new Map();
+                                            (localB.history || []).forEach(h => { if (h) histMap.set(`${h.action}_${h.timestamp}`, h); });
+                                            (rb.history || []).forEach(h => { if (h) histMap.set(`${h.action}_${h.timestamp}`, h); });
+                                            mergedB.history = Array.from(histMap.values()).sort((x, y) => new Date(x.timestamp) - new Date(y.timestamp));
+                                        }
+
+                                        // Compare updatedAt
+                                        if (rb.updatedAt && localB.updatedAt) {
+                                            if (new Date(localB.updatedAt) > new Date(rb.updatedAt) && localB.status === 'Finished') {
+                                                mergedB.status = 'Finished';
+                                                if (localB.finishDetails) mergedB.finishDetails = localB.finishDetails;
+                                            }
+                                        }
+
+                                        mergedBookingsMap.set(idStr, mergedB);
                                     }
                                 });
                                 const finalBookings = Array.from(mergedBookingsMap.values());
@@ -2697,11 +2766,12 @@
                                     remoteDeletedCount < combinedDeletedIds.length || 
                                     remoteDeletedRecordCount < combinedDeletedRecordIds.length ||
                                     remoteDeletedBuildingCount < combinedDeletedBuildingIds.length ||
-                                    remoteHasOlderBuildings) {
+                                    remoteHasOlderBuildings ||
+                                    cloudMissingFinishDetails) {
                                     if (this._cloudCleanTimeout) clearTimeout(this._cloudCleanTimeout);
                                     this._cloudCleanTimeout = setTimeout(() => {
                                         this.syncToCloud(merged);
-                                    }, 2000);
+                                    }, 1500);
                                 }
                             }
                         }

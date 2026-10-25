@@ -4625,14 +4625,19 @@
                 const custodian = document.getElementById('adminEqCustodian').value.trim();
 
                 if (name && bid) {
+                    const locName = this.getLocName(bid, this.state.buildings) || '';
                     if (id) {
                         const e = this.state.equipments.find(x => x.id === id);
                         if (e) {
                             e.name = name;
                             e.model = model || '-';
                             e.building_id = bid;
+                            e.location = locName;
                             e.serial = serial || '-';
                             e.custodian = custodian || '-';
+                        }
+                        if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+                            LabStateBridge.unblockEquipment(id);
                         }
                     } else {
                         let maxNum = 0;
@@ -4644,11 +4649,21 @@
                             }
                         });
                         const newId = 'EQ-' + String(Math.max(maxNum + 1, (this.state.equipments || []).length + 1)).padStart(3, '0');
-                        this.state.equipments.push({ id: newId, name, model: model || '-', building_id: bid, serial: serial || '-', custodian: custodian || '-' });
+                        this.state.equipments.push({ id: newId, name, model: model || '-', building_id: bid, location: locName, serial: serial || '-', custodian: custodian || '-' });
+                        if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+                            LabStateBridge.unblockEquipment(newId);
+                        }
                     }
+                    this.state.equipment = this.state.equipments;
                     this.saveState();
+                    if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                        LabStateBridge.flushSync();
+                    }
                     this.renderAdminEquipments();
                     this.adminCancelEquipment();
+                    if (window.LabAlert) LabAlert.toast('success', 'บันทึกข้อมูลเครื่องมือเรียบร้อย');
+                } else {
+                    if (window.LabAlert) LabAlert.warning('กรุณากรอกชื่อเครื่องมือและเลือกสถานที่');
                 }
             },
             adminCancelEquipment() {
@@ -4800,6 +4815,9 @@
                         this.state.users.push({ id: newId, username, password, name, role });
                     }
                     this.saveState();
+                    if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                        LabStateBridge.flushSync();
+                    }
                     this.renderAdminUsers();
                     this.adminCancelUser();
                     if (window.LabAlert) LabAlert.toast('success', 'บันทึกข้อมูลผู้ใช้เรียบร้อยแล้ว');
@@ -4843,6 +4861,9 @@
                         if (confirmed) {
                             this.state.users = this.state.users.filter(x => String(x.id) !== String(id));
                             this.saveState();
+                            if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                                LabStateBridge.flushSync();
+                            }
                             this.renderAdminUsers();
                             LabAlert.toast('success', 'ลบผู้ใช้เรียบร้อยแล้ว');
                         }
@@ -7069,7 +7090,9 @@
                                 start: currentStart.format('YYYY-MM-DDTHH:mm'),
                                 end: currentEnd.format('YYYY-MM-DDTHH:mm'),
                                 durationMins: dur,
+                                status: finishDetailsData ? 'Finished' : (new Date(currentStart) > new Date() ? 'Booked' : 'InUse'),
                                 finishDetails: finishDetailsData || null,
+                                updatedAt: new Date().toISOString(),
                                 history: historyEntry
                             });
                         }
@@ -7094,6 +7117,9 @@
                 }
 
                 this.saveState();
+                if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
 
                 Swal.fire({
                     icon: 'success',
@@ -7343,6 +7369,7 @@
                         const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
                         if (b) {
                             b.deleted = true;
+                            b.updatedAt = new Date().toISOString();
                             if (!b.history) b.history = [];
                             b.history.push({
                                 action: 'Deleted Booking',
@@ -7350,6 +7377,9 @@
                                 timestamp: new Date().toISOString()
                             });
                             this.saveState();
+                            if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                                LabStateBridge.flushSync();
+                            }
                             this.closeModal('booking');
 
                             Swal.fire('Deleted!', 'Booking has been cancelled.', 'success');
@@ -7426,6 +7456,9 @@
                     earlyReleased = true;
                 }
 
+                b.status = 'Finished';
+                b.updatedAt = now.toISOString();
+
                 b.finishDetails = {
                     details: document.getElementById('finish-details').value,
                     remarks: document.getElementById('finish-remarks').value,
@@ -7445,6 +7478,9 @@
                 });
 
                 this.saveState();
+                if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
                 this.closeModal('finish');
 
                 const successMsg = earlyReleased
@@ -8067,7 +8103,8 @@
                         const status = this.getBookingStatus(b);
                         const btnAction = b.deleted ?
                             `<button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${b.id}')" title="View Audit"><i class="fa-solid fa-eye"></i></button>` :
-                            `<button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${b.id}')" title="View Audit" style="margin-right: 0.5rem;"><i class="fa-solid fa-eye"></i></button>
+                            `<button class="btn btn-outline btn-icon-only" onclick="app.editBooking('${b.id}')" title="Edit Booking" style="margin-right: 0.35rem;"><i class="fa-solid fa-pen-to-square"></i></button>
+                         <button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${b.id}')" title="View Audit" style="margin-right: 0.35rem;"><i class="fa-solid fa-eye"></i></button>
                          <button class="btn btn-outline btn-icon-only text-danger" onclick="app.deleteBooking('${b.id}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>`;
 
                         return `<tr>
@@ -8744,6 +8781,12 @@
                         Swal.fire('Deleted!', 'User has been deleted.', 'success');
                     }
                 });
+            },
+
+            flushSync() {
+                if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+                    LabStateBridge.flushSync();
+                }
             }
         };
 
