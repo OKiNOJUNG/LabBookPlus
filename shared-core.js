@@ -684,7 +684,7 @@
 
                 try {
                     localStorage.setItem('carePlusAuditLog', JSON.stringify(logs));
-                } catch (e) {}
+                } catch (e) { }
 
                 const saved = this.saveState({ ...state, auditLogs: logs });
                 if (typeof this.flushSync === 'function') {
@@ -819,7 +819,7 @@
                     current.deletedBuildingIds.push(strId);
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
                 }
-            } catch (e) {}
+            } catch (e) { }
         },
 
         getState() {
@@ -994,7 +994,7 @@
                                 modified = true;
                             }
                         }
-                    } catch (e) {}
+                    } catch (e) { }
                     if (!Array.isArray(state.auditLogs) || state.auditLogs.length === 0) {
                         state.auditLogs = JSON.parse(JSON.stringify(SEED_DATA.auditLogs || []));
                         modified = true;
@@ -1012,19 +1012,19 @@
                             const rawTarget = match ? match[1].trim() : rawDetails.replace(/^Delete Equipment\s*[:\-]?\s*/i, '').trim();
                             if (rawTarget) {
                                 // If the equipment is actively present in eqList, or is Vacuum packager / Packing machine, never re-delete it!
-                                const isCurrentlyActive = (eqList || []).some(e => 
-                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() || 
+                                const isCurrentlyActive = (eqList || []).some(e =>
+                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() ||
                                     String(e.name || '').toLowerCase() === rawTarget.toLowerCase()
                                 );
                                 const lowerRaw = rawTarget.toLowerCase();
                                 if (isCurrentlyActive || lowerRaw.includes('vacuum') || lowerRaw.includes('packing')) {
                                     return;
                                 }
-                                const found = (eqList || []).find(e => 
-                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() || 
+                                const found = (eqList || []).find(e =>
+                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() ||
                                     String(e.name || '').toLowerCase() === rawTarget.toLowerCase()
-                                ) || SEED_DATA.equipments.find(e => 
-                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() || 
+                                ) || SEED_DATA.equipments.find(e =>
+                                    String(e.id || '').toLowerCase() === rawTarget.toLowerCase() ||
                                     String(e.name || '').toLowerCase() === rawTarget.toLowerCase()
                                 );
                                 const targetId = found ? found.id : (rawTarget.startsWith('EQ-') || /^\d+$/.test(rawTarget) ? rawTarget : null);
@@ -1053,9 +1053,66 @@
                         modified = true;
                     }
                 }
+                // Purge any bookings marked in deletedBookingIds & deduplicate by id
+                if (!Array.isArray(state.deletedBookingIds)) state.deletedBookingIds = [];
+                if (Array.isArray(state.bookings)) {
+                    const delBkSet = new Set(state.deletedBookingIds.map(x => String(x || '').trim()).filter(Boolean));
+                    const bkMap = new Map();
+                    state.bookings.forEach(b => {
+                        if (!b || typeof b !== 'object' || b.id === undefined || b.id === null) return;
+                        const idStr = String(b.id).trim();
+                        b.id = idStr;
+                        if (delBkSet.has(idStr)) {
+                            if (!b.deleted || b.status !== 'Deleted') {
+                                b.deleted = true;
+                                b.status = 'Deleted';
+                                modified = true;
+                            }
+                        }
+                        if (bkMap.has(idStr)) {
+                            modified = true;
+                            const prev = bkMap.get(idStr);
+                            const prevTs = prev.updatedAt ? new Date(prev.updatedAt).getTime() : 0;
+                            const curTs = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+                            if (curTs >= prevTs) bkMap.set(idStr, b);
+                        } else {
+                            bkMap.set(idStr, b);
+                        }
+                    });
+                    if (bkMap.size !== state.bookings.length) {
+                        state.bookings = Array.from(bkMap.values());
+                        modified = true;
+                    }
+                }
+
+                // Purge any records marked in deletedRecordIds & deduplicate by id
+                if (!Array.isArray(state.deletedRecordIds)) state.deletedRecordIds = [];
+                if (Array.isArray(state.records)) {
+                    const delRecSet = new Set(state.deletedRecordIds.map(x => String(x || '').trim()).filter(Boolean));
+                    const recMap = new Map();
+                    const beforeRecLen = state.records.length;
+                    state.records.forEach(r => {
+                        if (!r || typeof r !== 'object' || r.deleted) return;
+                        const idStr = String(r.id || r.__backendId || '').trim();
+                        if (!idStr || delRecSet.has(idStr)) return;
+                        r.id = idStr;
+                        if (recMap.has(idStr)) {
+                            const prev = recMap.get(idStr);
+                            const prevTs = prev.updatedAt ? new Date(prev.updatedAt).getTime() : 0;
+                            const curTs = r.updatedAt ? new Date(r.updatedAt).getTime() : 0;
+                            if (curTs >= prevTs) recMap.set(idStr, r);
+                        } else {
+                            recMap.set(idStr, r);
+                        }
+                    });
+                    state.records = Array.from(recMap.values());
+                    if (state.records.length !== beforeRecLen) modified = true;
+                }
+
                 // Harmonize booking equipment identifiers (both eqId and equipmentId) and resolve equipmentName & location
                 state.bookings.forEach(b => {
                     if (!b || typeof b !== 'object') return;
+                    if (b.id !== undefined && b.id !== null) b.id = String(b.id);
                     let resolvedEqId = b.eqId || b.equipmentId;
                     const targetId = String(resolvedEqId || '').trim();
                     let match = null;
@@ -1076,10 +1133,10 @@
                         const candName = (b.equipmentName || b.equipment || b.eqName || '').trim().toLowerCase();
                         if (candName && candName !== 'unknown' && candName !== 'unknown equipment') {
                             match = eqList.find(e => (e.name || '').trim().toLowerCase() === candName)
-                                 || eqList.find(e => {
-                                     const en = (e.name || '').trim().toLowerCase();
-                                     return en.includes(candName) || candName.includes(en);
-                                 });
+                                || eqList.find(e => {
+                                    const en = (e.name || '').trim().toLowerCase();
+                                    return en.includes(candName) || candName.includes(en);
+                                });
                         }
                     }
 
@@ -1123,7 +1180,7 @@
                 if (modified) {
                     try {
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                    } catch (e) {}
+                    } catch (e) { }
                 }
 
                 return state;
@@ -1132,7 +1189,7 @@
                 const fresh = JSON.parse(JSON.stringify(SEED_DATA));
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-                } catch (e) {}
+                } catch (e) { }
                 return fresh;
             }
         },
@@ -1161,28 +1218,84 @@
                 // Combine deletedEquipmentIds from current and partialOrFull so deleted IDs never get lost
                 let combinedDeleted = Array.from(new Set(
                     (Array.isArray(current.deletedEquipmentIds) ? current.deletedEquipmentIds : [])
-                    .concat(Array.isArray(partialOrFull.deletedEquipmentIds) ? partialOrFull.deletedEquipmentIds : [])
-                    .map(x => String(x || '').trim())
-                    .filter(Boolean)
+                        .concat(Array.isArray(partialOrFull.deletedEquipmentIds) ? partialOrFull.deletedEquipmentIds : [])
+                        .map(x => String(x || '').trim())
+                        .filter(Boolean)
                 ));
 
+                // Combine deletedBookingIds from current, partialOrFull, and any booking with deleted=true
+                const bookingDelFromItems = (Array.isArray(merged.bookings) ? merged.bookings : [])
+                    .filter(b => b && (b.deleted || b.status === 'Deleted'))
+                    .map(b => String(b.id || '').trim())
+                    .filter(Boolean);
+                let combinedDeletedBookings = Array.from(new Set(
+                    (Array.isArray(current.deletedBookingIds) ? current.deletedBookingIds : [])
+                        .concat(Array.isArray(partialOrFull.deletedBookingIds) ? partialOrFull.deletedBookingIds : [])
+                        .concat(bookingDelFromItems)
+                        .map(x => String(x || '').trim())
+                        .filter(Boolean)
+                ));
+                merged.deletedBookingIds = combinedDeletedBookings;
+                if (Array.isArray(merged.bookings)) {
+                    const delBkSet = new Set(combinedDeletedBookings);
+                    const bkMap = new Map();
+                    merged.bookings.forEach(b => {
+                        if (!b || b.id === undefined || b.id === null) return;
+                        const idStr = String(b.id).trim();
+                        b.id = idStr;
+                        if (delBkSet.has(idStr)) {
+                            b.deleted = true;
+                            b.status = 'Deleted';
+                        }
+                        if (bkMap.has(idStr)) {
+                            const prev = bkMap.get(idStr);
+                            const prevTs = prev.updatedAt ? new Date(prev.updatedAt).getTime() : 0;
+                            const curTs = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+                            if (curTs >= prevTs) bkMap.set(idStr, b);
+                        } else {
+                            bkMap.set(idStr, b);
+                        }
+                    });
+                    merged.bookings = Array.from(bkMap.values());
+                }
+
+                const recordDelFromItems = (Array.isArray(merged.records) ? merged.records : [])
+                    .filter(r => r && r.deleted)
+                    .map(r => String(r.id || '').trim())
+                    .filter(Boolean);
                 let combinedDeletedRecords = Array.from(new Set(
                     (Array.isArray(current.deletedRecordIds) ? current.deletedRecordIds : [])
-                    .concat(Array.isArray(partialOrFull.deletedRecordIds) ? partialOrFull.deletedRecordIds : [])
-                    .map(x => String(x || '').trim())
-                    .filter(Boolean)
+                        .concat(Array.isArray(partialOrFull.deletedRecordIds) ? partialOrFull.deletedRecordIds : [])
+                        .concat(recordDelFromItems)
+                        .map(x => String(x || '').trim())
+                        .filter(Boolean)
                 ));
                 merged.deletedRecordIds = combinedDeletedRecords;
                 if (Array.isArray(merged.records)) {
-                    merged.records = merged.records.filter(r => r && !combinedDeletedRecords.includes(String(r.id).trim()));
+                    const recMap = new Map();
+                    merged.records.forEach(r => {
+                        if (!r || r.deleted) return;
+                        const idStr = String(r.id || r.__backendId || '').trim();
+                        if (!idStr || combinedDeletedRecords.includes(idStr)) return;
+                        r.id = idStr;
+                        if (recMap.has(idStr)) {
+                            const prev = recMap.get(idStr);
+                            const prevTs = prev.updatedAt ? new Date(prev.updatedAt).getTime() : 0;
+                            const curTs = r.updatedAt ? new Date(r.updatedAt).getTime() : 0;
+                            if (curTs >= prevTs) recMap.set(idStr, r);
+                        } else {
+                            recMap.set(idStr, r);
+                        }
+                    });
+                    merged.records = Array.from(recMap.values());
                 }
 
                 // Combine deletedBuildingIds so deleted locations never get lost or resurrected
                 let combinedDeletedBuildings = Array.from(new Set(
                     (Array.isArray(current.deletedBuildingIds) ? current.deletedBuildingIds : [])
-                    .concat(Array.isArray(partialOrFull.deletedBuildingIds) ? partialOrFull.deletedBuildingIds : [])
-                    .map(x => String(x || '').trim())
-                    .filter(Boolean)
+                        .concat(Array.isArray(partialOrFull.deletedBuildingIds) ? partialOrFull.deletedBuildingIds : [])
+                        .map(x => String(x || '').trim())
+                        .filter(Boolean)
                 ));
 
                 let targetBuildings = partialOrFull.buildings || merged.buildings;
@@ -1254,7 +1367,7 @@
                 if (!isRemote) {
                     try {
                         window.dispatchEvent(new CustomEvent('labStateChange', { detail: merged }));
-                    } catch (e) {}
+                    } catch (e) { }
                 }
 
                 // Broadcast across tabs/windows immediately
@@ -1262,7 +1375,7 @@
                     try {
                         if (!this._bc) this._bc = new BroadcastChannel('lab_state_sync');
                         this._bc.postMessage({ type: 'state_updated' });
-                    } catch (e) {}
+                    } catch (e) { }
                 }
 
                 // Auto-sync to Firebase Cloud
@@ -1315,7 +1428,7 @@
                             callback(this.getState(), STORAGE_KEY);
                         }
                     };
-                } catch (e) {}
+                } catch (e) { }
             }
         },
 
@@ -1774,13 +1887,13 @@
             let emailOrUsername = null;
             try {
                 emailOrUsername = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-            } catch (e) {}
+            } catch (e) { }
             if (!emailOrUsername) return null;
 
             const state = LabStateBridge.getState();
             const lower = emailOrUsername.toLowerCase().trim();
 
-            const found = state.users.find(u => 
+            const found = state.users.find(u =>
                 u.username.toLowerCase() === lower ||
                 u.username.toLowerCase().split('@')[0] === lower
             );
@@ -1817,7 +1930,7 @@
                     if (window.LabFirebase) {
                         LabFirebase.updatePresence(user);
                     }
-                } catch (e) {}
+                } catch (e) { }
                 return { success: true, user };
             }
 
@@ -1836,7 +1949,7 @@
                 if (typeof document !== 'undefined' && document.documentElement) {
                     document.documentElement.classList.remove('has-active-session');
                 }
-            } catch (e) {}
+            } catch (e) { }
         },
 
         isAdmin() {
@@ -1874,6 +1987,7 @@
             }
 
             state.users[uIdx].password = cleanNew;
+            state.users[uIdx].updatedAt = new Date().toISOString();
             LabStateBridge.saveState(state);
 
             // Update current memory user reference if needed
@@ -1892,7 +2006,7 @@
                         document.documentElement.classList.add('has-active-session');
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     };
 
@@ -1902,19 +2016,19 @@
         if (_s && typeof document !== 'undefined' && document.documentElement) {
             document.documentElement.classList.add('has-active-session');
         }
-    } catch (e) {}
+    } catch (e) { }
 
     // --- 4. Web Audio Synthesizer (Disabled & Sound Removed) ---
     const LabAudio = {
         isMuted() { return true; },
         initCtx() { return null; },
         toggleMute() { return true; },
-        updateUI() {},
-        playTone() {},
-        playSuccess() {},
-        playClick() {},
-        playError() {},
-        playWarning() {}
+        updateUI() { },
+        playTone() { },
+        playSuccess() { },
+        playClick() { },
+        playError() { },
+        playWarning() { }
     };
 
     // --- 5. Mobile Haptic Engine ---
@@ -1924,7 +2038,7 @@
                 if ('vibrate' in navigator) {
                     navigator.vibrate(pattern || 15);
                 }
-            } catch (e) {}
+            } catch (e) { }
         },
         tap() { this.vibrate(12); },
         success() { this.vibrate([15, 40, 20]); },
@@ -1952,7 +2066,7 @@
         init() {
             try {
                 localStorage.removeItem('lab_theme');
-            } catch (e) {}
+            } catch (e) { }
             this.setTheme();
         }
     };
@@ -2126,6 +2240,16 @@
             }
         },
 
+        escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        },
+
         formatMoney(val) {
             const num = parseFloat(val) || 0;
             return '฿' + num.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -2204,7 +2328,7 @@
 
         // Built-in Enterprise Configuration - Connects automatically for all users without entering keys
         DEFAULT_CONFIG: {
-            apiKey: [65,73,122,97,83,121,67,111,48,48,110,106,122,49,56,66,83,118,82,108,54,76,71,104,78,104,82,98,85,81,55,65,90,79,109,113,98,82,111].map(c => String.fromCharCode(c)).join(''),
+            apiKey: [65, 73, 122, 97, 83, 121, 67, 111, 48, 48, 110, 106, 122, 49, 56, 66, 83, 118, 82, 108, 54, 76, 71, 104, 78, 104, 82, 98, 85, 81, 55, 65, 90, 79, 109, 113, 98, 82, 111].map(c => String.fromCharCode(c)).join(''),
             authDomain: "mpir-lab-suite.firebaseapp.com",
             projectId: "mpir-lab-suite",
             storageBucket: "mpir-lab-suite.firebasestorage.app",
@@ -2243,7 +2367,7 @@
                         return parsed;
                     }
                 }
-            } catch (e) {}
+            } catch (e) { }
 
             // Fallback to central default config so other users never have to enter credentials
             if (this.DEFAULT_CONFIG && this.DEFAULT_CONFIG.apiKey && this.DEFAULT_CONFIG.projectId) {
@@ -2350,12 +2474,16 @@
             return this._initPromise;
         },
 
+        _lastLocalWriteTs: 0,
+        _lastCleanedSig: '',
+
         async syncToCloud(state) {
             if (!this.db) {
                 const ok = await this.init();
                 if (!ok || !this.db) return false;
             }
             try {
+                this._lastLocalWriteTs = Date.now();
                 const sanitized = this.sanitizePayload(state || {});
                 delete sanitized.poFilesDb; // Do not store heavy blobs in main state document
                 const payload = {
@@ -2530,7 +2658,7 @@
                         online: false,
                         lastSeen: firebase.firestore.FieldValue.serverTimestamp()
                     }, { merge: true });
-                } catch (err) {}
+                } catch (err) { }
             }
         },
 
@@ -2561,26 +2689,34 @@
                 }, (err) => {
                     console.warn("[LabFirebase] Presence listener notice:", err);
                 });
-            } catch (e) {}
+            } catch (e) { }
         },
 
         getSignature(data) {
             if (!data) return '';
             const b = (data.bookings || []).map(x => {
                 const fin = x.finishDetails ? (x.finishDetails.finishedAt || 'fin') : '';
-                return `${x.id}:${x.status || ''}:${x.start || ''}:${x.end || ''}:${x.originalEnd || ''}:${x.eqId || x.equipmentId || ''}:${x.project || ''}:${x.desc || ''}:${x.user || ''}:${x.deleted ? 1 : 0}:${fin}:${x.updatedAt || ''}`;
+                return `${x.id}:${x.status || ''}:${x.start || ''}:${x.end || ''}:${x.originalEnd || ''}:${x.eqId || x.equipmentId || ''}:${x.project || ''}:${x.desc || ''}:${x.user || ''}:${x.type || ''}:${x.deleted ? 1 : 0}:${fin}:${x.updatedAt || ''}`;
             }).join('|');
-            const r = (data.records || []).map(x => `${x.id}:${x.type || ''}:${x.service_date || ''}:${x.end_date || ''}:${x.next_service_date || ''}:${x.calendar_status || ''}:${x.maintenance_cost || ''}:${(x.technicians || []).join(',')}:${x.reporter || ''}:${x.building || ''}:${x.model || ''}:${(x.po_files || []).join(',')}:${x.po_file || ''}`).join('|');
-            const u = (data.users || []).map(x => `${x.id}:${x.username}:${x.name}:${x.role}:${x.password}:${(x.warnings || []).length}`).join('|');
-            const e = (data.equipments || data.equipment || []).map(x => `${x.id}:${x.name || ''}:${x.building_id || ''}:${x.model || ''}:${x.serial || ''}:${x.custodian || ''}:${x.location || ''}`).join('|');
+            const r = (data.records || []).map(x => `${x.id}:${x.equipment_name || ''}:${x.equipment_id || ''}:${x.type || ''}:${x.service_date || ''}:${x.end_date || ''}:${x.next_service_date || ''}:${x.calendar_status || ''}:${x.maintenance_cost || ''}:${(x.technicians || []).join(',')}:${x.reporter || ''}:${x.building || ''}:${x.model || ''}:${x.details || ''}:${x.po_number || ''}:${(x.po_files || []).join(',')}:${x.po_file || ''}:${x.deleted ? 1 : 0}:${x.updatedAt || ''}`).join('|');
+            const u = (data.users || []).map(x => `${x.id}:${x.username}:${x.name}:${x.role}:${(x.warnings || []).length}:${x.updatedAt || ''}`).join('|');
+            const e = (data.equipments || data.equipment || []).map(x => `${x.id}:${x.name || ''}:${x.building_id || ''}:${x.model || ''}:${x.serial || ''}:${x.custodian || ''}:${x.location || ''}:${x.updatedAt || ''}`).join('|');
             const loc = (data.buildings || []).map(x => `${x.id}:${x.name || ''}:${x.updatedAt || ''}`).join('|');
             const tech = (data.technicians || []).join('|');
             const rep = (data.reporters || []).join('|');
             const a = (data.auditLogs || []).slice(0, 20).map(x => `${x.id}:${x.action || ''}:${x.timestamp || ''}`).join('|');
+            const delBk = (data.deletedBookingIds || []).join('|');
             const delRec = (data.deletedRecordIds || []).join('|');
             const delBld = (data.deletedBuildingIds || []).join('|');
             const delEq = (data.deletedEquipmentIds || []).join('|');
-            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delRec}##${delBld}##${delEq}`;
+            return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delBk}##${delRec}##${delBld}##${delEq}`;
+        },
+
+        _parseTime(val) {
+            if (!val) return 0;
+            if (typeof val === 'number') return val;
+            const t = new Date(val).getTime();
+            return isNaN(t) ? 0 : t;
         },
 
         listenToRemote() {
@@ -2595,57 +2731,101 @@
                         if (remoteData) {
                             delete remoteData.lastUpdated;
                             const current = LabStateBridge.getState();
-                            
+
                             const curSig = this.getSignature(current);
                             const remSig = this.getSignature(remoteData);
 
                             if (curSig !== remSig) {
-                                // Smart merge bookings without dropping concurrent or offline entries, and protect finishDetails
+                                const inLocalWriteCooldown = (Date.now() - (this._lastLocalWriteTs || 0)) < 3500;
+                                let cloudNeedsUpdate = false;
+
+                                // Combine deletedBookingIds
+                                const combinedDeletedBookingIds = Array.from(new Set(
+                                    (Array.isArray(current.deletedBookingIds) ? current.deletedBookingIds : [])
+                                        .concat(Array.isArray(remoteData.deletedBookingIds) ? remoteData.deletedBookingIds : [])
+                                        .concat((current.bookings || []).filter(b => b && (b.deleted || b.status === 'Deleted')).map(b => String(b.id)))
+                                        .concat((Array.isArray(remoteData.bookings) ? remoteData.bookings : []).filter(b => b && (b.deleted || b.status === 'Deleted')).map(b => String(b.id)))
+                                        .map(x => String(x || '').trim())
+                                        .filter(Boolean)
+                                ));
+                                const delBkSet = new Set(combinedDeletedBookingIds);
+
+                                // Smart merge bookings with timestamp priority so local edits NEVER revert
                                 const curBookings = current.bookings || [];
                                 const remBookings = Array.isArray(remoteData.bookings) ? remoteData.bookings : [];
                                 const mergedBookingsMap = new Map();
-                                let cloudMissingFinishDetails = false;
 
-                                curBookings.forEach(b => { if (b && b.id) mergedBookingsMap.set(String(b.id), { ...b }); });
+                                curBookings.forEach(b => {
+                                    if (b && b.id !== undefined && b.id !== null) {
+                                        const idStr = String(b.id).trim();
+                                        const copy = { ...b, id: idStr };
+                                        if (delBkSet.has(idStr)) {
+                                            copy.deleted = true;
+                                            copy.status = 'Deleted';
+                                        }
+                                        mergedBookingsMap.set(idStr, copy);
+                                    }
+                                });
+
                                 remBookings.forEach(rb => {
-                                    if (!rb || !rb.id) return;
-                                    const idStr = String(rb.id);
+                                    if (!rb || rb.id === undefined || rb.id === null) return;
+                                    const idStr = String(rb.id).trim();
+                                    const remCopy = { ...rb, id: idStr };
+                                    if (delBkSet.has(idStr)) {
+                                        remCopy.deleted = true;
+                                        remCopy.status = 'Deleted';
+                                    }
+
                                     if (!mergedBookingsMap.has(idStr)) {
-                                        mergedBookingsMap.set(idStr, { ...rb });
+                                        mergedBookingsMap.set(idStr, remCopy);
                                     } else {
                                         const localB = mergedBookingsMap.get(idStr);
-                                        const mergedB = { ...localB, ...rb };
+                                        const localTime = this._parseTime(localB.updatedAt);
+                                        const remoteTime = this._parseTime(remCopy.updatedAt);
+
+                                        // Determine whether local is newer or in local-write cooldown
+                                        const localIsNewer = (localTime > 0 && localTime >= remoteTime) ||
+                                            (inLocalWriteCooldown && this.getSignature({ bookings: [localB] }) !== this.getSignature({ bookings: [remCopy] }));
+
+                                        const mergedB = localIsNewer
+                                            ? { ...remCopy, ...localB, id: idStr }
+                                            : { ...localB, ...remCopy, id: idStr };
+
+                                        if (localTime > remoteTime) {
+                                            cloudNeedsUpdate = true;
+                                        }
+
+                                        // Safeguard deletion/cancellation: once deleted, always deleted
+                                        if (localB.deleted || remCopy.deleted || delBkSet.has(idStr) || localB.status === 'Deleted' || remCopy.status === 'Deleted') {
+                                            mergedB.deleted = true;
+                                            mergedB.status = 'Deleted';
+                                            if (!remCopy.deleted) cloudNeedsUpdate = true;
+                                        }
 
                                         // Safeguard finishDetails: Never allow a stale remote client to revert a finished booking
-                                        if (localB.finishDetails && !rb.finishDetails) {
+                                        if (localB.finishDetails && !remCopy.finishDetails) {
                                             mergedB.finishDetails = localB.finishDetails;
-                                            mergedB.status = 'Finished';
+                                            if (!mergedB.deleted) mergedB.status = 'Finished';
                                             if (localB.end) mergedB.end = localB.end;
                                             if (localB.originalEnd) mergedB.originalEnd = localB.originalEnd;
                                             if (localB.durationMins) mergedB.durationMins = localB.durationMins;
-                                            cloudMissingFinishDetails = true;
-                                        } else if (rb.finishDetails && !localB.finishDetails) {
-                                            mergedB.finishDetails = rb.finishDetails;
-                                            mergedB.status = 'Finished';
-                                        } else if (rb.finishDetails && localB.finishDetails) {
-                                            mergedB.finishDetails = { ...localB.finishDetails, ...rb.finishDetails };
-                                            mergedB.status = 'Finished';
+                                            cloudNeedsUpdate = true;
+                                        } else if (remCopy.finishDetails && !localB.finishDetails) {
+                                            mergedB.finishDetails = remCopy.finishDetails;
+                                            if (!mergedB.deleted) mergedB.status = 'Finished';
+                                        } else if (remCopy.finishDetails && localB.finishDetails) {
+                                            mergedB.finishDetails = localIsNewer
+                                                ? { ...remCopy.finishDetails, ...localB.finishDetails }
+                                                : { ...localB.finishDetails, ...remCopy.finishDetails };
+                                            if (!mergedB.deleted) mergedB.status = 'Finished';
                                         }
 
                                         // Merge history without duplicate actions
-                                        if (Array.isArray(localB.history) || Array.isArray(rb.history)) {
+                                        if (Array.isArray(localB.history) || Array.isArray(remCopy.history)) {
                                             const histMap = new Map();
                                             (localB.history || []).forEach(h => { if (h) histMap.set(`${h.action}_${h.timestamp}`, h); });
-                                            (rb.history || []).forEach(h => { if (h) histMap.set(`${h.action}_${h.timestamp}`, h); });
+                                            (remCopy.history || []).forEach(h => { if (h) histMap.set(`${h.action}_${h.timestamp}`, h); });
                                             mergedB.history = Array.from(histMap.values()).sort((x, y) => new Date(x.timestamp) - new Date(y.timestamp));
-                                        }
-
-                                        // Compare updatedAt
-                                        if (rb.updatedAt && localB.updatedAt) {
-                                            if (new Date(localB.updatedAt) > new Date(rb.updatedAt) && localB.status === 'Finished') {
-                                                mergedB.status = 'Finished';
-                                                if (localB.finishDetails) mergedB.finishDetails = localB.finishDetails;
-                                            }
                                         }
 
                                         mergedBookingsMap.set(idStr, mergedB);
@@ -2653,32 +2833,56 @@
                                 });
                                 const finalBookings = Array.from(mergedBookingsMap.values());
 
-                                // Smart merge records and respect deletedRecordIds
+                                // Smart merge records with timestamp priority and respect deletedRecordIds
                                 const combinedDeletedRecordIds = Array.from(new Set(
                                     (Array.isArray(current.deletedRecordIds) ? current.deletedRecordIds : [])
-                                    .concat(Array.isArray(remoteData.deletedRecordIds) ? remoteData.deletedRecordIds : [])
-                                    .map(x => String(x || '').trim())
-                                    .filter(Boolean)
+                                        .concat(Array.isArray(remoteData.deletedRecordIds) ? remoteData.deletedRecordIds : [])
+                                        .concat((current.records || []).filter(r => r && r.deleted).map(r => String(r.id)))
+                                        .concat((Array.isArray(remoteData.records) ? remoteData.records : []).filter(r => r && r.deleted).map(r => String(r.id)))
+                                        .map(x => String(x || '').trim())
+                                        .filter(Boolean)
                                 ));
+                                const delRecSet = new Set(combinedDeletedRecordIds);
 
-                                const curRecords = (current.records || []).filter(r => r && r.id && !combinedDeletedRecordIds.includes(String(r.id).trim()));
-                                const remRecords = (Array.isArray(remoteData.records) ? remoteData.records : []).filter(r => r && r.id && !combinedDeletedRecordIds.includes(String(r.id).trim()));
+                                const curRecords = (current.records || []).filter(r => r && r.id && !r.deleted && !delRecSet.has(String(r.id).trim()));
+                                const remRecords = (Array.isArray(remoteData.records) ? remoteData.records : []).filter(r => r && r.id && !r.deleted && !delRecSet.has(String(r.id).trim()));
                                 const mergedRecordsMap = new Map();
-                                curRecords.forEach(r => { if (r && r.id) mergedRecordsMap.set(String(r.id), r); });
-                                remRecords.forEach(r => {
+                                curRecords.forEach(r => {
                                     if (r && r.id) {
-                                        const existing = mergedRecordsMap.get(String(r.id)) || {};
-                                        mergedRecordsMap.set(String(r.id), { ...existing, ...r });
+                                        const idStr = String(r.id).trim();
+                                        mergedRecordsMap.set(idStr, { ...r, id: idStr });
                                     }
                                 });
-                                const finalRecords = Array.from(mergedRecordsMap.values()).filter(r => !combinedDeletedRecordIds.includes(String(r.id).trim()));
+                                remRecords.forEach(r => {
+                                    if (r && r.id) {
+                                        const idStr = String(r.id).trim();
+                                        const remRec = { ...r, id: idStr };
+                                        if (!mergedRecordsMap.has(idStr)) {
+                                            mergedRecordsMap.set(idStr, remRec);
+                                        } else {
+                                            const localR = mergedRecordsMap.get(idStr);
+                                            const localTime = this._parseTime(localR.updatedAt);
+                                            const remoteTime = this._parseTime(remRec.updatedAt);
+                                            const localIsNewer = (localTime > 0 && localTime >= remoteTime) ||
+                                                (inLocalWriteCooldown && this.getSignature({ records: [localR] }) !== this.getSignature({ records: [remRec] }));
+                                            if (localTime > remoteTime) {
+                                                cloudNeedsUpdate = true;
+                                            }
+                                            const mergedR = localIsNewer
+                                                ? { ...remRec, ...localR, id: idStr }
+                                                : { ...localR, ...remRec, id: idStr };
+                                            mergedRecordsMap.set(idStr, mergedR);
+                                        }
+                                    }
+                                });
+                                const finalRecords = Array.from(mergedRecordsMap.values()).filter(r => !r.deleted && !delRecSet.has(String(r.id).trim()));
 
                                 // Smart merge equipments and respect deletedEquipmentIds
                                 const combinedDeletedIds = Array.from(new Set(
                                     (Array.isArray(current.deletedEquipmentIds) ? current.deletedEquipmentIds : [])
-                                    .concat(Array.isArray(remoteData.deletedEquipmentIds) ? remoteData.deletedEquipmentIds : [])
-                                    .map(x => String(x || '').trim())
-                                    .filter(Boolean)
+                                        .concat(Array.isArray(remoteData.deletedEquipmentIds) ? remoteData.deletedEquipmentIds : [])
+                                        .map(x => String(x || '').trim())
+                                        .filter(Boolean)
                                 ));
                                 const rawRemEquip = Array.isArray(remoteData.equipments) ? remoteData.equipments : (Array.isArray(remoteData.equipment) ? remoteData.equipment : []);
                                 const curEquip = current.equipments || current.equipment || [];
@@ -2688,9 +2892,9 @@
                                 // Smart merge deletedBuildingIds
                                 const combinedDeletedBuildingIds = Array.from(new Set(
                                     (Array.isArray(current.deletedBuildingIds) ? current.deletedBuildingIds : [])
-                                    .concat(Array.isArray(remoteData.deletedBuildingIds) ? remoteData.deletedBuildingIds : [])
-                                    .map(x => String(x || '').trim())
-                                    .filter(Boolean)
+                                        .concat(Array.isArray(remoteData.deletedBuildingIds) ? remoteData.deletedBuildingIds : [])
+                                        .map(x => String(x || '').trim())
+                                        .filter(Boolean)
                                 ));
 
                                 // Smart merge buildings by id with normalization and timestamp preservation
@@ -2718,8 +2922,8 @@
                                         mergedBuildingsMap.set(idStr, { ...rb, name: normRemoteName });
                                     } else {
                                         const localB = mergedBuildingsMap.get(idStr);
-                                        const localTime = Number(localB.updatedAt || 0);
-                                        const remoteTime = Number(rb.updatedAt || 0);
+                                        const localTime = this._parseTime(localB.updatedAt);
+                                        const remoteTime = this._parseTime(rb.updatedAt);
                                         if (remoteTime > localTime) {
                                             mergedBuildingsMap.set(idStr, { ...localB, ...rb, name: normRemoteName });
                                         } else {
@@ -2730,6 +2934,25 @@
                                     }
                                 });
                                 const finalBuildings = Array.from(mergedBuildingsMap.values());
+
+                                // Smart merge users (preserve newer warnings/password changes)
+                                const curUsers = Array.isArray(current.users) ? current.users : [];
+                                const remUsers = Array.isArray(remoteData.users) ? remoteData.users : [];
+                                const mergedUsersMap = new Map();
+                                curUsers.forEach(u => { if (u && u.username) mergedUsersMap.set(u.username.toLowerCase(), { ...u }); });
+                                remUsers.forEach(ru => {
+                                    if (!ru || !ru.username) return;
+                                    const key = ru.username.toLowerCase();
+                                    if (!mergedUsersMap.has(key)) {
+                                        mergedUsersMap.set(key, { ...ru });
+                                    } else {
+                                        const lu = mergedUsersMap.get(key);
+                                        const lTime = this._parseTime(lu.updatedAt);
+                                        const rTime = this._parseTime(ru.updatedAt);
+                                        mergedUsersMap.set(key, (lTime > 0 && lTime >= rTime) ? { ...ru, ...lu } : { ...lu, ...ru });
+                                    }
+                                });
+                                const finalUsers = mergedUsersMap.size > 0 ? Array.from(mergedUsersMap.values()) : curUsers;
 
                                 // Smart merge auditLogs
                                 const curAudit = Array.isArray(current.auditLogs) ? current.auditLogs : [];
@@ -2743,9 +2966,10 @@
                                     ...current,
                                     ...remoteData,
                                     bookings: finalBookings,
+                                    deletedBookingIds: combinedDeletedBookingIds,
                                     records: finalRecords,
                                     deletedRecordIds: combinedDeletedRecordIds,
-                                    users: Array.isArray(remoteData.users) && remoteData.users.length > 0 ? remoteData.users : (current.users || []),
+                                    users: finalUsers,
                                     deletedEquipmentIds: combinedDeletedIds,
                                     equipments: mergedEquip,
                                     equipment: mergedEquip,
@@ -2755,19 +2979,25 @@
                                     reporters: Array.isArray(remoteData.reporters) && remoteData.reporters.length > 0 ? remoteData.reporters : (current.reporters || []),
                                     auditLogs: finalAudit
                                 };
+                                const mergedSig = this.getSignature(merged);
                                 LabStateBridge.saveStateFromRemote(merged);
-                                window.dispatchEvent(new CustomEvent('labRemoteSync', { detail: merged }));
+                                if (mergedSig !== curSig) {
+                                    window.dispatchEvent(new CustomEvent('labRemoteSync', { detail: merged }));
+                                }
 
-                                // If remote cloud still had deleted equipments, deleted records, deleted buildings or unnormalized building names, push cleaned state to cloud once
+                                // Only push cleaned state back to cloud ONCE per distinct signature if cloud is missing local updates/deletions
                                 const remoteDeletedCount = (Array.isArray(remoteData.deletedEquipmentIds) ? remoteData.deletedEquipmentIds : []).length;
                                 const remoteDeletedRecordCount = (Array.isArray(remoteData.deletedRecordIds) ? remoteData.deletedRecordIds : []).length;
+                                const remoteDeletedBookingCount = (Array.isArray(remoteData.deletedBookingIds) ? remoteData.deletedBookingIds : []).length;
                                 const remoteDeletedBuildingCount = (Array.isArray(remoteData.deletedBuildingIds) ? remoteData.deletedBuildingIds : []).length;
-                                if (rawRemEquip.length > mergedEquip.length || 
-                                    remoteDeletedCount < combinedDeletedIds.length || 
+                                if ((rawRemEquip.length > mergedEquip.length ||
+                                    remoteDeletedCount < combinedDeletedIds.length ||
                                     remoteDeletedRecordCount < combinedDeletedRecordIds.length ||
+                                    remoteDeletedBookingCount < combinedDeletedBookingIds.length ||
                                     remoteDeletedBuildingCount < combinedDeletedBuildingIds.length ||
                                     remoteHasOlderBuildings ||
-                                    cloudMissingFinishDetails) {
+                                    cloudNeedsUpdate) && this._lastCleanedSig !== mergedSig) {
+                                    this._lastCleanedSig = mergedSig;
                                     if (this._cloudCleanTimeout) clearTimeout(this._cloudCleanTimeout);
                                     this._cloudCleanTimeout = setTimeout(() => {
                                         this.syncToCloud(merged);
@@ -2788,7 +3018,7 @@
                 if (active) {
                     this.updatePresence(active);
                 }
-            } catch (e) {}
+            } catch (e) { }
         }
     };
 
@@ -2839,12 +3069,13 @@
                 size = map[size.toLowerCase()] || parseInt(size, 10) || 36;
             }
             const [c1, c2] = this.getColorPair(user.username || user.name);
-            const initials = this.getInitials(user.name || user.username);
+            const initials = LabSmart.escapeHtml(this.getInitials(user.name || user.username));
             const dotSize = Math.max(8, Math.round(size * 0.28));
             const fontSize = Math.round(size * 0.38);
+            const safeTitle = LabSmart.escapeHtml(`${user.name || user.username} (${user.role || 'user'})`);
 
             return `
-                <div class="lab-avatar-wrap inline-flex items-center justify-center relative" style="width: ${size}px; height: ${size}px; flex-shrink: 0; cursor: pointer;" title="${user.name || user.username} (${user.role || 'user'})">
+                <div class="lab-avatar-wrap inline-flex items-center justify-center relative" style="width: ${size}px; height: ${size}px; flex-shrink: 0; cursor: pointer;" title="${safeTitle}">
                     <div class="lab-avatar flex items-center justify-center" style="width: ${size}px; height: ${size}px; border-radius: 50%; background: linear-gradient(135deg, ${c1}, ${c2}); color: #ffffff; font-weight: 800; font-size: ${fontSize}px; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,0.15); border: 2px solid rgba(255,255,255,0.85); user-select: none;">
                         ${initials}
                     </div>
@@ -2857,13 +3088,15 @@
             if (!Array.isArray(users) || users.length === 0) return '';
             const displayUsers = users.slice(0, maxDisplay);
             const remaining = users.length - maxDisplay;
+            const safeList = LabSmart.escapeHtml(users.map(u => u.name || u.username).join(', '));
 
-            let html = `<div class="lab-presence-stack flex items-center" style="display: inline-flex; align-items: center; margin-right: 0.5rem;" title="ผู้ใช้ออนไลน์ในระบบ ${users.length} คน: ${users.map(u => u.name || u.username).join(', ')}">`;
+            let html = `<div class="lab-presence-stack flex items-center" style="display: inline-flex; align-items: center; margin-right: 0.5rem;" title="ผู้ใช้ออนไลน์ในระบบ ${users.length} คน: ${safeList}">`;
             displayUsers.forEach((u, i) => {
                 const [c1, c2] = this.getColorPair(u.username || u.name);
-                const init = this.getInitials(u.name || u.username);
+                const init = LabSmart.escapeHtml(this.getInitials(u.name || u.username));
+                const safeUserTitle = LabSmart.escapeHtml(u.name || u.username);
                 html += `
-                    <div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, ${c1}, ${c2}); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; border: 2px solid #ffffff; margin-left: ${i > 0 ? '-8px' : '0'}; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; z-index: ${10 - i};" title="${u.name || u.username}">
+                    <div style="width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, ${c1}, ${c2}); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; border: 2px solid #ffffff; margin-left: ${i > 0 ? '-8px' : '0'}; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; z-index: ${10 - i};" title="${safeUserTitle}">
                         ${init}
                     </div>
                 `;
@@ -2897,7 +3130,7 @@
             if (cur && window.LabFirebase) {
                 LabFirebase.clearPresence(cur);
             }
-        } catch (e) {}
+        } catch (e) { }
     });
     window.addEventListener('pagehide', () => {
         try {
@@ -2906,7 +3139,7 @@
             if (cur && window.LabFirebase) {
                 LabFirebase.clearPresence(cur);
             }
-        } catch (e) {}
+        } catch (e) { }
     });
 
     // Expose to window
@@ -2922,5 +3155,8 @@
     window.LabSmart = LabSmart;
     window.LabFirebase = LabFirebase;
     window.LabAvatar = LabAvatar;
+    if (typeof window.escapeHtml !== 'function') {
+        window.escapeHtml = (s) => LabSmart.escapeHtml(s);
+    }
 
 })(window);

@@ -1877,7 +1877,7 @@
     <script src="shared-core.js"></script>
 </head>
 
-<body>
+<body class="theme-bookplus">
 
     <datalist id="list-names"></datalist>
     <datalist id="list-locations"></datalist>
@@ -2019,6 +2019,109 @@
         </div>
 
         <div id="dashboard-view" class="container hidden space-y-6">
+            <!-- KosMate-Inspired Mobile Hub (Mitr Phol Teal Theme) -->
+            <div class="mobile-kosmate-hub no-print" id="bookplus-mobile-hub">
+                <div class="mobile-greeting-bar">
+                    <div>
+                        <div class="mobile-greeting-title">
+                            <span>สวัสดี, <span id="mob-greeting-name">Researcher</span></span>
+                            <span>👋</span>
+                        </div>
+                        <div class="mobile-greeting-sub">ยินดีต้อนรับสู่ระบบจองเครื่องมือ MPIR Lab Book+</div>
+                    </div>
+                    <div class="mobile-greeting-actions">
+                        <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="การแจ้งเตือน">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="mob-notify-dot" class="hidden" style="position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#EF4444; border:1.5px solid #fff;"></span>
+                        </button>
+                        <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0284C7; border-color:#BAE6FD; background:#F0F9FF;" title="สลับไป Lab Care+">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hero Summary Card -->
+                <div class="mobile-hero-card">
+                    <div class="mobile-hero-top">
+                        <div>
+                            <div class="mobile-hero-label">Total Equipments (เครื่องมือทั้งหมด)</div>
+                            <div class="mobile-hero-value" id="mobHeroEquipTotal">0</div>
+                        </div>
+                        <div class="mobile-hero-icon-box">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                    </div>
+                    <div class="mobile-hero-pills">
+                        <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('avail')">
+                            <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
+                            <span><strong id="mobHeroAvailCount">0</strong> พร้อมใช้</span>
+                        </span>
+                        <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('busy')">
+                            <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
+                            <span><strong id="mobHeroBusyCount">0</strong> กำลังใช้</span>
+                        </span>
+                        <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('care')">
+                            <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
+                            <span><strong id="mobHeroCareCount">0</strong> Care+</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 2x4 Quick Action Icon Grid -->
+                <div class="mobile-quick-card">
+                    <div class="mobile-quick-grid">
+                        <button type="button" class="mobile-quick-item" onclick="app.openAddEntry()">
+                            <div class="mobile-quick-icon" style="background:#F0FDFA; color:#0F766E; border:1px solid #CCFBF1;">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                            </div>
+                            <span class="mobile-quick-label">จองเครื่องมือ</span>
+                        </button>
+                        <button type="button" class="mobile-quick-item" onclick="app.showView('equipment-view')">
+                            <div class="mobile-quick-icon" style="background:#ECFDF5; color:#059669; border:1px solid #D1FAE5;">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <span class="mobile-quick-label">เครื่องมือแล็บ</span>
+                        </button>
+                        <button type="button" class="mobile-quick-item" onclick="app.showView('data-table-view')">
+                            <div class="mobile-quick-icon" style="background:#F0F9FF; color:#0284C7; border:1px solid #E0F2FE;">
+                                <i class="fa-solid fa-table-list"></i>
+                            </div>
+                            <span class="mobile-quick-label">ตารางข้อมูล</span>
+                        </button>
+                        <button type="button" class="mobile-quick-item" onclick="document.getElementById('calendarContainer')?.scrollIntoView({behavior:'smooth'})">
+                            <div class="mobile-quick-icon" style="background:#EEF2FF; color:#4F46E5; border:1px solid #E0E7FF;">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+                            <span class="mobile-quick-label">ปฏิทินจอง</span>
+                        </button>
+                        <button type="button" class="mobile-quick-item" onclick="app.showWarningsModal()">
+                            <div class="mobile-quick-icon" style="background:#FFF1F2; color:#E11D48; border:1px solid #FFE4E6;">
+                                <i class="fa-solid fa-bell"></i>
+                            </div>
+                            <span class="mobile-quick-label">ค้างส่ง/เตือน</span>
+                        </button>
+                        <button type="button" class="mobile-quick-item" onclick="app.showView('equipment-view'); setTimeout(() => app.printA4Stickers(), 200);">
+                            <div class="mobile-quick-icon" style="background:#FAF5FF; color:#7C3AED; border:1px solid #F3E8FF;">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <span class="mobile-quick-label">พิมพ์ QR</span>
+                        </button>
+                        <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-quick-item">
+                            <div class="mobile-quick-icon" style="background:#FFFBEB; color:#D97706; border:1px solid #FEF3C7;">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                            <span class="mobile-quick-label">Lab Care+</span>
+                        </a>
+                        <button type="button" class="mobile-quick-item" onclick="app.openMobileProfileOrAdmin()">
+                            <div class="mobile-quick-icon" style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0;">
+                                <i class="fa-solid fa-user-gear"></i>
+                            </div>
+                            <span class="mobile-quick-label">ตั้งค่า/โปรไฟล์</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Header Section -->
             <div
                 class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-white/40 dark:bg-slate-800/40 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-white/50 dark:border-slate-700/50">
@@ -2157,7 +2260,7 @@
                         </button>
                     </div>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
                     <div>
                         <label
                             class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
@@ -2192,9 +2295,39 @@
                     <div>
                         <label
                             class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
+                            <i class="fa-regular fa-calendar mr-1 text-teal-500"></i> Month (เดือน)
+                        </label>
+                        <select id="cal-filter-month" onchange="app.onCalendarMonthYearChange('month')" class="glass-input w-full">
+                            <option value="">All Months (ทุกเดือน)</option>
+                            <option value="1">January (ม.ค.)</option>
+                            <option value="2">February (ก.พ.)</option>
+                            <option value="3">March (มี.ค.)</option>
+                            <option value="4">April (เม.ย.)</option>
+                            <option value="5">May (พ.ค.)</option>
+                            <option value="6">June (มิ.ย.)</option>
+                            <option value="7">July (ก.ค.)</option>
+                            <option value="8">August (ส.ค.)</option>
+                            <option value="9">September (ก.ย.)</option>
+                            <option value="10">October (ต.ค.)</option>
+                            <option value="11">November (พ.ย.)</option>
+                            <option value="12">December (ธ.ค.)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label
+                            class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
+                            <i class="fa-solid fa-calendar-check mr-1 text-teal-500"></i> Year (ปี)
+                        </label>
+                        <select id="cal-filter-year" onchange="app.onCalendarMonthYearChange('year')" class="glass-input w-full">
+                            <option value="">All Years (ทุกปี)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label
+                            class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
                             <i class="fa-solid fa-calendar-days mr-1 text-teal-500"></i> Time Scope
                         </label>
-                        <select id="cal-filter-time" onchange="app.updateCalendarFilters()" class="glass-input w-full">
+                        <select id="cal-filter-time" onchange="app.onCalendarTimeScopeChange()" class="glass-input w-full">
                             <option value="all">All Time</option>
                             <option value="today">Today</option>
                             <option value="month" selected>This Month</option>
@@ -2417,6 +2550,26 @@
                 </div>
             </div>
 
+            <!-- KosMate-Style Horizontal Status Filter Pills for Equipments -->
+            <div class="mobile-filter-pills no-print" id="eq-quick-pills">
+                <button type="button" class="mobile-filter-pill active" data-eq-pill="" onclick="app.setEquipmentPillFilter('')">
+                    <span>ทั้งหมด (All)</span>
+                    <span class="pill-count" id="eqPillAll">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-eq-pill="avail" onclick="app.setEquipmentPillFilter('avail')">
+                    <span>🟢 ว่างพร้อมใช้</span>
+                    <span class="pill-count" id="eqPillAvail">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-eq-pill="busy" onclick="app.setEquipmentPillFilter('busy')">
+                    <span>🟡 กำลังใช้งาน</span>
+                    <span class="pill-count" id="eqPillBusy">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-eq-pill="care" onclick="app.setEquipmentPillFilter('care')">
+                    <span>🔧 ซ่อม/สอบเทียบ (Care+)</span>
+                    <span class="pill-count" id="eqPillCare">0</span>
+                </button>
+            </div>
+
             <div id="equipment-content"></div>
         </div>
 
@@ -2430,7 +2583,11 @@
                     <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">
                         Complete history and usage records of all laboratory equipment.</p>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-wrap gap-2.5">
+                    <button onclick="app.openAddEntry()"
+                        class="ios-btn btn-primary px-4 py-2 flex items-center gap-2 text-xs md:text-sm">
+                        <i class="fa-solid fa-plus"></i> จองเครื่องมือ
+                    </button>
                     <button onclick="app.exportToPDF()"
                         class="ios-btn bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 shadow-md shadow-red-500/20 flex items-center gap-2 text-xs md:text-sm">
                         <span>📄</span> PDF
@@ -2440,6 +2597,26 @@
                         <span>📊</span> Excel
                     </button>
                 </div>
+            </div>
+
+            <!-- KosMate-Style Horizontal Status Filter Pills for Data Table -->
+            <div class="mobile-filter-pills no-print" id="dt-quick-pills">
+                <button type="button" class="mobile-filter-pill active" data-dt-pill="" onclick="app.setDataTablePillFilter('')">
+                    <span>ทั้งหมด (All)</span>
+                    <span class="pill-count" id="dtPillAll">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-dt-pill="booked" onclick="app.setDataTablePillFilter('booked')">
+                    <span>🔵 จองล่วงหน้า (Advance)</span>
+                    <span class="pill-count" id="dtPillBooked">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-dt-pill="inuse" onclick="app.setDataTablePillFilter('inuse')">
+                    <span>🟡 กำลังใช้งาน (In Use)</span>
+                    <span class="pill-count" id="dtPillInUse">0</span>
+                </button>
+                <button type="button" class="mobile-filter-pill" data-dt-pill="finished" onclick="app.setDataTablePillFilter('finished')">
+                    <span>🟢 เสร็จสิ้น (Finished)</span>
+                    <span class="pill-count" id="dtPillFinished">0</span>
+                </button>
             </div>
 
             <div class="glass p-4 rounded-2xl flex flex-wrap gap-3 items-center">
@@ -3107,6 +3284,32 @@
             </div>
         </div>
     </div>
+
+    <!-- KosMate-Style Fixed Mobile Bottom Navigation Bar -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print hidden" aria-label="Mobile Navigation">
+        <button type="button" class="mobile-nav-item active" id="bnav-dashboard" onclick="app.showView('dashboard-view')">
+            <i class="fa-solid fa-house"></i>
+            <span>หน้าหลัก</span>
+        </button>
+        <button type="button" class="mobile-nav-item" id="bnav-equipment" onclick="app.showView('equipment-view')">
+            <i class="fa-solid fa-microscope"></i>
+            <span>เครื่องมือ</span>
+        </button>
+        <div class="mobile-fab-wrap">
+            <button type="button" class="mobile-fab-btn" onclick="app.openAddEntry()" title="จองเครื่องมือด่วน">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+            <span class="mobile-fab-label">จองด่วน</span>
+        </div>
+        <button type="button" class="mobile-nav-item" id="bnav-datatable" onclick="app.showView('data-table-view')">
+            <i class="fa-solid fa-table-list"></i>
+            <span>ตารางข้อมูล</span>
+        </button>
+        <button type="button" class="mobile-nav-item" id="bnav-profile" onclick="app.openMobileProfileOrAdmin()">
+            <i class="fa-solid fa-user-gear"></i>
+            <span id="bnav-profile-label">ตั้งค่า</span>
+        </button>
+    </nav>
 
     <div id="modal-eq" class="modal hidden">
         <div class="modal-content">
@@ -3888,6 +4091,11 @@
                 const debouncedRender = () => {
                     if (_renderTimer) clearTimeout(_renderTimer);
                     _renderTimer = setTimeout(() => {
+                        const formVisible = !document.getElementById('form-view')?.classList.contains('hidden');
+                        if (formVisible) {
+                            this.checkWarnings();
+                            return;
+                        }
                         this.updateUI();
                         const adminVisible = !document.getElementById('admin-view')?.classList.contains('hidden');
                         const equipVisible = !document.getElementById('equipment-view')?.classList.contains('hidden');
@@ -3905,7 +4113,7 @@
                             this.renderCharts();
                             this.updateDashboardMetrics();
                         }
-                    }, 50);
+                    }, 80);
                 };
 
                 LabStateBridge.listen((newState, key) => {
@@ -3930,7 +4138,6 @@
                 });
 
                 this.updateUI();
-                this.handleRouting();
                 this.updateFirebaseStatusUI();
             },
 
@@ -3962,6 +4169,14 @@
                 ));
                 this.state.deletedEquipmentIds = deletedList;
 
+                const deletedBkList = Array.from(new Set(
+                    (Array.isArray(currentState.deletedBookingIds) ? currentState.deletedBookingIds : [])
+                    .concat(Array.isArray(this.state.deletedBookingIds) ? this.state.deletedBookingIds : [])
+                    .map(x => String(x || '').trim())
+                    .filter(Boolean)
+                ));
+                this.state.deletedBookingIds = deletedBkList;
+
                 if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deduplicateEquipments === 'function') {
                     this.state.equipments = LabStateBridge.deduplicateEquipments(this.state.equipments);
                 }
@@ -3974,6 +4189,7 @@
                     ...currentState,
                     ...this.state,
                     deletedEquipmentIds: deletedList,
+                    deletedBookingIds: deletedBkList,
                     equipments: this.state.equipments,
                     equipment: this.state.equipments,
                     records: this.state.records || currentState.records || []
@@ -3984,6 +4200,7 @@
                     this.state.equipments = saved.equipments || saved.equipment || [];
                     this.state.equipment = this.state.equipments;
                     this.state.deletedEquipmentIds = saved.deletedEquipmentIds || deletedList;
+                    this.state.deletedBookingIds = saved.deletedBookingIds || deletedBkList;
                     this.state.buildings = saved.buildings || [];
                     this.state.deletedBuildingIds = saved.deletedBuildingIds || [];
                 }
@@ -4030,8 +4247,11 @@
                     document.documentElement.classList.add('has-active-session');
                     nav.classList.remove('hidden');
                     bottomNav?.classList.remove('hidden');
-                    document.getElementById('nav-user-name').innerHTML = `${this.state.user.name}`;
-                    document.getElementById('nav-user-role').innerHTML = `${this.state.user.role}`;
+                    document.getElementById('nav-user-name').innerHTML = `${escapeHtml(this.state.user.name)}`;
+                    document.getElementById('nav-user-role').innerHTML = `${escapeHtml(this.state.user.role)}`;
+
+                    const mobGreet = document.getElementById('mob-greeting-name');
+                    if (mobGreet) mobGreet.textContent = `สวัสดี, ${this.state.user.name || 'ผู้ใช้งาน'} 👋`;
 
                     // Render User Avatar
                     const navAvatar = document.getElementById('nav-user-avatar');
@@ -4042,22 +4262,29 @@
                     const isAdmin = this.state.user.role === 'admin';
                     document.getElementById('nav-admin-btn')?.classList.toggle('hidden', !isAdmin);
                     document.getElementById('nav-admin-btn-mobile')?.classList.toggle('hidden', !isAdmin);
+                    const bnavProfLabel = document.getElementById('bnav-profile-label');
+                    if (bnavProfLabel) bnavProfLabel.textContent = isAdmin ? 'แอดมิน' : 'โปรไฟล์';
 
                     document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
                     document.querySelectorAll('.nav-pill-mobile').forEach(el => el.classList.remove('active'));
+                    document.querySelectorAll('#mobile-bottom-nav .mobile-bnav-item').forEach(el => el.classList.remove('active'));
 
                     let dtId = '';
                     let mbId = '';
-                    if (viewId === 'dashboard-view') { dtId = 'tab-desktop-dashboard'; mbId = 'tab-mobile-dashboard'; }
-                    else if (viewId === 'equipment-view') { dtId = 'tab-desktop-equipment'; mbId = 'tab-mobile-equipment'; }
-                    else if (viewId === 'data-table-view') { dtId = 'tab-desktop-datatable'; mbId = 'tab-mobile-datatable'; }
-                    else if (viewId === 'admin-view') { dtId = 'nav-admin-btn'; mbId = 'nav-admin-btn-mobile'; }
+                    let bnavId = '';
+                    if (viewId === 'dashboard-view') { dtId = 'tab-desktop-dashboard'; mbId = 'tab-mobile-dashboard'; bnavId = 'bnav-dashboard'; }
+                    else if (viewId === 'equipment-view') { dtId = 'tab-desktop-equipment'; mbId = 'tab-mobile-equipment'; bnavId = 'bnav-equipment'; }
+                    else if (viewId === 'data-table-view') { dtId = 'tab-desktop-datatable'; mbId = 'tab-mobile-datatable'; bnavId = 'bnav-datatable'; }
+                    else if (viewId === 'admin-view') { dtId = 'nav-admin-btn'; mbId = 'nav-admin-btn-mobile'; bnavId = 'bnav-profile'; }
 
                     const desktopEl = document.getElementById(dtId);
                     if (desktopEl) desktopEl.classList.add('active');
 
                     const mobBtn = document.getElementById(mbId);
                     if (mobBtn) mobBtn.classList.add('active');
+
+                    const bnavBtn = document.getElementById(bnavId);
+                    if (bnavBtn) bnavBtn.classList.add('active');
 
                     LabHaptic.tap();
                 }
@@ -4076,7 +4303,8 @@
                     this.populateCalendarDropdowns();
                     this.renderCharts();
                     this.updateDashboardMetrics();
-                    setTimeout(() => this.initCalendar(), 100);
+                    if (this._initCalTimer) clearTimeout(this._initCalTimer);
+                    this._initCalTimer = setTimeout(() => this.initCalendar(), 40);
                 }
                 if (viewId === 'equipment-view') {
                     window.location.hash = 'equipment';
@@ -4094,6 +4322,41 @@
                 }
             },
 
+            openMobileProfileOrAdmin() {
+                if (this.state.user && this.state.user.role === 'admin') {
+                    window.location.hash = '#admin';
+                } else {
+                    this.openChangePasswordModal();
+                }
+            },
+
+            quickFilterEquipments(statusVal) {
+                window.location.hash = '#equipment';
+                setTimeout(() => {
+                    this.setEquipmentPillFilter(statusVal);
+                }, 40);
+            },
+
+            setEquipmentPillFilter(statusVal) {
+                const sStatus = document.getElementById('equipment-filter-status');
+                if (sStatus) sStatus.value = statusVal || '';
+                const pills = document.querySelectorAll('#eq-quick-pills .mobile-filter-pill');
+                pills.forEach(p => {
+                    p.classList.toggle('active', (p.getAttribute('data-status') || '') === (statusVal || ''));
+                });
+                this.filterEquipments();
+            },
+
+            setDataTablePillFilter(statusVal) {
+                const sStatus = document.getElementById('log-filter-status');
+                if (sStatus) sStatus.value = statusVal || '';
+                const pills = document.querySelectorAll('#dt-quick-pills .mobile-filter-pill');
+                pills.forEach(p => {
+                    p.classList.toggle('active', (p.getAttribute('data-dt-status') || '') === (statusVal || ''));
+                });
+                this.renderDataTable(true);
+            },
+
             goBack() {
                 if (this.previousView) {
                     this.showView(this.previousView);
@@ -4106,7 +4369,17 @@
                 if (this.state.user) {
                     document.documentElement.classList.add('has-active-session');
                     document.body.classList.add('logged-in');
-                    this.handleRouting();
+                    const currentActive = document.querySelector('#app > div:not(.hidden):not(.modal)');
+                    if (!currentActive || currentActive.id === 'login-view') {
+                        this.handleRouting();
+                    } else {
+                        const navName = document.getElementById('nav-user-name');
+                        const navRole = document.getElementById('nav-user-role');
+                        const mobGreet = document.getElementById('mob-greeting-name');
+                        if (navName) navName.textContent = this.state.user.name || '';
+                        if (navRole) navRole.textContent = this.state.user.role || '';
+                        if (mobGreet) mobGreet.textContent = `สวัสดี, ${this.state.user.name || 'ผู้ใช้งาน'} 👋`;
+                    }
                     this.checkWarnings();
                 } else {
                     document.documentElement.classList.remove('has-active-session');
@@ -4120,7 +4393,7 @@
                 const now = new Date();
 
                 const globalWarnings = (this.state.bookings || []).filter(b => {
-                    return !b.deleted && !b.finishDetails && !b.warningDismissed && now > new Date(b.end);
+                    return !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !b.finishDetails && !b.warningDismissed && now > new Date(b.end);
                 });
 
                 let stateChanged = false;
@@ -4151,10 +4424,12 @@
                 }
 
                 const badge = document.getElementById('nav-notify-badge');
+                const mobDot = document.getElementById('mob-notify-dot');
                 if (badge) {
                     if (globalWarnings.length > 0) {
                         badge.innerText = globalWarnings.length;
                         badge.classList.remove('hidden');
+                        if (mobDot) mobDot.classList.remove('hidden');
                         const notifyBtn = document.getElementById('nav-notify-btn');
                         if (notifyBtn) {
                             notifyBtn.style.borderColor = '#ef4444';
@@ -4162,6 +4437,7 @@
                         }
                     } else {
                         badge.classList.add('hidden');
+                        if (mobDot) mobDot.classList.add('hidden');
                         const notifyBtn = document.getElementById('nav-notify-btn');
                         if (notifyBtn) {
                             notifyBtn.style.borderColor = '';
@@ -4926,7 +5202,7 @@
             },
 
             getBookingStatus(b) {
-                if (b.deleted) return 'Deleted';
+                if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return 'Deleted';
                 if (b.finishDetails) return 'Finished';
                 const now = new Date();
                 const start = new Date(b.start);
@@ -4950,6 +5226,8 @@
                 const now = new Date();
                 return (this.state.bookings || []).some(b =>
                     !b.deleted &&
+                    b.status !== 'Deleted' &&
+                    b.status !== 'Cancelled' &&
                     String(b.eqId || b.equipmentId) === String(eqId) &&
                     !b.finishDetails &&
                     new Date(b.start) <= now &&
@@ -4961,7 +5239,7 @@
                 const checkDate = targetDateStr || moment().format('YYYY-MM-DD');
                 const records = (this.state && this.state.records) || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
                 return records.find(r => {
-                    if (r.deleted) return false;
+                    if (r.deleted || r.calendar_status === 'cancelled' || r.status === 'cancelled') return false;
                     const matchEq = (r.equipment_name && eqName && r.equipment_name.trim().toLowerCase() === eqName.trim().toLowerCase()) ||
                                    (r.equipment_id && eqId && String(r.equipment_id) === String(eqId));
                     if (!matchEq) return false;
@@ -5026,6 +5304,39 @@
                     });
                     if (keepSelection && curLoc) locSelect.value = curLoc;
                 }
+
+                const yearSelect = document.getElementById('cal-filter-year');
+                if (yearSelect) {
+                    const curYear = yearSelect.value;
+                    const yearsSet = new Set([new Date().getFullYear()]);
+                    (this.state.bookings || []).forEach(b => {
+                        if (b && !b.deleted && b.start) {
+                            const y = new Date(b.start).getFullYear();
+                            if (!isNaN(y)) yearsSet.add(y);
+                        }
+                    });
+                    const allState = (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()) || {};
+                    const careRecs = allState.records || this.state.records || [];
+                    careRecs.forEach(r => {
+                        if (r && !r.deleted) {
+                            if (r.service_date) {
+                                const y1 = new Date(r.service_date).getFullYear();
+                                if (!isNaN(y1)) yearsSet.add(y1);
+                            }
+                            if (r.next_service_date) {
+                                const y2 = new Date(r.next_service_date).getFullYear();
+                                if (!isNaN(y2)) yearsSet.add(y2);
+                            }
+                        }
+                    });
+                    const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+                    yearSelect.innerHTML = '<option value="">All Years (ทุกปี)</option>' +
+                        sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+                    if (keepSelection && curYear && sortedYears.includes(Number(curYear))) {
+                        yearSelect.value = curYear;
+                    }
+                }
+
                 this.updateCalendarEquipmentDropdown(keepSelection);
             },
 
@@ -5075,18 +5386,122 @@
                 this.updateCalendarFilters();
             },
 
-            getFilteredBookings() {
+            onCalendarMonthYearChange(changedField) {
+                const mSelect = document.getElementById('cal-filter-month');
+                const ySelect = document.getElementById('cal-filter-year');
+                const tSelect = document.getElementById('cal-filter-time');
+                const mVal = mSelect ? mSelect.value : '';
+                const yVal = ySelect ? ySelect.value : '';
+
+                this.currentCalendarMonth = this.currentCalendarMonth || new Date();
+                let targetYear = this.currentCalendarMonth.getFullYear();
+                let targetMonth = this.currentCalendarMonth.getMonth();
+
+                // Collect all valid event dates (Bookings + Care+) to jump to a year/month that actually has data when needed
+                const collectEventDates = () => {
+                    const dates = [];
+                    const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+                    (this.state.bookings || []).forEach(b => {
+                        if (b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id)) && b.start) {
+                            dates.push(b.start.substring(0, 10));
+                        }
+                    });
+                    if (this.showCareEvents !== false) {
+                        const allState = (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()) || {};
+                        const careRecs = allState.records || this.state.records || [];
+                        careRecs.forEach(r => {
+                            if (r && !r.deleted && r.calendar_status !== 'cancelled' && r.status !== 'cancelled') {
+                                if (r.service_date) dates.push(r.service_date.substring(0, 10));
+                                if (r.type === 'calibration' && r.next_service_date) dates.push(r.next_service_date.substring(0, 10));
+                            }
+                        });
+                    }
+                    return dates;
+                };
+
+                const allDates = collectEventDates();
+
+                if (mVal) {
+                    targetMonth = parseInt(mVal, 10) - 1;
+                    const mPad = String(targetMonth + 1).padStart(2, '0');
+                    if (yVal) {
+                        targetYear = parseInt(yVal, 10);
+                    } else {
+                        const curYm = `${targetYear}-${mPad}`;
+                        const hasInCurYear = allDates.some(d => d.startsWith(curYm));
+                        if (!hasInCurYear) {
+                            const matchingYears = allDates
+                                .filter(d => d.substring(5, 7) === mPad)
+                                .map(d => parseInt(d.substring(0, 4), 10))
+                                .filter(y => !isNaN(y))
+                                .sort((a, b) => b - a);
+                            if (matchingYears.length > 0) {
+                                targetYear = matchingYears[0];
+                            }
+                        }
+                    }
+                } else if (yVal) {
+                    targetYear = parseInt(yVal, 10);
+                    const curYm = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}`;
+                    const hasInCurMonth = allDates.some(d => d.startsWith(curYm));
+                    if (!hasInCurMonth) {
+                        const matchingMonths = allDates
+                            .filter(d => d.startsWith(`${targetYear}-`))
+                            .map(d => parseInt(d.substring(5, 7), 10))
+                            .filter(m => !isNaN(m))
+                            .sort((a, b) => b - a);
+                        if (matchingMonths.length > 0) {
+                            targetMonth = matchingMonths[0] - 1;
+                        }
+                    }
+                }
+
+                this.currentCalendarMonth = new Date(targetYear, targetMonth, 1);
+
+                if (tSelect && (mVal || yVal) && (tSelect.value === 'today' || tSelect.value === 'upcoming')) {
+                    tSelect.value = mVal ? 'month' : 'all';
+                }
+
+                this.updateCalendarFilters();
+            },
+
+            onCalendarTimeScopeChange() {
+                const tSelect = document.getElementById('cal-filter-time');
+                const mSelect = document.getElementById('cal-filter-month');
+                const ySelect = document.getElementById('cal-filter-year');
+                const tVal = tSelect ? tSelect.value : 'all';
+
+                if (tVal === 'today') {
+                    this.currentCalendarMonth = new Date();
+                    if (mSelect) mSelect.value = '';
+                    if (ySelect) ySelect.value = '';
+                } else if (tVal === 'month') {
+                    if (!mSelect?.value && !ySelect?.value) {
+                        this.currentCalendarMonth = this.currentCalendarMonth || new Date();
+                    }
+                }
+                this.updateCalendarFilters();
+            },
+
+            getFilteredBookings(forCalendarView = false) {
                 const locFilter = document.getElementById('cal-filter-loc')?.value;
                 const eqFilter = document.getElementById('cal-filter-eq')?.value;
                 const statusFilter = document.getElementById('cal-filter-status')?.value;
+                const monthFilter = document.getElementById('cal-filter-month')?.value;
+                const yearFilter = document.getElementById('cal-filter-year')?.value;
                 const timeFilter = document.getElementById('cal-filter-time')?.value || 'all';
 
                 const now = new Date();
                 this.currentCalendarMonth = this.currentCalendarMonth || new Date();
                 const viewMonthStr = moment(this.currentCalendarMonth).format('YYYY-MM');
+                const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+                const seenIds = new Set();
 
                 return (this.state.bookings || []).filter(b => {
-                    if (b.deleted) return false;
+                    if (!b || b.deleted || b.status === 'Deleted' || b.status === 'Cancelled' || delBkSet.has(String(b.id))) return false;
+                    const idStr = String(b.id);
+                    if (seenIds.has(idStr)) return false;
+                    seenIds.add(idStr);
 
                     const eq = this.findEquipment(b);
                     if (!eq) {
@@ -5106,13 +5521,34 @@
                         if (s !== statusFilter.toLowerCase()) return false;
                     }
 
-                    // 4. Time Scope filter
+                    const bStartStr = (b.start || '').substring(0, 10);
+                    const bEndStr = (b.end || b.start || '').substring(0, 10);
+                    const bStartYm = bStartStr.substring(0, 7);
+                    const bEndYm = bEndStr.substring(0, 7);
+
+                    // 4. Explicit Month / Year filter
+                    if (!forCalendarView) {
+                        if (yearFilter) {
+                            const yStart = bStartStr.substring(0, 4);
+                            const yEnd = bEndStr.substring(0, 4);
+                            if (yearFilter < yStart || yearFilter > yEnd) return false;
+                        }
+                        if (monthFilter) {
+                            const targetM = String(parseInt(monthFilter, 10)).padStart(2, '0');
+                            const sM = bStartStr.substring(5, 7);
+                            const eM = bEndStr.substring(5, 7);
+                            if (targetM < sM || targetM > eM) return false;
+                        }
+                    }
+
+                    // 5. Time Scope filter
                     if (timeFilter === 'today') {
-                        if (!moment(b.start).isSame(moment(), 'day')) return false;
+                        const todayStr = moment().format('YYYY-MM-DD');
+                        if (todayStr < bStartStr || todayStr > bEndStr) return false;
                     } else if (timeFilter === 'month') {
-                        if (moment(b.start).format('YYYY-MM') !== viewMonthStr) return false;
-                    } else if (timeFilter === 'upcoming') {
-                        if (new Date(b.start) < now) return false;
+                        if (viewMonthStr < bStartYm || viewMonthStr > bEndYm) return false;
+                    } else if (timeFilter === 'upcoming' && !forCalendarView) {
+                        if (new Date(b.end || b.start) < now) return false;
                     }
 
                     return true;
@@ -5131,11 +5567,15 @@
                 const locSelect = document.getElementById('cal-filter-loc');
                 const eqSelect = document.getElementById('cal-filter-eq');
                 const statusSelect = document.getElementById('cal-filter-status');
+                const monthSelect = document.getElementById('cal-filter-month');
+                const yearSelect = document.getElementById('cal-filter-year');
                 const timeSelect = document.getElementById('cal-filter-time');
                 if (locSelect) locSelect.value = '';
                 this.updateCalendarEquipmentDropdown(false);
                 if (eqSelect) eqSelect.value = '';
                 if (statusSelect) statusSelect.value = '';
+                if (monthSelect) monthSelect.value = '';
+                if (yearSelect) yearSelect.value = '';
                 if (timeSelect) timeSelect.value = 'all';
 
                 if (window.LabAudio) LabAudio.playClick();
@@ -5184,28 +5624,59 @@
                 }
             },
 
+            _syncMonthYearDropdownsToCalendar() {
+                const mSelect = document.getElementById('cal-filter-month');
+                const ySelect = document.getElementById('cal-filter-year');
+                const tSelect = document.getElementById('cal-filter-time');
+                if (mSelect && mSelect.value) {
+                    mSelect.value = String(this.currentCalendarMonth.getMonth() + 1);
+                }
+                if (ySelect && ySelect.value) {
+                    const yStr = String(this.currentCalendarMonth.getFullYear());
+                    if (!Array.from(ySelect.options).some(o => o.value === yStr)) {
+                        ySelect.add(new Option(yStr, yStr));
+                    }
+                    ySelect.value = yStr;
+                }
+                if (tSelect && tSelect.value === 'today') {
+                    tSelect.value = 'month';
+                }
+            },
+
             previousCalendarMonth() {
                 if (window.LabAudio) LabAudio.playClick();
                 this.currentCalendarMonth = this.currentCalendarMonth || new Date();
                 this.currentCalendarMonth = new Date(this.currentCalendarMonth.getFullYear(), this.currentCalendarMonth.getMonth() - 1, 1);
+                this._syncMonthYearDropdownsToCalendar();
                 this.initCalendar();
+                this.renderCharts();
+                this.updateDashboardMetrics();
             },
 
             nextCalendarMonth() {
                 if (window.LabAudio) LabAudio.playClick();
                 this.currentCalendarMonth = this.currentCalendarMonth || new Date();
                 this.currentCalendarMonth = new Date(this.currentCalendarMonth.getFullYear(), this.currentCalendarMonth.getMonth() + 1, 1);
+                this._syncMonthYearDropdownsToCalendar();
                 this.initCalendar();
+                this.renderCharts();
+                this.updateDashboardMetrics();
             },
 
             goToTodayCalendar() {
                 if (window.LabAudio) LabAudio.playClick();
                 this.currentCalendarMonth = new Date();
+                const mSelect = document.getElementById('cal-filter-month');
+                const ySelect = document.getElementById('cal-filter-year');
+                if (mSelect && mSelect.value) mSelect.value = String(this.currentCalendarMonth.getMonth() + 1);
+                if (ySelect && ySelect.value) ySelect.value = String(this.currentCalendarMonth.getFullYear());
                 this.initCalendar();
+                this.renderCharts();
+                this.updateDashboardMetrics();
             },
 
             getBookingsForDate(dateStr) {
-                const filtered = this.getFilteredBookings();
+                const filtered = this.getFilteredBookings(true);
                 const bookings = filtered.filter(b => {
                     if (!b.start) return false;
                     const bStart = b.start.substring(0, 10);
@@ -5228,10 +5699,14 @@
                 const bObj = locFilter ? (this.state.buildings || []).find(b => String(b.id) === String(locFilter)) : null;
                 const bName = bObj ? (bObj.name || '').toLowerCase() : '';
                 const todayStr = moment().format('YYYY-MM-DD');
-                const thisMonthStr = moment().format('YYYY-MM');
+                const viewMonthStr = moment(this.currentCalendarMonth || dateStr).format('YYYY-MM');
+                const seenCareIds = new Set();
 
                 const matchedCare = careRecords.filter(r => {
-                    if (r.deleted) return false;
+                    if (!r || r.deleted || r.calendar_status === 'cancelled' || r.status === 'cancelled') return false;
+                    const recIdStr = String(r.id || '');
+                    if (recIdStr && seenCareIds.has(recIdStr)) return false;
+
                     const matchEq = (this.state.equipments || []).find(e =>
                         (r.equipment_id && String(e.id) === String(r.equipment_id)) ||
                         (r.equipment_name && e.name && e.name.trim().toLowerCase() === r.equipment_name.trim().toLowerCase())
@@ -5267,7 +5742,7 @@
                         if (sLow !== 'care' && sLow !== (r.type || '').toLowerCase()) return false;
                     }
 
-                    // 4. Time Scope filter
+                    // 4. Date & Time Scope check
                     const sDate = r.service_date;
                     const eDate = r.end_date || r.service_date;
                     const inRange = sDate && (dateStr >= sDate && dateStr <= eDate);
@@ -5278,11 +5753,10 @@
                     if (timeFilter === 'today') {
                         if (dateStr !== todayStr) return false;
                     } else if (timeFilter === 'month') {
-                        if (dateStr.substring(0, 7) !== thisMonthStr) return false;
-                    } else if (timeFilter === 'upcoming') {
-                        if (dateStr < todayStr) return false;
+                        if (dateStr.substring(0, 7) !== viewMonthStr && dateStr.substring(0, 7) !== dateStr.substring(0, 7)) return false;
                     }
 
+                    if (recIdStr) seenCareIds.add(recIdStr);
                     return true;
                 }).map(r => ({
                     ...r,
@@ -5311,15 +5785,21 @@
                 const listContainer = document.getElementById('listContainer');
                 if (!calendar) return;
 
+                // Clear existing DOM nodes to prevent duplicate calendar cells and duplicate list items
                 calendar.innerHTML = '';
                 if (listContainer) listContainer.innerHTML = '';
 
-                // Collect filtered bookings
-                const filtered = this.getFilteredBookings();
+                // Collect filtered bookings for calendar display
+                const filtered = this.getFilteredBookings(true);
                 const allEvents = [];
+                const addedEventIds = new Set();
 
                 filtered.forEach(b => {
-                    if (!b.start) return;
+                    if (!b || !b.start) return;
+                    const evtId = 'bk-' + String(b.id);
+                    if (addedEventIds.has(evtId)) return;
+                    addedEventIds.add(evtId);
+
                     const sDate = b.start.substring(0, 10);
                     const eDate = b.end ? b.end.substring(0, 10) : sDate;
                     const eq = this.findEquipment(b);
@@ -5328,7 +5808,7 @@
                     const status = this.getBookingStatus(b);
 
                     allEvents.push({
-                        id: 'bk-' + b.id,
+                        id: evtId,
                         source: 'booking',
                         equipment_name: eqName,
                         locName: locName,
@@ -5352,10 +5832,9 @@
                     const bObj = locFilter ? (this.state.buildings || []).find(b => String(b.id) === String(locFilter)) : null;
                     const bName = bObj ? (bObj.name || '').toLowerCase() : '';
                     const todayStr = moment().format('YYYY-MM-DD');
-                    const viewMonthStr = moment(this.currentCalendarMonth).format('YYYY-MM');
 
                     careRecords.forEach(r => {
-                        if (r.deleted) return;
+                        if (!r || r.deleted || r.calendar_status === 'cancelled' || r.status === 'cancelled') return;
                         const matchEq = (this.state.equipments || []).find(e =>
                             (r.equipment_id && String(e.id) === String(r.equipment_id)) ||
                             (r.equipment_name && e.name && e.name.trim().toLowerCase() === r.equipment_name.trim().toLowerCase())
@@ -5394,18 +5873,11 @@
                         const sDate = r.service_date;
                         const eDate = r.end_date || r.service_date;
 
-                        // 4. Time Scope filter
+                        // 4. Time Scope filter (only restrict to today when 'today' is explicitly selected)
                         if (timeFilter === 'today') {
                             const inToday = sDate && (sDate <= todayStr && eDate >= todayStr);
                             const calibToday = r.type === 'calibration' && r.next_service_date === todayStr;
                             if (!inToday && !calibToday) return;
-                        } else if (timeFilter === 'month') {
-                            const inMonth = sDate && (sDate.substring(0, 7) === viewMonthStr || eDate.substring(0, 7) === viewMonthStr);
-                            const calibMonth = r.type === 'calibration' && r.next_service_date && r.next_service_date.substring(0, 7) === viewMonthStr;
-                            if (!inMonth && !calibMonth) return;
-                        } else if (timeFilter === 'upcoming') {
-                            const isUpcoming = (eDate && eDate >= todayStr) || (r.type === 'calibration' && r.next_service_date && r.next_service_date >= todayStr);
-                            if (!isUpcoming) return;
                         }
 
                         const eqName = matchEq ? matchEq.name : (r.equipment_name || 'Equipment');
@@ -5413,35 +5885,43 @@
                         const careInfo = this.getCareStatusInfo(r);
 
                         if (sDate) {
-                            allEvents.push({
-                                id: 'care-' + r.id,
-                                source: 'care',
-                                careType: (r.type || '').toLowerCase(),
-                                careLabel: careInfo.label,
-                                equipment_name: eqName,
-                                locName: locName,
-                                startDate: sDate,
-                                endDate: eDate,
-                                isMultiDay: sDate < eDate,
-                                calendar_status: r.calendar_status,
-                                raw: { ...r, isCareRecord: true }
-                            });
+                            const careEvtId = 'care-' + String(r.id);
+                            if (!addedEventIds.has(careEvtId)) {
+                                addedEventIds.add(careEvtId);
+                                allEvents.push({
+                                    id: careEvtId,
+                                    source: 'care',
+                                    careType: (r.type || '').toLowerCase(),
+                                    careLabel: careInfo.label,
+                                    equipment_name: eqName,
+                                    locName: locName,
+                                    startDate: sDate,
+                                    endDate: eDate,
+                                    isMultiDay: sDate < eDate,
+                                    calendar_status: r.calendar_status,
+                                    raw: { ...r, isCareRecord: true }
+                                });
+                            }
                         }
                         if (r.type === 'calibration' && r.next_service_date && r.next_service_date !== sDate) {
-                            allEvents.push({
-                                id: 'care-due-' + r.id,
-                                source: 'care',
-                                careType: 'calibration',
-                                careLabel: 'Due: Calibration',
-                                equipment_name: eqName,
-                                locName: locName,
-                                startDate: r.next_service_date,
-                                endDate: r.next_service_date,
-                                isMultiDay: false,
-                                isNextDue: true,
-                                calendar_status: r.calendar_status,
-                                raw: { ...r, isCareRecord: true }
-                            });
+                            const dueEvtId = 'care-due-' + String(r.id);
+                            if (!addedEventIds.has(dueEvtId)) {
+                                addedEventIds.add(dueEvtId);
+                                allEvents.push({
+                                    id: dueEvtId,
+                                    source: 'care',
+                                    careType: 'calibration',
+                                    careLabel: 'Due: Calibration',
+                                    equipment_name: eqName,
+                                    locName: locName,
+                                    startDate: r.next_service_date,
+                                    endDate: r.next_service_date,
+                                    isMultiDay: false,
+                                    isNextDue: true,
+                                    calendar_status: r.calendar_status,
+                                    raw: { ...r, isCareRecord: true }
+                                });
+                            }
                         }
                     });
                 }
@@ -5498,7 +5978,16 @@
 
                     const dayAllItems = activeEvents.filter(e => dateStr >= e.startDate && dateStr <= e.endDate);
                     if (dayAllItems.length > 0) {
-                        monthBookings.push({ date: dateStr, items: dayAllItems.map(x => x.raw) });
+                        const seenDayKeys = new Set();
+                        const uniqueDayRaw = [];
+                        dayAllItems.forEach(x => {
+                            const key = `${x.source}:${x.raw && x.raw.id ? x.raw.id : x.id}`;
+                            if (!seenDayKeys.has(key)) {
+                                seenDayKeys.add(key);
+                                uniqueDayRaw.push(x.raw);
+                            }
+                        });
+                        monthBookings.push({ date: dateStr, items: uniqueDayRaw });
                     }
 
                     const isToday = todayStr === dateStr;
@@ -5802,19 +6291,9 @@
                 this.openModal('cal-day');
             },
 
-            renderCharts() {
+            renderCharts(force = false) {
                 if (!window.Chart) return;
                 this.charts = this.charts || {};
-
-                const resetCanvas = (id) => {
-                    if (this.charts[id]) {
-                        try { this.charts[id].destroy(); } catch (e) { }
-                        this.charts[id] = null;
-                    }
-                    const canvas = document.getElementById(id);
-                    if (!canvas) return null;
-                    return canvas.getContext('2d');
-                };
 
                 const filtered = this.getFilteredBookings();
 
@@ -5825,40 +6304,6 @@
                     eqUsage[name] = (eqUsage[name] || 0) + (b.durationMins || 0);
                 });
                 const sortedEq = Object.entries(eqUsage).sort((a, b) => b[1] - a[1]).slice(0, 8);
-                const ctxMonthly = resetCanvas('chart-monthly');
-                if (ctxMonthly) {
-                    this.charts['chart-monthly'] = new Chart(ctxMonthly, {
-                        type: 'bar',
-                        data: {
-                            labels: sortedEq.length ? sortedEq.map(x => x[0]) : ['No Data'],
-                            datasets: [{
-                                label: 'Usage Hours',
-                                data: sortedEq.length ? sortedEq.map(x => Number((x[1] / 60).toFixed(1))) : [0],
-                                backgroundColor: '#0F766E',
-                                borderRadius: 8
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                legend: { display: false },
-                                tooltip: {
-                                    callbacks: {
-                                        label: (context) => ` ${context.parsed.y} Hours`
-                                    }
-                                }
-                            },
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    title: { display: true, text: 'Hours', color: '#64748b', font: { size: 11, weight: 'bold' } },
-                                    grid: { color: 'rgba(200,200,200,0.15)' }
-                                }
-                            }
-                        }
-                    });
-                }
 
                 // 2. Status Breakdown
                 const statusCounts = { 'Advance': 0, 'In Use': 0, 'Finished': 0 };
@@ -5868,79 +6313,24 @@
                     else if (st === 'InUse') statusCounts['In Use']++;
                     else if (st === 'Finished') statusCounts['Finished']++;
                 });
-                const ctxStatus = resetCanvas('chart-status');
-                if (ctxStatus) {
-                    this.charts['chart-status'] = new Chart(ctxStatus, {
-                        type: 'doughnut',
-                        data: {
-                            labels: Object.keys(statusCounts),
-                            datasets: [{
-                                data: Object.values(statusCounts),
-                                backgroundColor: ['#0284C7', '#F59E0B', '#10B981'],
-                                borderWidth: 2,
-                                borderColor: '#ffffff'
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom' } }
-                        }
-                    });
-                }
 
                 // 3. Usage by Lab Area
                 const areaCounts = {};
                 filtered.forEach(b => {
-                    const eq = this.state.equipments.find(e => e.id === b.eqId);
+                    const eq = this.findEquipment(b);
                     if (eq) {
                         const locName = this.getLocName(eq.building_id, this.state.buildings) || 'Other';
                         areaCounts[locName] = (areaCounts[locName] || 0) + 1;
                     }
                 });
-                const ctxArea = resetCanvas('chart-area');
-                if (ctxArea) {
-                    this.charts['chart-area'] = new Chart(ctxArea, {
-                        type: 'pie',
-                        data: {
-                            labels: Object.keys(areaCounts).length ? Object.keys(areaCounts) : ['No Data'],
-                            datasets: [{
-                                data: Object.keys(areaCounts).length ? Object.values(areaCounts) : [0],
-                                backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom' } }
-                        }
-                    });
-                }
 
                 // 4. Top Active Researchers
                 const userCounts = {};
                 filtered.forEach(b => {
-                    userCounts[b.user] = (userCounts[b.user] || 0) + 1;
+                    const uName = b.user || 'Unknown';
+                    userCounts[uName] = (userCounts[uName] || 0) + 1;
                 });
                 const sortedUsers = Object.entries(userCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-                const ctxUsers = resetCanvas('chart-users');
-                if (ctxUsers) {
-                    this.charts['chart-users'] = new Chart(ctxUsers, {
-                        type: 'doughnut',
-                        data: {
-                            labels: sortedUsers.length ? sortedUsers.map(x => x[0]) : ['No Data'],
-                            datasets: [{
-                                data: sortedUsers.length ? sortedUsers.map(x => x[1]) : [0],
-                                backgroundColor: ['#8B5CF6', '#10B981', '#F59E0B', '#0284C7', '#EC4899']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom' } }
-                        }
-                    });
-                }
 
                 // 5. Project Classification (Internal vs External)
                 const typeCounts = { 'Internal': 0, 'External': 0 };
@@ -5948,24 +6338,6 @@
                     const tp = b.type === 'External' ? 'External' : 'Internal';
                     typeCounts[tp]++;
                 });
-                const ctxTime = resetCanvas('chart-time');
-                if (ctxTime) {
-                    this.charts['chart-time'] = new Chart(ctxTime, {
-                        type: 'polarArea',
-                        data: {
-                            labels: ['Internal', 'External'],
-                            datasets: [{
-                                data: [typeCounts['Internal'], typeCounts['External']],
-                                backgroundColor: ['rgba(15, 118, 110, 0.7)', 'rgba(245, 158, 11, 0.7)']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'bottom' } }
-                        }
-                    });
-                }
 
                 // 6. Peak Usage Hours Heatmap / Distribution (08:00 - 18:00)
                 const hourBuckets = {
@@ -5989,41 +6361,209 @@
                         else hourBuckets['18:00+']++;
                     }
                 });
-                const ctxHourly = resetCanvas('chart-hourly');
-                if (ctxHourly) {
-                    this.charts['chart-hourly'] = new Chart(ctxHourly, {
-                        type: 'bar',
-                        data: {
-                            labels: Object.keys(hourBuckets),
-                            datasets: [{
-                                label: 'Booking Sessions',
-                                data: Object.values(hourBuckets),
-                                backgroundColor: '#6366F1',
-                                borderRadius: 6
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-                        }
-                    });
+
+                // Signature diffing to avoid unnecessary DOM/Chart updates and flickering
+                const chartSig = JSON.stringify({
+                    eq: sortedEq,
+                    st: statusCounts,
+                    ar: areaCounts,
+                    us: sortedUsers,
+                    tp: typeCounts,
+                    hr: hourBuckets
+                });
+
+                if (!force && this._lastChartSig === chartSig && this.charts['chart-monthly'] && this.charts['chart- monthly'] !== null) {
+                    const c = document.getElementById('chart-monthly');
+                    if (c && this.charts['chart-monthly'].canvas === c) {
+                        return;
+                    }
                 }
+                this._lastChartSig = chartSig;
+
+                const upsertChart = (id, config) => {
+                    const canvas = document.getElementById(id);
+                    if (!canvas) return;
+                    const existing = this.charts[id];
+                    if (existing && existing.canvas === canvas && existing.config.type === config.type) {
+                        existing.data.labels = config.data.labels;
+                        if (existing.data.datasets.length === config.data.datasets.length) {
+                            config.data.datasets.forEach((ds, idx) => {
+                                Object.assign(existing.data.datasets[idx], ds);
+                            });
+                        } else {
+                            existing.data.datasets = config.data.datasets;
+                        }
+                        existing.update('none');
+                        return;
+                    }
+                    if (existing) {
+                        try { existing.destroy(); } catch (e) {}
+                    }
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return;
+                    if (config.options) {
+                        config.options.animation = { duration: 250 };
+                    }
+                    this.charts[id] = new Chart(ctx, config);
+                };
+
+                // 1. Monthly Usage
+                upsertChart('chart-monthly', {
+                    type: 'bar',
+                    data: {
+                        labels: sortedEq.length ? sortedEq.map(x => x[0]) : ['No Data'],
+                        datasets: [{
+                            label: 'Usage Hours',
+                            data: sortedEq.length ? sortedEq.map(x => Number((x[1] / 60).toFixed(1))) : [0],
+                            backgroundColor: '#0F766E',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => ` ${context.parsed.y} Hours`
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: { display: true, text: 'Hours', color: '#64748b', font: { size: 11, weight: 'bold' } },
+                                grid: { color: 'rgba(200,200,200,0.15)' }
+                            }
+                        }
+                    }
+                });
+
+                // 2. Status Breakdown
+                upsertChart('chart-status', {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(statusCounts),
+                        datasets: [{
+                            data: Object.values(statusCounts),
+                            backgroundColor: ['#0284C7', '#F59E0B', '#10B981'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+
+                // 3. Usage by Lab Area
+                upsertChart('chart-area', {
+                    type: 'pie',
+                    data: {
+                        labels: Object.keys(areaCounts).length ? Object.keys(areaCounts) : ['No Data'],
+                        datasets: [{
+                            data: Object.keys(areaCounts).length ? Object.values(areaCounts) : [0],
+                            backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+
+                // 4. Top Active Researchers
+                upsertChart('chart-users', {
+                    type: 'doughnut',
+                    data: {
+                        labels: sortedUsers.length ? sortedUsers.map(x => x[0]) : ['No Data'],
+                        datasets: [{
+                            data: sortedUsers.length ? sortedUsers.map(x => x[1]) : [0],
+                            backgroundColor: ['#8B5CF6', '#10B981', '#F59E0B', '#0284C7', '#EC4899']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+
+                // 5. Project Classification (Internal vs External)
+                upsertChart('chart-time', {
+                    type: 'polarArea',
+                    data: {
+                        labels: ['Internal', 'External'],
+                        datasets: [{
+                            data: [typeCounts['Internal'], typeCounts['External']],
+                            backgroundColor: ['rgba(15, 118, 110, 0.7)', 'rgba(245, 158, 11, 0.7)']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+
+                // 6. Peak Usage Hours
+                upsertChart('chart-hourly', {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(hourBuckets),
+                        datasets: [{
+                            label: 'Booking Sessions',
+                            data: Object.values(hourBuckets),
+                            backgroundColor: '#6366F1',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+                    }
+                });
             },
 
             updateDashboardMetrics() {
-                const totalEquips = (this.state.equipments || []).length;
+                const equips = this.state.equipments || [];
+                const totalEquips = equips.length;
                 const filtered = this.getFilteredBookings();
                 const now = new Date();
                 const isToday = (dStr) => moment(dStr).isSame(moment(), 'day');
+
+                // Calculate live Available / Busy / Care+ counts for both desktop KPIs and Mobile Hero Card
+                let activeNowCount = 0;
+                let careNowCount = 0;
+                equips.forEach(e => {
+                    const inCare = this.isEquipmentInMaintenance(e.name, e.id);
+                    const inUse = this.isEquipmentInUse(e.id);
+                    if (inCare) careNowCount++;
+                    else if (inUse) activeNowCount++;
+                });
+                const availNowCount = Math.max(0, totalEquips - activeNowCount - careNowCount);
+
+                // Sync Mobile Hero Card
+                const mobTotal = document.getElementById('mobHeroEquipTotal');
+                const mobAvail = document.getElementById('mobHeroAvailCount');
+                const mobBusy = document.getElementById('mobHeroBusyCount');
+                const mobCare = document.getElementById('mobHeroCareCount');
+                if (mobTotal) mobTotal.textContent = totalEquips;
+                if (mobAvail) mobAvail.textContent = `${availNowCount} ว่างพร้อมใช้`;
+                if (mobBusy) mobBusy.textContent = `${activeNowCount} กำลังใช้งาน`;
+                if (mobCare) mobCare.textContent = `${careNowCount} ซ่อม/สอบเทียบ`;
 
                 // 1. Total Equipments
                 const elEquip = document.getElementById('dashKpiEquip');
                 const elEquipSub = document.getElementById('dashKpiEquipSub');
                 if (elEquip) elEquip.innerText = totalEquips;
-                const activeNowCount = (this.state.equipments || []).filter(e => this.isEquipmentInUse(e.id)).length;
-                if (elEquipSub) elEquipSub.innerText = `${activeNowCount} in use (${Math.max(0, totalEquips - activeNowCount)} available)`;
+                if (elEquipSub) elEquipSub.innerText = `${activeNowCount} in use (${availNowCount} available)`;
 
                 // 2. Total Bookings
                 const elBookings = document.getElementById('dashKpiBookings');
@@ -6035,7 +6575,10 @@
                 }
 
                 // 3. Active Today
-                const todayBookings = (this.state.bookings || []).filter(b => !b.deleted && isToday(b.start));
+                const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+                const todayBookings = (this.state.bookings || []).filter(b =>
+                    !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id)) && isToday(b.start)
+                );
                 const elToday = document.getElementById('dashKpiToday');
                 const elTodaySub = document.getElementById('dashKpiTodaySub');
                 if (elToday) elToday.innerText = todayBookings.length;
@@ -6045,7 +6588,7 @@
                 }
 
                 // 4. Usage Hours
-                const totalMins = filtered.reduce((acc, b) => acc + (b.durationMins || 0), 0);
+                const totalMins = filtered.reduce((acc, b) => acc + (Number(b.durationMins) || 0), 0);
                 const totalHours = Math.round(totalMins / 60);
                 const elHours = document.getElementById('dashKpiHours');
                 const elHoursSub = document.getElementById('dashKpiHoursSub');
@@ -6064,10 +6607,13 @@
                 const elRecs = document.getElementById('dashSmartRecs');
                 if (elRecs) {
                     const eqCounts = {};
-                    filtered.forEach(b => { eqCounts[b.eqId] = (eqCounts[b.eqId] || 0) + 1; });
+                    filtered.forEach(b => {
+                        const eid = String(b.eqId || b.equipmentId || '');
+                        if (eid) eqCounts[eid] = (eqCounts[eid] || 0) + 1;
+                    });
                     const topEqId = Object.entries(eqCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
-                    const topEq = this.state.equipments.find(e => e.id === topEqId);
-                    const availEq = this.state.equipments.find(e => !this.isEquipmentInUse(e.id));
+                    const topEq = equips.find(e => String(e.id) === String(topEqId));
+                    const availEq = equips.find(e => !this.isEquipmentInUse(e.id) && !this.isEquipmentInMaintenance(e.name, e.id));
 
                     elRecs.innerHTML = `
                         <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/60 dark:border-teal-800/40 flex items-start gap-3">
@@ -6075,7 +6621,7 @@
                             <div>
                                 <h4 class="text-xs font-bold text-teal-800 dark:text-teal-300">High Demand Equipment</h4>
                                 <p class="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
-                                    ${topEq ? `<strong>${topEq.name}</strong> has highest bookings. Recommend booking at least 2 days in advance.` : 'Sufficient booking data to forecast utilization trends.'}
+                                    ${topEq ? `<strong>${escapeHtml(topEq.name)}</strong> has highest bookings. Recommend booking at least 2 days in advance.` : 'Sufficient booking data to forecast utilization trends.'}
                                 </p>
                             </div>
                         </div>
@@ -6084,7 +6630,7 @@
                             <div>
                                 <h4 class="text-xs font-bold text-blue-800 dark:text-blue-300">Available Units & Recommendation</h4>
                                 <p class="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
-                                    ${availEq ? `Equipment <strong>${availEq.name}</strong> is available immediately. Ready to book or scan QR.` : 'All equipment currently fully booked.'}
+                                    ${availEq ? `Equipment <strong>${escapeHtml(availEq.name)}</strong> is available immediately. Ready to book or scan QR.` : 'All equipment currently fully booked.'}
                                 </p>
                             </div>
                         </div>
@@ -6124,7 +6670,7 @@
 
                 const tableColumn = ["Date/Time", "Equipment", "User", "Duration", "Project", "Type", "Status"];
 
-                const sorted = [...this.state.bookings].filter(b => !b.deleted).sort((a, b) => new Date(b.start) - new Date(a.start));
+                const sorted = [...this.state.bookings].filter(b => !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled').sort((a, b) => new Date(b.start) - new Date(a.start));
                 const tableRows = sorted.map(b => {
                     const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
                     const eqName = eq ? eq.name : 'Unknown';
@@ -6158,7 +6704,7 @@
                     LabAlert.toast('error', 'XLSX library not loaded');
                     return;
                 }
-                const sorted = [...this.state.bookings].filter(b => !b.deleted).sort((a, b) => new Date(b.start) - new Date(a.start));
+                const sorted = [...this.state.bookings].filter(b => !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled').sort((a, b) => new Date(b.start) - new Date(a.start));
                 const ws = XLSX.utils.json_to_sheet(sorted.map(b => {
                     const eq = this.findEquipment(b);
                     const eqName = this.getBookingEquipmentName(b);
@@ -6193,6 +6739,11 @@
                 const statusFilter = document.getElementById('equipment-filter-status')?.value || '';
                 const locFilter = document.getElementById('equipment-filter-loc')?.value || '';
 
+                // Sync pill active state with dropdown
+                document.querySelectorAll('#eq-quick-pills .mobile-filter-pill').forEach(p => {
+                    p.classList.toggle('active', (p.getAttribute('data-status') || '') === statusFilter);
+                });
+
                 // Fast pre-index records and bookings ONCE to avoid repeated synchronous state parsing
                 const records = (this.state && this.state.records) || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
                 const bookings = this.state.bookings || [];
@@ -6203,7 +6754,7 @@
                 const activeCareByName = new Map();
                 for (let i = 0; i < records.length; i++) {
                     const r = records[i];
-                    if (r.deleted) continue;
+                    if (r.deleted || r.calendar_status === 'cancelled' || r.status === 'cancelled') continue;
                     if (r.calendar_status === 'complete' || r.status === 'completed') continue;
 
                     const sDate = r.service_date;
@@ -6242,7 +6793,7 @@
                 const busySet = new Set();
                 for (let i = 0; i < bookings.length; i++) {
                     const b = bookings[i];
-                    if (b.deleted || b.finishDetails) continue;
+                    if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled' || b.finishDetails) continue;
                     const sTime = new Date(b.start).getTime();
                     const eTime = new Date(b.end).getTime();
                     if (sTime <= nowTime && eTime >= nowTime) {
@@ -6250,6 +6801,25 @@
                         if (eid) busySet.add(eid);
                     }
                 }
+
+                // Update horizontal filter pill counts on Equipment view
+                const allEquips = this.state.equipments || [];
+                let cAvail = 0, cBusy = 0, cCare = 0;
+                allEquips.forEach(eq => {
+                    const careRec = activeCareByEqId.get(String(eq.id)) || activeCareByName.get((eq.name || '').trim().toLowerCase());
+                    const isBusy = busySet.has(String(eq.id));
+                    if (careRec) cCare++;
+                    else if (isBusy) cBusy++;
+                    else cAvail++;
+                });
+                const pAll = document.getElementById('eqPillAll');
+                const pAv = document.getElementById('eqPillAvail');
+                const pBu = document.getElementById('eqPillBusy');
+                const pCa = document.getElementById('eqPillCare');
+                if (pAll) pAll.textContent = allEquips.length;
+                if (pAv) pAv.textContent = cAvail;
+                if (pBu) pBu.textContent = cBusy;
+                if (pCa) pCa.textContent = cCare;
 
                 // 3. Build fast building names map
                 const buildingMap = new Map();
@@ -6259,7 +6829,7 @@
                 const getLocName = (bid) => buildingMap.get(String(bid)) || (bid ? `Area ${bid}` : 'General');
 
                 // Filter equipments using pre-indexed lookup
-                const filtered = (this.state.equipments || []).filter(eq => {
+                const filtered = allEquips.filter(eq => {
                     const locName = getLocName(eq.building_id);
                     const matchesSearch = !searchTerm || (
                         (eq.name || '').toLowerCase().includes(searchTerm) ||
@@ -6541,13 +7111,36 @@
                 const locFilter = document.getElementById('log-filter-loc')?.value || '';
                 const eqFilter = document.getElementById('log-filter-eq')?.value || '';
 
+                // Sync pill active state with status filter
+                document.querySelectorAll('#dt-quick-pills .mobile-filter-pill').forEach(p => {
+                    p.classList.toggle('active', (p.getAttribute('data-dt-status') || '').toLowerCase() === statusFilter.toLowerCase());
+                });
+
                 const tbody = document.getElementById('data-table-tbody');
                 if (!tbody) return;
                 tbody.innerHTML = '';
 
+                const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
                 const sorted = [...(this.state.bookings || [])]
-                    .filter(b => !b.deleted)
+                    .filter(b => b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id)))
                     .sort((a, b) => new Date(b.start) - new Date(a.start));
+
+                // Update pill counts
+                let cntBooked = 0, cntInUse = 0, cntFinished = 0;
+                sorted.forEach(b => {
+                    const st = this.getBookingStatus(b);
+                    if (st === 'Booked') cntBooked++;
+                    else if (st === 'InUse') cntInUse++;
+                    else if (st === 'Finished') cntFinished++;
+                });
+                const dtAll = document.getElementById('dtPillAll');
+                const dtBk = document.getElementById('dtPillBooked');
+                const dtUse = document.getElementById('dtPillInUse');
+                const dtFin = document.getElementById('dtPillFinished');
+                if (dtAll) dtAll.textContent = sorted.length;
+                if (dtBk) dtBk.textContent = cntBooked;
+                if (dtUse) dtUse.textContent = cntInUse;
+                if (dtFin) dtFin.textContent = cntFinished;
 
                 const filtered = sorted.filter(b => {
                     const eq = this.findEquipment(b);
@@ -6593,18 +7186,40 @@
                         const durStr = `${Math.floor(totalMins / 60)}h ${totalMins % 60}m`;
                         const badge = this.getBadgeHTML(status);
 
+                        const isBookingOwner = this.state.user ? (
+                            this.state.user.username === b.creatorUsername ||
+                            this.state.user.username === b.userEmail ||
+                            this.state.user.name === b.user
+                        ) : false;
+                        const isOwnerOrAdmin = this.state.user ? (
+                            this.state.user.role === 'admin' || isBookingOwner
+                        ) : false;
+
+                        const safeId = escapeHtml(String(b.id));
+                        const editDeleteBtns = isOwnerOrAdmin ? `
+                            <button type="button" class="btn btn-outline text-xs px-2 py-1 inline-flex items-center gap-1" onclick="event.stopPropagation(); app.editBooking('${safeId}')" title="Edit Booking">
+                                <i class="fa-solid fa-pen-to-square text-amber-600"></i> Edit
+                            </button>
+                            <button type="button" class="btn btn-outline text-xs px-2 py-1 inline-flex items-center gap-1" onclick="event.stopPropagation(); app.deleteBooking('${safeId}')" title="Cancel / Delete Booking">
+                                <i class="fa-solid fa-trash-can text-rose-600"></i>
+                            </button>
+                        ` : '';
+
                         tbody.innerHTML += `
                         <tr>
                             <td style="white-space:nowrap;">${moment(b.start).format('DD MMM YYYY HH:mm')}</td>
-                            <td>${eqName}</td>
-                            <td>${b.user}</td>
+                            <td>${escapeHtml(eqName)}</td>
+                            <td>${escapeHtml(b.user || '-')}</td>
                             <td>${durStr}</td>
-                            <td>${b.project || '-'}</td>
+                            <td>${escapeHtml(b.project || '-')}</td>
                             <td>${badge}</td>
-                            <td style="text-align: center;">
-                                <button type="button" class="btn btn-outline text-xs px-2.5 py-1 inline-flex items-center gap-1 mx-auto" onclick="event.stopPropagation(); app.showBookingDetails('${b.id}')">
-                                    <i class="fa-solid fa-eye text-teal-600"></i> View
-                                </button>
+                            <td style="text-align: center; white-space: nowrap;">
+                                <div class="inline-flex items-center justify-center gap-1">
+                                    <button type="button" class="btn btn-outline text-xs px-2.5 py-1 inline-flex items-center gap-1" onclick="event.stopPropagation(); app.showBookingDetails('${safeId}')">
+                                        <i class="fa-solid fa-eye text-teal-600"></i> View
+                                    </button>
+                                    ${editDeleteBtns}
+                                </div>
                             </td>
                         </tr>`;
                     });
@@ -6663,7 +7278,7 @@
                 if (!tbody) return;
                 tbody.innerHTML = '';
 
-                const eqLogs = (this.state.bookings || []).filter(b => (String(b.eqId) === String(eqId) || String(b.equipmentId) === String(eqId)) && !b.deleted).sort((a, b) => new Date(b.start) - new Date(a.start));
+                const eqLogs = (this.state.bookings || []).filter(b => (String(b.eqId) === String(eqId) || String(b.equipmentId) === String(eqId)) && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled').sort((a, b) => new Date(b.start) - new Date(a.start));
                 if (eqLogs.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No logs yet.</td></tr>`;
                 } else {
@@ -6675,16 +7290,16 @@
                             totalMins = !isNaN(diff) && diff > 0 ? Math.round(diff / 60000) : 0;
                         }
                         const durStr = totalMins >= 60 ? `${Math.floor(totalMins / 60)}h ${totalMins % 60 ? (totalMins % 60) + 'm' : ''}` : `${totalMins}m`;
-                        let dyn = Object.entries(log.finishDetails?.dynamicData || {}).map(([k, v]) => `<br><small class="text-muted">${k}: ${v}</small>`).join('');
+                        let dyn = Object.entries(log.finishDetails?.dynamicData || {}).map(([k, v]) => `<br><small class="text-muted">${escapeHtml(k)}: ${escapeHtml(String(v))}</small>`).join('');
                         tbody.innerHTML += `
                         <tr>
                             <td>${moment(log.start).format('DD MMM YYYY')}</td>
-                            <td>${log.user || '-'}</td>
+                            <td>${escapeHtml(log.user || '-')}</td>
                             <td>${moment(log.start).format('HH:mm')}</td>
                             <td>${moment(log.end).format('HH:mm')}</td>
                             <td>${durStr}</td>
                             <td>${this.getBadgeHTML(status)}</td>
-                            <td>${log.desc || log.purpose || '-'} ${dyn}</td>
+                            <td>${escapeHtml(log.desc || log.purpose || '-')} ${dyn}</td>
                         </tr>`;
                     });
                 }
@@ -6706,23 +7321,32 @@
 
                 const eq = this.findEquipment(existingBooking || eqId);
                 if (eq) {
-                    areaSelect.value = eq.building_id;
-                    this.populateEquipmentSelect(eq.id);
+                    if (eq.building_id && areas.some(a => String(a.id) === String(eq.building_id))) {
+                        areaSelect.value = String(eq.building_id);
+                    } else if (areas.length > 0) {
+                        areaSelect.value = String(areas[0].id);
+                    }
+                    this.populateEquipmentSelect(eq.id, existingBooking);
                 } else {
                     const bldgId = existingBooking?.building_id;
-                    if (bldgId && areas.some(a => a.id == bldgId)) {
-                        areaSelect.value = bldgId;
+                    if (bldgId && areas.some(a => String(a.id) === String(bldgId))) {
+                        areaSelect.value = String(bldgId);
                     } else {
                         const lastArea = localStorage.getItem('last_selected_area');
-                        if (lastArea && areas.some(a => a.id == lastArea)) {
-                            areaSelect.value = lastArea;
+                        if (lastArea && areas.some(a => String(a.id) === String(lastArea))) {
+                            areaSelect.value = String(lastArea);
+                        } else if (areas.length > 0) {
+                            areaSelect.value = String(areas[0].id);
                         }
                     }
-                    this.populateEquipmentSelect(eqId);
+                    this.populateEquipmentSelect(eqId || existingBooking?.eqId || existingBooking?.equipmentId, existingBooking);
                 }
 
                 if (dateStr) {
-                    const startFormatted = dateStr.includes('T') ? dateStr : `${dateStr}T09:00`;
+                    const mStart = moment(dateStr);
+                    const startFormatted = mStart.isValid() && String(dateStr).length > 10
+                        ? mStart.format('YYYY-MM-DDTHH:mm')
+                        : `${String(dateStr).substring(0, 10)}T09:00`;
                     document.getElementById('bk-start').value = startFormatted;
                     document.getElementById('bk-end').value = moment(startFormatted).add(1, 'hours').format('YYYY-MM-DDTHH:mm');
                 } else {
@@ -6736,7 +7360,7 @@
                 this.showView('form-view');
             },
 
-            populateEquipmentSelect(selectEqId = null) {
+            populateEquipmentSelect(selectEqId = null, existingBooking = null) {
                 const area = document.getElementById('bk-area').value;
                 if (area) localStorage.setItem('last_selected_area', area);
                 const eqSelect = document.getElementById('bk-equipment');
@@ -6752,9 +7376,25 @@
                     return false;
                 }) : [...(this.state.equipments || [])];
 
+                // Ensure the target equipment being edited is always included in options
+                if (selectEqId) {
+                    const targetInAll = (this.state.equipments || []).find(e => String(e.id) === String(selectEqId));
+                    if (targetInAll && !eqs.some(e => String(e.id) === String(targetInAll.id))) {
+                        eqs.push(targetInAll);
+                    }
+                }
+
                 eqs.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th', { numeric: true, sensitivity: 'base' }));
                 eqSelect.innerHTML += eqs.map(e => `<option value="${e.id}">${escapeHtml(e.name)}${e.model && e.model !== '-' ? ' (' + escapeHtml(e.model) + ')' : ''}</option>`).join('');
-                if (selectEqId) eqSelect.value = String(selectEqId);
+
+                if (selectEqId) {
+                    const hasOpt = Array.from(eqSelect.options).some(o => String(o.value) === String(selectEqId));
+                    if (!hasOpt) {
+                        const fallbackName = existingBooking?.equipmentName || existingBooking?.equipment || String(selectEqId);
+                        eqSelect.add(new Option(fallbackName, String(selectEqId)));
+                    }
+                    eqSelect.value = String(selectEqId);
+                }
             },
 
             applyQuickPreset(type) {
@@ -6858,7 +7498,7 @@
             submitBooking(e) {
                 e.preventDefault();
 
-                const editId = document.getElementById('bk-edit-id').value;
+                const editId = String(document.getElementById('bk-edit-id').value || '').trim();
                 const isAdmin = this.state.user && this.state.user.role === 'admin';
                 const warnings = this.checkWarnings();
                 if (!editId && !isAdmin && warnings.userWarnings.length > 0) {
@@ -6878,18 +7518,28 @@
                     return Swal.fire('Missing Details', 'Please fill required fields', 'warning');
                 }
 
-                const repeatType = document.querySelector('input[name="bk_repeat"]:checked').value;
+                if (new Date(startStr).getTime() >= new Date(endStr).getTime()) {
+                    return Swal.fire('Invalid Time Range', 'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น', 'warning');
+                }
+
+                const repeatRadio = document.querySelector('input[name="bk_repeat"]:checked');
+                const repeatType = editId ? 'None' : (repeatRadio ? repeatRadio.value : 'None');
                 const repeatEndStr = document.getElementById('bk-repeat-end').value;
                 const skipConflicts = document.getElementById('bk-skip-conflicts').checked;
 
+                const oldBookingForDiff = editId
+                    ? (this.state.bookings || []).find(b => String(b.id).trim() === editId)
+                    : null;
+
+                const confirmRadio = document.querySelector('input[name="bk_confirm"]:checked');
                 const baseBooking = {
-                    project: document.getElementById('bk-project').value,
-                    desc: document.getElementById('bk-desc').value,
+                    project: document.getElementById('bk-project').value.trim(),
+                    desc: document.getElementById('bk-desc').value.trim(),
                     eqId: eqId,
-                    type: document.getElementById('bk-type').value,
-                    confirmStatus: document.querySelector('input[name="bk_confirm"]:checked').value,
-                    user: this.state.user.name,
-                    creatorUsername: this.state.user.username,
+                    type: document.getElementById('bk-type').value || 'Internal',
+                    confirmStatus: confirmRadio ? confirmRadio.value : 'Confirmed',
+                    user: oldBookingForDiff ? (oldBookingForDiff.user || this.state.user.name) : this.state.user.name,
+                    creatorUsername: oldBookingForDiff ? (oldBookingForDiff.creatorUsername || this.state.user.username) : this.state.user.username,
                     history: []
                 };
 
@@ -6899,22 +7549,18 @@
                     const endLimit = repeatType !== 'None' ? moment(repeatEndStr).endOf('day') : moment(startStr).endOf('day');
                     const newBookings = [];
 
-                    let oldBookingForDiff = null;
-                    if (editId) {
-                        oldBookingForDiff = this.state.bookings.find(b => b.id === editId);
-                    }
-
                     while (currentStart.isSameOrBefore(endLimit)) {
-                        const eq = this.state.equipments.find(e => e.id === eqId);
-                        const eqName = eq ? eq.name : '';
+                        const eq = this.findEquipment(eqId);
+                        const eqName = eq ? eq.name : (oldBookingForDiff?.equipmentName || oldBookingForDiff?.equipment || '');
 
                         const allState = LabStateBridge.getState() || {};
                         const maintenanceRecords = allState.records || this.state.records || [];
                         const conflictingMaintenance = maintenanceRecords.find(r => {
+                            if (r.deleted || r.calendar_status === 'cancelled' || r.status === 'cancelled') return false;
                             const matchEq = (r.equipment_name && eqName && r.equipment_name.trim().toLowerCase() === eqName.trim().toLowerCase()) ||
                                            (r.equipment_id && eqId && String(r.equipment_id) === String(eqId));
                             if (!matchEq) return false;
-                            if (r.calendar_status === 'complete') return false;
+                            if (r.calendar_status === 'complete' || r.status === 'completed') return false;
 
                             const sDateStr = r.service_date;
                             const eDateStr = r.end_date || r.service_date;
@@ -6955,12 +7601,12 @@
                                             <div style="font-size: 0.85rem; color: #64748b;">มีรายการบำรุงรักษาในระบบเชื่อมโยงในช่วงเวลาเดียวกัน</div>
                                         </div>
                                         <table style="width: 100%; font-size: 0.88rem; border-collapse: collapse;">
-                                            <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${eqName}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ประเภทงาน:</td><td style="font-weight: 700; color: #0284c7;">${typeThai}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">วันที่กำหนด:</td><td style="font-weight: 600; color: #0f172a;">${targetDate}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้ให้บริการ:</td><td style="color: #334155;">${provider}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้แจ้ง/รับผิดชอบ:</td><td style="color: #334155;">${reporter}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">สถานะ:</td><td><span style="background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem;">${conflictingMaintenance.calendar_status || 'Pending'}</span></td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">ประเภทงาน:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(typeThai)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">วันที่กำหนด:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(targetDate)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้ให้บริการ:</td><td style="color: #334155;">${escapeHtml(provider)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้แจ้ง/รับผิดชอบ:</td><td style="color: #334155;">${escapeHtml(reporter)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">สถานะ:</td><td><span style="background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem;">${escapeHtml(conflictingMaintenance.calendar_status || 'Pending')}</span></td></tr>
                                         </table>
                                         <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.82rem; color: #e11d48; font-weight: 600;">
                                             *กรุณาเลือกช่วงเวลาอื่นที่ไม่มีกำหนดการบำรุงรักษาเครื่องมือ
@@ -6974,9 +7620,9 @@
                             return null;
                         }
 
-                        const conflictingBooking = this.state.bookings.find(b => {
-                            if (editId && b.id === editId) return false;
-                            if (b.deleted) return false;
+                        const conflictingBooking = (this.state.bookings || []).find(b => {
+                            if (editId && String(b.id).trim() === editId) return false;
+                            if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return false;
                             if (String(b.eqId || b.equipmentId) !== String(eqId)) return false;
                             const bStart = moment(b.start);
                             const bEnd = moment(b.end);
@@ -6986,7 +7632,7 @@
                         if (conflictingBooking) {
                             const cbStart = moment(conflictingBooking.start).format('DD/MM/YYYY HH:mm');
                             const cbEnd = moment(conflictingBooking.end).format('DD/MM/YYYY HH:mm');
-                            const cbBookedAt = moment(conflictingBooking.history[0]?.timestamp || conflictingBooking.start).format('DD/MM/YYYY HH:mm');
+                            const cbBookedAt = moment((conflictingBooking.history && conflictingBooking.history[0]?.timestamp) || conflictingBooking.start).format('DD/MM/YYYY HH:mm');
                             const cbProject = conflictingBooking.project || conflictingBooking.title || 'ไม่ระบุ';
                             const cbUser = conflictingBooking.user || 'Unknown';
 
@@ -7002,12 +7648,12 @@
                                                 <div style="font-size: 0.85rem; color: #64748b;">เครื่องมือถูกจองไว้แล้ว ไม่สามารถบันทึกการจองซ้ำเวลาได้</div>
                                             </div>
                                             <table style="width: 100%; font-size: 0.88rem; border-collapse: collapse;">
-                                                <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${eqName}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">ผู้จอง:</td><td style="font-weight: 700; color: #0284c7;">${cbUser}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">โครงการ/เรื่อง:</td><td style="color: #334155;">${cbProject}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาเริ่มต้น:</td><td style="font-weight: 600; color: #0f172a;">${cbStart}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาสิ้นสุด:</td><td style="font-weight: 600; color: #0f172a;">${cbEnd}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">ทำรายการเมื่อ:</td><td style="color: #64748b; font-size: 0.8rem;">${cbBookedAt}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">ผู้จอง:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(cbUser)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">โครงการ/เรื่อง:</td><td style="color: #334155;">${escapeHtml(cbProject)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาเริ่มต้น:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbStart)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาสิ้นสุด:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbEnd)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">ทำรายการเมื่อ:</td><td style="color: #64748b; font-size: 0.8rem;">${escapeHtml(cbBookedAt)}</td></tr>
                                             </table>
                                         </div>
                                     `,
@@ -7046,19 +7692,22 @@
                                 if (oldBookingForDiff.end !== currentEnd.format('YYYY-MM-DDTHH:mm')) {
                                     diffs.push(`End (${moment(oldBookingForDiff.end).format('DD/MM HH:mm')} -> ${currentEnd.format('DD/MM HH:mm')})`);
                                 }
-                                if (oldBookingForDiff.eqId !== baseBooking.eqId) {
-                                    const oldEq = this.state.equipments.find(e => e.id === oldBookingForDiff.eqId)?.name || 'Unknown';
-                                    const newEq = this.state.equipments.find(e => e.id === baseBooking.eqId)?.name || 'Unknown';
+                                if (String(oldBookingForDiff.eqId || oldBookingForDiff.equipmentId) !== String(baseBooking.eqId)) {
+                                    const oldEq = this.findEquipment(oldBookingForDiff)?.name || 'Unknown';
+                                    const newEq = this.findEquipment(baseBooking.eqId)?.name || 'Unknown';
                                     diffs.push(`Eq (${oldEq} -> ${newEq})`);
                                 }
-                                if (oldBookingForDiff.project !== baseBooking.project) {
-                                    diffs.push(`Proj (${oldBookingForDiff.project} -> ${baseBooking.project})`);
+                                if ((oldBookingForDiff.project || '') !== baseBooking.project) {
+                                    diffs.push(`Proj (${oldBookingForDiff.project || '-'} -> ${baseBooking.project || '-'})`);
                                 }
-                                if (oldBookingForDiff.desc !== baseBooking.desc) {
-                                    diffs.push(`Desc (${oldBookingForDiff.desc} -> ${baseBooking.desc})`);
+                                if ((oldBookingForDiff.desc || oldBookingForDiff.purpose || '') !== baseBooking.desc) {
+                                    diffs.push(`Desc (${oldBookingForDiff.desc || oldBookingForDiff.purpose || '-'} -> ${baseBooking.desc || '-'})`);
+                                }
+                                if ((oldBookingForDiff.type || 'Internal') !== baseBooking.type) {
+                                    diffs.push(`Type (${oldBookingForDiff.type || 'Internal'} -> ${baseBooking.type})`);
                                 }
 
-                                const diffString = diffs.length > 0 ? diffs.join(', ') : 'No changes made';
+                                const diffString = diffs.length > 0 ? diffs.join(', ') : 'Updated details';
 
                                 historyEntry = [...(oldBookingForDiff.history || []), {
                                     action: `Edited: ${diffString}`,
@@ -7066,7 +7715,7 @@
                                     timestamp: new Date().toISOString()
                                 }];
 
-                                finishDetailsData = oldBookingForDiff.finishDetails || null; // Preserve finished data
+                                finishDetailsData = oldBookingForDiff.finishDetails || null;
                             } else {
                                 historyEntry = [{
                                     action: 'Created Booking',
@@ -7077,22 +7726,25 @@
 
                             const resolvedEq = this.findEquipment(eqId);
                             const resolvedEqName = resolvedEq ? resolvedEq.name : (eqName || 'Unknown');
+                            const nowIso = new Date().toISOString();
 
                             newBookings.push({
+                                ...(oldBookingForDiff || {}),
                                 ...baseBooking,
-                                id: editId || 'BK-' + Date.now() + Math.floor(Math.random() * 1000),
-                                eqId: eqId,
-                                equipmentId: eqId,
+                                id: editId || ('BK-' + Date.now() + Math.floor(Math.random() * 1000)),
+                                eqId: String(eqId),
+                                equipmentId: String(eqId),
                                 equipmentName: resolvedEqName,
                                 equipment: resolvedEqName,
-                                building_id: resolvedEq ? resolvedEq.building_id : (baseBooking.building_id || ''),
-                                location: resolvedEq ? (this.getLocName(resolvedEq.building_id, this.state.buildings || []) || '-') : '-',
+                                building_id: resolvedEq ? resolvedEq.building_id : (document.getElementById('bk-area')?.value || baseBooking.building_id || ''),
+                                location: resolvedEq ? (this.getLocName(resolvedEq.building_id, this.state.buildings || []) || '-') : (oldBookingForDiff?.location || '-'),
                                 start: currentStart.format('YYYY-MM-DDTHH:mm'),
                                 end: currentEnd.format('YYYY-MM-DDTHH:mm'),
                                 durationMins: dur,
                                 status: finishDetailsData ? 'Finished' : (new Date(currentStart) > new Date() ? 'Booked' : 'InUse'),
                                 finishDetails: finishDetailsData || null,
-                                updatedAt: new Date().toISOString(),
+                                deleted: false,
+                                updatedAt: nowIso,
                                 history: historyEntry
                             });
                         }
@@ -7107,15 +7759,21 @@
                 };
 
                 const series = generateSeries();
-                if (!series) return; // Conflict stopped it
+                if (!series || series.length === 0) return;
 
                 if (editId) {
-                    this.state.bookings = this.state.bookings.filter(b => b.id !== editId);
-                    this.state.bookings.push(series[0]);
+                    const existingIdx = (this.state.bookings || []).findIndex(b => String(b.id).trim() === editId);
+                    if (existingIdx !== -1) {
+                        this.state.bookings[existingIdx] = series[0];
+                    } else {
+                        this.state.bookings = (this.state.bookings || []).filter(b => String(b.id).trim() !== editId);
+                        this.state.bookings.push(series[0]);
+                    }
                 } else {
                     this.state.bookings.push(...series);
                 }
 
+                this._lastChartSig = null;
                 this.saveState();
                 if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
                     LabStateBridge.flushSync();
@@ -7123,9 +7781,9 @@
 
                 Swal.fire({
                     icon: 'success',
-                    title: 'Saved!',
-                    text: `Successfully saved ${series.length} booking(s).`,
-                    timer: 2000,
+                    title: editId ? 'บันทึกการแก้ไขสำเร็จ!' : 'Saved!',
+                    text: editId ? 'ข้อมูลการจองได้รับการอัปเดตเรียบร้อยแล้ว' : `Successfully saved ${series.length} booking(s).`,
+                    timer: 1800,
                     showConfirmButton: false
                 });
 
@@ -7339,24 +7997,34 @@
                 this._returnToCalDay = false;
                 this.closeModal('booking');
                 this.closeModal('user-warnings');
-                const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                const b = (this.state.bookings || []).find(x => String(x.id).trim() === String(bkId).trim());
                 if (!b) return;
-                this.openAddEntry(b.eqId || b.equipmentId, b.start, b);
-                document.getElementById('bk-edit-id').value = b.id;
+                const resolvedEq = this.findEquipment(b);
+                const targetEqId = resolvedEq ? resolvedEq.id : (b.eqId || b.equipmentId);
+                this.openAddEntry(targetEqId, b.start, b);
+                document.getElementById('bk-edit-id').value = String(b.id).trim();
                 document.getElementById('bk-project').value = b.project || '';
                 document.getElementById('bk-desc').value = b.desc || b.purpose || '';
-                document.getElementById('bk-end').value = b.end;
-                document.getElementById('bk-type').value = b.type || 'Standard';
-                const confirmRadio = document.querySelector(`input[name="bk_confirm"][value="${b.confirmStatus}"]`);
+                const mStart = moment(b.start);
+                const mEnd = moment(b.end);
+                if (mStart.isValid()) document.getElementById('bk-start').value = mStart.format('YYYY-MM-DDTHH:mm');
+                if (mEnd.isValid()) document.getElementById('bk-end').value = mEnd.format('YYYY-MM-DDTHH:mm');
+                const typeSelect = document.getElementById('bk-type');
+                if (typeSelect) {
+                    typeSelect.value = (b.type === 'External') ? 'External' : 'Internal';
+                }
+                const confirmVal = (b.confirmStatus === 'Tentative') ? 'Tentative' : 'Confirmed';
+                const confirmRadio = document.querySelector(`input[name="bk_confirm"][value="${confirmVal}"]`);
                 if (confirmRadio) confirmRadio.checked = true;
-                document.getElementById('bk-repeat-section').classList.add('hidden'); // disable repeat on edit
+                document.getElementById('bk-repeat-section').classList.add('hidden');
+                this.validateDates();
             },
 
             deleteBooking(bkId) {
                 this._returnToCalDay = false;
                 Swal.fire({
                     title: 'Cancel / Delete Booking?',
-                    text: "The booking will be removed from the calendar but retained in the Audit Log.",
+                    text: "รายการจองจะถูกยกเลิกและลบออกจากปฏิทิน รวมถึงตัดออกจากยอดคำนวณในหน้า Dashboard ทันที",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#EF4444',
@@ -7366,28 +8034,49 @@
                     target: document.body
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
+                        const targetId = String(bkId).trim();
+                        const b = (this.state.bookings || []).find(x => String(x.id).trim() === targetId);
                         if (b) {
+                            const nowIso = new Date().toISOString();
                             b.deleted = true;
-                            b.updatedAt = new Date().toISOString();
+                            b.status = 'Deleted';
+                            b.updatedAt = nowIso;
                             if (!b.history) b.history = [];
                             b.history.push({
                                 action: 'Deleted Booking',
                                 by: this.state.user ? this.state.user.name : 'Administrator',
-                                timestamp: new Date().toISOString()
+                                timestamp: nowIso
                             });
+
+                            if (!Array.isArray(this.state.deletedBookingIds)) {
+                                this.state.deletedBookingIds = [];
+                            }
+                            if (!this.state.deletedBookingIds.includes(targetId)) {
+                                this.state.deletedBookingIds.push(targetId);
+                            }
+
+                            // Purge any overdue warnings tied to this deleted booking
+                            (this.state.users || []).forEach(u => {
+                                if (Array.isArray(u.warnings)) {
+                                    u.warnings = u.warnings.filter(w => String(w.bookingId).trim() !== targetId);
+                                }
+                            });
+
+                            this._lastChartSig = null;
                             this.saveState();
                             if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
                                 LabStateBridge.flushSync();
                             }
                             this.closeModal('booking');
 
-                            Swal.fire('Deleted!', 'Booking has been cancelled.', 'success');
+                            Swal.fire('Deleted!', 'Booking has been cancelled and removed from Dashboard metrics.', 'success');
 
+                            this.checkWarnings();
                             this.initCalendar();
                             this.renderDataTable();
+                            this.renderEquipmentGrid();
                             this.renderAdminData();
-                            if (this.renderCharts) this.renderCharts();
+                            if (this.renderCharts) this.renderCharts(true);
                             if (this.updateDashboardMetrics) this.updateDashboardMetrics();
                         }
                     }

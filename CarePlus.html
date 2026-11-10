@@ -768,7 +768,7 @@
     <script src="shared-core.js"></script>
 </head>
 
-<body class="text-gray-800 antialiased selection:bg-blue-500 selection:text-white">
+<body class="theme-careplus text-gray-800 antialiased selection:bg-blue-500 selection:text-white">
 
     <div id="loginPage" class="min-h-screen flex items-center justify-center p-4 relative login-bg">
         <div style="position: absolute; top: 1.5rem; right: 1.5rem; display: flex; gap: 0.75rem; z-index: 50;">
@@ -903,6 +903,93 @@
         <div class="flex-1 w-full max-w-[98%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
             <div id="dashboardPage" class="page space-y-8">
+                <!-- KosMate-Inspired Mobile Hub for MPIR Lab Care+ (Sky Blue Primary Theme) -->
+                <div class="mobile-kosmate-hub" id="careplus-mobile-hub">
+                    <div class="mobile-greeting-bar">
+                        <div class="mobile-greeting-user">
+                            <span class="mobile-greeting-sub">MPIR Lab Care+ &bull; Maintenance Suite</span>
+                            <span class="mobile-greeting-title" id="cp-mob-greeting-name">สวัสดี, ผู้ใช้งาน 👋</span>
+                        </div>
+                        <div class="mobile-greeting-actions">
+                            <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="แจ้งเตือนแผนซ่อมบำรุง 90 วัน">
+                                <i class="fa-solid fa-bell"></i>
+                                <span id="cp-mob-notify-dot" class="hidden" style="position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;"></span>
+                            </button>
+                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:rgba(15,118,110,0.3);background:rgba(15,118,110,0.08);" title="สลับไป Lab Book+">
+                                <i class="fa-solid fa-book"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Summary Card (Sky Blue Gradient) -->
+                    <div class="mobile-hero-card">
+                        <div class="mobile-hero-top">
+                            <div>
+                                <div class="mobile-hero-label">รายการซ่อมบำรุงและสอบเทียบทั้งหมด</div>
+                                <div class="mobile-hero-value" id="cpMobHeroTotal">0</div>
+                            </div>
+                            <div class="mobile-hero-icon-box">
+                                <i class="fa-solid fa-screwdriver-wrench"></i>
+                            </div>
+                        </div>
+                        <div class="mobile-hero-pills">
+                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('complete')" style="cursor:pointer;">
+                                <span class="dot" style="background:#4ade80;"></span>
+                                <span id="cpMobHeroComplete">0 เสร็จสิ้น</span>
+                            </span>
+                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('pending')" style="cursor:pointer;">
+                                <span class="dot" style="background:#facc15;"></span>
+                                <span id="cpMobHeroPending">0 รอดำเนินการ</span>
+                            </span>
+                            <span class="mobile-hero-pill" onclick="openUpcomingModal()" style="cursor:pointer;">
+                                <span class="dot" style="background:#fb7185;"></span>
+                                <span id="cpMobHeroUpcoming">0 แผน 90 วัน</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 2x4 Quick Action Grid -->
+                    <div class="mobile-quick-card">
+                        <div class="mobile-quick-title">
+                            <span>เมนูด่วน (Quick Actions)</span>
+                            <span style="color:#0284C7;font-size:0.7rem;">แตะเพื่อใช้งานทันที</span>
+                        </div>
+                        <div class="mobile-quick-grid">
+                            <button type="button" class="mobile-quick-item" onclick="showPage('addRecord')">
+                                <div class="mobile-quick-icon qi-blue"><i class="fa-solid fa-plus"></i></div>
+                                <span class="mobile-quick-label">เพิ่มรายการ</span>
+                            </button>
+                            <button type="button" class="mobile-quick-item" onclick="showPage('records')">
+                                <div class="mobile-quick-icon qi-indigo"><i class="fa-solid fa-table-list"></i></div>
+                                <span class="mobile-quick-label">ตารางประวัติ</span>
+                            </button>
+                            <button type="button" class="mobile-quick-item" onclick="openUpcomingModal()">
+                                <div class="mobile-quick-icon qi-rose"><i class="fa-solid fa-bell"></i></div>
+                                <span class="mobile-quick-label">แผน 90 วัน</span>
+                            </button>
+                            <button type="button" class="mobile-quick-item" onclick="document.getElementById('calendarContainer')?.scrollIntoView({behavior:'smooth'})">
+                                <div class="mobile-quick-icon qi-amber"><i class="fa-regular fa-calendar-days"></i></div>
+                                <span class="mobile-quick-label">ปฏิทินซ่อม</span>
+                            </button>
+                            <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('repair')">
+                                <div class="mobile-quick-icon qi-emerald"><i class="fa-solid fa-wrench"></i></div>
+                                <span class="mobile-quick-label">งานซ่อม</span>
+                            </button>
+                            <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('calibration')">
+                                <div class="mobile-quick-icon qi-purple"><i class="fa-solid fa-scale-balanced"></i></div>
+                                <span class="mobile-quick-label">งานสอบเทียบ</span>
+                            </button>
+                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-quick-item">
+                                <div class="mobile-quick-icon qi-teal"><i class="fa-solid fa-book"></i></div>
+                                <span class="mobile-quick-label">Lab Book+</span>
+                            </a>
+                            <button type="button" class="mobile-quick-item" onclick="openCareMobileProfileOrAdmin()">
+                                <div class="mobile-quick-icon qi-slate"><i class="fa-solid fa-sliders"></i></div>
+                                <span class="mobile-quick-label">ตั้งค่า/โปรไฟล์</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <div class="glass p-5 rounded-2xl mb-6 flex flex-col gap-4">
                     <div class="flex justify-between items-center border-b border-gray-200/50 pb-2 mb-2">
                         <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wider flex items-center gap-2">
@@ -914,12 +1001,31 @@
                         </button>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
                         <div>
                             <label class="text-[10px] font-bold text-gray-400 uppercase ml-1">Year</label>
-                            <select id="dashFilterYear" onchange="updateDashboard()"
+                            <select id="dashFilterYear" onchange="onDashDateFilterChange('year')"
                                 class="w-full glass-input px-3 py-2 rounded-xl text-xs font-medium">
                                 <option value="">All Years</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-400 uppercase ml-1">Month (เดือน)</label>
+                            <select id="dashFilterMonth" onchange="onDashDateFilterChange('month')"
+                                class="w-full glass-input px-3 py-2 rounded-xl text-xs font-medium">
+                                <option value="">All Months (ทุกเดือน)</option>
+                                <option value="1">Jan (มกราคม)</option>
+                                <option value="2">Feb (กุมภาพันธ์)</option>
+                                <option value="3">Mar (มีนาคม)</option>
+                                <option value="4">Apr (เมษายน)</option>
+                                <option value="5">May (พฤษภาคม)</option>
+                                <option value="6">Jun (มิถุนายน)</option>
+                                <option value="7">Jul (กรกฎาคม)</option>
+                                <option value="8">Aug (สิงหาคม)</option>
+                                <option value="9">Sep (กันยายน)</option>
+                                <option value="10">Oct (ตุลาคม)</option>
+                                <option value="11">Nov (พฤศจิกายน)</option>
+                                <option value="12">Dec (ธันวาคม)</option>
                             </select>
                         </div>
                         <div>
@@ -1171,7 +1277,11 @@
                 <div
                     class="flex flex-col md:flex-row justify-between items-center gap-4 bg-white/40 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-white/40">
                     <h2 class="text-2xl font-bold text-gray-800 pl-2">Data Records</h2>
-                    <div class="flex gap-3">
+                    <div class="flex gap-2.5 flex-wrap">
+                        <button onclick="showPage('addRecord')"
+                            class="ios-btn bg-gradient-to-r from-sky-600 to-blue-600 text-white px-4 py-2.5 shadow-lg shadow-sky-500/20 flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-plus"></i> เพิ่มรายการ
+                        </button>
                         <button onclick="exportToPDF()"
                             class="ios-btn bg-gradient-to-r from-red-500 to-pink-500 text-white px-5 py-2.5 shadow-lg shadow-red-500/20 flex items-center gap-2 text-sm">
                             <span>📄</span> PDF
@@ -1181,6 +1291,28 @@
                             <span>📊</span> Excel
                         </button>
                     </div>
+                </div>
+
+                <!-- KosMate-Style Horizontal Scrollable Filter Pills for Lab Care+ -->
+                <div class="mobile-filter-pills" id="cp-rec-pills">
+                    <button type="button" class="mobile-filter-pill active" data-cp-pill="all" onclick="setCareRecordPillFilter('all')">
+                        ทั้งหมด (All) <span class="pill-count" id="cpPillAll">0</span>
+                    </button>
+                    <button type="button" class="mobile-filter-pill" data-cp-pill="complete" onclick="setCareRecordPillFilter('complete')">
+                        🟢 เสร็จสิ้น (Complete) <span class="pill-count" id="cpPillComplete">0</span>
+                    </button>
+                    <button type="button" class="mobile-filter-pill" data-cp-pill="pending" onclick="setCareRecordPillFilter('pending')">
+                        🟡 รอดำเนินการ (Pending) <span class="pill-count" id="cpPillPending">0</span>
+                    </button>
+                    <button type="button" class="mobile-filter-pill" data-cp-pill="repair" onclick="setCareRecordPillFilter('repair')">
+                        🔧 ซ่อมแซม (Repair) <span class="pill-count" id="cpPillRepair">0</span>
+                    </button>
+                    <button type="button" class="mobile-filter-pill" data-cp-pill="calibration" onclick="setCareRecordPillFilter('calibration')">
+                        ⚖️ สอบเทียบ (Calibration) <span class="pill-count" id="cpPillCalib">0</span>
+                    </button>
+                    <button type="button" class="mobile-filter-pill" data-cp-pill="pm" onclick="setCareRecordPillFilter('pm')">
+                        🛡️ PM <span class="pill-count" id="cpPillPM">0</span>
+                    </button>
                 </div>
 
                 <div class="glass p-5 rounded-2xl flex flex-wrap gap-3 items-center">
@@ -1397,8 +1529,9 @@
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Status</label>
                                 <select id="recordStatus" class="w-full glass-input px-4 py-3 rounded-xl">
-                                    <option value="pending">Pending</option>
-                                    <option value="complete">Complete</option>
+                                    <option value="pending">Pending (รอดำเนินการ)</option>
+                                    <option value="complete">Complete (เสร็จสิ้น)</option>
+                                    <option value="cancelled">Cancelled (ยกเลิกรายการ)</option>
                                 </select>
                             </div>
                             <div class="space-y-1 md:col-span-2">
@@ -1807,6 +1940,34 @@
         </div>
     </div>
 
+    <!-- KosMate-Style Mobile Bottom Navigation Bar for MPIR Lab Care+ -->
+    <nav class="mobile-bottom-nav hidden" id="cp-mobile-bottom-nav" aria-label="Care+ Mobile Bottom Navigation">
+        <div class="mobile-bottom-nav-inner">
+            <button type="button" class="mobile-bnav-item active" id="cp-bnav-dashboard" onclick="showPage('dashboard')">
+                <i class="fa-solid fa-house"></i>
+                <span>หน้าหลัก</span>
+            </button>
+            <button type="button" class="mobile-bnav-item" id="cp-bnav-records" onclick="showPage('records')">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>ประวัติซ่อม</span>
+            </button>
+            <div class="mobile-fab-wrap">
+                <button type="button" class="mobile-fab-btn" onclick="showPage('addRecord')" title="เพิ่มรายการซ่อม/สอบเทียบ">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+                <span class="mobile-fab-label">เพิ่มงาน</span>
+            </div>
+            <button type="button" class="mobile-bnav-item" id="cp-bnav-upcoming" onclick="openUpcomingModal()">
+                <i class="fa-solid fa-bell"></i>
+                <span>แผน 90 วัน</span>
+            </button>
+            <button type="button" class="mobile-bnav-item" id="cp-bnav-profile" onclick="openCareMobileProfileOrAdmin()">
+                <i class="fa-solid fa-user-gear"></i>
+                <span id="cp-bnav-profile-label">โปรไฟล์</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Change Password Modal -->
     <div id="changePasswordModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
         <div class="glass ios-card rounded-3xl shadow-2xl w-[95%] max-w-md p-6 space-y-4">
@@ -2181,6 +2342,22 @@
                 } else if ((!records || records.length === 0) && Array.isArray(_backupData.records) && _backupData.records.length > 0) {
                     records = JSON.parse(JSON.stringify(_backupData.records));
                 }
+                if (Array.isArray(records) && records.length > 1) {
+                    const seenRec = new Map();
+                    records.forEach(r => {
+                        if (!r || !r.id) return;
+                        const k = String(r.id).trim();
+                        if (!seenRec.has(k)) {
+                            seenRec.set(k, r);
+                        } else {
+                            const ex = seenRec.get(k);
+                            const exTs = ex && ex.updatedAt ? new Date(ex.updatedAt).getTime() : 0;
+                            const nwTs = r.updatedAt ? new Date(r.updatedAt).getTime() : 0;
+                            if (nwTs >= exTs) seenRec.set(k, r);
+                        }
+                    });
+                    records = Array.from(seenRec.values());
+                }
                 if (Array.isArray(state.technicians) && state.technicians.length > 0) {
                     technicians = state.technicians;
                 } else if ((!technicians || technicians.length === 0) && Array.isArray(_backupData.technicians)) {
@@ -2306,13 +2483,15 @@
                 if (_carePlusRenderTimer) clearTimeout(_carePlusRenderTimer);
                 _carePlusRenderTimer = setTimeout(() => {
                     if (typeof currentUser !== 'undefined' && currentUser) {
-                        if (typeof loadSettings === 'function') loadSettings();
+                        const addRecPage = document.getElementById('addRecordPage');
+                        const isEditingForm = addRecPage && !addRecPage.classList.contains('hidden');
+                        if (!isEditingForm && typeof loadSettings === 'function') loadSettings();
                         if (typeof loadRecords === 'function') loadRecords();
-                        if (typeof updateDashboardCards === 'function') updateDashboardCards();
-                        if (typeof renderCharts === 'function') renderCharts();
+                        if (typeof initDashboardFilters === 'function') initDashboardFilters();
+                        if (typeof updateDashboard === 'function') updateDashboard();
                         if (typeof renderCarePlusAudit === 'function') renderCarePlusAudit();
                     }
-                }, 50);
+                }, 80);
             };
 
             // Listen for Cloud Real-time Updates (Firebase onSnapshot)
@@ -2349,11 +2528,24 @@
 
             document.getElementById('loginForm').addEventListener('submit', handleLogin);
         });
+        function isCareRecordActive(r) {
+            if (!r || r.deleted) return false;
+            const st = String(r.calendar_status || r.status || '').toLowerCase().trim();
+            if (st === 'cancelled' || st === 'canceled' || st === 'deleted') return false;
+            return true;
+        }
+
         function initApp() {
             document.getElementById('loginPage').classList.add('hidden');
             document.getElementById('mainApp').classList.remove('hidden');
             document.getElementById('userDisplay').textContent = currentUser.name;
             document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+
+            const mobGreetEl = document.getElementById('cp-mob-greeting-name');
+            if (mobGreetEl) mobGreetEl.textContent = 'สวัสดี, ' + (currentUser.name || 'ผู้ใช้งาน').split(' ')[0] + ' 👋';
+
+            const mobProfLbl = document.getElementById('cp-bnav-profile-label');
+            if (mobProfLbl) mobProfLbl.textContent = currentUser.role === 'admin' ? 'Admin' : 'Profile';
 
             // Render user avatar in header (using numeric size 36px)
             const avatarContainer = document.getElementById('nav-user-avatar');
@@ -2377,8 +2569,16 @@
                 showPage('dashboard');
             }
 
-            document.getElementById('addRecordForm').addEventListener('submit', handleSaveRecord);
-            document.getElementById('poFileUpload').addEventListener('change', handleFileSelect);
+            const addForm = document.getElementById('addRecordForm');
+            if (addForm && !addForm.dataset.boundSubmit) {
+                addForm.dataset.boundSubmit = '1';
+                addForm.addEventListener('submit', handleSaveRecord);
+            }
+            const poUpload = document.getElementById('poFileUpload');
+            if (poUpload && !poUpload.dataset.boundChange) {
+                poUpload.dataset.boundChange = '1';
+                poUpload.addEventListener('change', handleFileSelect);
+            }
 
             window.fullEditRecord = loadEditForm;
             window.deleteRecord = deleteRecord;
@@ -2542,6 +2742,7 @@
                 }
             }
 
+            window._poExplicitlyModified = true;
             renderPoFilesList();
             e.target.value = '';
         }
@@ -2555,7 +2756,7 @@
                     : '';
                 list.innerHTML += `<div class="flex justify-between items-center px-2.5 py-1.5 bg-blue-50/70 dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700 rounded-xl text-xs mb-1.5">
                      <div class="flex items-center gap-2 truncate mr-2">
-                         <span class="text-blue-700 dark:text-blue-400 font-medium truncate">${file.name}</span>
+                         <span class="text-blue-700 dark:text-blue-400 font-medium truncate">${escapeHtml(file.name)}</span>
                          ${badge}
                      </div>
                      <button type="button" onclick="removeTempPoFile(${index})" class="text-red-500 hover:text-red-700 font-bold px-1.5 hover:bg-red-50 dark:hover:bg-red-900/30 rounded transition">✕</button>
@@ -2564,6 +2765,7 @@
         }
 
         function removeTempPoFile(index) {
+            window._poExplicitlyModified = true;
             tempPoFiles.splice(index, 1);
             renderPoFilesList();
             const editId = document.getElementById('editRecordId')?.value;
@@ -2622,6 +2824,7 @@
                 }
 
                 _upcomingRecordsCache = recs.filter(r => {
+                    if (!isCareRecordActive(r)) return false;
                     let checkDate = null;
                     if (r.type === 'calibration' && r.next_service_date) checkDate = new Date(r.next_service_date);
                     else if ((r.type === 'repair' || r.type === 'pm' || r.type === 'installation') && r.service_date) checkDate = new Date(r.service_date);
@@ -3015,7 +3218,15 @@
             }
         }
 
-        function showPage(page) {
+        function openCareMobileProfileOrAdmin() {
+            if (currentUser && currentUser.role === 'admin') {
+                showPage('settings');
+            } else {
+                openChangePasswordModal();
+            }
+        }
+
+        function showPage(page, skipFormReset = false) {
             LabHaptic.tap();
             document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
             document.getElementById(page + 'Page')?.classList.remove('hidden');
@@ -3027,9 +3238,20 @@
             const activeMobileTab = document.getElementById('tabMobile' + page.charAt(0).toUpperCase() + page.slice(1)) || (page === 'settings' ? document.getElementById('settingsBtnMobile') : null);
             activeMobileTab?.classList.add('active');
 
+            // Sync KosMate Mobile Bottom Navigation Bar
+            const bnavMap = {
+                'dashboard': 'cp-bnav-dashboard',
+                'records': 'cp-bnav-records',
+                'settings': 'cp-bnav-profile'
+            };
+            ['cp-bnav-dashboard', 'cp-bnav-records', 'cp-bnav-profile'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('active', bnavMap[page] === id);
+            });
+
             if (page === 'dashboard') loadDashboard();
             if (page === 'records') loadRecords();
-            if (page === 'addRecord') loadAddRecordForm();
+            if (page === 'addRecord' && !skipFormReset) loadAddRecordForm();
             if (page === 'settings') loadSettings();
         }
 
@@ -3056,37 +3278,146 @@ function loadDashboard() {
             populate('dashFilterProv', technicians);
             populate('dashFilterRep', reporters);
 
-            const years = records.map(r => new Date(r.service_date).getFullYear()).filter(y => !isNaN(y));
+            const years = [];
+            records.filter(isCareRecordActive).forEach(r => {
+                if (r.service_date) {
+                    const y1 = new Date(r.service_date).getFullYear();
+                    if (!isNaN(y1)) years.push(y1);
+                }
+                if (r.next_service_date) {
+                    const y2 = new Date(r.next_service_date).getFullYear();
+                    if (!isNaN(y2)) years.push(y2);
+                }
+            });
             populate('dashFilterYear', years);
         }
 
-        function updateDashboard() {
-            const fYear = document.getElementById('dashFilterYear').value;
-            const fLoc = document.getElementById('dashFilterLoc').value;
-            const fEquip = document.getElementById('dashFilterEquip').value;
-            const fType = document.getElementById('dashFilterType').value;
-            const fProv = document.getElementById('dashFilterProv').value;
-            const fRep = document.getElementById('dashFilterRep').value;
+        function recordMatchesYearMonth(r, yearNum, monthNum1Based) {
+            if (!r) return false;
+            const checkDateRange = (sStr, eStr) => {
+                if (!sStr) return false;
+                const sD = new Date(sStr);
+                const eD = new Date(eStr || sStr);
+                if (isNaN(sD.getTime())) return false;
+                const endValid = !isNaN(eD.getTime()) ? eD : sD;
+                if (yearNum && monthNum1Based) {
+                    const mStart = new Date(yearNum, monthNum1Based - 1, 1, 0, 0, 0);
+                    const mEnd = new Date(yearNum, monthNum1Based, 0, 23, 59, 59);
+                    return sD <= mEnd && endValid >= mStart;
+                } else if (yearNum) {
+                    return sD.getFullYear() === yearNum || endValid.getFullYear() === yearNum;
+                } else if (monthNum1Based) {
+                    return (sD.getMonth() + 1) === monthNum1Based || (endValid.getMonth() + 1) === monthNum1Based;
+                }
+                return true;
+            };
+            if (checkDateRange(r.service_date, r.end_date || r.service_date)) return true;
+            if (r.type === 'calibration' && r.next_service_date && checkDateRange(r.next_service_date, r.next_service_date)) return true;
+            return false;
+        }
 
-            const filteredData = records.filter(r => {
-                const rYear = new Date(r.service_date).getFullYear().toString();
-                const matchYear = !fYear || rYear === fYear;
+        function onDashDateFilterChange(changedField) {
+            const yearEl = document.getElementById('dashFilterYear');
+            const monthEl = document.getElementById('dashFilterMonth');
+            const fYear = yearEl ? yearEl.value : '';
+            const fMonth = monthEl ? monthEl.value : '';
+            const activeRecs = (records || []).filter(isCareRecordActive);
+
+            if (fMonth !== '' && fYear !== '') {
+                currentCalendarMonth = new Date(parseInt(fYear, 10), parseInt(fMonth, 10) - 1, 1);
+            } else if (fMonth !== '' && fYear === '') {
+                const targetM = parseInt(fMonth, 10);
+                const curY = currentCalendarMonth.getFullYear();
+                const hasInCurY = activeRecs.some(r => recordMatchesYearMonth(r, curY, targetM));
+                let targetY = curY;
+                if (!hasInCurY) {
+                    const matchingYears = [];
+                    activeRecs.forEach(r => {
+                        if (r.service_date) {
+                            const d = new Date(r.service_date);
+                            if (!isNaN(d.getTime()) && (d.getMonth() + 1) === targetM) matchingYears.push(d.getFullYear());
+                        }
+                        if (r.type === 'calibration' && r.next_service_date) {
+                            const d2 = new Date(r.next_service_date);
+                            if (!isNaN(d2.getTime()) && (d2.getMonth() + 1) === targetM) matchingYears.push(d2.getFullYear());
+                        }
+                    });
+                    if (matchingYears.length > 0) {
+                        matchingYears.sort((a, b) => b - a);
+                        targetY = matchingYears[0];
+                    }
+                }
+                currentCalendarMonth = new Date(targetY, targetM - 1, 1);
+            } else if (fYear !== '' && fMonth === '') {
+                const targetY = parseInt(fYear, 10);
+                const curM = currentCalendarMonth.getMonth() + 1;
+                const hasInCurM = activeRecs.some(r => recordMatchesYearMonth(r, targetY, curM));
+                let targetM = curM;
+                if (!hasInCurM) {
+                    const matchingMonths = [];
+                    activeRecs.forEach(r => {
+                        if (r.service_date) {
+                            const d = new Date(r.service_date);
+                            if (!isNaN(d.getTime()) && d.getFullYear() === targetY) matchingMonths.push(d.getMonth() + 1);
+                        }
+                        if (r.type === 'calibration' && r.next_service_date) {
+                            const d2 = new Date(r.next_service_date);
+                            if (!isNaN(d2.getTime()) && d2.getFullYear() === targetY) matchingMonths.push(d2.getMonth() + 1);
+                        }
+                    });
+                    if (matchingMonths.length > 0) {
+                        matchingMonths.sort((a, b) => b - a);
+                        targetM = matchingMonths[0];
+                    }
+                }
+                currentCalendarMonth = new Date(targetY, targetM - 1, 1);
+            }
+            updateDashboard();
+        }
+
+        function getDashboardFilteredRecords(forCalendarView = false) {
+            const fYear = document.getElementById('dashFilterYear')?.value || '';
+            const fMonth = document.getElementById('dashFilterMonth')?.value || '';
+            const fLoc = document.getElementById('dashFilterLoc')?.value || '';
+            const fEquip = document.getElementById('dashFilterEquip')?.value || '';
+            const fType = document.getElementById('dashFilterType')?.value || '';
+            const fProv = document.getElementById('dashFilterProv')?.value || '';
+            const fRep = document.getElementById('dashFilterRep')?.value || '';
+
+            const yearNum = fYear ? parseInt(fYear, 10) : null;
+            const monthNum = fMonth ? parseInt(fMonth, 10) : null;
+
+            return (records || []).filter(r => {
+                if (!isCareRecordActive(r)) return false;
+                if (!forCalendarView) {
+                    if (yearNum || monthNum) {
+                        if (!recordMatchesYearMonth(r, yearNum, monthNum)) return false;
+                    }
+                }
                 const matchLoc = !fLoc || r.building === fLoc;
                 const matchEquip = !fEquip || r.equipment_name === fEquip;
                 const matchType = !fType || r.type === fType;
                 const matchProv = !fProv || (r.technicians && r.technicians.includes(fProv));
                 const matchRep = !fRep || r.reporter === fRep;
 
-                return matchYear && matchLoc && matchEquip && matchType && matchProv && matchRep;
+                return matchLoc && matchEquip && matchType && matchProv && matchRep;
             });
+        }
 
-            renderCalendar(filteredData);
-            renderCharts(filteredData);
+        function updateDashboard() {
+            const filteredData = getDashboardFilteredRecords(false);
+            const calendarData = getDashboardFilteredRecords(true);
+
+            renderCalendar(calendarData);
+            renderCharts(filteredData, false);
             updateDashboardCards(filteredData);
         }
 
         function clearDashboardFilters() {
-            document.getElementById('dashFilterYear').value = "";
+            const yEl = document.getElementById('dashFilterYear');
+            const mEl = document.getElementById('dashFilterMonth');
+            if (yEl) yEl.value = "";
+            if (mEl) mEl.value = "";
             document.getElementById('dashFilterLoc').value = "";
             document.getElementById('dashFilterEquip').value = "";
             document.getElementById('dashFilterType').value = "";
@@ -3096,7 +3427,7 @@ function loadDashboard() {
         }
 
         function updateDashboardCards(data) {
-            const sourceData = data || records;
+            const sourceData = (data || records).filter(isCareRecordActive);
 
             document.getElementById('cardTotalRecords').innerText = sourceData.length;
             document.getElementById('cardRepairs').innerText = sourceData.filter(r => r.type === 'repair').length;
@@ -3106,12 +3437,19 @@ function loadDashboard() {
             if (cardInst) cardInst.innerText = sourceData.filter(r => r.type === 'installation' || (r.type || '').toLowerCase().includes('install')).length;
 
             const today = new Date();
-            const next90 = new Date(); next90.setDate(today.getDate() + 90);
+            today.setHours(0, 0, 0, 0);
+            const next90 = new Date(today);
+            next90.setDate(today.getDate() + 90);
             const upcoming = sourceData.filter(r => {
                 let checkDate = null;
                 if (r.type === 'calibration' && r.next_service_date) checkDate = new Date(r.next_service_date);
                 else if ((r.type === 'repair' || r.type === 'pm' || r.type === 'installation') && r.service_date) checkDate = new Date(r.service_date);
-                if (checkDate) return checkDate >= today && checkDate <= next90;
+                else if (r.next_service_date) checkDate = new Date(r.next_service_date);
+                else if (r.service_date) checkDate = new Date(r.service_date);
+                if (checkDate && !isNaN(checkDate.getTime())) {
+                    checkDate.setHours(0, 0, 0, 0);
+                    return (checkDate >= today && checkDate <= next90) || (checkDate < today && r.calendar_status !== 'complete');
+                }
                 return false;
             }).length;
             const cardUp = document.getElementById('cardUpcoming');
@@ -3125,6 +3463,21 @@ function loadDashboard() {
                     badgeCP.classList.add('hidden');
                 }
             }
+
+            // Update Mobile Hero Summary Card & Notification Dot
+            const allActive = (records || []).filter(isCareRecordActive);
+            const completeCount = allActive.filter(r => String(r.calendar_status || '').toLowerCase() === 'complete').length;
+            const pendingCount = allActive.filter(r => String(r.calendar_status || 'pending').toLowerCase() === 'pending').length;
+            const mobTotalEl = document.getElementById('cpMobHeroTotal');
+            const mobCompEl = document.getElementById('cpMobHeroComplete');
+            const mobPendEl = document.getElementById('cpMobHeroPending');
+            const mobUpEl = document.getElementById('cpMobHeroUpcoming');
+            const mobDotEl = document.getElementById('cp-mob-notify-dot');
+            if (mobTotalEl) mobTotalEl.textContent = allActive.length;
+            if (mobCompEl) mobCompEl.textContent = completeCount + ' เสร็จสิ้น';
+            if (mobPendEl) mobPendEl.textContent = pendingCount + ' รอดำเนินการ';
+            if (mobUpEl) mobUpEl.textContent = upcoming + ' แผน 90 วัน';
+            if (mobDotEl) mobDotEl.classList.toggle('hidden', upcoming <= 0);
         }
 
         function renderCalendar(data) {
@@ -3141,7 +3494,16 @@ function loadDashboard() {
             calendar.innerHTML = '';
             listContainer.innerHTML = '';
 
-            const sourceRecords = data || records;
+            const rawSourceRecords = (data || getDashboardFilteredRecords(true)).filter(isCareRecordActive);
+            const seenRecIds = new Set();
+            const sourceRecords = [];
+            rawSourceRecords.forEach(r => {
+                const k = String(r.id).trim();
+                if (!seenRecIds.has(k)) {
+                    seenRecIds.add(k);
+                    sourceRecords.push(r);
+                }
+            });
             let monthRecords = [];
 
             const monthStartStr = `${year}-${String(month + 1).padStart(2, '0')}-01`;
@@ -3236,11 +3598,29 @@ function loadDashboard() {
                 const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const dow = (firstDay + day - 1) % 7; // 0=Sun, 6=Sat
 
-                // All events active on dateStr
-                const dayItems = activeEvents.filter(e => dateStr >= e.startDate && dateStr <= e.endDate);
+                // All events active on dateStr (deduplicated by event ID)
+                const rawDayItems = activeEvents.filter(e => dateStr >= e.startDate && dateStr <= e.endDate);
+                const seenEvtIds = new Set();
+                const dayItems = [];
+                rawDayItems.forEach(e => {
+                    const ek = String(e.id);
+                    if (!seenEvtIds.has(ek)) {
+                        seenEvtIds.add(ek);
+                        dayItems.push(e);
+                    }
+                });
 
                 if (dayItems.length > 0) {
-                    monthRecords.push({ date: dateStr, items: dayItems.map(x => x.raw) });
+                    const seenRawIds = new Set();
+                    const uniqueRawItems = [];
+                    dayItems.forEach(x => {
+                        const rk = String(x.raw.id);
+                        if (!seenRawIds.has(rk)) {
+                            seenRawIds.add(rk);
+                            uniqueRawItems.push(x.raw);
+                        }
+                    });
+                    monthRecords.push({ date: dateStr, items: uniqueRawItems });
                 }
 
                 const isToday = todayStr === dateStr;
@@ -3414,11 +3794,16 @@ function loadDashboard() {
         function openCalendarDay(dateStr, items, highlightId = null) {
             // Find all matching records on that day if list is partial or empty
             const allForDay = (records || []).filter(r => {
+                if (!isCareRecordActive(r)) return false;
                 if (!r.service_date) return false;
                 const start = r.service_date;
                 const end = r.end_date || start;
                 return dateStr >= start && dateStr <= end;
             });
+
+            if (Array.isArray(items)) {
+                items = items.filter(isCareRecordActive);
+            }
 
             if ((!items || items.length === 0) && allForDay.length === 0) {
                 showPage('addRecord');
@@ -3769,11 +4154,27 @@ function loadDashboard() {
             </div>`;
         }
 
+        function syncDashMonthYearDropdownsToCalendar() {
+            const yEl = document.getElementById('dashFilterYear');
+            const mEl = document.getElementById('dashFilterMonth');
+            const yStr = String(currentCalendarMonth.getFullYear());
+            const mStr = String(currentCalendarMonth.getMonth() + 1);
+            let filterChanged = false;
+            if (mEl && mEl.value !== '' && mEl.value !== mStr) {
+                mEl.value = mStr;
+                filterChanged = true;
+            }
+            if (yEl && yEl.value !== '' && yEl.value !== yStr) {
+                const hasOpt = Array.from(yEl.options).some(o => o.value === yStr);
+                yEl.value = hasOpt ? yStr : '';
+                filterChanged = true;
+            }
+            return filterChanged;
+        }
         function closeCalendarModal() {
             document.getElementById('calendarModal').classList.add('hidden');
             renderCalendar();
         }
-
         function updateCalStatus(id, status) {
             const r = (records || []).find(r => String(r.id) === String(id));
             if (!r) return;
@@ -3782,28 +4183,61 @@ function loadDashboard() {
                 return;
             }
             r.calendar_status = status;
+            r.updatedAt = new Date().toISOString();
+            _lastCpChartSig = null;
             saveCarePlusState();
             addCarePlusAudit('Update Status', `เปลี่ยนสถานะ ${r.equipment_name} เป็น ${status.toUpperCase()}`);
             closeCalendarModal();
             loadRecords();
-            updateDashboardCards();
+            updateDashboard();
             LabAlert.toast('success', `อัปเดตสถานะเป็น ${status.toUpperCase()} เรียบร้อย`);
         }
         function goToTodayCalendar() {
             currentCalendarMonth = new Date();
-            renderCalendar();
+            if (syncDashMonthYearDropdownsToCalendar()) {
+                updateDashboard();
+            } else {
+                renderCalendar();
+            }
         }
-        function previousMonth() { currentCalendarMonth.setMonth(currentCalendarMonth.getMonth() - 1); renderCalendar(); }
-        function nextMonth() { currentCalendarMonth.setMonth(currentCalendarMonth.getMonth() + 1); renderCalendar(); }
+        function previousMonth() {
+            currentCalendarMonth = new Date(currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() - 1, 1);
+            if (syncDashMonthYearDropdownsToCalendar()) {
+                updateDashboard();
+            } else {
+                renderCalendar();
+            }
+        }
+        function nextMonth() {
+            currentCalendarMonth = new Date(currentCalendarMonth.getFullYear(), currentCalendarMonth.getMonth() + 1, 1);
+            if (syncDashMonthYearDropdownsToCalendar()) {
+                updateDashboard();
+            } else {
+                renderCalendar();
+            }
+        }
 
-function renderCharts(data) {
-            const sourceData = data || records;
+        let _lastCpChartSig = null;
+        let _cpDataLabelsRegistered = false;
 
-            if (charts.monthly) charts.monthly.destroy();
-            if (charts.type) charts.type.destroy();
-            if (charts.loc) charts.loc.destroy();
+        function renderCharts(data, force = false) {
+            const sourceData = (data || records).filter(isCareRecordActive);
 
-            Chart.register(ChartDataLabels);
+            const sig = JSON.stringify({
+                limit: typeof costChartLimit === 'number' ? costChartLimit : 10,
+                blds: (buildings || []).map(b => b.name),
+                recs: sourceData.map(r => `${r.id}:${r.type}:${r.service_date}:${r.building}:${r.equipment_name}:${r.maintenance_cost}:${r.calendar_status}:${r.updatedAt || ''}`).sort()
+            });
+
+            if (!force && sig === _lastCpChartSig && charts.monthly && charts.type && charts.loc && charts.cost) {
+                return;
+            }
+            _lastCpChartSig = sig;
+
+            if (!_cpDataLabelsRegistered && typeof ChartDataLabels !== 'undefined') {
+                Chart.register(ChartDataLabels);
+                _cpDataLabelsRegistered = true;
+            }
             Chart.defaults.font.family = "'Inter', sans-serif";
             Chart.defaults.color = '#6b7280';
 
@@ -3816,54 +4250,70 @@ function renderCharts(data) {
 
             sourceData.forEach(r => {
                 const d = new Date(r.service_date);
-                if (r.type === 'repair') repairData[d.getMonth()]++;
-                else if (r.type === 'pm') pmData[d.getMonth()]++;
-                else if (r.type === 'spare_parts') spareData[d.getMonth()]++;
-                else if (r.type === 'installation') installData[d.getMonth()]++;
-                else calibData[d.getMonth()]++;
+                const m = d.getMonth();
+                if (isNaN(m)) return;
+                if (r.type === 'repair') repairData[m]++;
+                else if (r.type === 'pm') pmData[m]++;
+                else if (r.type === 'spare_parts') spareData[m]++;
+                else if (r.type === 'installation') installData[m]++;
+                else calibData[m]++;
             });
 
             const commonLabelOptions = {
                 color: '#4b5563',
                 font: { weight: 'bold', size: 10 },
-                formatter: (value) => value > 0 ? value : '', // ซ่อนค่าที่เป็น 0
+                formatter: (value) => value > 0 ? value : '',
                 anchor: 'end',
                 align: 'top',
                 offset: 2
             };
 
-            charts.monthly = new Chart(document.getElementById('monthlyChart'), {
-                type: 'bar',
-                data: {
-                    labels: months, datasets: [
-                        { label: 'Repairs', data: repairData, backgroundColor: 'rgba(251, 146, 60, 0.85)', borderRadius: 4 },
-                        { label: 'Calibrations', data: calibData, backgroundColor: 'rgba(192, 132, 252, 0.85)', borderRadius: 4 },
-                        { label: 'PM', data: pmData, backgroundColor: 'rgba(20, 184, 166, 0.85)', borderRadius: 4 },
-                        { label: 'Spare parts', data: spareData, backgroundColor: 'rgba(236, 72, 153, 0.85)', borderRadius: 4 },
-                        { label: 'Installation', data: installData, backgroundColor: 'rgba(99, 102, 241, 0.85)', borderRadius: 4 }
-                    ]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
-                        x: { stacked: true, grid: { display: false } }
-                    },
-                    animation: { duration: 500 },
-                    plugins: {
-                        datalabels: {
-                            ...commonLabelOptions,
-                            color: '#ffffff',
-                            anchor: 'center',
-                            align: 'center',
-                            offset: 0,
-                            font: { weight: 'bold', size: 10 },
-                            textShadowColor: 'rgba(0, 0, 0, 0.4)',
-                            textShadowBlur: 2
+            const monthlyDatasets = [
+                { label: 'Repairs', data: repairData, backgroundColor: 'rgba(251, 146, 60, 0.85)', borderRadius: 4 },
+                { label: 'Calibrations', data: calibData, backgroundColor: 'rgba(192, 132, 252, 0.85)', borderRadius: 4 },
+                { label: 'PM', data: pmData, backgroundColor: 'rgba(20, 184, 166, 0.85)', borderRadius: 4 },
+                { label: 'Spare parts', data: spareData, backgroundColor: 'rgba(236, 72, 153, 0.85)', borderRadius: 4 },
+                { label: 'Installation', data: installData, backgroundColor: 'rgba(99, 102, 241, 0.85)', borderRadius: 4 }
+            ];
+
+            const monthlyCanvas = document.getElementById('monthlyChart');
+            if (monthlyCanvas) {
+                if (charts.monthly && charts.monthly.canvas === monthlyCanvas) {
+                    charts.monthly.data.labels = months;
+                    monthlyDatasets.forEach((ds, idx) => {
+                        if (charts.monthly.data.datasets[idx]) {
+                            charts.monthly.data.datasets[idx].data = ds.data;
                         }
-                    }
+                    });
+                    charts.monthly.update('none');
+                } else {
+                    if (charts.monthly) charts.monthly.destroy();
+                    charts.monthly = new Chart(monthlyCanvas, {
+                        type: 'bar',
+                        data: { labels: months, datasets: monthlyDatasets },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            scales: {
+                                y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
+                                x: { stacked: true, grid: { display: false } }
+                            },
+                            animation: { duration: 280 },
+                            plugins: {
+                                datalabels: {
+                                    ...commonLabelOptions,
+                                    color: '#ffffff',
+                                    anchor: 'center',
+                                    align: 'center',
+                                    offset: 0,
+                                    font: { weight: 'bold', size: 10 },
+                                    textShadowColor: 'rgba(0, 0, 0, 0.4)',
+                                    textShadowBlur: 2
+                                }
+                            }
+                        }
+                    });
                 }
-            });
+            }
 
             const totalRepairs = sourceData.filter(r => r.type === 'repair').length;
             const totalCalibs = sourceData.filter(r => r.type === 'calibration').length;
@@ -3872,42 +4322,59 @@ function renderCharts(data) {
             const totalInstall = sourceData.filter(r => r.type === 'installation' || (r.type || '').toLowerCase().includes('install')).length;
             const totalAll = totalRepairs + totalCalibs + totalPM + totalSpare + totalInstall;
 
-            charts.type = new Chart(document.getElementById('typeChart'), {
-                type: 'doughnut',
-                data: { labels: ['Repair', 'Calibration', 'PM', 'Spare parts', 'Installation'], datasets: [{ data: [totalRepairs, totalCalibs, totalPM, totalSpare, totalInstall], backgroundColor: ['#fb923c', '#c084fc', '#14b8a6', '#ec4899', '#6366f1'], borderWidth: 0 }] },
-                options: {
-                    responsive: true, maintainAspectRatio: false, cutout: '60%', animation: { duration: 500 },
-                    plugins: {
-                        datalabels: {
-                            color: '#ffffff', font: { weight: 'bold', size: 12 },
-                            formatter: (value) => value === 0 ? '' : ((value / totalAll) * 100).toFixed(1) + '%'
+            const typeCanvas = document.getElementById('typeChart');
+            if (typeCanvas) {
+                const typeDataArr = [totalRepairs, totalCalibs, totalPM, totalSpare, totalInstall];
+                if (charts.type && charts.type.canvas === typeCanvas) {
+                    charts.type.data.datasets[0].data = typeDataArr;
+                    charts.type.options.plugins.datalabels.formatter = (value) => (value === 0 || totalAll === 0) ? '' : ((value / totalAll) * 100).toFixed(1) + '%';
+                    charts.type.update('none');
+                } else {
+                    if (charts.type) charts.type.destroy();
+                    charts.type = new Chart(typeCanvas, {
+                        type: 'doughnut',
+                        data: { labels: ['Repair', 'Calibration', 'PM', 'Spare parts', 'Installation'], datasets: [{ data: typeDataArr, backgroundColor: ['#fb923c', '#c084fc', '#14b8a6', '#ec4899', '#6366f1'], borderWidth: 0 }] },
+                        options: {
+                            responsive: true, maintainAspectRatio: false, cutout: '60%', animation: { duration: 280 },
+                            plugins: {
+                                datalabels: {
+                                    color: '#ffffff', font: { weight: 'bold', size: 12 },
+                                    formatter: (value) => (value === 0 || totalAll === 0) ? '' : ((value / totalAll) * 100).toFixed(1) + '%'
+                                }
+                            }
                         }
-                    }
+                    });
                 }
-            });
-
-            const locLabels = buildings.map(b => b.name.split(' ')); // <-- จุดที่แก้ไข
-            const locData = locLabels.map((nameArr, index) => sourceData.filter(r => r.building === buildings[index].name).length);
-
-            charts.loc = new Chart(document.getElementById('locationChart'), {
-                type: 'bar',
-                data: { labels: locLabels, datasets: [{ label: 'Items', data: locData, backgroundColor: '#60a5fa', borderRadius: 6 }] },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        x: { grid: { display: false }, ticks: { font: { size: 10 } } }, // ย่อขนาดฟอนต์แกน X เล็กน้อยเพื่อไม่ให้เบียดกัน
-                        y: { grid: { color: 'rgba(0,0,0,0.05)' } }
-                    },
-                    animation: { duration: 500 },
-                    plugins: { datalabels: commonLabelOptions }
-                }
-            });
-            // --- Maintenance Cost by Equipment (Horizontal Bar Chart) ---
-            if (charts.cost) {
-                charts.cost.destroy();
-                charts.cost = null;
             }
 
+            const locLabels = buildings.map(b => b.name.split(' '));
+            const locData = locLabels.map((nameArr, index) => sourceData.filter(r => r.building === buildings[index].name).length);
+
+            const locCanvas = document.getElementById('locationChart');
+            if (locCanvas) {
+                if (charts.loc && charts.loc.canvas === locCanvas) {
+                    charts.loc.data.labels = locLabels;
+                    charts.loc.data.datasets[0].data = locData;
+                    charts.loc.update('none');
+                } else {
+                    if (charts.loc) charts.loc.destroy();
+                    charts.loc = new Chart(locCanvas, {
+                        type: 'bar',
+                        data: { labels: locLabels, datasets: [{ label: 'Items', data: locData, backgroundColor: '#60a5fa', borderRadius: 6 }] },
+                        options: {
+                            responsive: true, maintainAspectRatio: false,
+                            scales: {
+                                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                                y: { grid: { color: 'rgba(0,0,0,0.05)' } }
+                            },
+                            animation: { duration: 280 },
+                            plugins: { datalabels: commonLabelOptions }
+                        }
+                    });
+                }
+            }
+
+            // --- Maintenance Cost by Equipment (Horizontal Bar Chart) ---
             const equipCostMap = new Map();
             sourceData.forEach(r => {
                 const eqName = r.equipment_name || 'Unknown';
@@ -3935,12 +4402,10 @@ function renderCharts(data) {
                 entry.total += cost;
             });
 
-            // Sorted descending by total cost
             let equipCostList = Array.from(equipCostMap.values())
                 .filter(item => item.total > 0)
                 .sort((a, b) => b.total - a.total);
 
-            // Summary statistics cards
             const totalCostSum = equipCostList.reduce((acc, curr) => acc + curr.total, 0);
             const totalEquipCount = equipCostList.length;
             const topItem = equipCostList.length > 0 ? `${equipCostList[0].name} (฿${formatCurrency(equipCostList[0].total)})` : '-';
@@ -3977,73 +4442,92 @@ function renderCharts(data) {
             const costSpare = displayList.map(item => item.spare_parts);
             const costInstall = displayList.map(item => item.installation);
 
+            const costDatasets = [
+                { label: 'Repair', data: costRepair, backgroundColor: '#fb923c', borderRadius: 4 },
+                { label: 'Calibration', data: costCalib, backgroundColor: '#c084fc', borderRadius: 4 },
+                { label: 'PM', data: costPM, backgroundColor: '#14b8a6', borderRadius: 4 },
+                { label: 'Spare parts', data: costSpare, backgroundColor: '#ec4899', borderRadius: 4 },
+                { label: 'Installation', data: costInstall, backgroundColor: '#6366f1', borderRadius: 4 }
+            ];
+
             const costCanvas = document.getElementById('costChart');
             if (costCanvas) {
-                charts.cost = new Chart(costCanvas, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [
-                            { label: 'Repair', data: costRepair, backgroundColor: '#fb923c', borderRadius: 4 },
-                            { label: 'Calibration', data: costCalib, backgroundColor: '#c084fc', borderRadius: 4 },
-                            { label: 'PM', data: costPM, backgroundColor: '#14b8a6', borderRadius: 4 },
-                            { label: 'Spare parts', data: costSpare, backgroundColor: '#ec4899', borderRadius: 4 },
-                            { label: 'Installation', data: costInstall, backgroundColor: '#6366f1', borderRadius: 4 }
-                        ]
-                    },
-                    options: {
-                        indexAxis: 'y', // Horizontal bar chart
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        scales: {
-                            x: {
-                                stacked: true,
-                                beginAtZero: true,
-                                grid: { color: 'rgba(0,0,0,0.06)' },
-                                ticks: {
-                                    callback: (val) => '฿' + (val >= 1000 ? (val / 1000).toLocaleString() + 'k' : val)
-                                }
-                            },
-                            y: {
-                                stacked: true,
-                                grid: { display: false },
-                                ticks: {
-                                    font: { size: 11, weight: '600' },
-                                    autoSkip: false
-                                }
-                            }
+                if (charts.cost && charts.cost.canvas === costCanvas) {
+                    charts.cost.data.labels = labels;
+                    costDatasets.forEach((ds, idx) => {
+                        if (charts.cost.data.datasets[idx]) {
+                            charts.cost.data.datasets[idx].data = ds.data;
+                        }
+                    });
+                    charts.cost.options.plugins.tooltip.callbacks.afterBody = function (items) {
+                        if (!items || items.length === 0) return '';
+                        const idx = items[0].dataIndex;
+                        const item = displayList[idx];
+                        return item ? `--------------------\nยอดรวม: ฿${item.total.toLocaleString()}` : '';
+                    };
+                    charts.cost.update('none');
+                } else {
+                    if (charts.cost) charts.cost.destroy();
+                    charts.cost = new Chart(costCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: labels,
+                            datasets: costDatasets
                         },
-                        animation: { duration: 400 },
-                        plugins: {
-                            tooltip: {
-                                callbacks: {
-                                    label: function (ctx) {
-                                        const val = ctx.parsed.x || 0;
-                                        if (val <= 0) return null;
-                                        return `${ctx.dataset.label}: ฿${val.toLocaleString()}`;
-                                    },
-                                    afterBody: function (items) {
-                                        if (!items || items.length === 0) return '';
-                                        const idx = items[0].dataIndex;
-                                        const item = displayList[idx];
-                                        return item ? `--------------------\nยอดรวม: ฿${item.total.toLocaleString()}` : '';
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                x: {
+                                    stacked: true,
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(0,0,0,0.06)' },
+                                    ticks: {
+                                        callback: (val) => '฿' + (val >= 1000 ? (val / 1000).toLocaleString() + 'k' : val)
+                                    }
+                                },
+                                y: {
+                                    stacked: true,
+                                    grid: { display: false },
+                                    ticks: {
+                                        font: { size: 11, weight: '600' },
+                                        autoSkip: false
                                     }
                                 }
                             },
-                            datalabels: {
-                                display: function (ctx) {
-                                    const val = ctx.dataset.data[ctx.dataIndex] || 0;
-                                    return val >= 10000;
+                            animation: { duration: 280 },
+                            plugins: {
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (ctx) {
+                                            const val = ctx.parsed.x || 0;
+                                            if (val <= 0) return null;
+                                            return `${ctx.dataset.label}: ฿${val.toLocaleString()}`;
+                                        },
+                                        afterBody: function (items) {
+                                            if (!items || items.length === 0) return '';
+                                            const idx = items[0].dataIndex;
+                                            const item = displayList[idx];
+                                            return item ? `--------------------\nยอดรวม: ฿${item.total.toLocaleString()}` : '';
+                                        }
+                                    }
                                 },
-                                color: '#ffffff',
-                                font: { weight: 'bold', size: 9 },
-                                formatter: (val) => val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val,
-                                anchor: 'center',
-                                align: 'center'
+                                datalabels: {
+                                    display: function (ctx) {
+                                        const val = ctx.dataset.data[ctx.dataIndex] || 0;
+                                        return val >= 10000;
+                                    },
+                                    color: '#ffffff',
+                                    font: { weight: 'bold', size: 9 },
+                                    formatter: (val) => val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val,
+                                    anchor: 'center',
+                                    align: 'center'
+                                }
                             }
                         }
-                    }
-                });
+                    });
+                }
             }
         }
 
@@ -4069,7 +4553,7 @@ function renderCharts(data) {
                 activeBtn.classList.add(...activeClasses);
             }
 
-            renderCharts();
+            renderCharts(null, true);
         }
 
         let recordsSortColumn = null;
@@ -4244,11 +4728,38 @@ function renderCharts(data) {
             }
         });
 
+        let _cpRecordPillFilter = 'all';
+
+        function quickFilterCareRecords(pillType) {
+            showPage('records');
+            setCareRecordPillFilter(pillType);
+        }
+
+        function setCareRecordPillFilter(pillType) {
+            _cpRecordPillFilter = pillType || 'all';
+            const pills = document.querySelectorAll('#cp-rec-pills .mobile-filter-pill');
+            pills.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cpPill === _cpRecordPillFilter);
+            });
+            const fType = document.getElementById('filterType');
+            if (fType) {
+                if (['repair', 'calibration', 'pm'].includes(_cpRecordPillFilter)) {
+                    fType.value = _cpRecordPillFilter;
+                } else {
+                    fType.value = '';
+                }
+            }
+            applyFilters();
+        }
+
         function clearFilters() {
             if (document.getElementById('filterSearch')) document.getElementById('filterSearch').value = '';
             if (document.getElementById('filterType')) document.getElementById('filterType').value = '';
             if (document.getElementById('filterMonth')) document.getElementById('filterMonth').value = '';
             if (document.getElementById('filterYear')) document.getElementById('filterYear').value = '';
+            _cpRecordPillFilter = 'all';
+            const pills = document.querySelectorAll('#cp-rec-pills .mobile-filter-pill');
+            pills.forEach(btn => btn.classList.toggle('active', btn.dataset.cpPill === 'all'));
             recordsColumnFilters = {};
             recordsSortColumn = null;
             recordsSortDirection = 'asc';
@@ -4264,7 +4775,21 @@ function renderCharts(data) {
             const m = document.getElementById('filterMonth')?.value || '';
             const y = document.getElementById('filterYear')?.value || '';
 
-            filteredRecords = records.filter(r => {
+            const visibleBase = (records || []).filter(r => r && !r.deleted);
+            const pillAllEl = document.getElementById('cpPillAll');
+            const pillCompEl = document.getElementById('cpPillComplete');
+            const pillPendEl = document.getElementById('cpPillPending');
+            const pillRepEl = document.getElementById('cpPillRepair');
+            const pillCalEl = document.getElementById('cpPillCalib');
+            const pillPmEl = document.getElementById('cpPillPM');
+            if (pillAllEl) pillAllEl.textContent = visibleBase.length;
+            if (pillCompEl) pillCompEl.textContent = visibleBase.filter(r => String(r.calendar_status || '').toLowerCase() === 'complete').length;
+            if (pillPendEl) pillPendEl.textContent = visibleBase.filter(r => String(r.calendar_status || 'pending').toLowerCase() === 'pending').length;
+            if (pillRepEl) pillRepEl.textContent = visibleBase.filter(r => r.type === 'repair').length;
+            if (pillCalEl) pillCalEl.textContent = visibleBase.filter(r => r.type === 'calibration').length;
+            if (pillPmEl) pillPmEl.textContent = visibleBase.filter(r => r.type === 'pm').length;
+
+            filteredRecords = visibleBase.filter(r => {
                 const d = new Date(r.service_date);
                 const matchMonth = m ? (d.getMonth() + 1) == m : true;
                 const matchYear = y ? d.getFullYear() == y : true;
@@ -4272,6 +4797,9 @@ function renderCharts(data) {
                 const matchType = !t || r.type === t;
 
                 if (!matchMonth || !matchYear || !matchSearch || !matchType) return false;
+
+                if (_cpRecordPillFilter === 'complete' && String(r.calendar_status || '').toLowerCase() !== 'complete') return false;
+                if (_cpRecordPillFilter === 'pending' && String(r.calendar_status || 'pending').toLowerCase() !== 'pending') return false;
 
                 for (const [col, selectedVals] of Object.entries(recordsColumnFilters)) {
                     if (!selectedVals || selectedVals.length === 0) continue;
@@ -4356,9 +4884,12 @@ function renderCharts(data) {
             }
 
             pageData.forEach((r, i) => {
-                let statusBadge = r.calendar_status === 'complete' ?
-                    '<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Complete</span>' :
-                    '<span class="bg-yellow-100 text-yellow-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Pending</span>';
+                const stLower = String(r.calendar_status || 'pending').toLowerCase();
+                let statusBadge = stLower === 'complete'
+                    ? '<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Complete</span>'
+                    : (stLower === 'cancelled' || stLower === 'canceled'
+                        ? '<span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Cancelled</span>'
+                        : '<span class="bg-yellow-100 text-yellow-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Pending</span>');
 
                 let poBtn = '';
                 const poFilesCount = getRecordPoCount(r);
@@ -4406,11 +4937,11 @@ function renderCharts(data) {
                 tr.innerHTML = `
             <td class="px-3 py-4 text-center font-mono text-xs text-gray-400 font-semibold">${start + i + 1}</td>
             <td class="px-4 py-4 min-w-[220px] break-words whitespace-normal"><div class="font-semibold text-gray-800 flex flex-wrap items-center gap-1">${escapeHtml(r.equipment_name)}${modelTag}</div><div class="text-[10px] text-gray-400 font-bold uppercase tracking-wide">📍 ${escapeHtml(r.building || 'N/A')}</div></td>
-            <td class="px-4 py-4 min-w-[120px]"><span class="w-2 h-2 rounded-full inline-block mr-2 ${typeColor}"></span><span class="text-sm text-gray-600">${typeLabel}</span></td>
-            <td class="px-4 py-4 min-w-[120px] text-gray-500 font-mono text-xs">${dateDisplay}</td>
+            <td class="px-4 py-4 min-w-[120px]"><span class="w-2 h-2 rounded-full inline-block mr-2 ${typeColor}"></span><span class="text-sm text-gray-600">${escapeHtml(typeLabel)}</span></td>
+            <td class="px-4 py-4 min-w-[120px] text-gray-500 font-mono text-xs">${escapeHtml(dateDisplay)}</td>
             <td class="px-4 py-4 min-w-[120px] text-right font-medium text-gray-700">฿${formatCurrency(r.maintenance_cost)}</td>
-            <td class="px-4 py-4 min-w-[180px] break-words whitespace-normal text-gray-600 text-xs">${r.technicians[0] || '-'}</td>
-            <td class="px-4 py-4 min-w-[150px] break-words whitespace-normal text-gray-600 text-xs">${r.reporter || '-'}</td>
+            <td class="px-4 py-4 min-w-[180px] break-words whitespace-normal text-gray-600 text-xs">${escapeHtml((r.technicians && r.technicians[0]) || r.technician || '-')}</td>
+            <td class="px-4 py-4 min-w-[150px] break-words whitespace-normal text-gray-600 text-xs">${escapeHtml(r.reporter || '-')}</td>
             <td class="px-4 py-4 min-w-[120px] align-middle">
                 <div class="flex flex-col items-center w-full max-w-[140px] mx-auto">
                     ${poBtn}
@@ -5100,6 +5631,7 @@ function renderCharts(data) {
                     u.name = n;
                     u.password = p;
                     u.role = r;
+                    u.updatedAt = new Date().toISOString();
                 }
                 saveCarePlusState();
                 LabAlert.toast('success', 'แก้ไขข้อมูลผู้ใช้เรียบร้อย');
@@ -5109,7 +5641,7 @@ function renderCharts(data) {
                     return;
                 }
                 const newId = 'U-' + String(Date.now()).slice(-6);
-                users.push({ id: newId, username: e, name: n, password: p, role: r });
+                users.push({ id: newId, username: e, name: n, password: p, role: r, updatedAt: new Date().toISOString() });
                 saveCarePlusState();
                 LabAlert.toast('success', 'เพิ่มผู้ใช้ใหม่เรียบร้อย');
             }
@@ -5479,10 +6011,12 @@ function renderCharts(data) {
                 const index = equipment.findIndex(x => String(x.id) === String(id));
                 if (index !== -1) {
                     const oldName = equipment[index].name;
+                    const nowIso = new Date().toISOString();
                     equipment[index].name = name;
                     equipment[index].model = model;
                     equipment[index].building_id = bid;
                     equipment[index].location = locName || equipment[index].location || '';
+                    equipment[index].updatedAt = nowIso;
                     if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
                         LabStateBridge.unblockEquipment(id);
                     }
@@ -5491,6 +6025,7 @@ function renderCharts(data) {
                         if (r.equipment_name === oldName || String(r.equipment_id) === String(id)) {
                             if (oldName !== name) r.equipment_name = name;
                             if (model && model !== '-') r.model = model;
+                            r.updatedAt = nowIso;
                         }
                     });
                     saveCarePlusState();
@@ -5498,7 +6033,7 @@ function renderCharts(data) {
                 }
             } else {
                 const newId = 'EQ-' + String(Date.now()).slice(-6);
-                equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin' });
+                equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin', updatedAt: new Date().toISOString() });
                 if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
                     LabStateBridge.unblockEquipment(newId);
                 }
@@ -5673,7 +6208,7 @@ function renderCharts(data) {
         }
 
         function loadEditForm(id) {
-            const r = (records || []).find(x => String(x.id) === String(id));
+            const r = (records || []).find(x => String(x.id).trim() === String(id).trim());
             if (!r) {
                 if (window.LabAlert) LabAlert.toast('info', 'Record not found');
                 return;
@@ -5682,21 +6217,97 @@ function renderCharts(data) {
                 if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์แก้ไขรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
                 return;
             }
-            loadAddRecordForm(); showPage('addRecord');
+            loadAddRecordForm();
+            showPage('addRecord', true);
+            window._poExplicitlyModified = false;
+
             document.getElementById('formTitle').innerText = 'Edit Record';
-            document.getElementById('editRecordId').value = r.id;
+            document.getElementById('editRecordId').value = String(r.id).trim();
             document.getElementById('saveBtn').innerText = 'Update';
 
-            const bObj = buildings.find(b => b.name === r.building);
-            if (bObj) { document.getElementById('buildingSelect').value = bObj.id; updateEquipmentOptions(); document.getElementById('equipmentSelect').value = r.equipment_name; }
-            document.getElementById('serviceType').value = r.type; toggleServiceFields();
-            document.getElementById('serviceDate').value = r.service_date;
+            const bSel = document.getElementById('buildingSelect');
+            const eqSel = document.getElementById('equipmentSelect');
+            const targetBldName = String(r.building || '').trim().toLowerCase();
+            let bObj = (buildings || []).find(b => String(b.name || '').trim().toLowerCase() === targetBldName);
+            if (!bObj && r.equipment_name) {
+                const eqMatch = (equipment || []).find(e => String(e.name || '').trim().toLowerCase() === String(r.equipment_name || '').trim().toLowerCase());
+                if (eqMatch) {
+                    bObj = (buildings || []).find(b => String(b.id) === String(eqMatch.building_id) || String(b.name || '').trim().toLowerCase() === String(eqMatch.location || '').trim().toLowerCase());
+                }
+            }
+            if (bObj && bSel) {
+                bSel.value = bObj.id;
+            } else if (r.building && bSel) {
+                const customBldOpt = document.createElement('option');
+                customBldOpt.value = r.building;
+                customBldOpt.textContent = r.building;
+                bSel.appendChild(customBldOpt);
+                bSel.value = r.building;
+            }
+
+            updateEquipmentOptions(r.equipment_name || '');
+            if (eqSel && r.equipment_name) {
+                const exactOpt = Array.from(eqSel.options).find(opt => opt.value === r.equipment_name || opt.value.trim().toLowerCase() === String(r.equipment_name).trim().toLowerCase());
+                if (exactOpt) {
+                    eqSel.value = exactOpt.value;
+                } else {
+                    const customEqOpt = document.createElement('option');
+                    customEqOpt.value = r.equipment_name;
+                    customEqOpt.textContent = r.equipment_name;
+                    eqSel.appendChild(customEqOpt);
+                    eqSel.value = r.equipment_name;
+                }
+            }
+
+            const sTypeEl = document.getElementById('serviceType');
+            if (sTypeEl) {
+                const normType = String(r.type || 'repair').trim().toLowerCase();
+                if (!Array.from(sTypeEl.options).some(o => o.value === normType) && r.type) {
+                    const opt = document.createElement('option');
+                    opt.value = r.type;
+                    opt.textContent = r.type;
+                    sTypeEl.appendChild(opt);
+                    sTypeEl.value = r.type;
+                } else {
+                    sTypeEl.value = normType;
+                }
+            }
+            toggleServiceFields();
+
+            document.getElementById('serviceDate').value = r.service_date || '';
             if (document.getElementById('serviceEndDate')) document.getElementById('serviceEndDate').value = r.end_date || r.service_date || '';
-            if (r.next_service_date) document.getElementById('nextServiceDate').value = r.next_service_date;
-            document.getElementById('maintenanceCost').value = r.maintenance_cost;
-            document.getElementById('technicianSelect').value = r.technicians[0] || '';
-            document.getElementById('reporterSelect').value = r.reporter || '';
-            document.getElementById('recordStatus').value = r.calendar_status || 'pending';
+            if (document.getElementById('nextServiceDate')) document.getElementById('nextServiceDate').value = r.next_service_date || '';
+            document.getElementById('maintenanceCost').value = (r.maintenance_cost !== undefined && r.maintenance_cost !== null) ? r.maintenance_cost : '';
+
+            const tSel = document.getElementById('technicianSelect');
+            const techVal = (Array.isArray(r.technicians) ? r.technicians[0] : r.technician) || '';
+            if (tSel) {
+                if (techVal && !Array.from(tSel.options).some(o => o.value === techVal)) {
+                    const opt = document.createElement('option');
+                    opt.value = techVal;
+                    opt.textContent = techVal;
+                    tSel.appendChild(opt);
+                }
+                tSel.value = techVal;
+            }
+
+            const rSel = document.getElementById('reporterSelect');
+            const repVal = r.reporter || (currentUser ? currentUser.name : '') || '';
+            if (rSel) {
+                if (repVal && !Array.from(rSel.options).some(o => o.value === repVal)) {
+                    const opt = document.createElement('option');
+                    opt.value = repVal;
+                    opt.textContent = repVal;
+                    rSel.appendChild(opt);
+                }
+                rSel.value = repVal;
+            }
+
+            const statusSel = document.getElementById('recordStatus');
+            if (statusSel) {
+                const stVal = String(r.calendar_status || 'pending').trim().toLowerCase();
+                statusSel.value = ['pending', 'complete', 'cancelled'].includes(stVal) ? stVal : 'pending';
+            }
 
             const hasExistingFiles = (Array.isArray(r.po_files) && r.po_files.length > 0) || Boolean(r.po_file);
             if (r.po_files && r.po_files.length > 0) {
@@ -5710,7 +6321,8 @@ function renderCharts(data) {
                 document.getElementById('existingPoLabel').innerHTML = '✓ Current file attached';
             }
 
-            tempPoFiles = hasExistingFiles && poFilesDb[r.id] ? [...poFilesDb[r.id]] : [];
+            const localFiles = poFilesDb[r.id] || poFilesDb[String(r.id)] || poFilesDb[Number(r.id)];
+            tempPoFiles = hasExistingFiles && Array.isArray(localFiles) ? [...localFiles] : [];
             renderPoFilesList();
 
             // Asynchronously fetch from Cloud if missing in local IDB
@@ -5741,6 +6353,8 @@ function renderCharts(data) {
                     if (r) {
                         r.po_file = '';
                         r.po_files = [];
+                        r.updatedAt = new Date().toISOString();
+                        window._poExplicitlyModified = true;
                         tempPoFiles = [];
                         renderPoFilesList();
                         delete poFilesDb[recordId];
@@ -5764,6 +6378,7 @@ function renderCharts(data) {
             document.getElementById('editRecordId').value = '';
             if (document.getElementById('serviceEndDate')) document.getElementById('serviceEndDate').value = '';
             tempPoFiles = [];
+            window._poExplicitlyModified = false;
             document.getElementById('poFilesList').innerHTML = '';
             document.getElementById('existingPoLabel').classList.add('hidden');
             document.getElementById('formTitle').innerText = 'New Record';
@@ -5793,25 +6408,29 @@ function renderCharts(data) {
             }
         }
 
-        function updateEquipmentOptions() {
+        function updateEquipmentOptions(forceIncludeEqName = '') {
             const bid = document.getElementById('buildingSelect').value;
             const eqSel = document.getElementById('equipmentSelect');
-            if (!bid) {
+            if (!bid && !forceIncludeEqName) {
                 eqSel.innerHTML = '<option value="">Select location first</option>';
                 return;
             }
             eqSel.innerHTML = '<option value="">Select equipment</option>';
-            const bObj = buildings.find(b => String(b.id) === String(bid));
-            const bName = bObj ? (bObj.name || '').toLowerCase() : '';
+            const bObj = buildings.find(b => String(b.id) === String(bid) || String(b.name || '') === String(bid));
+            const bName = bObj ? (bObj.name || '').toLowerCase() : String(bid || '').toLowerCase();
             const sortedEq = equipment
                 .filter(e => {
+                    if (bObj && String(e.building_id) === String(bObj.id)) return true;
                     if (String(e.building_id) === String(bid)) return true;
                     if (bName && e.location && e.location.toLowerCase() === bName) return true;
                     if (String(bid) === '6' && e.name && (/vacuum\s*packager|packing\s*machine/i.test(e.name))) return true;
                     return false;
                 })
                 .sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, { numeric: true, sensitivity: 'base' }));
-            sortedEq.forEach(e => { eqSel.innerHTML += `<option value="${e.name}">${escapeHtml(e.name)}</option>`; });
+            sortedEq.forEach(e => { eqSel.innerHTML += `<option value="${escapeHtml(e.name)}">${escapeHtml(e.name)}</option>`; });
+            if (forceIncludeEqName && !sortedEq.some(e => e.name === forceIncludeEqName)) {
+                eqSel.innerHTML += `<option value="${escapeHtml(forceIncludeEqName)}">${escapeHtml(forceIncludeEqName)}</option>`;
+            }
         }
         function toggleServiceFields() {
             const t = document.getElementById('serviceType').value;
@@ -5819,14 +6438,21 @@ function renderCharts(data) {
         }
         function handleSaveRecord(e) {
             e.preventDefault();
-            const editId = document.getElementById('editRecordId').value;
+            const editId = String(document.getElementById('editRecordId').value || '').trim();
+            const existingRec = editId ? records.find(r => String(r.id).trim() === editId) : null;
             const bSel = document.getElementById('buildingSelect');
-            const buildingName = bSel.options[bSel.selectedIndex].text;
-            const selectedEqVal = document.getElementById('equipmentSelect').value;
+            const bSelVal = bSel ? bSel.value : '';
+            const matchedBld = (buildings || []).find(b => String(b.id) === String(bSelVal) || String(b.name) === String(bSelVal));
+            const buildingName = matchedBld
+                ? matchedBld.name
+                : (bSel && bSel.selectedIndex > 0 ? bSel.options[bSel.selectedIndex].text : (existingRec ? existingRec.building : ''));
+            const selectedEqVal = document.getElementById('equipmentSelect').value || (existingRec ? existingRec.equipment_name : '');
             const eqObjPre = equipment.find(eq => eq.name === selectedEqVal || String(eq.id) === String(selectedEqVal));
             const sDateVal = document.getElementById('serviceDate').value;
             const eDateVal = document.getElementById('serviceEndDate')?.value || sDateVal;
+            const nowIso = new Date().toISOString();
             const recordData = {
+                equipment_id: eqObjPre ? eqObjPre.id : (existingRec ? (existingRec.equipment_id || '') : ''),
                 equipment_name: selectedEqVal,
                 building: buildingName,
                 type: document.getElementById('serviceType').value,
@@ -5837,18 +6463,19 @@ function renderCharts(data) {
                 technicians: [document.getElementById('technicianSelect').value],
                 reporter: document.getElementById('reporterSelect').value,
                 calendar_status: document.getElementById('recordStatus').value,
-                model: (eqObjPre && eqObjPre.model && eqObjPre.model !== '-') ? eqObjPre.model : '-'
+                model: (eqObjPre && eqObjPre.model && eqObjPre.model !== '-') ? eqObjPre.model : (existingRec && existingRec.model ? existingRec.model : '-'),
+                updatedAt: nowIso
             };
 
             const proceedSave = () => {
                 if (editId) {
-                    const index = records.findIndex(r => String(r.id) === String(editId));
+                    const index = records.findIndex(r => String(r.id).trim() === editId);
                     if (index !== -1) {
                         if (!canUserEditRecord(records[index])) {
                             if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์แก้ไขรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
                             return;
                         }
-                        records[index] = { ...records[index], ...recordData };
+                        records[index] = { ...records[index], ...recordData, updatedAt: nowIso };
                         if (tempPoFiles.length > 0) {
                             records[index].po_files = tempPoFiles.map(f => f.name);
                             records[index].po_file = ''; // Clear legacy field
@@ -5859,7 +6486,7 @@ function renderCharts(data) {
                             if (window.LabFirebase) {
                                 LabFirebase.syncAttachmentToCloud(editId, poFilesDb[editId]);
                             }
-                        } else {
+                        } else if (window._poExplicitlyModified) {
                             records[index].po_files = [];
                             records[index].po_file = '';
                             delete poFilesDb[editId];
@@ -5870,8 +6497,10 @@ function renderCharts(data) {
                                 LabFirebase.deleteAttachmentFromCloud(editId);
                             }
                         }
+                        _lastCpChartSig = null;
                         saveCarePlusState();
                         addCarePlusAudit('Edit Record', `แก้ไขเรคอร์ด ID:${editId} - ${recordData.equipment_name}`);
+                        updateDashboard();
                         LabAlert.toast('success', 'บันทึกการแก้ไขข้อมูลสำเร็จ');
                     }
                 } else {
@@ -5884,7 +6513,8 @@ function renderCharts(data) {
                         po_files: tempPoFiles.map(f => f.name),
                         created_by: user.username || user.email || user.id || 'User',
                         created_by_id: user.id || '',
-                        created_by_name: user.name || user.username || ''
+                        created_by_name: user.name || user.username || '',
+                        updatedAt: nowIso
                     };
                     if (tempPoFiles.length > 0) {
                         if (typeof poFilesDb === 'undefined') window.poFilesDb = {};
@@ -5895,8 +6525,10 @@ function renderCharts(data) {
                         }
                     }
                     records.push(newRec);
+                    _lastCpChartSig = null;
                     saveCarePlusState();
                     addCarePlusAudit('Add Record', `เพิ่มเรคอร์ดใหม่ - ${recordData.equipment_name} (${recordData.type})`);
+                    updateDashboard();
                     LabAlert.toast('success', 'บันทึกประวัติการบำรุงรักษาสำเร็จ');
                 }
                 showPage('records');
@@ -5986,14 +6618,14 @@ function renderCharts(data) {
             proceedSave();
         }
         function deleteRecord(id) {
-            const delRec = records.find(r => String(r.id) === String(id));
+            const delRec = records.find(r => String(r.id).trim() === String(id).trim());
             if (delRec && !canUserEditRecord(delRec)) {
                 if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์ลบรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
                 return;
             }
             LabAlert.confirm('ต้องการลบประวัติตรวจสอบ/ซ่อมบำรุง?', 'ข้อมูลนี้ไม่สามารถกู้คืนได้เมื่อลบไปแล้ว', 'ลบประวัติ', 'ยกเลิก').then(async confirmed => {
                 if (confirmed) {
-                    records = records.filter(r => String(r.id) !== String(id));
+                    records = records.filter(r => String(r.id).trim() !== String(id).trim());
                     delete poFilesDb[id];
                     delete poFilesDb[String(id)];
                     if (!isNaN(Number(id))) delete poFilesDb[Number(id)];
@@ -6006,10 +6638,13 @@ function renderCharts(data) {
                     } else {
                         saveCarePlusState();
                     }
+                    _lastCpChartSig = null;
                     addCarePlusAudit('Delete Record', `ลบเรคอร์ด ID:${id}${delRec ? ' - ' + delRec.equipment_name : ''}`);
                     loadRecords();
-                    updateDashboardCards();
-                    LabAlert.toast('success', 'ลบประวัติสำเร็จ');
+                    updateDashboard();
+                    renderCharts(null, true);
+                    renderCalendar();
+                    LabAlert.toast('success', 'ลบประวัติและอัปเดต Dashboard เรียบร้อยแล้ว');
                 }
             });
         }
