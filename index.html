@@ -1940,6 +1940,12 @@
                         <div id="nav-user-avatar" class="flex items-center"></div>
                     </div>
 
+                    <button class="nav-action-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()"
+                        title="ขยายเต็มหน้าจอ (Fullscreen)"
+                        style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.3);">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+
                     <button class="nav-action-btn" onclick="app.openChangePasswordModal()" title="Change Password"
                         style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.3);">
                         <i class="fa-solid fa-lock"></i>
@@ -2030,6 +2036,9 @@
                         <div class="mobile-greeting-sub">ยินดีต้อนรับสู่ระบบจองเครื่องมือ MPIR Lab Book+</div>
                     </div>
                     <div class="mobile-greeting-actions">
+                        <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
                         <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="การแจ้งเตือน">
                             <i class="fa-regular fa-bell"></i>
                             <span id="mob-notify-dot" class="hidden" style="position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#EF4444; border:1.5px solid #fff;"></span>
@@ -3286,7 +3295,7 @@
     </div>
 
     <!-- KosMate-Style Fixed Mobile Bottom Navigation Bar -->
-    <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print hidden" aria-label="Mobile Navigation">
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
         <button type="button" class="mobile-nav-item active" id="bnav-dashboard" onclick="app.showView('dashboard-view')">
             <i class="fa-solid fa-house"></i>
             <span>หน้าหลัก</span>
@@ -3296,7 +3305,7 @@
             <span>เครื่องมือ</span>
         </button>
         <div class="mobile-fab-wrap">
-            <button type="button" class="mobile-fab-btn" onclick="app.openAddEntry()" title="จองเครื่องมือด่วน">
+            <button type="button" class="mobile-fab-btn" id="bnav-fab-add" onclick="app.openAddEntry()" title="จองเครื่องมือด่วน">
                 <i class="fa-solid fa-plus"></i>
             </button>
             <span class="mobile-fab-label">จองด่วน</span>
@@ -4241,17 +4250,19 @@
                 const bottomNav = document.getElementById('mobile-bottom-nav');
                 if (viewId === 'login-view') {
                     document.documentElement.classList.remove('has-active-session');
+                    document.body.classList.remove('logged-in');
                     nav.classList.add('hidden');
                     bottomNav?.classList.add('hidden');
                 } else {
                     document.documentElement.classList.add('has-active-session');
+                    document.body.classList.add('logged-in');
                     nav.classList.remove('hidden');
                     bottomNav?.classList.remove('hidden');
                     document.getElementById('nav-user-name').innerHTML = `${escapeHtml(this.state.user.name)}`;
                     document.getElementById('nav-user-role').innerHTML = `${escapeHtml(this.state.user.role)}`;
 
                     const mobGreet = document.getElementById('mob-greeting-name');
-                    if (mobGreet) mobGreet.textContent = `สวัสดี, ${this.state.user.name || 'ผู้ใช้งาน'} 👋`;
+                    if (mobGreet) mobGreet.textContent = (this.state.user.name || 'ผู้ใช้งาน').split(' ')[0];
 
                     // Render User Avatar
                     const navAvatar = document.getElementById('nav-user-avatar');
@@ -4267,7 +4278,8 @@
 
                     document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
                     document.querySelectorAll('.nav-pill-mobile').forEach(el => el.classList.remove('active'));
-                    document.querySelectorAll('#mobile-bottom-nav .mobile-bnav-item').forEach(el => el.classList.remove('active'));
+                    document.querySelectorAll('#mobile-bottom-nav .mobile-nav-item').forEach(el => el.classList.remove('active'));
+                    document.getElementById('bnav-fab-add')?.classList.toggle('active', viewId === 'form-view');
 
                     let dtId = '';
                     let mbId = '';
@@ -4342,7 +4354,7 @@
                 if (sStatus) sStatus.value = statusVal || '';
                 const pills = document.querySelectorAll('#eq-quick-pills .mobile-filter-pill');
                 pills.forEach(p => {
-                    p.classList.toggle('active', (p.getAttribute('data-status') || '') === (statusVal || ''));
+                    p.classList.toggle('active', (p.getAttribute('data-eq-pill') || '') === (statusVal || ''));
                 });
                 this.filterEquipments();
             },
@@ -4352,7 +4364,7 @@
                 if (sStatus) sStatus.value = statusVal || '';
                 const pills = document.querySelectorAll('#dt-quick-pills .mobile-filter-pill');
                 pills.forEach(p => {
-                    p.classList.toggle('active', (p.getAttribute('data-dt-status') || '') === (statusVal || ''));
+                    p.classList.toggle('active', (p.getAttribute('data-dt-pill') || '') === (statusVal || ''));
                 });
                 this.renderDataTable(true);
             },
@@ -4378,7 +4390,7 @@
                         const mobGreet = document.getElementById('mob-greeting-name');
                         if (navName) navName.textContent = this.state.user.name || '';
                         if (navRole) navRole.textContent = this.state.user.role || '';
-                        if (mobGreet) mobGreet.textContent = `สวัสดี, ${this.state.user.name || 'ผู้ใช้งาน'} 👋`;
+                        if (mobGreet) mobGreet.textContent = (this.state.user.name || 'ผู้ใช้งาน').split(' ')[0];
                     }
                     this.checkWarnings();
                 } else {
@@ -5948,20 +5960,24 @@
                 }
 
                 multiDayEvents.forEach(evt => {
-                    const sDay = evt.startDate < monthStartStr ? 1 : parseInt(evt.startDate.split('-')[2]);
-                    const eDay = evt.endDate > monthEndStr ? daysInMonth : parseInt(evt.endDate.split('-')[2]);
+                    const rawStartDay = evt.startDate < monthStartStr ? 1 : parseInt((evt.startDate || '').split('-')[2], 10);
+                    const rawEndDay = evt.endDate > monthEndStr ? daysInMonth : parseInt((evt.endDate || '').split('-')[2], 10);
+                    const sDay = Math.max(1, Math.min(daysInMonth, isNaN(rawStartDay) ? 1 : rawStartDay));
+                    const eDay = Math.max(sDay, Math.min(daysInMonth, isNaN(rawEndDay) ? sDay : rawEndDay));
 
-                    let track = 0;
-                    while (true) {
+                    let assignedTrack = 0;
+                    for (let track = 0; track < 50; track++) {
                         let fits = true;
                         for (let d = sDay; d <= eDay; d++) {
-                            if (dayTracks[d][track]) { fits = false; break; }
+                            if (dayTracks[d] && dayTracks[d][track]) { fits = false; break; }
                         }
-                        if (fits) break;
-                        track++;
+                        if (fits) {
+                            assignedTrack = track;
+                            break;
+                        }
                     }
                     for (let d = sDay; d <= eDay; d++) {
-                        dayTracks[d][track] = evt;
+                        if (dayTracks[d]) dayTracks[d][assignedTrack] = evt;
                     }
                 });
 
@@ -6741,7 +6757,7 @@
 
                 // Sync pill active state with dropdown
                 document.querySelectorAll('#eq-quick-pills .mobile-filter-pill').forEach(p => {
-                    p.classList.toggle('active', (p.getAttribute('data-status') || '') === statusFilter);
+                    p.classList.toggle('active', (p.getAttribute('data-eq-pill') || '') === statusFilter);
                 });
 
                 // Fast pre-index records and bookings ONCE to avoid repeated synchronous state parsing
@@ -7113,7 +7129,7 @@
 
                 // Sync pill active state with status filter
                 document.querySelectorAll('#dt-quick-pills .mobile-filter-pill').forEach(p => {
-                    p.classList.toggle('active', (p.getAttribute('data-dt-status') || '').toLowerCase() === statusFilter.toLowerCase());
+                    p.classList.toggle('active', (p.getAttribute('data-dt-pill') || '').toLowerCase() === statusFilter.toLowerCase());
                 });
 
                 const tbody = document.getElementById('data-table-tbody');

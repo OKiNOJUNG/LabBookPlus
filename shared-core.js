@@ -822,9 +822,15 @@
             } catch (e) { }
         },
 
+        _cachedRaw: null,
+        _cachedState: null,
+
         getState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw && raw === this._cachedRaw && this._cachedState) {
+                    return this._cachedState;
+                }
                 let state = raw ? JSON.parse(raw) : null;
 
                 if (!state || typeof state !== 'object') {
@@ -1179,16 +1185,24 @@
 
                 if (modified) {
                     try {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                        const serialized = JSON.stringify(state);
+                        localStorage.setItem(STORAGE_KEY, serialized);
+                        this._cachedRaw = serialized;
                     } catch (e) { }
+                } else {
+                    this._cachedRaw = raw;
                 }
+                this._cachedState = state;
 
                 return state;
             } catch (err) {
                 console.error("LabStateBridge.getState error, restoring seed:", err);
                 const fresh = JSON.parse(JSON.stringify(SEED_DATA));
                 try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+                    const serialized = JSON.stringify(fresh);
+                    localStorage.setItem(STORAGE_KEY, serialized);
+                    this._cachedRaw = serialized;
+                    this._cachedState = fresh;
                 } catch (e) { }
                 return fresh;
             }
@@ -1196,14 +1210,22 @@
 
         _syncTimeout: null,
         _isSaving: false,
-        flushSync() {
+        flushSync(immediate = false) {
             if (this._syncTimeout) {
                 clearTimeout(this._syncTimeout);
                 this._syncTimeout = null;
             }
             if (window.LabFirebase && LabFirebase.isConfigured()) {
-                const current = this.getStateInternal();
-                LabFirebase.syncToCloud(current);
+                if (immediate) {
+                    const current = this.getStateInternal();
+                    LabFirebase.syncToCloud(current);
+                } else {
+                    this._syncTimeout = setTimeout(() => {
+                        this._syncTimeout = null;
+                        const current = this.getStateInternal();
+                        LabFirebase.syncToCloud(current);
+                    }, 300);
+                }
             }
         },
         saveState(partialOrFull, skipCloud = false, isRemote = false) {
@@ -1361,7 +1383,10 @@
                 // Never store massive blobs into localStorage
                 delete merged.poFilesDb;
 
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+                const serializedMerged = JSON.stringify(merged);
+                localStorage.setItem(STORAGE_KEY, serializedMerged);
+                this._cachedRaw = serializedMerged;
+                this._cachedState = merged;
 
                 // Dispatch local event for same-window / iframe listeners (only when not remote sync)
                 if (!isRemote) {
@@ -3114,9 +3139,103 @@
         }
     };
 
+    // --- 11. Fullscreen & Immersive Viewport Controller (LabFullscreen) ---
+    const LabFullscreen = {
+        isNativeFullscreen() {
+            return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+        },
+
+        isActive() {
+            return this.isNativeFullscreen() || document.documentElement.classList.contains('lab-fullscreen-active');
+        },
+
+        updateButtonsUI() {
+            const active = this.isActive();
+            document.documentElement.classList.toggle('lab-fullscreen-active', active);
+            document.body?.classList.toggle('lab-fullscreen-active', active);
+
+            const btns = document.querySelectorAll('.lab-fullscreen-btn');
+            btns.forEach(btn => {
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                btn.title = active ? 'ย่อหน้าจอกลับขนาดปกติ (Exit Fullscreen)' : 'ขยายเต็มหน้าจอ (Fullscreen)';
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.className = active ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+                }
+                const label = btn.querySelector('.fs-btn-label');
+                if (label) {
+                    label.textContent = active ? 'ย่อหน้าจอ' : 'เต็มหน้าจอ';
+                }
+            });
+
+            setTimeout(() => {
+                try {
+                    window.dispatchEvent(new Event('resize'));
+                } catch (e) { }
+            }, 120);
+        },
+
+        async toggle() {
+            LabHaptic.tap();
+            const currentlyActive = this.isActive();
+            const docEl = document.documentElement;
+
+            if (!currentlyActive) {
+                document.documentElement.classList.add('lab-fullscreen-active');
+                document.body?.classList.add('lab-fullscreen-active');
+                try {
+                    if (docEl.requestFullscreen) {
+                        await docEl.requestFullscreen();
+                    } else if (docEl.webkitRequestFullscreen) {
+                        docEl.webkitRequestFullscreen();
+                    } else if (docEl.msRequestFullscreen) {
+                        docEl.msRequestFullscreen();
+                    }
+                } catch (e) {
+                    // Fallback to CSS immersive fullscreen on iOS Safari / restricted webviews
+                }
+                this.updateButtonsUI();
+                LabAlert.toast('info', 'เปิดโหมดขยายเต็มหน้าจอแล้ว', 1400);
+            } else {
+                document.documentElement.classList.remove('lab-fullscreen-active');
+                document.body?.classList.remove('lab-fullscreen-active');
+                try {
+                    if (this.isNativeFullscreen()) {
+                        if (document.exitFullscreen) {
+                            await document.exitFullscreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) {
+                            document.msExitFullscreen();
+                        }
+                    }
+                } catch (e) { }
+                this.updateButtonsUI();
+                LabAlert.toast('info', 'ออกจากโหมดขยายเต็มหน้าจอ', 1400);
+            }
+        },
+
+        init() {
+            const onFsChange = () => {
+                const nativeFs = this.isNativeFullscreen();
+                if (!nativeFs && this._wasNativeFs) {
+                    document.documentElement.classList.remove('lab-fullscreen-active');
+                    document.body?.classList.remove('lab-fullscreen-active');
+                }
+                this._wasNativeFs = nativeFs;
+                this.updateButtonsUI();
+            };
+            document.addEventListener('fullscreenchange', onFsChange);
+            document.addEventListener('webkitfullscreenchange', onFsChange);
+            this.updateButtonsUI();
+        }
+    };
+
     // Auto-init on DOMContentLoaded
     document.addEventListener('DOMContentLoaded', () => {
         LabTheme.init();
+        LabFullscreen.init();
         if (LabFirebase.isConfigured()) {
             LabFirebase.init();
         }
@@ -3125,7 +3244,7 @@
     // Cleanup active presence when closing tab/browser and flush pending sync
     window.addEventListener('beforeunload', () => {
         try {
-            if (window.LabStateBridge) LabStateBridge.flushSync();
+            if (window.LabStateBridge) LabStateBridge.flushSync(true);
             const cur = LabAuth.getCurrentUser();
             if (cur && window.LabFirebase) {
                 LabFirebase.clearPresence(cur);
@@ -3134,7 +3253,7 @@
     });
     window.addEventListener('pagehide', () => {
         try {
-            if (window.LabStateBridge) LabStateBridge.flushSync();
+            if (window.LabStateBridge) LabStateBridge.flushSync(true);
             const cur = LabAuth.getCurrentUser();
             if (cur && window.LabFirebase) {
                 LabFirebase.clearPresence(cur);
@@ -3155,6 +3274,7 @@
     window.LabSmart = LabSmart;
     window.LabFirebase = LabFirebase;
     window.LabAvatar = LabAvatar;
+    window.LabFullscreen = LabFullscreen;
     if (typeof window.escapeHtml !== 'function') {
         window.escapeHtml = (s) => LabSmart.escapeHtml(s);
     }

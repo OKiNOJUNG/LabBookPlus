@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="th">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPIR Lab Ecosystem — System Design, Architecture & Security Audit</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
@@ -27,7 +30,13 @@
             --low: #0284C7;
             --ok: #10B981;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: 'Inter', 'Noto Sans Thai', sans-serif;
             background: var(--bg-main);
@@ -35,9 +44,12 @@
             line-height: 1.65;
             padding-bottom: 80px;
         }
-        code, pre {
+
+        code,
+        pre {
             font-family: 'JetBrains Mono', monospace;
         }
+
         /* Top Sticky Navigation */
         .top-bar {
             position: sticky;
@@ -53,11 +65,13 @@
             gap: 16px;
             flex-wrap: wrap;
         }
+
         .brand-wrap {
             display: flex;
             align-items: center;
             gap: 12px;
         }
+
         .brand-badge {
             width: 42px;
             height: 42px;
@@ -71,12 +85,14 @@
             font-size: 1.1rem;
             box-shadow: 0 6px 16px -4px rgba(15, 118, 110, 0.4);
         }
+
         .nav-links {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
+
         .nav-links a {
             text-decoration: none;
             font-size: 0.82rem;
@@ -86,25 +102,30 @@
             border-radius: 10px;
             transition: all 0.2s ease;
         }
+
         .nav-links a:hover {
             background: #F1F5F9;
             color: var(--text-main);
         }
+
         .nav-links a.btn-app-book {
             background: var(--book-soft);
             color: var(--book-primary);
             border: 1px solid #99F6E4;
         }
+
         .nav-links a.btn-app-care {
             background: var(--care-soft);
             color: var(--care-primary);
             border: 1px solid #BAE6FD;
         }
+
         .container {
             max-width: 1280px;
             margin: 0 auto;
             padding: 28px 20px;
         }
+
         /* Hero Banner */
         .hero {
             background: linear-gradient(135deg, #0F172A 0%, #0F766E 52%, #0284C7 100%);
@@ -116,6 +137,7 @@
             box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.35);
             margin-bottom: 32px;
         }
+
         .hero::after {
             content: '';
             position: absolute;
@@ -124,41 +146,47 @@
             width: 300px;
             height: 300px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
             pointer-events: none;
         }
+
         .hero-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 16px;
         }
+
         .hero-tag {
-            background: rgba(255,255,255,0.14);
-            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             padding: 5px 12px;
             border-radius: 999px;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.03em;
         }
+
         .hero h1 {
             font-size: clamp(1.65rem, 3.2vw, 2.5rem);
             font-weight: 900;
             line-height: 1.2;
             margin-bottom: 12px;
         }
+
         .hero p {
-            color: rgba(255,255,255,0.86);
+            color: rgba(255, 255, 255, 0.86);
             max-width: 880px;
             font-size: 0.96rem;
         }
+
         .hero-metrics {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 14px;
             margin-top: 28px;
         }
+
         .hero-metric {
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.18);
@@ -166,27 +194,32 @@
             padding: 14px 18px;
             backdrop-filter: blur(8px);
         }
+
         .hero-metric .val {
             font-size: 1.5rem;
             font-weight: 900;
             display: block;
         }
+
         .hero-metric .lbl {
             font-size: 0.76rem;
-            color: rgba(255,255,255,0.8);
+            color: rgba(255, 255, 255, 0.8);
             font-weight: 600;
         }
+
         /* Section Styling */
         .section {
             margin-bottom: 36px;
             scroll-margin-top: 80px;
         }
+
         .section-header {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 18px;
         }
+
         .section-icon {
             width: 40px;
             height: 40px;
@@ -198,15 +231,18 @@
             color: #fff;
             flex-shrink: 0;
         }
+
         .section-title {
             font-size: 1.35rem;
             font-weight: 800;
             color: var(--text-main);
         }
+
         .section-sub {
             font-size: 0.85rem;
             color: var(--text-muted);
         }
+
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -214,16 +250,19 @@
             padding: 24px;
             box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
         }
+
         .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 20px;
         }
+
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 18px;
         }
+
         /* Architecture Diagram Nodes */
         .arch-diagram {
             display: flex;
@@ -234,24 +273,43 @@
             border-radius: 20px;
             padding: 24px;
         }
+
         .arch-tier {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 16px;
             position: relative;
         }
+
         .arch-node {
             background: #fff;
             border-radius: 16px;
             padding: 18px;
             border: 2px solid var(--border-color);
-            box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
             position: relative;
         }
-        .arch-node.book { border-color: var(--book-accent); background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%); }
-        .arch-node.care { border-color: var(--care-accent); background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%); }
-        .arch-node.core { border-color: #6366F1; background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 100%); }
-        .arch-node.cloud { border-color: #F59E0B; background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%); }
+
+        .arch-node.book {
+            border-color: var(--book-accent);
+            background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%);
+        }
+
+        .arch-node.care {
+            border-color: var(--care-accent);
+            background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+        }
+
+        .arch-node.core {
+            border-color: #6366F1;
+            background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 100%);
+        }
+
+        .arch-node.cloud {
+            border-color: #F59E0B;
+            background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+        }
+
         .arch-node h4 {
             font-size: 0.98rem;
             font-weight: 800;
@@ -260,22 +318,26 @@
             align-items: center;
             gap: 8px;
         }
+
         .arch-node ul {
             list-style: none;
             font-size: 0.82rem;
             color: var(--text-muted);
         }
+
         .arch-node ul li {
             padding: 3px 0;
             display: flex;
             align-items: flex-start;
             gap: 6px;
         }
+
         .arch-node ul li::before {
             content: '▸';
             color: var(--book-primary);
             font-weight: 900;
         }
+
         .arch-connector {
             text-align: center;
             font-size: 0.8rem;
@@ -286,18 +348,21 @@
             border-radius: 999px;
             align-self: center;
         }
+
         /* Tables */
         .table-wrap {
             overflow-x: auto;
             border-radius: 16px;
             border: 1px solid var(--border-color);
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.84rem;
             text-align: left;
         }
+
         thead {
             background: #F1F5F9;
             color: #334155;
@@ -306,14 +371,18 @@
             font-size: 0.73rem;
             letter-spacing: 0.04em;
         }
-        th, td {
+
+        th,
+        td {
             padding: 13px 16px;
             border-bottom: 1px solid var(--border-color);
             vertical-align: top;
         }
+
         tbody tr:hover {
             background: #F8FAFC;
         }
+
         .badge {
             display: inline-flex;
             align-items: center;
@@ -325,11 +394,37 @@
             text-transform: uppercase;
             white-space: nowrap;
         }
-        .badge.crit { background: #FEF2F2; color: var(--crit); border: 1px solid #FECACA; }
-        .badge.high { background: #FFF7ED; color: var(--high); border: 1px solid #FED7AA; }
-        .badge.med  { background: #FFFBEB; color: var(--med);  border: 1px solid #FDE68A; }
-        .badge.low  { background: #F0F9FF; color: var(--low);  border: 1px solid #BAE6FD; }
-        .badge.fixed { background: #ECFDF5; color: var(--ok); border: 1px solid #A7F3D0; }
+
+        .badge.crit {
+            background: #FEF2F2;
+            color: var(--crit);
+            border: 1px solid #FECACA;
+        }
+
+        .badge.high {
+            background: #FFF7ED;
+            color: var(--high);
+            border: 1px solid #FED7AA;
+        }
+
+        .badge.med {
+            background: #FFFBEB;
+            color: var(--med);
+            border: 1px solid #FDE68A;
+        }
+
+        .badge.low {
+            background: #F0F9FF;
+            color: var(--low);
+            border: 1px solid #BAE6FD;
+        }
+
+        .badge.fixed {
+            background: #ECFDF5;
+            color: var(--ok);
+            border: 1px solid #A7F3D0;
+        }
+
         .rule-box {
             border-left: 4px solid var(--book-primary);
             background: #F8FAFC;
@@ -337,17 +432,44 @@
             border-radius: 0 14px 14px 0;
             margin-bottom: 12px;
         }
-        .rule-box.care { border-left-color: var(--care-primary); }
-        .rule-box.warn { border-left-color: var(--high); background: #FFF7ED; }
-        .rule-box h5 { font-size: 0.92rem; font-weight: 800; margin-bottom: 4px; }
-        .rule-box p { font-size: 0.83rem; color: var(--text-muted); }
+
+        .rule-box.care {
+            border-left-color: var(--care-primary);
+        }
+
+        .rule-box.warn {
+            border-left-color: var(--high);
+            background: #FFF7ED;
+        }
+
+        .rule-box h5 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .rule-box p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
         @media (max-width: 768px) {
-            .hero { padding: 26px 20px; border-radius: 20px; }
-            .card { padding: 18px; }
-            .top-bar { padding: 10px 16px; }
+            .hero {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .top-bar {
+                padding: 10px 16px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header class="top-bar">
@@ -355,7 +477,8 @@
             <div class="brand-badge"><i class="fa-solid fa-diagram-project"></i></div>
             <div>
                 <div style="font-weight: 900; font-size: 1rem; color: #0F172A;">MPIR Lab Ecosystem — SYSTEM DESIGN</div>
-                <div style="font-size: 0.74rem; color: #64748B; font-weight: 600;">Architecture, Cross-Database Sync, Mobile KosMate UI, Rules &amp; Security Audit</div>
+                <div style="font-size: 0.74rem; color: #64748B; font-weight: 600;">Architecture, Cross-Database Sync,
+                    Mobile KosMate UI, Rules &amp; Security Audit</div>
             </div>
         </div>
         <nav class="nav-links">
@@ -381,9 +504,13 @@
             </div>
             <h1>MPIR Lab Book+ &amp; MPIR Lab Care+ Unified System Design</h1>
             <p>
-                เอกสารสถาปัตยกรรมระบบฉบับสมบูรณ์ แสดงจุดเชื่อมโยงฐานข้อมูลระหว่างระบบจองและบันทึกการใช้งานเครื่องมือวิจัย (<strong>MPIR Lab Book+</strong>)
-                และระบบบริหารจัดการงานซ่อมบำรุง/สอบเทียบ (<strong>MPIR Lab Care+</strong>) ผ่านตัวกลาง <code>shared-core.js</code>,
-                กลไกป้องกันการดีดกลับของข้อมูลเมื่อแก้ไข, การตัดยอดคำนวณใน Dashboard อัตโนมัติเมื่อยกเลิกหรือลบรายการ, และการออกแบบ Responsive Mobile Design
+                เอกสารสถาปัตยกรรมระบบฉบับสมบูรณ์
+                แสดงจุดเชื่อมโยงฐานข้อมูลระหว่างระบบจองและบันทึกการใช้งานเครื่องมือวิจัย (<strong>MPIR Lab
+                    Book+</strong>)
+                และระบบบริหารจัดการงานซ่อมบำรุง/สอบเทียบ (<strong>MPIR Lab Care+</strong>) ผ่านตัวกลาง
+                <code>shared-core.js</code>,
+                กลไกป้องกันการดีดกลับของข้อมูลเมื่อแก้ไข, การตัดยอดคำนวณใน Dashboard อัตโนมัติเมื่อยกเลิกหรือลบรายการ,
+                และการออกแบบ Responsive Mobile Design
             </p>
             <div class="hero-metrics">
                 <div class="hero-metric">
@@ -408,10 +535,13 @@
         <!-- 1. System Architecture & Interconnections -->
         <section id="architecture" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #0F766E, #14B8A6);"><i class="fa-solid fa-sitemap"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #0F766E, #14B8A6);"><i
+                        class="fa-solid fa-sitemap"></i></div>
                 <div>
-                    <h2 class="section-title">1. สถาปัตยกรรมและการเชื่อมโยงระหว่างทั้ง 2 ระบบ (System Interconnection Architecture)</h2>
-                    <p class="section-sub">การทำงานร่วมกันแบบ Real-time ระหว่าง MPIR Lab Book+, MPIR Lab Care+, Shared Core Bridge และ Firebase Cloud</p>
+                    <h2 class="section-title">1. สถาปัตยกรรมและการเชื่อมโยงระหว่างทั้ง 2 ระบบ (System Interconnection
+                        Architecture)</h2>
+                    <p class="section-sub">การทำงานร่วมกันแบบ Real-time ระหว่าง MPIR Lab Book+, MPIR Lab Care+, Shared
+                        Core Bridge และ Firebase Cloud</p>
                 </div>
             </div>
 
@@ -420,58 +550,82 @@
                     <!-- Tier 1: Frontend Applications -->
                     <div class="arch-tier">
                         <div class="arch-node book">
-                            <h4><i class="fa-solid fa-calendar-check" style="color: var(--book-primary);"></i> MPIR Lab Book+ (<code>index.html</code>)</h4>
+                            <h4><i class="fa-solid fa-calendar-check" style="color: var(--book-primary);"></i> MPIR Lab
+                                Book+ (<code>index.html</code>)</h4>
                             <ul>
-                                <li><strong>Primary Theme:</strong> Mitr Phol Teal (<code>#0F766E</code> / <code>#14B8A6</code>)</li>
-                                <li><strong>Core Views:</strong> Dashboard, All Equipments, All Data &amp; Logs, Booking Form, Admin Settings</li>
-                                <li><strong>Real-time Status:</strong> ตรวจสอบสถานะ <code>Available</code>, <code>In Use</code>, <code>Care+</code> (ดึงจากประวัติซ่อม/สอบเทียบของ Care+ อัตโนมัติ)</li>
-                                <li><strong>Overdue Engine:</strong> ตรวจจับการใช้งานเกินเวลา (Grace Period 15 นาที) พร้อมบันทึกประวัติแจ้งเตือนรายบุคคล</li>
+                                <li><strong>Primary Theme:</strong> Mitr Phol Teal (<code>#0F766E</code> /
+                                    <code>#14B8A6</code>)</li>
+                                <li><strong>Core Views:</strong> Dashboard, All Equipments, All Data &amp; Logs, Booking
+                                    Form, Admin Settings</li>
+                                <li><strong>Real-time Status:</strong> ตรวจสอบสถานะ <code>Available</code>,
+                                    <code>In Use</code>, <code>Care+</code> (ดึงจากประวัติซ่อม/สอบเทียบของ Care+
+                                    อัตโนมัติ)</li>
+                                <li><strong>Overdue Engine:</strong> ตรวจจับการใช้งานเกินเวลา (Grace Period 15 นาที)
+                                    พร้อมบันทึกประวัติแจ้งเตือนรายบุคคล</li>
                             </ul>
                         </div>
                         <div class="arch-node care">
-                            <h4><i class="fa-solid fa-screwdriver-wrench" style="color: var(--care-primary);"></i> MPIR Lab Care+ (<code>CarePlus.html</code>)</h4>
+                            <h4><i class="fa-solid fa-screwdriver-wrench" style="color: var(--care-primary);"></i> MPIR
+                                Lab Care+ (<code>CarePlus.html</code>)</h4>
                             <ul>
-                                <li><strong>Primary Theme:</strong> Sky Blue (<code>#0284C7</code> / <code>#0EA5E9</code>)</li>
-                                <li><strong>Core Views:</strong> Dashboard &amp; Multi-day Calendar, Records Table, New/Edit Record Form, Administration</li>
-                                <li><strong>Service Categories:</strong> <code>repair</code>, <code>calibration</code>, <code>pm</code>, <code>spare_parts</code>, <code>installation</code></li>
-                                <li><strong>PO Document Engine:</strong> แนบไฟล์ PDF สูงสุด 5 ไฟล์/รายการ บีบอัดด้วย GZIP (<code>LabCompressor</code>) ลง IndexedDB และ Cloud</li>
+                                <li><strong>Primary Theme:</strong> Sky Blue (<code>#0284C7</code> /
+                                    <code>#0EA5E9</code>)</li>
+                                <li><strong>Core Views:</strong> Dashboard &amp; Multi-day Calendar, Records Table,
+                                    New/Edit Record Form, Administration</li>
+                                <li><strong>Service Categories:</strong> <code>repair</code>, <code>calibration</code>,
+                                    <code>pm</code>, <code>spare_parts</code>, <code>installation</code></li>
+                                <li><strong>PO Document Engine:</strong> แนบไฟล์ PDF สูงสุด 5 ไฟล์/รายการ บีบอัดด้วย
+                                    GZIP (<code>LabCompressor</code>) ลง IndexedDB และ Cloud</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="arch-connector">
-                        <i class="fa-solid fa-arrows-up-down"></i> เชื่อมต่อแบบ Bidirectional ผ่าน Event Bus (<code>labRemoteSync</code>, <code>storage</code>, <code>labPresenceSync</code>)
+                        <i class="fa-solid fa-arrows-up-down"></i> เชื่อมต่อแบบ Bidirectional ผ่าน Event Bus
+                        (<code>labRemoteSync</code>, <code>storage</code>, <code>labPresenceSync</code>)
                     </div>
 
                     <!-- Tier 2: Shared Core Middleware -->
                     <div class="arch-tier">
                         <div class="arch-node core">
-                            <h4><i class="fa-solid fa-microchip" style="color: #4F46E5;"></i> <code>LabStateBridge</code> (Shared State Engine)</h4>
+                            <h4><i class="fa-solid fa-microchip" style="color: #4F46E5;"></i>
+                                <code>LabStateBridge</code> (Shared State Engine)</h4>
                             <ul>
                                 <li>รวมศูนย์ข้อมูลใน <code>localStorage['mpir_lab_combined_state_v2']</code></li>
-                                <li>บังคับใช้ Tombstone Lists: <code>deletedBookingIds</code>, <code>deletedRecordIds</code>, <code>deletedEquipmentIds</code>, <code>deletedBuildingIds</code></li>
-                                <li>归一化ชื่ออาคาร (<code>normalizeBuildingName</code>) และคัดกรองเครื่องมือซ้ำ (<code>deduplicateEquipments</code>)</li>
+                                <li>บังคับใช้ Tombstone Lists: <code>deletedBookingIds</code>,
+                                    <code>deletedRecordIds</code>, <code>deletedEquipmentIds</code>,
+                                    <code>deletedBuildingIds</code></li>
+                                <li>归一化ชื่ออาคาร (<code>normalizeBuildingName</code>) และคัดกรองเครื่องมือซ้ำ
+                                    (<code>deduplicateEquipments</code>)</li>
                             </ul>
                         </div>
                         <div class="arch-node core">
-                            <h4><i class="fa-solid fa-user-shield" style="color: #4F46E5;"></i> <code>LabAuth</code> &amp; <code>LabSmart</code></h4>
+                            <h4><i class="fa-solid fa-user-shield" style="color: #4F46E5;"></i> <code>LabAuth</code>
+                                &amp; <code>LabSmart</code></h4>
                             <ul>
-                                <li>Single Sign-On Session ผ่าน <code>localStorage['mpir_lab_active_user']</code> ล็อกอินครั้งเดียวสลับได้ทั้ง 2 ระบบ</li>
-                                <li>เมื่อเปลี่ยนรหัสผ่าน (<code>changePassword</code>) จะประทับเวลา <code>updatedAt</code> และซิงค์ไปยังตาราง Admin ทันที</li>
-                                <li>ป้องกัน XSS ด้วย <code>LabSmart.escapeHtml()</code> ทุกจุดที่แสดงผลข้อมูลจากผู้ใช้</li>
+                                <li>Single Sign-On Session ผ่าน <code>localStorage['mpir_lab_active_user']</code>
+                                    ล็อกอินครั้งเดียวสลับได้ทั้ง 2 ระบบ</li>
+                                <li>เมื่อเปลี่ยนรหัสผ่าน (<code>changePassword</code>) จะประทับเวลา
+                                    <code>updatedAt</code> และซิงค์ไปยังตาราง Admin ทันที</li>
+                                <li>ป้องกัน XSS ด้วย <code>LabSmart.escapeHtml()</code> ทุกจุดที่แสดงผลข้อมูลจากผู้ใช้
+                                </li>
                             </ul>
                         </div>
                         <div class="arch-node core">
-                            <h4><i class="fa-solid fa-file-zipper" style="color: #4F46E5;"></i> <code>LabPoStorage</code> &amp; <code>LabCompressor</code></h4>
+                            <h4><i class="fa-solid fa-file-zipper" style="color: #4F46E5;"></i>
+                                <code>LabPoStorage</code> &amp; <code>LabCompressor</code></h4>
                             <ul>
-                                <li>จัดเก็บไฟล์ PDF PO ใน IndexedDB (<code>CarePlusStorage.poFiles</code>) แยกจาก LocalStorage เพื่อไม่ให้เกิด QuotaExceededError</li>
-                                <li>บีบอัดไฟล์ PDF ด้วยมาตรฐาน GZIP Stream ก่อนส่งขึ้น Firestore Collection <code>attachments/{recordId}</code></li>
+                                <li>จัดเก็บไฟล์ PDF PO ใน IndexedDB (<code>CarePlusStorage.poFiles</code>) แยกจาก
+                                    LocalStorage เพื่อไม่ให้เกิด QuotaExceededError</li>
+                                <li>บีบอัดไฟล์ PDF ด้วยมาตรฐาน GZIP Stream ก่อนส่งขึ้น Firestore Collection
+                                    <code>attachments/{recordId}</code></li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="arch-connector">
-                        <i class="fa-solid fa-cloud-bolt"></i> Timestamp-Aware Smart Merge &amp; Multi-Document Chunking (3,500ms Local Write Cooldown)
+                        <i class="fa-solid fa-cloud-bolt"></i> Timestamp-Aware Smart Merge &amp; Multi-Document Chunking
+                        (3,500ms Local Write Cooldown)
                     </div>
 
                     <!-- Tier 3: Firebase Cloud Firestore -->
@@ -479,23 +633,32 @@
                         <div class="arch-node cloud">
                             <h4><i class="fa-solid fa-database" style="color: #D97706;"></i> Firestore Core State</h4>
                             <ul>
-                                <li><code>system/shared_state</code>: Users, Buildings, Technicians, Reporters, Tombstone ID Lists (<code>deleted*Ids</code>)</li>
-                                <li><code>system/shared_equipments</code>: รายการเครื่องมือวิทยาศาสตร์ทั้งหมดพร้อม Building Mapping</li>
+                                <li><code>system/shared_state</code>: Users, Buildings, Technicians, Reporters,
+                                    Tombstone ID Lists (<code>deleted*Ids</code>)</li>
+                                <li><code>system/shared_equipments</code>: รายการเครื่องมือวิทยาศาสตร์ทั้งหมดพร้อม
+                                    Building Mapping</li>
                             </ul>
                         </div>
                         <div class="arch-node cloud">
-                            <h4><i class="fa-solid fa-table-list" style="color: #D97706;"></i> Firestore Transaction Chunks</h4>
+                            <h4><i class="fa-solid fa-table-list" style="color: #D97706;"></i> Firestore Transaction
+                                Chunks</h4>
                             <ul>
-                                <li><code>system/shared_bookings</code>: ข้อมูลการจองและการใช้งานเครื่องมือของระบบ Lab Book+</li>
-                                <li><code>system/shared_records</code>: ประวัติการซ่อมบำรุง/สอบเทียบของระบบ Lab Care+</li>
-                                <li><code>system/shared_audit</code>: ประวัติการใช้งานและ Audit Trail สูงสุด 500 รายการล่าสุด</li>
+                                <li><code>system/shared_bookings</code>: ข้อมูลการจองและการใช้งานเครื่องมือของระบบ Lab
+                                    Book+</li>
+                                <li><code>system/shared_records</code>: ประวัติการซ่อมบำรุง/สอบเทียบของระบบ Lab Care+
+                                </li>
+                                <li><code>system/shared_audit</code>: ประวัติการใช้งานและ Audit Trail สูงสุด 500
+                                    รายการล่าสุด</li>
                             </ul>
                         </div>
                         <div class="arch-node cloud">
-                            <h4><i class="fa-solid fa-bolt" style="color: #D97706;"></i> Attachments &amp; Live Presence</h4>
+                            <h4><i class="fa-solid fa-bolt" style="color: #D97706;"></i> Attachments &amp; Live Presence
+                            </h4>
                             <ul>
-                                <li><code>attachments/{recordId}</code>: เอกสารแนบ PO รายเรคอร์ด (แยกจาก State หลักเพื่อความเร็ว)</li>
-                                <li><code>presence/online_users</code>: Heartbeat แสดง Avatar ผู้ใช้งานออนไลน์แบบ Real-time (TTL 2 นาที)</li>
+                                <li><code>attachments/{recordId}</code>: เอกสารแนบ PO รายเรคอร์ด (แยกจาก State
+                                    หลักเพื่อความเร็ว)</li>
+                                <li><code>presence/online_users</code>: Heartbeat แสดง Avatar ผู้ใช้งานออนไลน์แบบ
+                                    Real-time (TTL 2 นาที)</li>
                             </ul>
                         </div>
                     </div>
@@ -506,10 +669,13 @@
         <!-- 2. Cross-System Data Links & Cascade Deletion Rules -->
         <section id="data-sync" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #0284C7, #38BDF8);"><i class="fa-solid fa-link"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #0284C7, #38BDF8);"><i
+                        class="fa-solid fa-link"></i></div>
                 <div>
-                    <h2 class="section-title">2. จุดเชื่อมโยงข้อมูลข้ามระบบ และการลบ/ยกเลิกรายการที่ส่งผลต่อ Dashboard</h2>
-                    <p class="section-sub">กฎการเชื่อมโยงสถานะเครื่องมือ การตรวจสอบเวลาทับซ้อน และการตัดยอดคำนวณออกจาก Dashboard ทันทีเมื่อยกเลิกหรือลบข้อมูล</p>
+                    <h2 class="section-title">2. จุดเชื่อมโยงข้อมูลข้ามระบบ และการลบ/ยกเลิกรายการที่ส่งผลต่อ Dashboard
+                    </h2>
+                    <p class="section-sub">กฎการเชื่อมโยงสถานะเครื่องมือ การตรวจสอบเวลาทับซ้อน และการตัดยอดคำนวณออกจาก
+                        Dashboard ทันทีเมื่อยกเลิกหรือลบข้อมูล</p>
                 </div>
             </div>
 
@@ -521,41 +687,56 @@
                     <div class="rule-box">
                         <h5>1. การกรองรายการที่ถูกยกเลิกหรือลบ (Active Booking Filter)</h5>
                         <p>
-                            รายการที่มี <code>b.deleted === true</code> หรือ <code>b.status === 'Deleted'</code> หรือ <code>b.status === 'Cancelled'</code>
-                            จะถูกคัดกรองออกในระดับฟังก์ชันแกนกลาง <code>getBookingStatus()</code>, <code>getFilteredBookings()</code>, <code>isEquipmentInUse()</code>,
+                            รายการที่มี <code>b.deleted === true</code> หรือ <code>b.status === 'Deleted'</code> หรือ
+                            <code>b.status === 'Cancelled'</code>
+                            จะถูกคัดกรองออกในระดับฟังก์ชันแกนกลาง <code>getBookingStatus()</code>,
+                            <code>getFilteredBookings()</code>, <code>isEquipmentInUse()</code>,
                             และ <code>getBookingsForDate()</code> ทันที
                         </p>
                     </div>
                     <div class="rule-box">
                         <h5>2. ผลลัพธ์ต่อ Dashboard เมื่อกดยกเลิกหรือลบรายการ</h5>
                         <p>
-                            เมื่อผู้ใช้หรือ Admin ลบรายการ หรือเปลี่ยนสถานะเป็น <code>Cancelled</code> ระบบจะเพิ่ม ID ลงใน <code>deletedBookingIds</code> (กรณีลบ),
+                            เมื่อผู้ใช้หรือ Admin ลบรายการ หรือเปลี่ยนสถานะเป็น <code>Cancelled</code> ระบบจะเพิ่ม ID
+                            ลงใน <code>deletedBookingIds</code> (กรณีลบ),
                             ล้างแจ้งเตือน Overdue ของรายการนั้น และคำนวณใหม่ทันทีใน:
-                            <br>• <strong>KPI Cards:</strong> ยอดรวมการจอง, กำลังใช้งาน (In Use), จองล่วงหน้า (Advance), และเสร็จสิ้น (Finished)
-                            <br>• <strong>กราฟทั้ง 4 ชุด:</strong> Top 5 Equipment, Peak Hours (08:00-20:00), Area Usage Doughnut, และ Top Users
-                            <br>• <strong>ปฏิทินและสถานะเครื่องมือ:</strong> คืนสถานะเครื่องมือกลับเป็น <code>Available</code> ทันที
+                            <br>• <strong>KPI Cards:</strong> ยอดรวมการจอง, กำลังใช้งาน (In Use), จองล่วงหน้า (Advance),
+                            และเสร็จสิ้น (Finished)
+                            <br>• <strong>กราฟทั้ง 4 ชุด:</strong> Top 5 Equipment, Peak Hours (08:00-20:00), Area Usage
+                            Doughnut, และ Top Users
+                            <br>• <strong>ปฏิทินและสถานะเครื่องมือ:</strong> คืนสถานะเครื่องมือกลับเป็น
+                            <code>Available</code> ทันที
                         </p>
                     </div>
                 </div>
 
                 <div class="card">
                     <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--care-primary); margin-bottom: 14px;">
-                        <i class="fa-solid fa-screwdriver-wrench mr-1"></i> ระบบ MPIR Lab Care+ (Maintenance &amp; Cost Cascade)
+                        <i class="fa-solid fa-screwdriver-wrench mr-1"></i> ระบบ MPIR Lab Care+ (Maintenance &amp; Cost
+                        Cascade)
                     </h3>
                     <div class="rule-box care">
                         <h5>1. การกรองรายการที่ถูกยกเลิกหรือลบ (<code>isCareRecordActive(r)</code>)</h5>
                         <p>
-                            รายการที่มี <code>r.deleted === true</code> หรือ <code>r.calendar_status === 'cancelled'</code>
-                            จะถูกตัดออกจากการคำนวณทุกส่วนบนหน้า Dashboard โดยอัตโนมัติ (ในตาราง Records จะแสดงป้ายกำกับสีแดง <code>CANCELLED</code> เพื่อให้ตรวจสอบประวัติย้อนหลังได้หากไม่ได้ลบถาวร)
+                            รายการที่มี <code>r.deleted === true</code> หรือ
+                            <code>r.calendar_status === 'cancelled'</code>
+                            จะถูกตัดออกจากการคำนวณทุกส่วนบนหน้า Dashboard โดยอัตโนมัติ (ในตาราง Records
+                            จะแสดงป้ายกำกับสีแดง <code>CANCELLED</code>
+                            เพื่อให้ตรวจสอบประวัติย้อนหลังได้หากไม่ได้ลบถาวร)
                         </p>
                     </div>
                     <div class="rule-box care">
                         <h5>2. ผลลัพธ์ต่อ Dashboard และระบบ Book+ เมื่อยกเลิกหรือลบรายการ</h5>
                         <p>
-                            เมื่อลบเรคอร์ด (บันทึกเข้า <code>deletedRecordIds</code>) หรือเปลี่ยนสถานะเป็น <code>Cancelled</code>:
-                            <br>• <strong>KPI Cards &amp; Next 90 Days:</strong> หักยอด Total Records, Repairs, Calibrations, Spare Parts, Installations และรายการแจ้งเตือนล่วงหน้า 90 วันทันที
-                            <br>• <strong>กราฟทั้ง 4 ชุด &amp; Cost Summary:</strong> หักยอดออกจากกราฟ Monthly Activity, Type Split, Location Distribution และกราฟงบประมาณซ่อมบำรุงรายเครื่องมือ (รวมถึงยอดรวมค่าใช้จ่าย ฿)
-                            <br>• <strong>ปลดล็อกสถานะใน Lab Book+:</strong> เครื่องมือที่เคยติดป้าย <code>Care+</code> ในหน้า Book+ จะกลับมาเป็น <code>Available</code> ทันที
+                            เมื่อลบเรคอร์ด (บันทึกเข้า <code>deletedRecordIds</code>) หรือเปลี่ยนสถานะเป็น
+                            <code>Cancelled</code>:
+                            <br>• <strong>KPI Cards &amp; Next 90 Days:</strong> หักยอด Total Records, Repairs,
+                            Calibrations, Spare Parts, Installations และรายการแจ้งเตือนล่วงหน้า 90 วันทันที
+                            <br>• <strong>กราฟทั้ง 4 ชุด &amp; Cost Summary:</strong> หักยอดออกจากกราฟ Monthly Activity,
+                            Type Split, Location Distribution และกราฟงบประมาณซ่อมบำรุงรายเครื่องมือ
+                            (รวมถึงยอดรวมค่าใช้จ่าย ฿)
+                            <br>• <strong>ปลดล็อกสถานะใน Lab Book+:</strong> เครื่องมือที่เคยติดป้าย <code>Care+</code>
+                            ในหน้า Book+ จะกลับมาเป็น <code>Available</code> ทันที
                         </p>
                     </div>
                 </div>
@@ -565,50 +746,78 @@
         <!-- 3. Fix for Data Revert & Dashboard Flicker -->
         <section id="smooth-engine" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #4F46E5, #818CF8);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #4F46E5, #818CF8);"><i
+                        class="fa-solid fa-wand-magic-sparkles"></i></div>
                 <div>
-                    <h2 class="section-title">3. กลไกแก้ไขปัญหาข้อมูลดีดกลับ (Anti-Revert) และกราฟกระพริบ (Smooth Chart Engine)</h2>
-                    <p class="section-sub">วิเคราะห์สาเหตุเชิงลึกและสถาปัตยกรรมการแก้ไขปัญหาทั้งในระดับ Local State, Form Lifecycle และ Cloud Listener</p>
+                    <h2 class="section-title">3. กลไกแก้ไขปัญหาข้อมูลดีดกลับ (Anti-Revert) และกราฟกระพริบ (Smooth Chart
+                        Engine)</h2>
+                    <p class="section-sub">วิเคราะห์สาเหตุเชิงลึกและสถาปัตยกรรมการแก้ไขปัญหาทั้งในระดับ Local State,
+                        Form Lifecycle และ Cloud Listener</p>
                 </div>
             </div>
 
             <div class="grid-2">
                 <div class="card">
                     <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: #1E293B;">
-                        <i class="fa-solid fa-rotate-left text-rose-600 mr-1"></i> สาเหตุและการแก้ไขปัญหา "กดแก้ไขข้อมูลแล้วดีดกลับเป็นค่าเดิม"
+                        <i class="fa-solid fa-rotate-left text-rose-600 mr-1"></i> สาเหตุและการแก้ไขปัญหา
+                        "กดแก้ไขข้อมูลแล้วดีดกลับเป็นค่าเดิม"
                     </h3>
                     <ul style="font-size: 0.85rem; color: var(--text-muted); space-y-2; list-style: none;">
                         <li style="margin-bottom: 10px;">
-                            <strong>1. ลายนิ้วมือข้อมูล (Signature) ใน <code>shared-core.js</code> ไม่ครอบคลุมทุกฟิลด์:</strong>
-                            เดิม <code>LabFirebase.getSignature()</code> ไม่ได้นำฟิลด์ <code>equipment_name</code>, <code>details</code>, <code>po_number</code>, และ <code>updatedAt</code> มาคำนวณลายนิ้วมือ ทำให้เมื่อแก้ไขฟิลด์เหล่านี้ ระบบเข้าใจว่าข้อมูลไม่เปลี่ยน จึงไม่ส่งขึ้น Cloud และเมื่อ Cloud ส่ง Snapshot รอบถัดมาก็จะทับค่าที่เพิ่งแก้กลับเป็นค่าเดิม -> <strong>แก้ไขแล้ว:</strong> เพิ่มทุกฟิลด์สำคัญและ <code>updatedAt</code> ลงใน Signature
+                            <strong>1. ลายนิ้วมือข้อมูล (Signature) ใน <code>shared-core.js</code>
+                                ไม่ครอบคลุมทุกฟิลด์:</strong>
+                            เดิม <code>LabFirebase.getSignature()</code> ไม่ได้นำฟิลด์ <code>equipment_name</code>,
+                            <code>details</code>, <code>po_number</code>, และ <code>updatedAt</code> มาคำนวณลายนิ้วมือ
+                            ทำให้เมื่อแก้ไขฟิลด์เหล่านี้ ระบบเข้าใจว่าข้อมูลไม่เปลี่ยน จึงไม่ส่งขึ้น Cloud และเมื่อ
+                            Cloud ส่ง Snapshot รอบถัดมาก็จะทับค่าที่เพิ่งแก้กลับเป็นค่าเดิม ->
+                            <strong>แก้ไขแล้ว:</strong> เพิ่มทุกฟิลด์สำคัญและ <code>updatedAt</code> ลงใน Signature
                         </li>
                         <li style="margin-bottom: 10px;">
                             <strong>2. Cloud Snapshot Echo ทับข้อมูล Local ขณะกำลังบันทึก:</strong>
-                            เดิม <code>listenToRemote()</code> ใช้ข้อมูลจาก Cloud ทับ <code>local.records</code> และ <code>local.bookings</code> ทันทีโดยไม่เช็คเวลาแก้ไข -> <strong>แก้ไขแล้ว:</strong> สร้างระบบ <strong>Timestamp-Aware Smart Merge</strong> เปรียบเทียบ <code>updatedAt</code> รายไอเทม ควบคู่กับ <code>_lastLocalWriteTs</code> (Cooldown 3,500ms) ป้องกันข้อมูลเก่าจาก Cloud ทับข้อมูลใหม่ในเครื่องอย่างเด็ดขาด
+                            เดิม <code>listenToRemote()</code> ใช้ข้อมูลจาก Cloud ทับ <code>local.records</code> และ
+                            <code>local.bookings</code> ทันทีโดยไม่เช็คเวลาแก้ไข -> <strong>แก้ไขแล้ว:</strong>
+                            สร้างระบบ <strong>Timestamp-Aware Smart Merge</strong> เปรียบเทียบ <code>updatedAt</code>
+                            รายไอเทม ควบคู่กับ <code>_lastLocalWriteTs</code> (Cooldown 3,500ms) ป้องกันข้อมูลเก่าจาก
+                            Cloud ทับข้อมูลใหม่ในเครื่องอย่างเด็ดขาด
                         </li>
                         <li style="margin-bottom: 10px;">
                             <strong>3. ชนิดข้อมูลของ ID และการรีเซ็ตฟอร์มซ้ำซ้อน:</strong>
-                            ใน <code>index.html</code> เดิมใช้ <code>b.id === editId</code> (Number เทียบกับ String จึงเป็น <code>false</code>) และตั้งค่า <code>bk-type = 'Standard'</code> ซึ่งไม่มีในตัวเลือก <code>&lt;select&gt;</code> ส่วนใน <code>CarePlus.html</code> เดิมเรียก <code>loadAddRecordForm()</code> ซ้ำผ่าน <code>showPage('addRecord')</code> และไม่รองรับกรณีชื่ออาคาร/เครื่องมือ/ผู้รายงานไม่อยู่ในตัวเลือกเริ่มต้น -> <strong>แก้ไขแล้วทั้งหมด</strong>
+                            ใน <code>index.html</code> เดิมใช้ <code>b.id === editId</code> (Number เทียบกับ String
+                            จึงเป็น <code>false</code>) และตั้งค่า <code>bk-type = 'Standard'</code> ซึ่งไม่มีในตัวเลือก
+                            <code>&lt;select&gt;</code> ส่วนใน <code>CarePlus.html</code> เดิมเรียก
+                            <code>loadAddRecordForm()</code> ซ้ำผ่าน <code>showPage('addRecord')</code>
+                            และไม่รองรับกรณีชื่ออาคาร/เครื่องมือ/ผู้รายงานไม่อยู่ในตัวเลือกเริ่มต้น ->
+                            <strong>แก้ไขแล้วทั้งหมด</strong>
                         </li>
                     </ul>
                 </div>
 
                 <div class="card">
                     <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: #1E293B;">
-                        <i class="fa-solid fa-chart-column text-emerald-600 mr-1"></i> กลไก Smooth Dashboard Refresh (ไร้การกระพริบและไม่เด้งหน้าจอ)
+                        <i class="fa-solid fa-chart-column text-emerald-600 mr-1"></i> กลไก Smooth Dashboard Refresh
+                        (ไร้การกระพริบและไม่เด้งหน้าจอ)
                     </h3>
                     <ul style="font-size: 0.85rem; color: var(--text-muted); list-style: none;">
                         <li style="margin-bottom: 10px;">
-                            <strong>1. Deterministic Signature Diffing (<code>_lastChartSig</code> / <code>_lastCpChartSig</code>):</strong>
-                            ก่อนวาดกราฟในทั้ง 2 ระบบ ระบบจะสร้าง Hash Signature จากข้อมูลที่ผ่านการกรองแล้วและตัวกรองปัจจุบัน หากข้อมูลที่ส่งผลต่อกราฟไม่เปลี่ยนแปลง (เช่น มีเพียง Heartbeat ของผู้ใช้คนอื่นเข้ามา) ระบบจะข้ามการเรนเดอร์กราฟทันที 100%
+                            <strong>1. Deterministic Signature Diffing (<code>_lastChartSig</code> /
+                                <code>_lastCpChartSig</code>):</strong>
+                            ก่อนวาดกราฟในทั้ง 2 ระบบ ระบบจะสร้าง Hash Signature
+                            จากข้อมูลที่ผ่านการกรองแล้วและตัวกรองปัจจุบัน หากข้อมูลที่ส่งผลต่อกราฟไม่เปลี่ยนแปลง (เช่น
+                            มีเพียง Heartbeat ของผู้ใช้คนอื่นเข้ามา) ระบบจะข้ามการเรนเดอร์กราฟทันที 100%
                         </li>
                         <li style="margin-bottom: 10px;">
                             <strong>2. In-Place Chart.js Mutation (<code>chart.update('none')</code>):</strong>
-                            ยกเลิกการทำลาย Canvas ด้วย <code>chart.destroy()</code> แล้วสร้าง <code>new Chart()</code> ใหม่ซ้ำๆ ซึ่งเป็นสาเหตุทำให้ความสูงของ DOM ยุบตัวชั่วขณะแล้วหน้าจอกระตุกเด้งขึ้นด้านบน เปลี่ยนเป็นการอัปเดต <code>chart.data.labels</code> และ <code>chart.data.datasets[i].data</code> ลงในอินสแตนซ์เดิมแล้วสั่ง <code>chart.update('none')</code>
+                            ยกเลิกการทำลาย Canvas ด้วย <code>chart.destroy()</code> แล้วสร้าง <code>new Chart()</code>
+                            ใหม่ซ้ำๆ ซึ่งเป็นสาเหตุทำให้ความสูงของ DOM ยุบตัวชั่วขณะแล้วหน้าจอกระตุกเด้งขึ้นด้านบน
+                            เปลี่ยนเป็นการอัปเดต <code>chart.data.labels</code> และ
+                            <code>chart.data.datasets[i].data</code> ลงในอินสแตนซ์เดิมแล้วสั่ง
+                            <code>chart.update('none')</code>
                         </li>
                         <li style="margin-bottom: 10px;">
                             <strong>3. Form-Aware Background Sync Guard:</strong>
-                            หากผู้ใช้งานกำลังเปิดหน้าฟอร์มแก้ไขข้อมูล (<code>#form-view</code> ใน Book+ หรือ <code>#addRecordPage</code> ใน Care+) การซิงค์เบื้องหลังจะไม่รีเซ็ตหน้าฟอร์มหรือสลับหน้าจอหนีผู้ใช้งาน
+                            หากผู้ใช้งานกำลังเปิดหน้าฟอร์มแก้ไขข้อมูล (<code>#form-view</code> ใน Book+ หรือ
+                            <code>#addRecordPage</code> ใน Care+)
+                            การซิงค์เบื้องหลังจะไม่รีเซ็ตหน้าฟอร์มหรือสลับหน้าจอหนีผู้ใช้งาน
                         </li>
                     </ul>
                 </div>
@@ -618,10 +827,13 @@
         <!-- 4. Mobile UI & Responsive Architecture -->
         <section id="mobile-ui" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #0D9488, #0284C7);"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #0D9488, #0284C7);"><i
+                        class="fa-solid fa-mobile-screen"></i></div>
                 <div>
-                    <h2 class="section-title">4. สถาปัตยกรรม Mobile UI (KosMate Design Pattern) &amp; Full Responsive Design</h2>
-                    <p class="section-sub">ออกแบบตามต้นฉบับ KosMate โดยแยกสีหลักของแต่ละระบบ พร้อมปุ่มที่เชื่อมโยงฟังก์ชันจริงครบทุกปุ่มและไม่ซ้อนทับกันในทุกขนาดหน้าจอ</p>
+                    <h2 class="section-title">4. สถาปัตยกรรม Mobile UI (KosMate Design Pattern) &amp; Full Responsive
+                        Design</h2>
+                    <p class="section-sub">ออกแบบตามต้นฉบับ KosMate โดยแยกสีหลักของแต่ละระบบ
+                        พร้อมปุ่มที่เชื่อมโยงฟังก์ชันจริงครบทุกปุ่มและไม่ซ้อนทับกันในทุกขนาดหน้าจอ</p>
                 </div>
             </div>
 
@@ -631,8 +843,12 @@
                         <i class="fa-solid fa-palette mr-1"></i> 1. Hero Card &amp; Color Identity
                     </h4>
                     <p style="font-size: 0.83rem; color: var(--text-muted);">
-                        • <strong>MPIR Lab Book+:</strong> ใช้สีหลักเขียวหัวเป็ด (Mitr Phol Teal Gradient <code>#0F766E → #14B8A6</code>) แสดงจำนวนเครื่องมือทั้งหมด พร้อม 3 สถานะสด: <code>พร้อมใช้งาน</code>, <code>กำลังใช้งาน</code>, และ <code>ซ่อม/สอบเทียบ</code><br>
-                        • <strong>MPIR Lab Care+:</strong> ใช้สีหลักฟ้าคราม (Sky Blue Gradient <code>#0369A1 → #0EA5E9</code>) แสดงจำนวนรายการซ่อมบำรุงทั้งหมด พร้อม 3 สถานะสด: <code>Complete</code>, <code>Pending</code>, และ <code>ใน 90 วัน</code>
+                        • <strong>MPIR Lab Book+:</strong> ใช้สีหลักเขียวหัวเป็ด (Mitr Phol Teal Gradient
+                        <code>#0F766E → #14B8A6</code>) แสดงจำนวนเครื่องมือทั้งหมด พร้อม 3 สถานะสด:
+                        <code>พร้อมใช้งาน</code>, <code>กำลังใช้งาน</code>, และ <code>ซ่อม/สอบเทียบ</code><br>
+                        • <strong>MPIR Lab Care+:</strong> ใช้สีหลักฟ้าคราม (Sky Blue Gradient
+                        <code>#0369A1 → #0EA5E9</code>) แสดงจำนวนรายการซ่อมบำรุงทั้งหมด พร้อม 3 สถานะสด:
+                        <code>Complete</code>, <code>Pending</code>, และ <code>ใน 90 วัน</code>
                     </p>
                 </div>
                 <div class="card">
@@ -640,8 +856,11 @@
                         <i class="fa-solid fa-grip mr-1"></i> 2. Quick Action 2×4 Grid &amp; Filter Pills
                     </h4>
                     <p style="font-size: 0.83rem; color: var(--text-muted);">
-                        • แผงปุ่มลัด 8 ปุ่ม (2 แถว × 4 คอลัมน์) ในกรอบโค้งมนสไตล์แอปมือถือ เชื่อมต่อฟังก์ชันจริงของแต่ละระบบ (เช่น จองเครื่องมือ, เครื่องมือทั้งหมด, ตารางข้อมูล, พร้อมใช้, กำลังใช้งาน, ส่งซ่อม/สอบเทียบ, ไปที่ Care+/Book+, ตั้งค่าระบบ)<br>
-                        • แถบ Filter Pills แนวนอนเลื่อนได้ (Horizontal Scroll Pills) ในหน้าเครื่องมือและหน้าตารางข้อมูล กดกรองสถานะได้ทันทีพร้อมตัวเลขแบบ Real-time
+                        • แผงปุ่มลัด 8 ปุ่ม (2 แถว × 4 คอลัมน์) ในกรอบโค้งมนสไตล์แอปมือถือ
+                        เชื่อมต่อฟังก์ชันจริงของแต่ละระบบ (เช่น จองเครื่องมือ, เครื่องมือทั้งหมด, ตารางข้อมูล, พร้อมใช้,
+                        กำลังใช้งาน, ส่งซ่อม/สอบเทียบ, ไปที่ Care+/Book+, ตั้งค่าระบบ)<br>
+                        • แถบ Filter Pills แนวนอนเลื่อนได้ (Horizontal Scroll Pills) ในหน้าเครื่องมือและหน้าตารางข้อมูล
+                        กดกรองสถานะได้ทันทีพร้อมตัวเลขแบบ Real-time
                     </p>
                 </div>
                 <div class="card">
@@ -649,8 +868,12 @@
                         <i class="fa-solid fa-compass mr-1"></i> 3. Bottom Nav Bar + Center FAB &amp; Anti-Overlap
                     </h4>
                     <p style="font-size: 0.83rem; color: var(--text-muted);">
-                        • แถบเมนูด้านล่างตรึงตำแหน่ง (Fixed Bottom Navigation Bar) มี 4 แท็บหลัก และปุ่มลอยตรงกลาง <code>+</code> (Elevated Floating Action Button) สำหรับกดจองเครื่องมือหรือเพิ่มรายการซ่อมบำรุงได้จากทุกหน้า<br>
-                        • กำหนด <code>padding-bottom: calc(92px + env(safe-area-inset-bottom))</code> และยกตำแหน่งปุ่มช่วยเหลือให้พ้นระยะ Bottom Nav ไม่มีปุ่มใดบังหรือซ้อนทับกันในทุกขนาดหน้าจอ (320px – 4K)
+                        • แถบเมนูด้านล่างตรึงตำแหน่ง (Fixed Bottom Navigation Bar) มี 4 แท็บหลัก และปุ่มลอยตรงกลาง
+                        <code>+</code> (Elevated Floating Action Button)
+                        สำหรับกดจองเครื่องมือหรือเพิ่มรายการซ่อมบำรุงได้จากทุกหน้า<br>
+                        • กำหนด <code>padding-bottom: calc(92px + env(safe-area-inset-bottom))</code>
+                        และยกตำแหน่งปุ่มช่วยเหลือให้พ้นระยะ Bottom Nav ไม่มีปุ่มใดบังหรือซ้อนทับกันในทุกขนาดหน้าจอ
+                        (320px – 4K)
                     </p>
                 </div>
             </div>
@@ -659,10 +882,13 @@
         <!-- 5. High-to-Low Risk Bug & Security Audit Matrix -->
         <section id="security-audit" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #DC2626, #EA580C);"><i class="fa-solid fa-shield-virus"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #DC2626, #EA580C);"><i
+                        class="fa-solid fa-shield-virus"></i></div>
                 <div>
-                    <h2 class="section-title">5. รายการตรวจสอบและแก้ไขบัค/ช่องโหว่ความปลอดภัย (เรียงจากความเสี่ยงสูงลงมาต่ำ)</h2>
-                    <p class="section-sub">สรุปผลการไล่ตรวจสอบเชิงลึกระหว่างฐานข้อมูล Firebase, Shared Core, MPIR Lab Book+ และ MPIR Lab Care+ พร้อมสถานะการแก้ไขครบทุกข้อ</p>
+                    <h2 class="section-title">5. รายการตรวจสอบและแก้ไขบัค/ช่องโหว่ความปลอดภัย
+                        (เรียงจากความเสี่ยงสูงลงมาต่ำ)</h2>
+                    <p class="section-sub">สรุปผลการไล่ตรวจสอบเชิงลึกระหว่างฐานข้อมูล Firebase, Shared Core, MPIR Lab
+                        Book+ และ MPIR Lab Care+ พร้อมสถานะการแก้ไขครบทุกข้อ</p>
                 </div>
             </div>
 
@@ -680,87 +906,177 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL #1</span></td>
+                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL
+                                        #1</span></td>
                                 <td><code>shared-core.js</code><br><code>index.html</code></td>
-                                <td><strong>แก้ไขข้อมูลการจองในตาราง All Data &amp; Logs ไม่ได้ / ดีดกลับเป็นค่าเดิม:</strong> <code>submitBooking()</code> เปรียบเทียบ <code>b.id === editId</code> ด้วย Strict Equality (Number เทียบ String จึงไม่ตรง), <code>editBooking()</code> กำหนด <code>bk-type = 'Standard'</code> ซึ่งไม่มีใน <code>&lt;select&gt;</code>, และ <code>listenToRemote()</code> นำข้อมูลเก่าจาก Cloud มาทับ Local ทันที</td>
-                                <td>เปลี่ยนเป็น <code>String(b.id).trim() === editId</code>, แก้ไข <code>editBooking()</code> ให้แปลงรูปแบบวันที่ <code>datetime-local</code> และตั้งค่า <code>Internal/External</code> ให้ถูกต้อง, ประทับ <code>updatedAt</code> และใช้ Timestamp-Aware Merge ใน <code>listenToRemote()</code></td>
+                                <td><strong>แก้ไขข้อมูลการจองในตาราง All Data &amp; Logs ไม่ได้ /
+                                        ดีดกลับเป็นค่าเดิม:</strong> <code>submitBooking()</code> เปรียบเทียบ
+                                    <code>b.id === editId</code> ด้วย Strict Equality (Number เทียบ String จึงไม่ตรง),
+                                    <code>editBooking()</code> กำหนด <code>bk-type = 'Standard'</code> ซึ่งไม่มีใน
+                                    <code>&lt;select&gt;</code>, และ <code>listenToRemote()</code> นำข้อมูลเก่าจาก Cloud
+                                    มาทับ Local ทันที</td>
+                                <td>เปลี่ยนเป็น <code>String(b.id).trim() === editId</code>, แก้ไข
+                                    <code>editBooking()</code> ให้แปลงรูปแบบวันที่ <code>datetime-local</code>
+                                    และตั้งค่า <code>Internal/External</code> ให้ถูกต้อง, ประทับ <code>updatedAt</code>
+                                    และใช้ Timestamp-Aware Merge ใน <code>listenToRemote()</code></td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL #2</span></td>
+                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL
+                                        #2</span></td>
                                 <td><code>shared-core.js</code><br><code>CarePlus.html</code></td>
-                                <td><strong>แก้ไขข้อมูลตาราง Records ใน Care+ แล้วไม่เปลี่ยนแปลง / ดีดกลับ:</strong> <code>LabFirebase.getSignature()</code> ไม่ได้รวม <code>equipment_name</code> และ <code>updatedAt</code> ทำให้เมื่อแก้ข้อมูลแล้วระบบข้ามการส่งขึ้น Cloud และถูก Snapshot เก่าทับกลับ รวมถึง <code>loadEditForm()</code> เรียก <code>loadAddRecordForm()</code> ซ้ำและไม่รองรับกรณีค่าเดิมไม่อยู่ในตัวเลือก</td>
-                                <td>เพิ่มทุกฟิลด์และ <code>updatedAt</code> ลงใน <code>getSignature()</code>, ปรับ <code>loadEditForm()</code> ให้สร้าง <code>&lt;option&gt;</code> อัตโนมัติหากค่าเดิมไม่อยู่ในรายการ และรักษาไฟล์ PO เดิมไว้เมื่อไม่ได้แก้ไขไฟล์แนบ</td>
+                                <td><strong>แก้ไขข้อมูลตาราง Records ใน Care+ แล้วไม่เปลี่ยนแปลง / ดีดกลับ:</strong>
+                                    <code>LabFirebase.getSignature()</code> ไม่ได้รวม <code>equipment_name</code> และ
+                                    <code>updatedAt</code> ทำให้เมื่อแก้ข้อมูลแล้วระบบข้ามการส่งขึ้น Cloud และถูก
+                                    Snapshot เก่าทับกลับ รวมถึง <code>loadEditForm()</code> เรียก
+                                    <code>loadAddRecordForm()</code> ซ้ำและไม่รองรับกรณีค่าเดิมไม่อยู่ในตัวเลือก</td>
+                                <td>เพิ่มทุกฟิลด์และ <code>updatedAt</code> ลงใน <code>getSignature()</code>, ปรับ
+                                    <code>loadEditForm()</code> ให้สร้าง <code>&lt;option&gt;</code>
+                                    อัตโนมัติหากค่าเดิมไม่อยู่ในรายการ และรักษาไฟล์ PO เดิมไว้เมื่อไม่ได้แก้ไขไฟล์แนบ
+                                </td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL #3</span></td>
-                                <td><code>index.html</code><br><code>CarePlus.html</code><br><code>shared-core.js</code></td>
-                                <td><strong>รายการที่ยกเลิกหรือลบแล้วยังถูกนำไปคำนวณใน Dashboard:</strong> ระบบ Book+ ไม่มี <code>deletedBookingIds</code> ทำให้รายการที่ลบฟื้นคืนชีพจาก Cloud ได้ และรายการที่สถานะเป็น <code>Cancelled</code> ยังถูกนับรวมในกราฟและปฏิทินทั้ง 2 ระบบ</td>
-                                <td>เพิ่ม <code>deletedBookingIds</code> ใน <code>LabStateBridge</code> และ Firestore, สร้างตัวกรองตัดรายการ <code>deleted</code> และ <code>Cancelled</code> ออกจาก KPIs, กราฟทั้ง 4 ชุด, งบประมาณ, ปฏิทิน และรายการแจ้งเตือน 90 วันทั้ง 2 ระบบทันที</td>
+                                <td><span class="badge crit"><i class="fa-solid fa-skull-crossbones"></i> CRITICAL
+                                        #3</span></td>
+                                <td><code>index.html</code><br><code>CarePlus.html</code><br><code>shared-core.js</code>
+                                </td>
+                                <td><strong>รายการที่ยกเลิกหรือลบแล้วยังถูกนำไปคำนวณใน Dashboard:</strong> ระบบ Book+
+                                    ไม่มี <code>deletedBookingIds</code> ทำให้รายการที่ลบฟื้นคืนชีพจาก Cloud ได้
+                                    และรายการที่สถานะเป็น <code>Cancelled</code> ยังถูกนับรวมในกราฟและปฏิทินทั้ง 2 ระบบ
+                                </td>
+                                <td>เพิ่ม <code>deletedBookingIds</code> ใน <code>LabStateBridge</code> และ Firestore,
+                                    สร้างตัวกรองตัดรายการ <code>deleted</code> และ <code>Cancelled</code> ออกจาก KPIs,
+                                    กราฟทั้ง 4 ชุด, งบประมาณ, ปฏิทิน และรายการแจ้งเตือน 90 วันทั้ง 2 ระบบทันที</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH #4</span></td>
-                                <td><code>shared-core.js</code><br><code>index.html</code><br><code>CarePlus.html</code></td>
-                                <td><strong>Stored DOM XSS Vulnerability:</strong> การแสดงผลชื่อผู้ใช้ใน Avatar Stack (<code>LabAvatar</code>), ตาราง <code>renderDataTable</code>, และตาราง <code>renderRecordsTable</code> นำข้อความมาต่อ String HTML โดยตรงโดยไม่ Escape อักขระพิเศษ</td>
-                                <td>เพิ่มฟังก์ชันกลาง <code>LabSmart.escapeHtml()</code> และครอบ <code>escapeHtml(...)</code> ในการเรนเดอร์ข้อมูลที่มาจากผู้ใช้ทุกจุดทั้งใน <code>shared-core.js</code>, <code>index.html</code>, และ <code>CarePlus.html</code></td>
+                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH
+                                        #4</span></td>
+                                <td><code>shared-core.js</code><br><code>index.html</code><br><code>CarePlus.html</code>
+                                </td>
+                                <td><strong>Stored DOM XSS Vulnerability:</strong> การแสดงผลชื่อผู้ใช้ใน Avatar Stack
+                                    (<code>LabAvatar</code>), ตาราง <code>renderDataTable</code>, และตาราง
+                                    <code>renderRecordsTable</code> นำข้อความมาต่อ String HTML โดยตรงโดยไม่ Escape
+                                    อักขระพิเศษ</td>
+                                <td>เพิ่มฟังก์ชันกลาง <code>LabSmart.escapeHtml()</code> และครอบ
+                                    <code>escapeHtml(...)</code> ในการเรนเดอร์ข้อมูลที่มาจากผู้ใช้ทุกจุดทั้งใน
+                                    <code>shared-core.js</code>, <code>index.html</code>, และ <code>CarePlus.html</code>
+                                </td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH #5</span></td>
+                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH
+                                        #5</span></td>
                                 <td><code>shared-core.js</code></td>
-                                <td><strong>Infinite Cloud Sync Write Loop (ความเสี่ยงโควต้า Firestore 20,000 Writes/วัน เต็ม):</strong> ใน <code>listenToRemote()</code> เมื่อพบข้อมูลที่ต้อง Clean จะตั้งเวลาเรียก <code>syncToCloud()</code> ซ้ำทุก 1.5 วินาทีโดยไม่จำว่าเคย Clean ลายนิ้วมือนี้ไปแล้ว</td>
-                                <td>เพิ่มตัวแปรป้องกันลูป <code>_lastCleanedSig</code> และ Cooldown <code>_lastLocalWriteTs</code> (3,500ms) เพื่อไม่ให้เขียนซ้ำเมื่อข้อมูลสะอาดแล้ว</td>
+                                <td><strong>Infinite Cloud Sync Write Loop (ความเสี่ยงโควต้า Firestore 20,000 Writes/วัน
+                                        เต็ม):</strong> ใน <code>listenToRemote()</code> เมื่อพบข้อมูลที่ต้อง Clean
+                                    จะตั้งเวลาเรียก <code>syncToCloud()</code> ซ้ำทุก 1.5 วินาทีโดยไม่จำว่าเคย Clean
+                                    ลายนิ้วมือนี้ไปแล้ว</td>
+                                <td>เพิ่มตัวแปรป้องกันลูป <code>_lastCleanedSig</code> และ Cooldown
+                                    <code>_lastLocalWriteTs</code> (3,500ms) เพื่อไม่ให้เขียนซ้ำเมื่อข้อมูลสะอาดแล้ว
+                                </td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH #6</span></td>
+                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH
+                                        #6</span></td>
                                 <td><code>index.html</code><br><code>CarePlus.html</code></td>
-                                <td><strong>Admin แก้ไขรายการจองของผู้อื่นแล้วชื่อผู้จองเปลี่ยนเป็นชื่อ Admin เอง:</strong> ใน <code>submitBooking()</code> ใช้ <code>state.currentUser</code> ทับฟิลด์ <code>user</code> เสมอแม้เป็นการแก้ไขรายการเดิมของผู้อื่น</td>
-                                <td>ตรวจสอบ <code>existingBk.user</code> เมื่ออยู่ในโหมดแก้ไข (<code>editId</code>) เพื่อรักษาชื่อเจ้าของรายการเดิมไว้ และบันทึกผู้แก้ไขลงใน Audit Log แทน</td>
+                                <td><strong>Admin แก้ไขรายการจองของผู้อื่นแล้วชื่อผู้จองเปลี่ยนเป็นชื่อ Admin
+                                        เอง:</strong> ใน <code>submitBooking()</code> ใช้ <code>state.currentUser</code>
+                                    ทับฟิลด์ <code>user</code> เสมอแม้เป็นการแก้ไขรายการเดิมของผู้อื่น</td>
+                                <td>ตรวจสอบ <code>existingBk.user</code> เมื่ออยู่ในโหมดแก้ไข (<code>editId</code>)
+                                    เพื่อรักษาชื่อเจ้าของรายการเดิมไว้ และบันทึกผู้แก้ไขลงใน Audit Log แทน</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH #7</span></td>
+                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH
+                                        #7</span></td>
                                 <td><code>CarePlus.html</code></td>
-                                <td><strong>การแก้ไขข้อมูลทั่วไปใน Care+ เผลอลบไฟล์แนบ PDF PO ทิ้ง:</strong> เมื่อเปิดแก้ไขเรคอร์ดที่มีไฟล์ PO แนบอยู่บน Cloud แต่ยังโหลดลง IndexedDB ไม่เสร็จแล้วกดบันทึกทันที <code>tempPoFiles</code> ที่ยังว่างอยู่จะสั่งลบไฟล์ PO บน Cloud ทิ้ง</td>
-                                <td>เพิ่มตัวแปรสถานะ <code>window._poExplicitlyModified</code> เพื่อแยกแยะว่าผู้ใช้ได้กดเพิ่ม/ลบไฟล์ PO จริงหรือไม่ หากไม่ได้แตะต้องไฟล์แนบ ระบบจะคงค่า <code>po_files</code> เดิมไว้เสมอ</td>
+                                <td><strong>การแก้ไขข้อมูลทั่วไปใน Care+ เผลอลบไฟล์แนบ PDF PO ทิ้ง:</strong>
+                                    เมื่อเปิดแก้ไขเรคอร์ดที่มีไฟล์ PO แนบอยู่บน Cloud แต่ยังโหลดลง IndexedDB
+                                    ไม่เสร็จแล้วกดบันทึกทันที <code>tempPoFiles</code> ที่ยังว่างอยู่จะสั่งลบไฟล์ PO บน
+                                    Cloud ทิ้ง</td>
+                                <td>เพิ่มตัวแปรสถานะ <code>window._poExplicitlyModified</code>
+                                    เพื่อแยกแยะว่าผู้ใช้ได้กดเพิ่ม/ลบไฟล์ PO จริงหรือไม่ หากไม่ได้แตะต้องไฟล์แนบ
+                                    ระบบจะคงค่า <code>po_files</code> เดิมไว้เสมอ</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM #8</span></td>
+                                <td><span class="badge high"><i class="fa-solid fa-triangle-exclamation"></i> HIGH
+                                        #8</span></td>
+                                <td><code>index.html</code><br><code>CarePlus.html</code><br><code>shared-core.js</code>
+                                </td>
+                                <td><strong>ข้อมูลใน Calendar View &amp; List View เบิ้ลซ้ำ และ Filter
+                                        เดือนไม่แสดงข้อมูลในปฏิทิน:</strong> ใน <code>index.html</code> ฟังก์ชัน
+                                    <code>initCalendar()</code> ไม่ได้ล้าง <code>calendar.innerHTML = ''</code> และ
+                                    <code>listContainer.innerHTML = ''</code> ก่อนวาดใหม่ รวมถึง <code>init()</code>
+                                    เรียก <code>handleRouting()</code> ซ้ำ ทำให้ตาราง 30 วันและรายการ List View
+                                    ถูกต่อท้ายซ้อนกัน 2–3 ชุด อีกทั้งตัวกรองเดือนไม่กระโดดปฏิทินไปยังเดือน/ปีที่มีข้อมูล
+                                </td>
+                                <td>เพิ่มการล้าง DOM <code>calendar.innerHTML = ''</code> และ
+                                    <code>listContainer.innerHTML = ''</code>, ทำ Deduplication รายการด้วย
+                                    <code>source:id</code> และ <code>String(id)</code> ใน
+                                    <code>shared-core.js</code>/<code>index.html</code>/<code>CarePlus.html</code>,
+                                    และเพิ่มตัวกรอง <code>Month (เดือน)</code> + <code>Year (ปี)</code>
+                                    ที่ซิงก์กระโดดปฏิทินไปยังเดือน/ปีที่เลือกทันที</td>
+                                <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM
+                                        #9</span></td>
                                 <td><code>index.html</code><br><code>CarePlus.html</code></td>
-                                <td><strong>กราฟหน้า Dashboard กระพริบและหน้าจอเด้งขึ้นบนทุกครั้งที่มีการซิงค์:</strong> ทุกครั้งที่ได้รับ Event จาก Cloud ระบบจะสั่ง <code>chart.destroy()</code> แล้วสร้าง Canvas ใหม่ทั้งหมดพร้อม Animation 500ms</td>
-                                <td>ใช้ระบบตรวจสอบ Signature (<code>_lastChartSig</code> / <code>_lastCpChartSig</code>) ร่วมกับ In-Place Chart.js Update (<code>chart.update('none')</code>) อัปเดตเฉพาะตัวเลขที่เปลี่ยนแบบไร้รอยต่อ</td>
+                                <td><strong>กราฟหน้า Dashboard กระพริบและหน้าจอเด้งขึ้นบนทุกครั้งที่มีการซิงค์:</strong>
+                                    ทุกครั้งที่ได้รับ Event จาก Cloud ระบบจะสั่ง <code>chart.destroy()</code> แล้วสร้าง
+                                    Canvas ใหม่ทั้งหมดพร้อม Animation 500ms</td>
+                                <td>ใช้ระบบตรวจสอบ Signature (<code>_lastChartSig</code> / <code>_lastCpChartSig</code>)
+                                    ร่วมกับ In-Place Chart.js Update (<code>chart.update('none')</code>)
+                                    อัปเดตเฉพาะตัวเลขที่เปลี่ยนแบบไร้รอยต่อ</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM #9</span></td>
+                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM
+                                        #10</span></td>
                                 <td><code>index.html</code><br><code>CarePlus.html</code></td>
-                                <td><strong>ขณะกำลังกรอกฟอร์มแก้ไขข้อมูล ระบบรีเฟรชหน้าจอหนีอัตโนมัติ:</strong> <code>debouncedRender()</code> ใน Book+ และ <code>debouncedCarePlusRender()</code> ใน Care+ สั่งรีเซ็ตฟอร์มหรือสลับหน้าเมื่อมีข้อมูลซิงค์เข้ามาจาก Cloud</td>
-                                <td>ตรวจสอบสถานะหน้าจอปัจจุบัน หากเปิดฟอร์มแก้ไขอยู่จะไม่รีเซ็ตฟอร์มหรือสลับหน้าหนีผู้ใช้งาน</td>
+                                <td><strong>ขณะกำลังกรอกฟอร์มแก้ไขข้อมูล ระบบรีเฟรชหน้าจอหนีอัตโนมัติ:</strong>
+                                    <code>debouncedRender()</code> ใน Book+ และ <code>debouncedCarePlusRender()</code>
+                                    ใน Care+ สั่งรีเซ็ตฟอร์มหรือสลับหน้าเมื่อมีข้อมูลซิงค์เข้ามาจาก Cloud</td>
+                                <td>ตรวจสอบสถานะหน้าจอปัจจุบัน
+                                    หากเปิดฟอร์มแก้ไขอยู่จะไม่รีเซ็ตฟอร์มหรือสลับหน้าหนีผู้ใช้งาน</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM #10</span></td>
+                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM
+                                        #11</span></td>
                                 <td><code>shared-core.js</code></td>
-                                <td><strong>การเปลี่ยนรหัสผ่านหรือแก้ไขข้อมูลผู้ใช้/เครื่องมือ ถูกค่าเก่าจาก Cloud ทับ:</strong> ออบเจกต์ใน <code>users</code> และ <code>equipments</code> ไม่มีฟิลด์ <code>updatedAt</code> ทำให้ Cloud Merge ไม่ทราบว่าฝั่งไหนใหม่กว่า</td>
-                                <td>ประทับ <code>updatedAt: new Date().toISOString()</code> ทุกครั้งที่เปลี่ยนรหัสผ่านหรือแก้ไขผู้ใช้/เครื่องมือ/สถานที่ และใช้ Timestamp Merge ใน <code>shared-core.js</code></td>
+                                <td><strong>การเปลี่ยนรหัสผ่านหรือแก้ไขข้อมูลผู้ใช้/เครื่องมือ ถูกค่าเก่าจาก Cloud
+                                        ทับ:</strong> ออบเจกต์ใน <code>users</code> และ <code>equipments</code>
+                                    ไม่มีฟิลด์ <code>updatedAt</code> ทำให้ Cloud Merge ไม่ทราบว่าฝั่งไหนใหม่กว่า</td>
+                                <td>ประทับ <code>updatedAt: new Date().toISOString()</code>
+                                    ทุกครั้งที่เปลี่ยนรหัสผ่านหรือแก้ไขผู้ใช้/เครื่องมือ/สถานที่ และใช้ Timestamp Merge
+                                    ใน <code>shared-core.js</code></td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM #11</span></td>
+                                <td><span class="badge med"><i class="fa-solid fa-circle-exclamation"></i> MEDIUM
+                                        #12</span></td>
                                 <td><code>CarePlus.html</code></td>
-                                <td><strong>Duplicate Event Listener Binding:</strong> ใน <code>initApp()</code> ผูก <code>addEventListener('submit', handleSaveRecord)</code> ซ้ำทุกครั้งที่ล็อกอินใหม่โดยไม่เช็คว่าผูกไปแล้วหรือยัง</td>
-                                <td>เพิ่ม Guard Attribute <code>dataset.boundSubmit = '1'</code> และ <code>dataset.boundChange = '1'</code> ป้องกันการผูก Event ซ้ำ</td>
+                                <td><strong>Duplicate Event Listener Binding:</strong> ใน <code>initApp()</code> ผูก
+                                    <code>addEventListener('submit', handleSaveRecord)</code>
+                                    ซ้ำทุกครั้งที่ล็อกอินใหม่โดยไม่เช็คว่าผูกไปแล้วหรือยัง</td>
+                                <td>เพิ่ม Guard Attribute <code>dataset.boundSubmit = '1'</code> และ
+                                    <code>dataset.boundChange = '1'</code> ป้องกันการผูก Event ซ้ำ</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                             <tr>
-                                <td><span class="badge low"><i class="fa-solid fa-circle-info"></i> LOW #12</span></td>
-                                <td><code>shared-theme.css</code><br><code>index.html</code><br><code>CarePlus.html</code></td>
-                                <td><strong>ปุ่มลอยและตารางข้อมูลบนหน้าจอมือถือซ้อนทับกัน:</strong> บนหน้าจอขนาดเล็ก (<code>&lt;= 900px</code> และ <code>&lt;= 480px</code>) ปุ่มสลับหน้าและเนื้อหาด้านล่างถูกบัง และรูปแบบยังไม่เป็น Mobile App เต็มรูปแบบ</td>
-                                <td>ออกแบบ KosMate Mobile UI ใหม่ทั้งหมดใน <code>shared-theme.css</code> พร้อม Bottom Navigation Bar, FAB <code>+</code> และ Safe Bottom Padding ไม่ให้มีปุ่มใดทับกัน</td>
+                                <td><span class="badge low"><i class="fa-solid fa-circle-info"></i> LOW #13</span></td>
+                                <td><code>shared-theme.css</code><br><code>index.html</code><br><code>CarePlus.html</code>
+                                </td>
+                                <td><strong>ปุ่มลอยและตารางข้อมูลบนหน้าจอมือถือซ้อนทับกัน:</strong> บนหน้าจอขนาดเล็ก
+                                    (<code>&lt;= 900px</code> และ <code>&lt;= 480px</code>)
+                                    ปุ่มสลับหน้าและเนื้อหาด้านล่างถูกบัง และรูปแบบยังไม่เป็น Mobile App เต็มรูปแบบ</td>
+                                <td>ออกแบบ KosMate Mobile UI ใหม่ทั้งหมดใน <code>shared-theme.css</code> พร้อม Bottom
+                                    Navigation Bar, FAB <code>+</code> และ Safe Bottom Padding ไม่ให้มีปุ่มใดทับกัน</td>
                                 <td><span class="badge fixed">✓ แก้ไขแล้ว</span></td>
                             </tr>
                         </tbody>
@@ -772,9 +1088,11 @@
         <!-- 6. Constraints, Quotas & Operational Rules -->
         <section id="constraints" class="section">
             <div class="section-header">
-                <div class="section-icon" style="background: linear-gradient(135deg, #D97706, #F59E0B);"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="section-icon" style="background: linear-gradient(135deg, #D97706, #F59E0B);"><i
+                        class="fa-solid fa-scale-balanced"></i></div>
                 <div>
-                    <h2 class="section-title">6. ข้อจำกัด กฎเกณฑ์ทางธุรกิจ และโควต้าระบบ (System Constraints &amp; Business Rules)</h2>
+                    <h2 class="section-title">6. ข้อจำกัด กฎเกณฑ์ทางธุรกิจ และโควต้าระบบ (System Constraints &amp;
+                        Business Rules)</h2>
                     <p class="section-sub">ข้อกำหนดและเงื่อนไขการใช้งานที่ผู้ดูแลระบบและผู้ใช้งานต้องรับทราบ</p>
                 </div>
             </div>
@@ -782,55 +1100,74 @@
             <div class="grid-2">
                 <div class="card">
                     <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: #0F172A;">
-                        <i class="fa-solid fa-gavel text-teal-600 mr-1"></i> กฎเกณฑ์ทางธุรกิจและการตรวจสอบสิทธิ์ (Business &amp; RBAC Rules)
+                        <i class="fa-solid fa-gavel text-teal-600 mr-1"></i> กฎเกณฑ์ทางธุรกิจและการตรวจสอบสิทธิ์
+                        (Business &amp; RBAC Rules)
                     </h3>
                     <div class="rule-box">
                         <h5>1. สิทธิ์การแก้ไขและลบข้อมูล (Role-Based Access Control)</h5>
                         <p>
-                            • <strong>ผู้ดูแลระบบ (Admin):</strong> สามารถเพิ่ม แก้ไข ยกเลิก หรือลบข้อมูลการจอง ประวัติการซ่อมบำรุง เครื่องมือ สถานที่ ผู้ให้บริการ และบัญชีผู้ใช้ได้ทั้งหมด<br>
-                            • <strong>ผู้ใช้งานทั่วไป (User):</strong> สามารถแก้ไข ยกเลิก หรือลบได้เฉพาะรายการจอง (Book+) หรือรายการแจ้งซ่อม/สอบเทียบ (Care+) ที่ตนเองเป็นผู้สร้างหรือเป็นผู้รายงานเท่านั้น รายการของผู้อื่นจะแสดงสถานะ <code>View Only</code>
+                            • <strong>ผู้ดูแลระบบ (Admin):</strong> สามารถเพิ่ม แก้ไข ยกเลิก หรือลบข้อมูลการจอง
+                            ประวัติการซ่อมบำรุง เครื่องมือ สถานที่ ผู้ให้บริการ และบัญชีผู้ใช้ได้ทั้งหมด<br>
+                            • <strong>ผู้ใช้งานทั่วไป (User):</strong> สามารถแก้ไข ยกเลิก หรือลบได้เฉพาะรายการจอง
+                            (Book+) หรือรายการแจ้งซ่อม/สอบเทียบ (Care+) ที่ตนเองเป็นผู้สร้างหรือเป็นผู้รายงานเท่านั้น
+                            รายการของผู้อื่นจะแสดงสถานะ <code>View Only</code>
                         </p>
                     </div>
                     <div class="rule-box">
                         <h5>2. กฎการตรวจสอบเวลาทับซ้อน (Cross-System Conflict Rules)</h5>
                         <p>
                             • ห้ามจองเครื่องมือเดียวกันในเวลาที่ซ้ำกันในระบบ Lab Book+<br>
-                            • หากเครื่องมือมีรายการซ่อมบำรุง/สอบเทียบใน Lab Care+ ที่ยังไม่ได้ปิดงาน (<code>calendar_status === 'pending'</code> และไม่ได้ยกเลิก) ระบบ Book+ จะแจ้งเตือนรายละเอียดงานซ่อมบำรุงทันที<br>
-                            • หากผู้ดูแลลงตารางซ่อมบำรุงใน Care+ ทับกับวันที่มีผู้จองใช้งานไว้ใน Book+ ระบบ Care+ จะแสดงรายชื่อผู้จองและช่วงเวลาเพื่อให้ยืนยันก่อนบันทึก
+                            • หากเครื่องมือมีรายการซ่อมบำรุง/สอบเทียบใน Lab Care+ ที่ยังไม่ได้ปิดงาน
+                            (<code>calendar_status === 'pending'</code> และไม่ได้ยกเลิก) ระบบ Book+
+                            จะแจ้งเตือนรายละเอียดงานซ่อมบำรุงทันที<br>
+                            • หากผู้ดูแลลงตารางซ่อมบำรุงใน Care+ ทับกับวันที่มีผู้จองใช้งานไว้ใน Book+ ระบบ Care+
+                            จะแสดงรายชื่อผู้จองและช่วงเวลาเพื่อให้ยืนยันก่อนบันทึก
                         </p>
                     </div>
                     <div class="rule-box">
                         <h5>3. กฎการแจ้งเตือนใช้งานเกินเวลา (Overdue Grace Period)</h5>
                         <p>
-                            • เมื่อถึงเวลาสิ้นสุดการจองในระบบ Book+ ระบบให้ระยะเวลาผ่อนผัน (Grace Period) <strong>15 นาที</strong> หากยังไม่กด <em>Finish / บันทึกเสร็จสิ้นการใช้งาน</em> ระบบจะขึ้นป้ายเตือน Overdue และบันทึกประวัติการใช้งานเกินเวลาอัตโนมัติ
+                            • เมื่อถึงเวลาสิ้นสุดการจองในระบบ Book+ ระบบให้ระยะเวลาผ่อนผัน (Grace Period) <strong>15
+                                นาที</strong> หากยังไม่กด <em>Finish / บันทึกเสร็จสิ้นการใช้งาน</em> ระบบจะขึ้นป้ายเตือน
+                            Overdue และบันทึกประวัติการใช้งานเกินเวลาอัตโนมัติ
                         </p>
                     </div>
                 </div>
 
                 <div class="card">
                     <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: #0F172A;">
-                        <i class="fa-solid fa-server text-amber-600 mr-1"></i> ข้อจำกัดทางเทคนิคและโควต้าฐานข้อมูล (Technical &amp; Cloud Quotas)
+                        <i class="fa-solid fa-server text-amber-600 mr-1"></i> ข้อจำกัดทางเทคนิคและโควต้าฐานข้อมูล
+                        (Technical &amp; Cloud Quotas)
                     </h3>
                     <div class="rule-box warn">
                         <h5>1. โควต้า Firebase Firestore (Spark Free Plan Limits)</h5>
                         <p>
-                            • <strong>ขนาดเอกสารสูงสุด:</strong> 1 MiB (1,048,576 bytes) ต่อ 1 Document (ระบบจึงแยกเก็บเป็น 5 Documents ย่อยใน Collection <code>system/*</code>)<br>
-                            • <strong>จำนวนการอ่าน/เขียนรายวัน:</strong> อ่านได้ 50,000 ครั้ง/วัน, เขียนได้ 20,000 ครั้ง/วัน, ลบได้ 20,000 ครั้ง/วัน<br>
-                            • <strong>คำแนะนำ:</strong> ผู้ดูแลระบบสามารถใช้ปุ่ม <em>Purge Old Data / ล้างข้อมูลเก่า</em> และ <em>Export Combined Backup</em> ในหน้า Settings เพื่อดูแลขนาดฐานข้อมูลให้อยู่ในเกณฑ์เหมาะสมเสมอ
+                            • <strong>ขนาดเอกสารสูงสุด:</strong> 1 MiB (1,048,576 bytes) ต่อ 1 Document
+                            (ระบบจึงแยกเก็บเป็น 5 Documents ย่อยใน Collection <code>system/*</code>)<br>
+                            • <strong>จำนวนการอ่าน/เขียนรายวัน:</strong> อ่านได้ 50,000 ครั้ง/วัน, เขียนได้ 20,000
+                            ครั้ง/วัน, ลบได้ 20,000 ครั้ง/วัน<br>
+                            • <strong>คำแนะนำ:</strong> ผู้ดูแลระบบสามารถใช้ปุ่ม <em>Purge Old Data /
+                                ล้างข้อมูลเก่า</em> และ <em>Export Combined Backup</em> ในหน้า Settings
+                            เพื่อดูแลขนาดฐานข้อมูลให้อยู่ในเกณฑ์เหมาะสมเสมอ
                         </p>
                     </div>
                     <div class="rule-box care">
                         <h5>2. ข้อจำกัดของไฟล์แนบใบสั่งซื้อ (PO PDF Attachments)</h5>
                         <p>
-                            • รองรับเฉพาะไฟล์นามสกุล <strong><code>.pdf</code></strong> เท่านั้น สูงสุดไม่เกิน <strong>5 ไฟล์ต่อ 1 รายการ</strong><br>
-                            • ระบบบีบอัดข้อมูลด้วย GZIP (<code>LabCompressor</code>) ก่อนบันทึกลง IndexedDB ในเครื่องและซิงค์ขึ้น Firestore Collection <code>attachments/{recordId}</code> (ขนาดหลังบีบอัดรวมต่อ 1 เรคอร์ดต้องไม่เกิน 900 KB เพื่อให้ซิงค์ขึ้น Cloud ได้สำเร็จ)
+                            • รองรับเฉพาะไฟล์นามสกุล <strong><code>.pdf</code></strong> เท่านั้น สูงสุดไม่เกิน <strong>5
+                                ไฟล์ต่อ 1 รายการ</strong><br>
+                            • ระบบบีบอัดข้อมูลด้วย GZIP (<code>LabCompressor</code>) ก่อนบันทึกลง IndexedDB
+                            ในเครื่องและซิงค์ขึ้น Firestore Collection <code>attachments/{recordId}</code>
+                            (ขนาดหลังบีบอัดรวมต่อ 1 เรคอร์ดต้องไม่เกิน 900 KB เพื่อให้ซิงค์ขึ้น Cloud ได้สำเร็จ)
                         </p>
                     </div>
                     <div class="rule-box care">
                         <h5>3. ความเข้ากันได้ของเบราว์เซอร์และอุปกรณ์ (Browser &amp; Device Support)</h5>
                         <p>
-                            • รองรับการใช้งานแบบ Offline-First (หากอินเทอร์เน็ตหลุด ข้อมูลจะถูกพักไว้ใน LocalStorage + IndexedDB และซิงค์ขึ้น Cloud อัตโนมัติเมื่อกลับมาออนไลน์)<br>
-                            • รองรับหน้าจอทุกขนาดตั้งแต่สมาร์ทโฟน (320px+), แท็บเล็ต (iPad/Android Tablet) ไปจนถึงหน้าจอ Desktop 4K
+                            • รองรับการใช้งานแบบ Offline-First (หากอินเทอร์เน็ตหลุด ข้อมูลจะถูกพักไว้ใน LocalStorage +
+                            IndexedDB และซิงค์ขึ้น Cloud อัตโนมัติเมื่อกลับมาออนไลน์)<br>
+                            • รองรับหน้าจอทุกขนาดตั้งแต่สมาร์ทโฟน (320px+), แท็บเล็ต (iPad/Android Tablet) ไปจนถึงหน้าจอ
+                            Desktop 4K
                         </p>
                     </div>
                 </div>
@@ -839,5 +1176,5 @@
     </main>
 
 </body>
-</html>
 
+</html>

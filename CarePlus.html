@@ -872,6 +872,12 @@
                         </div>
                     </div>
 
+                    <button onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)"
+                        class="nav-action-btn lab-fullscreen-btn"
+                        style="color: #0284C7; border-color: rgba(2, 132, 199, 0.35); background: rgba(2, 132, 199, 0.08);">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+
                     <button onclick="openChangePasswordModal()" title="Change Password"
                         class="nav-action-btn"
                         style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.35); background: rgba(15, 118, 110, 0.08);">
@@ -886,7 +892,7 @@
             </div>
 
             <div
-                class="md:hidden mt-2 flex justify-between bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl p-1.5 shadow-md overflow-x-auto gap-1 border border-white/50 dark:border-slate-700/50">
+                class="nav-mobile-menu md:hidden mt-2 flex justify-between bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl p-1.5 shadow-md overflow-x-auto gap-1 border border-white/50 dark:border-slate-700/50">
                 <button onclick="showPage('dashboard')" id="tabMobileDashboard"
                     class="nav-pill-mobile active flex-1">📊 Dash</button>
                 <button onclick="showPage('records')" id="tabMobileRecords"
@@ -904,18 +910,24 @@
 
             <div id="dashboardPage" class="page space-y-8">
                 <!-- KosMate-Inspired Mobile Hub for MPIR Lab Care+ (Sky Blue Primary Theme) -->
-                <div class="mobile-kosmate-hub" id="careplus-mobile-hub">
+                <div class="mobile-kosmate-hub no-print" id="careplus-mobile-hub">
                     <div class="mobile-greeting-bar">
-                        <div class="mobile-greeting-user">
-                            <span class="mobile-greeting-sub">MPIR Lab Care+ &bull; Maintenance Suite</span>
-                            <span class="mobile-greeting-title" id="cp-mob-greeting-name">สวัสดี, ผู้ใช้งาน 👋</span>
+                        <div>
+                            <div class="mobile-greeting-title">
+                                <span>สวัสดี, <span id="cp-mob-greeting-name">ผู้ใช้งาน</span></span>
+                                <span>👋</span>
+                            </div>
+                            <div class="mobile-greeting-sub">ยินดีต้อนรับสู่ระบบซ่อมบำรุง MPIR Lab Care+</div>
                         </div>
                         <div class="mobile-greeting-actions">
-                            <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="แจ้งเตือนแผนซ่อมบำรุง 90 วัน">
-                                <i class="fa-solid fa-bell"></i>
-                                <span id="cp-mob-notify-dot" class="hidden" style="position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;"></span>
+                            <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)">
+                                <i class="fa-solid fa-expand"></i>
                             </button>
-                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:rgba(15,118,110,0.3);background:rgba(15,118,110,0.08);" title="สลับไป Lab Book+">
+                            <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="แจ้งเตือนแผนซ่อมบำรุง 90 วัน">
+                                <i class="fa-regular fa-bell"></i>
+                                <span id="cp-mob-notify-dot" class="hidden" style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;"></span>
+                            </button>
+                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:#99F6E4;background:#F0FDFA;" title="สลับไป Lab Book+">
                                 <i class="fa-solid fa-book"></i>
                             </a>
                         </div>
@@ -925,7 +937,7 @@
                     <div class="mobile-hero-card">
                         <div class="mobile-hero-top">
                             <div>
-                                <div class="mobile-hero-label">รายการซ่อมบำรุงและสอบเทียบทั้งหมด</div>
+                                <div class="mobile-hero-label">Total Maintenance &amp; Calibration (รายการทั้งหมด)</div>
                                 <div class="mobile-hero-value" id="cpMobHeroTotal">0</div>
                             </div>
                             <div class="mobile-hero-icon-box">
@@ -933,16 +945,16 @@
                             </div>
                         </div>
                         <div class="mobile-hero-pills">
-                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('complete')" style="cursor:pointer;">
-                                <span class="dot" style="background:#4ade80;"></span>
+                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('complete')">
+                                <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
                                 <span id="cpMobHeroComplete">0 เสร็จสิ้น</span>
                             </span>
-                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('pending')" style="cursor:pointer;">
-                                <span class="dot" style="background:#facc15;"></span>
+                            <span class="mobile-hero-pill" onclick="quickFilterCareRecords('pending')">
+                                <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
                                 <span id="cpMobHeroPending">0 รอดำเนินการ</span>
                             </span>
-                            <span class="mobile-hero-pill" onclick="openUpcomingModal()" style="cursor:pointer;">
-                                <span class="dot" style="background:#fb7185;"></span>
+                            <span class="mobile-hero-pill" onclick="openUpcomingModal()">
+                                <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
                                 <span id="cpMobHeroUpcoming">0 แผน 90 วัน</span>
                             </span>
                         </div>
@@ -950,41 +962,53 @@
 
                     <!-- 2x4 Quick Action Grid -->
                     <div class="mobile-quick-card">
-                        <div class="mobile-quick-title">
-                            <span>เมนูด่วน (Quick Actions)</span>
-                            <span style="color:#0284C7;font-size:0.7rem;">แตะเพื่อใช้งานทันที</span>
-                        </div>
                         <div class="mobile-quick-grid">
                             <button type="button" class="mobile-quick-item" onclick="showPage('addRecord')">
-                                <div class="mobile-quick-icon qi-blue"><i class="fa-solid fa-plus"></i></div>
+                                <div class="mobile-quick-icon" style="background:#F0F9FF; color:#0284C7; border:1px solid #BAE6FD;">
+                                    <i class="fa-solid fa-calendar-plus"></i>
+                                </div>
                                 <span class="mobile-quick-label">เพิ่มรายการ</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="showPage('records')">
-                                <div class="mobile-quick-icon qi-indigo"><i class="fa-solid fa-table-list"></i></div>
+                                <div class="mobile-quick-icon" style="background:#EEF2FF; color:#4F46E5; border:1px solid #E0E7FF;">
+                                    <i class="fa-solid fa-table-list"></i>
+                                </div>
                                 <span class="mobile-quick-label">ตารางประวัติ</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="openUpcomingModal()">
-                                <div class="mobile-quick-icon qi-rose"><i class="fa-solid fa-bell"></i></div>
+                                <div class="mobile-quick-icon" style="background:#FFF1F2; color:#E11D48; border:1px solid #FFE4E6;">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
                                 <span class="mobile-quick-label">แผน 90 วัน</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="document.getElementById('calendarContainer')?.scrollIntoView({behavior:'smooth'})">
-                                <div class="mobile-quick-icon qi-amber"><i class="fa-regular fa-calendar-days"></i></div>
+                                <div class="mobile-quick-icon" style="background:#FFFBEB; color:#D97706; border:1px solid #FEF3C7;">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
                                 <span class="mobile-quick-label">ปฏิทินซ่อม</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('repair')">
-                                <div class="mobile-quick-icon qi-emerald"><i class="fa-solid fa-wrench"></i></div>
+                                <div class="mobile-quick-icon" style="background:#ECFDF5; color:#059669; border:1px solid #D1FAE5;">
+                                    <i class="fa-solid fa-wrench"></i>
+                                </div>
                                 <span class="mobile-quick-label">งานซ่อม</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('calibration')">
-                                <div class="mobile-quick-icon qi-purple"><i class="fa-solid fa-scale-balanced"></i></div>
+                                <div class="mobile-quick-icon" style="background:#FAF5FF; color:#7C3AED; border:1px solid #F3E8FF;">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
                                 <span class="mobile-quick-label">งานสอบเทียบ</span>
                             </button>
                             <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-quick-item">
-                                <div class="mobile-quick-icon qi-teal"><i class="fa-solid fa-book"></i></div>
+                                <div class="mobile-quick-icon" style="background:#F0FDFA; color:#0F766E; border:1px solid #CCFBF1;">
+                                    <i class="fa-solid fa-book"></i>
+                                </div>
                                 <span class="mobile-quick-label">Lab Book+</span>
                             </a>
                             <button type="button" class="mobile-quick-item" onclick="openCareMobileProfileOrAdmin()">
-                                <div class="mobile-quick-icon qi-slate"><i class="fa-solid fa-sliders"></i></div>
+                                <div class="mobile-quick-icon" style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0;">
+                                    <i class="fa-solid fa-user-gear"></i>
+                                </div>
                                 <span class="mobile-quick-label">ตั้งค่า/โปรไฟล์</span>
                             </button>
                         </div>
@@ -1940,32 +1964,30 @@
         </div>
     </div>
 
-    <!-- KosMate-Style Mobile Bottom Navigation Bar for MPIR Lab Care+ -->
-    <nav class="mobile-bottom-nav hidden" id="cp-mobile-bottom-nav" aria-label="Care+ Mobile Bottom Navigation">
-        <div class="mobile-bottom-nav-inner">
-            <button type="button" class="mobile-bnav-item active" id="cp-bnav-dashboard" onclick="showPage('dashboard')">
-                <i class="fa-solid fa-house"></i>
-                <span>หน้าหลัก</span>
+    <!-- KosMate-Style Fixed Mobile Bottom Navigation Bar for MPIR Lab Care+ -->
+    <nav class="mobile-bottom-nav no-print" id="cp-mobile-bottom-nav" aria-label="Care+ Mobile Bottom Navigation">
+        <button type="button" class="mobile-nav-item active" id="cp-bnav-dashboard" onclick="showPage('dashboard')">
+            <i class="fa-solid fa-house"></i>
+            <span>หน้าหลัก</span>
+        </button>
+        <button type="button" class="mobile-nav-item" id="cp-bnav-records" onclick="showPage('records')">
+            <i class="fa-solid fa-table-list"></i>
+            <span>ประวัติซ่อม</span>
+        </button>
+        <div class="mobile-fab-wrap">
+            <button type="button" class="mobile-fab-btn" id="cp-bnav-fab-add" onclick="showPage('addRecord')" title="เพิ่มรายการซ่อม/สอบเทียบ">
+                <i class="fa-solid fa-plus"></i>
             </button>
-            <button type="button" class="mobile-bnav-item" id="cp-bnav-records" onclick="showPage('records')">
-                <i class="fa-solid fa-clipboard-list"></i>
-                <span>ประวัติซ่อม</span>
-            </button>
-            <div class="mobile-fab-wrap">
-                <button type="button" class="mobile-fab-btn" onclick="showPage('addRecord')" title="เพิ่มรายการซ่อม/สอบเทียบ">
-                    <i class="fa-solid fa-plus"></i>
-                </button>
-                <span class="mobile-fab-label">เพิ่มงาน</span>
-            </div>
-            <button type="button" class="mobile-bnav-item" id="cp-bnav-upcoming" onclick="openUpcomingModal()">
-                <i class="fa-solid fa-bell"></i>
-                <span>แผน 90 วัน</span>
-            </button>
-            <button type="button" class="mobile-bnav-item" id="cp-bnav-profile" onclick="openCareMobileProfileOrAdmin()">
-                <i class="fa-solid fa-user-gear"></i>
-                <span id="cp-bnav-profile-label">โปรไฟล์</span>
-            </button>
+            <span class="mobile-fab-label">เพิ่มงาน</span>
         </div>
+        <button type="button" class="mobile-nav-item" id="cp-bnav-upcoming" onclick="openUpcomingModal()">
+            <i class="fa-solid fa-bell"></i>
+            <span>แผน 90 วัน</span>
+        </button>
+        <button type="button" class="mobile-nav-item" id="cp-bnav-profile" onclick="openCareMobileProfileOrAdmin()">
+            <i class="fa-solid fa-user-gear"></i>
+            <span id="cp-bnav-profile-label">ตั้งค่า</span>
+        </button>
     </nav>
 
     <!-- Change Password Modal -->
@@ -2400,7 +2422,7 @@
                     poFilesDb = { ...poFilesDb, ...state.poFilesDb }; // Fallback
                 }
 
-                // Sync / purge cached attachments for records that have no attached files or were deleted
+                // Sync in-memory attachments map only (avoid synchronous IndexedDB transaction storm on every state read)
                 if (Array.isArray(records)) {
                     records.forEach(r => {
                         const hasNoFiles = Array.isArray(r.po_files) ? r.po_files.length === 0 : (!r.po_file);
@@ -2408,7 +2430,6 @@
                             delete poFilesDb[r.id];
                             delete poFilesDb[String(r.id)];
                             if (!isNaN(Number(r.id))) delete poFilesDb[Number(r.id)];
-                            deletePoFileFromIDB(r.id);
                         }
                     });
                 }
@@ -2417,7 +2438,6 @@
                         delete poFilesDb[delId];
                         delete poFilesDb[String(delId)];
                         if (!isNaN(Number(delId))) delete poFilesDb[Number(delId)];
-                        deletePoFileFromIDB(delId);
                     });
                 }
             } catch (err) {
@@ -2483,15 +2503,21 @@
                 if (_carePlusRenderTimer) clearTimeout(_carePlusRenderTimer);
                 _carePlusRenderTimer = setTimeout(() => {
                     if (typeof currentUser !== 'undefined' && currentUser) {
-                        const addRecPage = document.getElementById('addRecordPage');
-                        const isEditingForm = addRecPage && !addRecPage.classList.contains('hidden');
-                        if (!isEditingForm && typeof loadSettings === 'function') loadSettings();
-                        if (typeof loadRecords === 'function') loadRecords();
-                        if (typeof initDashboardFilters === 'function') initDashboardFilters();
-                        if (typeof updateDashboard === 'function') updateDashboard();
-                        if (typeof renderCarePlusAudit === 'function') renderCarePlusAudit();
+                        const dashVisible = !document.getElementById('dashboardPage')?.classList.contains('hidden');
+                        const recVisible = !document.getElementById('recordsPage')?.classList.contains('hidden');
+                        const setVisible = !document.getElementById('settingsPage')?.classList.contains('hidden');
+
+                        if (dashVisible) {
+                            if (typeof initDashboardFilters === 'function') initDashboardFilters();
+                            if (typeof updateDashboard === 'function') updateDashboard();
+                        } else if (recVisible) {
+                            if (typeof loadRecords === 'function') loadRecords();
+                        } else if (setVisible) {
+                            if (typeof loadSettings === 'function') loadSettings();
+                            if (typeof renderCarePlusAudit === 'function') renderCarePlusAudit();
+                        }
                     }
-                }, 80);
+                }, 120);
             };
 
             // Listen for Cloud Real-time Updates (Firebase onSnapshot)
@@ -2536,16 +2562,19 @@
         }
 
         function initApp() {
+            document.documentElement.classList.add('has-active-session');
+            document.body.classList.add('logged-in');
             document.getElementById('loginPage').classList.add('hidden');
             document.getElementById('mainApp').classList.remove('hidden');
+            document.getElementById('cp-mobile-bottom-nav')?.classList.remove('hidden');
             document.getElementById('userDisplay').textContent = currentUser.name;
             document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
 
             const mobGreetEl = document.getElementById('cp-mob-greeting-name');
-            if (mobGreetEl) mobGreetEl.textContent = 'สวัสดี, ' + (currentUser.name || 'ผู้ใช้งาน').split(' ')[0] + ' 👋';
+            if (mobGreetEl) mobGreetEl.textContent = (currentUser.name || 'ผู้ใช้งาน').split(' ')[0];
 
             const mobProfLbl = document.getElementById('cp-bnav-profile-label');
-            if (mobProfLbl) mobProfLbl.textContent = currentUser.role === 'admin' ? 'Admin' : 'Profile';
+            if (mobProfLbl) mobProfLbl.textContent = currentUser.role === 'admin' ? 'แอดมิน' : 'โปรไฟล์';
 
             // Render user avatar in header (using numeric size 36px)
             const avatarContainer = document.getElementById('nav-user-avatar');
@@ -3238,16 +3267,22 @@
             const activeMobileTab = document.getElementById('tabMobile' + page.charAt(0).toUpperCase() + page.slice(1)) || (page === 'settings' ? document.getElementById('settingsBtnMobile') : null);
             activeMobileTab?.classList.add('active');
 
-            // Sync KosMate Mobile Bottom Navigation Bar
+            // Sync KosMate Mobile Bottom Navigation Bar (Always Fixed & Visible when logged in)
+            const bnavEl = document.getElementById('cp-mobile-bottom-nav');
+            if (bnavEl) bnavEl.classList.remove('hidden');
+            document.documentElement.classList.add('has-active-session');
+            document.body.classList.add('logged-in');
+
             const bnavMap = {
                 'dashboard': 'cp-bnav-dashboard',
                 'records': 'cp-bnav-records',
                 'settings': 'cp-bnav-profile'
             };
-            ['cp-bnav-dashboard', 'cp-bnav-records', 'cp-bnav-profile'].forEach(id => {
+            ['cp-bnav-dashboard', 'cp-bnav-records', 'cp-bnav-upcoming', 'cp-bnav-profile'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.classList.toggle('active', bnavMap[page] === id);
             });
+            document.getElementById('cp-bnav-fab-add')?.classList.toggle('active', page === 'addRecord');
 
             if (page === 'dashboard') loadDashboard();
             if (page === 'records') loadRecords();
@@ -3573,26 +3608,31 @@ function loadDashboard() {
             }
 
             multiDayEvents.forEach(evt => {
-                const sDay = evt.startDate < monthStartStr ? 1 : parseInt(evt.startDate.split('-')[2]);
-                const eDay = evt.endDate > monthEndStr ? daysInMonth : parseInt(evt.endDate.split('-')[2]);
-                
-                let track = 0;
-                while (true) {
+                const rawStartDay = evt.startDate < monthStartStr ? 1 : parseInt((evt.startDate || '').split('-')[2], 10);
+                const rawEndDay = evt.endDate > monthEndStr ? daysInMonth : parseInt((evt.endDate || '').split('-')[2], 10);
+                const sDay = Math.max(1, Math.min(daysInMonth, isNaN(rawStartDay) ? 1 : rawStartDay));
+                const eDay = Math.max(sDay, Math.min(daysInMonth, isNaN(rawEndDay) ? sDay : rawEndDay));
+
+                let assignedTrack = 0;
+                for (let track = 0; track < 50; track++) {
                     let fits = true;
                     for (let d = sDay; d <= eDay; d++) {
-                        if (dayTracks[d][track]) { fits = false; break; }
+                        if (dayTracks[d] && dayTracks[d][track]) { fits = false; break; }
                     }
-                    if (fits) break;
-                    track++;
+                    if (fits) {
+                        assignedTrack = track;
+                        break;
+                    }
                 }
                 for (let d = sDay; d <= eDay; d++) {
-                    dayTracks[d][track] = evt;
+                    if (dayTracks[d]) dayTracks[d][assignedTrack] = evt;
                 }
             });
 
             for (let i = 0; i < firstDay; i++) calendar.innerHTML += `<div class="opacity-0 pointer-events-none"></div>`;
 
             const todayStr = new Date().toISOString().split('T')[0];
+            window._cpCalDayMap = {};
 
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -3620,6 +3660,7 @@ function loadDashboard() {
                             uniqueRawItems.push(x.raw);
                         }
                     });
+                    window._cpCalDayMap[dateStr] = uniqueRawItems;
                     monthRecords.push({ date: dateStr, items: uniqueRawItems });
                 }
 
@@ -3655,7 +3696,7 @@ function loadDashboard() {
                             ? `${escapeHtml(evt.equipment_name)}`
                             : (isEnd ? `✓ ${escapeHtml(evt.equipment_name)}` : `→ ${escapeHtml(evt.equipment_name)}`);
 
-                        html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} ${opacity} text-white cursor-pointer select-none" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', ${JSON.stringify([evt.raw]).replace(/"/g, '&quot;')})" title="${escapeHtml(evt.equipment_name)} (${evt.startDate} ถึง ${evt.endDate})">
+                        html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} ${opacity} text-white cursor-pointer select-none" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', null, '${escapeHtml(String(evt.raw.id))}')" title="${escapeHtml(evt.equipment_name)} (${evt.startDate} ถึง ${evt.endDate})">
                             <span class="truncate">${labelText}</span>
                         </div>`;
                     } else if (tracksForDay.some((_, idx) => idx > t && tracksForDay[idx])) {
@@ -3672,7 +3713,7 @@ function loadDashboard() {
                     const opacity = i.calendar_status === 'complete' ? 'opacity-60' : 'opacity-100';
                     const duePrefix = i.isNextDue ? '⚖️ Due: ' : '';
 
-                    html += `<div class="cal-event-chip ${bgClass} ${opacity} whitespace-normal break-words leading-tight py-0.5 sm:py-1 px-1 sm:px-1.5 mb-0.5 sm:mb-1 border border-black/5 rounded text-[9px] sm:text-[11px] shadow-xs cursor-pointer" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', ${JSON.stringify([i.raw]).replace(/"/g, '&quot;')})" title="${escapeHtml(i.equipment_name)}">
+                    html += `<div class="cal-event-chip ${bgClass} ${opacity} whitespace-normal break-words leading-tight py-0.5 sm:py-1 px-1 sm:px-1.5 mb-0.5 sm:mb-1 border border-black/5 rounded text-[9px] sm:text-[11px] shadow-xs cursor-pointer" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', null, '${escapeHtml(String(i.raw.id))}')" title="${escapeHtml(i.equipment_name)}">
                         <span class="block truncate font-semibold">${duePrefix}${escapeHtml(i.equipment_name)}</span>
                      </div>`;
                 });
@@ -3680,13 +3721,13 @@ function loadDashboard() {
                 const totalItemsToday = dayItems.length;
                 const shownItemsToday = renderedMultiCount + Math.min(singleOnDay.length, remainingSlots);
                 if (totalItemsToday > shownItemsToday) {
-                    html += `<div class="text-[8px] sm:text-[10px] font-bold text-blue-600 dark:text-blue-400 text-center sm:text-left leading-none cursor-pointer" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', ${JSON.stringify(dayItems.map(x=>x.raw)).replace(/"/g, '&quot;')})">+${totalItemsToday - shownItemsToday} more</div>`;
+                    html += `<div class="text-[8px] sm:text-[10px] font-bold text-blue-600 dark:text-blue-400 text-center sm:text-left leading-none cursor-pointer" onclick="event.stopPropagation(); openCalendarDay('${dateStr}')">+${totalItemsToday - shownItemsToday} more</div>`;
                 }
 
                 const div = document.createElement('div');
                 div.className = `calendar-day ${isToday ? 'today' : ''} cursor-pointer`;
                 div.innerHTML = html;
-                div.onclick = () => openCalendarDay(dateStr, dayItems.map(x => x.raw));
+                div.onclick = () => openCalendarDay(dateStr);
                 calendar.appendChild(div);
             }
 
@@ -3717,7 +3758,7 @@ function loadDashboard() {
                             : '';
 
                         listHtml += `
-                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex justify-between items-center hover:shadow-md transition cursor-pointer" onclick="openCalendarDay('${group.date}', ${JSON.stringify(group.items).replace(/"/g, '&quot;')})">
+                    <div class="bg-white border border-gray-100 rounded-xl p-3 flex justify-between items-center hover:shadow-md transition cursor-pointer" onclick="openCalendarDay('${group.date}', null, '${escapeHtml(String(i.id))}')">
                         <div class="flex items-center gap-3 overflow-hidden">
                             <div class="text-xl ${typeText} opacity-80">${typeIcon}</div>
                             <div>
@@ -3792,13 +3833,15 @@ function loadDashboard() {
         }
 
         function openCalendarDay(dateStr, items, highlightId = null) {
-            // Find all matching records on that day if list is partial or empty
-            const allForDay = (records || []).filter(r => {
+            // Find all matching records on that day (including next_service_date for calibration) if list is partial or empty
+            const mappedForDay = (window._cpCalDayMap && Array.isArray(window._cpCalDayMap[dateStr])) ? window._cpCalDayMap[dateStr] : null;
+            const allForDay = mappedForDay || (records || []).filter(r => {
                 if (!isCareRecordActive(r)) return false;
-                if (!r.service_date) return false;
-                const start = r.service_date;
+                const start = r.service_date || '';
                 const end = r.end_date || start;
-                return dateStr >= start && dateStr <= end;
+                if (start && dateStr >= start && dateStr <= end) return true;
+                if (r.type === 'calibration' && r.next_service_date === dateStr) return true;
+                return false;
             });
 
             if (Array.isArray(items)) {
