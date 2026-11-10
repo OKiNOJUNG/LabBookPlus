@@ -1891,13 +1891,13 @@
                     <div class="brand-icon"
                         style="background: linear-gradient(135deg, #0F766E, #14B8A6); color: white; font-weight: 800; font-family: sans-serif; font-size: 0.85rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15); flex-shrink: 0;">
                         LB+</div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
                         <span
-                            class="text-sm sm:text-base md:text-lg font-bold text-gray-800 dark:text-slate-100 tracking-tight whitespace-nowrap">MPIR
+                            class="text-sm sm:text-base md:text-lg font-bold text-gray-800 dark:text-slate-100 tracking-tight whitespace-nowrap truncate">MPIR
                             Lab Book+</span>
                         <span
                             class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 shadow-sm whitespace-nowrap">
-                            📗 จองเครื่องมือ
+                            📗 Equipment Booking
                         </span>
                     </div>
                     <div class="nav-desktop-menu">
@@ -1914,16 +1914,16 @@
 
                 <div style="display: flex; align-items: center; gap: 0.4rem;" class="sm:gap-2">
                     <!-- Real-time Active Presence Stack -->
-                    <div id="nav-active-presence" class="flex items-center mr-1"></div>
+                    <div id="nav-active-presence" class="hidden sm:flex items-center mr-1"></div>
 
-                    <button class="nav-action-btn" id="nav-notify-btn" onclick="app.showWarningsModal()"
-                        title="การแจ้งเตือน">
+                    <button class="nav-action-btn mobile-hide-top-dup" id="nav-notify-btn" onclick="app.showWarningsModal()"
+                        title="Notifications">
                         <i class="fa-solid fa-bell"></i>
                         <span id="nav-notify-badge" class="hidden">0</span>
                     </button>
 
-                    <a href="CarePlus.html" class="app-switch-btn" onclick="LabAuth.syncSession()"
-                        title="สลับไปใช้งาน MPIR Lab Care+"
+                    <a href="CarePlus.html" class="app-switch-btn mobile-hide-top-dup" onclick="LabAuth.syncSession()"
+                        title="Switch to MPIR Lab Care+"
                         style="background: rgba(14, 165, 233, 0.12); border-color: rgba(14, 165, 233, 0.4); color: #0284c7; padding: 0.35rem 0.65rem; font-size: 0.75rem; white-space: nowrap;">
                         <i class="fa-solid fa-screwdriver-wrench"></i> <span>Lab Care+</span>
                     </a>
@@ -1940,8 +1940,8 @@
                         <div id="nav-user-avatar" class="flex items-center"></div>
                     </div>
 
-                    <button class="nav-action-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()"
-                        title="ขยายเต็มหน้าจอ (Fullscreen)"
+                    <button class="nav-action-btn lab-fullscreen-btn mobile-hide-top-dup" onclick="LabFullscreen.toggle()"
+                        title="Enter Fullscreen"
                         style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.3);">
                         <i class="fa-solid fa-expand"></i>
                     </button>
@@ -1951,7 +1951,7 @@
                         <i class="fa-solid fa-lock"></i>
                     </button>
 
-                    <button class="nav-action-btn" onclick="app.logout()" title="ออกจากระบบ"
+                    <button class="nav-action-btn" onclick="app.logout()" title="Sign Out"
                         style="color: var(--color-accent-rose); border-color: rgba(244, 63, 94, 0.3);">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
@@ -2030,20 +2030,20 @@
                 <div class="mobile-greeting-bar">
                     <div>
                         <div class="mobile-greeting-title">
-                            <span>สวัสดี, <span id="mob-greeting-name">Researcher</span></span>
+                            <span>Hello, <span id="mob-greeting-name">Researcher</span></span>
                             <span>👋</span>
                         </div>
-                        <div class="mobile-greeting-sub">ยินดีต้อนรับสู่ระบบจองเครื่องมือ MPIR Lab Book+</div>
+                        <div class="mobile-greeting-sub">Welcome to MPIR Lab Book+ Equipment Suite</div>
                     </div>
                     <div class="mobile-greeting-actions">
-                        <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)">
+                        <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen">
                             <i class="fa-solid fa-expand"></i>
                         </button>
-                        <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="การแจ้งเตือน">
+                        <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="Notifications">
                             <i class="fa-regular fa-bell"></i>
                             <span id="mob-notify-dot" class="hidden" style="position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#EF4444; border:1.5px solid #fff;"></span>
                         </button>
-                        <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0284C7; border-color:#BAE6FD; background:#F0F9FF;" title="สลับไป Lab Care+">
+                        <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0284C7; border-color:#BAE6FD; background:#F0F9FF;" title="Switch to Lab Care+">
                             <i class="fa-solid fa-screwdriver-wrench"></i>
                         </a>
                     </div>
@@ -2053,7 +2053,7 @@
                 <div class="mobile-hero-card">
                     <div class="mobile-hero-top">
                         <div>
-                            <div class="mobile-hero-label">Total Equipments (เครื่องมือทั้งหมด)</div>
+                            <div class="mobile-hero-label">Total Equipments</div>
                             <div class="mobile-hero-value" id="mobHeroEquipTotal">0</div>
                         </div>
                         <div class="mobile-hero-icon-box">
@@ -2063,11 +2063,11 @@
                     <div class="mobile-hero-pills">
                         <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('avail')">
                             <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
-                            <span><strong id="mobHeroAvailCount">0</strong> พร้อมใช้</span>
+                            <span><strong id="mobHeroAvailCount">0</strong> Available</span>
                         </span>
                         <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('busy')">
                             <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
-                            <span><strong id="mobHeroBusyCount">0</strong> กำลังใช้</span>
+                            <span><strong id="mobHeroBusyCount">0</strong> In Use</span>
                         </span>
                         <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('care')">
                             <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
@@ -2083,37 +2083,37 @@
                             <div class="mobile-quick-icon" style="background:#F0FDFA; color:#0F766E; border:1px solid #CCFBF1;">
                                 <i class="fa-solid fa-calendar-plus"></i>
                             </div>
-                            <span class="mobile-quick-label">จองเครื่องมือ</span>
+                            <span class="mobile-quick-label">Book Equip</span>
                         </button>
                         <button type="button" class="mobile-quick-item" onclick="app.showView('equipment-view')">
                             <div class="mobile-quick-icon" style="background:#ECFDF5; color:#059669; border:1px solid #D1FAE5;">
                                 <i class="fa-solid fa-microscope"></i>
                             </div>
-                            <span class="mobile-quick-label">เครื่องมือแล็บ</span>
+                            <span class="mobile-quick-label">Equipments</span>
                         </button>
                         <button type="button" class="mobile-quick-item" onclick="app.showView('data-table-view')">
                             <div class="mobile-quick-icon" style="background:#F0F9FF; color:#0284C7; border:1px solid #E0F2FE;">
                                 <i class="fa-solid fa-table-list"></i>
                             </div>
-                            <span class="mobile-quick-label">ตารางข้อมูล</span>
+                            <span class="mobile-quick-label">Data Logs</span>
                         </button>
                         <button type="button" class="mobile-quick-item" onclick="document.getElementById('calendarContainer')?.scrollIntoView({behavior:'smooth'})">
                             <div class="mobile-quick-icon" style="background:#EEF2FF; color:#4F46E5; border:1px solid #E0E7FF;">
                                 <i class="fa-solid fa-calendar-days"></i>
                             </div>
-                            <span class="mobile-quick-label">ปฏิทินจอง</span>
+                            <span class="mobile-quick-label">Calendar</span>
                         </button>
                         <button type="button" class="mobile-quick-item" onclick="app.showWarningsModal()">
                             <div class="mobile-quick-icon" style="background:#FFF1F2; color:#E11D48; border:1px solid #FFE4E6;">
                                 <i class="fa-solid fa-bell"></i>
                             </div>
-                            <span class="mobile-quick-label">ค้างส่ง/เตือน</span>
+                            <span class="mobile-quick-label">Alerts</span>
                         </button>
                         <button type="button" class="mobile-quick-item" onclick="app.showView('equipment-view'); setTimeout(() => app.printA4Stickers(), 200);">
                             <div class="mobile-quick-icon" style="background:#FAF5FF; color:#7C3AED; border:1px solid #F3E8FF;">
                                 <i class="fa-solid fa-qrcode"></i>
                             </div>
-                            <span class="mobile-quick-label">พิมพ์ QR</span>
+                            <span class="mobile-quick-label">Print QR</span>
                         </button>
                         <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-quick-item">
                             <div class="mobile-quick-icon" style="background:#FFFBEB; color:#D97706; border:1px solid #FEF3C7;">
@@ -2125,7 +2125,7 @@
                             <div class="mobile-quick-icon" style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0;">
                                 <i class="fa-solid fa-user-gear"></i>
                             </div>
-                            <span class="mobile-quick-label">ตั้งค่า/โปรไฟล์</span>
+                            <span class="mobile-quick-label">Settings</span>
                         </button>
                     </div>
                 </div>
@@ -2304,31 +2304,31 @@
                     <div>
                         <label
                             class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
-                            <i class="fa-regular fa-calendar mr-1 text-teal-500"></i> Month (เดือน)
+                            <i class="fa-regular fa-calendar mr-1 text-teal-500"></i> Month
                         </label>
                         <select id="cal-filter-month" onchange="app.onCalendarMonthYearChange('month')" class="glass-input w-full">
-                            <option value="">All Months (ทุกเดือน)</option>
-                            <option value="1">January (ม.ค.)</option>
-                            <option value="2">February (ก.พ.)</option>
-                            <option value="3">March (มี.ค.)</option>
-                            <option value="4">April (เม.ย.)</option>
-                            <option value="5">May (พ.ค.)</option>
-                            <option value="6">June (มิ.ย.)</option>
-                            <option value="7">July (ก.ค.)</option>
-                            <option value="8">August (ส.ค.)</option>
-                            <option value="9">September (ก.ย.)</option>
-                            <option value="10">October (ต.ค.)</option>
-                            <option value="11">November (พ.ย.)</option>
-                            <option value="12">December (ธ.ค.)</option>
+                            <option value="">All Months</option>
+                            <option value="1">January (Jan)</option>
+                            <option value="2">February (Feb)</option>
+                            <option value="3">March (Mar)</option>
+                            <option value="4">April (Apr)</option>
+                            <option value="5">May (May)</option>
+                            <option value="6">June (Jun)</option>
+                            <option value="7">July (Jul)</option>
+                            <option value="8">August (Aug)</option>
+                            <option value="9">September (Sep)</option>
+                            <option value="10">October (Oct)</option>
+                            <option value="11">November (Nov)</option>
+                            <option value="12">December (Dec)</option>
                         </select>
                     </div>
                     <div>
                         <label
                             class="text-[11px] font-bold text-gray-500 dark:text-slate-400 uppercase ml-1 block mb-1">
-                            <i class="fa-solid fa-calendar-check mr-1 text-teal-500"></i> Year (ปี)
+                            <i class="fa-solid fa-calendar-check mr-1 text-teal-500"></i> Year
                         </label>
                         <select id="cal-filter-year" onchange="app.onCalendarMonthYearChange('year')" class="glass-input w-full">
-                            <option value="">All Years (ทุกปี)</option>
+                            <option value="">All Years</option>
                         </select>
                     </div>
                     <div>
@@ -2559,22 +2559,22 @@
                 </div>
             </div>
 
-            <!-- KosMate-Style Horizontal Status Filter Pills for Equipments -->
+            <!-- KosMate-Style Status Filter Pills for Equipments -->
             <div class="mobile-filter-pills no-print" id="eq-quick-pills">
                 <button type="button" class="mobile-filter-pill active" data-eq-pill="" onclick="app.setEquipmentPillFilter('')">
-                    <span>ทั้งหมด (All)</span>
+                    <span>All</span>
                     <span class="pill-count" id="eqPillAll">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-eq-pill="avail" onclick="app.setEquipmentPillFilter('avail')">
-                    <span>🟢 ว่างพร้อมใช้</span>
+                    <span>🟢 Available</span>
                     <span class="pill-count" id="eqPillAvail">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-eq-pill="busy" onclick="app.setEquipmentPillFilter('busy')">
-                    <span>🟡 กำลังใช้งาน</span>
+                    <span>🟡 In Use</span>
                     <span class="pill-count" id="eqPillBusy">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-eq-pill="care" onclick="app.setEquipmentPillFilter('care')">
-                    <span>🔧 ซ่อม/สอบเทียบ (Care+)</span>
+                    <span>🔧 Care+</span>
                     <span class="pill-count" id="eqPillCare">0</span>
                 </button>
             </div>
@@ -2595,7 +2595,7 @@
                 <div class="flex flex-wrap gap-2.5">
                     <button onclick="app.openAddEntry()"
                         class="ios-btn btn-primary px-4 py-2 flex items-center gap-2 text-xs md:text-sm">
-                        <i class="fa-solid fa-plus"></i> จองเครื่องมือ
+                        <i class="fa-solid fa-plus"></i> Book Equipment
                     </button>
                     <button onclick="app.exportToPDF()"
                         class="ios-btn bg-gradient-to-r from-red-500 to-pink-500 text-white px-4 py-2 shadow-md shadow-red-500/20 flex items-center gap-2 text-xs md:text-sm">
@@ -2608,22 +2608,22 @@
                 </div>
             </div>
 
-            <!-- KosMate-Style Horizontal Status Filter Pills for Data Table -->
+            <!-- KosMate-Style Status Filter Pills for Data Table -->
             <div class="mobile-filter-pills no-print" id="dt-quick-pills">
                 <button type="button" class="mobile-filter-pill active" data-dt-pill="" onclick="app.setDataTablePillFilter('')">
-                    <span>ทั้งหมด (All)</span>
+                    <span>All</span>
                     <span class="pill-count" id="dtPillAll">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-dt-pill="booked" onclick="app.setDataTablePillFilter('booked')">
-                    <span>🔵 จองล่วงหน้า (Advance)</span>
+                    <span>🔵 Advance</span>
                     <span class="pill-count" id="dtPillBooked">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-dt-pill="inuse" onclick="app.setDataTablePillFilter('inuse')">
-                    <span>🟡 กำลังใช้งาน (In Use)</span>
+                    <span>🟡 In Use</span>
                     <span class="pill-count" id="dtPillInUse">0</span>
                 </button>
                 <button type="button" class="mobile-filter-pill" data-dt-pill="finished" onclick="app.setDataTablePillFilter('finished')">
-                    <span>🟢 เสร็จสิ้น (Finished)</span>
+                    <span>🟢 Finished</span>
                     <span class="pill-count" id="dtPillFinished">0</span>
                 </button>
             </div>
@@ -2722,52 +2722,49 @@
                         <div class="form-group full-width" style="margin-bottom: 0.5rem;">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                                 <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">
-                                    <i class="fa-solid fa-clock text-teal-600 mr-1"></i> วันที่และเวลาการใช้งาน
-                                    (Schedule Selection)
+                                    <i class="fa-solid fa-clock text-teal-600 mr-1"></i> Schedule Selection
                                 </span>
                                 <div class="flex flex-wrap gap-1.5 items-center">
                                     <span
-                                        class="text-[11px] text-gray-500 dark:text-slate-400 font-semibold mr-1">เลือกด่วน:</span>
+                                        class="text-[11px] text-gray-500 dark:text-slate-400 font-semibold mr-1">Quick Presets:</span>
                                     <button type="button" class="btn btn-outline"
                                         style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 9999px;"
-                                        onclick="app.applyQuickPreset('now_1h')">วันนี้ 1 ชม.</button>
+                                        onclick="app.applyQuickPreset('now_1h')">Today 1h</button>
                                     <button type="button" class="btn btn-outline"
                                         style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 9999px;"
-                                        onclick="app.applyQuickPreset('now_2h')">วันนี้ 2 ชม.</button>
+                                        onclick="app.applyQuickPreset('now_2h')">Today 2h</button>
                                     <button type="button" class="btn btn-outline"
                                         style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 9999px;"
-                                        onclick="app.applyQuickPreset('afternoon')">บ่าย (13:00-16:00)</button>
+                                        onclick="app.applyQuickPreset('afternoon')">Afternoon (13:00-16:00)</button>
                                     <button type="button" class="btn btn-outline"
                                         style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 9999px;"
-                                        onclick="app.applyQuickPreset('tomorrow_morn')">พรุ่งนี้เช้า
+                                        onclick="app.applyQuickPreset('tomorrow_morn')">Tomorrow AM
                                         (09:00-12:00)</button>
                                     <button type="button" class="btn btn-outline"
                                         style="padding: 0.2rem 0.6rem; font-size: 0.75rem; border-radius: 9999px;"
-                                        onclick="app.applyQuickPreset('fullday')">เต็มวัน (08:30-16:30)</button>
+                                        onclick="app.applyQuickPreset('fullday')">Full Day (08:30-16:30)</button>
                                 </div>
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label><i class="fa-regular fa-calendar-check text-teal-600 mr-1"></i> Start Date & Time
-                                (เริ่มใช้งาน)</label>
+                            <label><i class="fa-regular fa-calendar-check text-teal-600 mr-1"></i> Start Date & Time</label>
                             <input type="datetime-local" id="bk-start" required onchange="app.validateDates()"
                                 class="glass-input w-full font-medium">
                         </div>
                         <div class="form-group">
                             <div class="flex justify-between items-center mb-1">
-                                <label><i class="fa-regular fa-calendar-xmark text-rose-500 mr-1"></i> End Date & Time
-                                    (สิ้นสุดการใช้งาน)</label>
+                                <label><i class="fa-regular fa-calendar-xmark text-rose-500 mr-1"></i> End Date & Time</label>
                                 <div class="flex gap-1">
                                     <button type="button"
                                         class="text-[10px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-1.5 py-0.5 rounded cursor-pointer"
-                                        onclick="app.addDurationMinutes(30)" title="เพิ่ม 30 นาที">+30น.</button>
+                                        onclick="app.addDurationMinutes(30)" title="Add 30 mins">+30m</button>
                                     <button type="button"
                                         class="text-[10px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-1.5 py-0.5 rounded cursor-pointer"
-                                        onclick="app.addDurationMinutes(60)" title="เพิ่ม 1 ชั่วโมง">+1ชม.</button>
+                                        onclick="app.addDurationMinutes(60)" title="Add 1 hour">+1h</button>
                                     <button type="button"
                                         class="text-[10px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-1.5 py-0.5 rounded cursor-pointer"
-                                        onclick="app.addDurationMinutes(120)" title="เพิ่ม 2 ชั่วโมง">+2ชม.</button>
+                                        onclick="app.addDurationMinutes(120)" title="Add 2 hours">+2h</button>
                                 </div>
                             </div>
                             <input type="datetime-local" id="bk-end" required onchange="app.validateDates()"
@@ -2779,7 +2776,7 @@
                                 class="text-xs font-bold text-teal-800 dark:text-teal-300 bg-teal-50/80 dark:bg-teal-950/40 p-2.5 rounded-xl border border-teal-200 dark:border-teal-800 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="fa-solid fa-stopwatch text-teal-600"></i>
-                                    <span id="bk-duration-summary">ระยะเวลา: คำนวณอัตโนมัติ</span>
+                                    <span id="bk-duration-summary">Duration: Auto-calculated</span>
                                 </div>
                                 <span id="bk-time-range-summary"
                                     class="text-[11px] text-gray-500 dark:text-slate-400 font-medium"></span>
@@ -2891,7 +2888,7 @@
                         <span style="width: 8px; height: 8px; border-radius: 50%; background: #3b82f6;"></span> User
                         Management
                     </h3>
-                    <input type="text" id="admin-users-search" class="glass-input" placeholder="🔍 ค้นหาผู้ใช้งาน (ชื่อ, email, role)..." oninput="app.renderAdminUsers()" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 260px; max-width: 100%;">
+                    <input type="text" id="admin-users-search" class="glass-input" placeholder="🔍 Search users (name, email, role)..." oninput="app.renderAdminUsers()" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 260px; max-width: 100%;">
                 </div>
                 <div class="glass-card mb-4"
                     style="padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04);">
@@ -2950,7 +2947,7 @@
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
                             Locations & Rooms
                         </h3>
-                        <input type="text" id="admin-locations-search" class="glass-input" placeholder="🔍 ค้นหาสถานที่ / ห้อง..." oninput="app.renderAdminLocations()" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 220px; max-width: 100%;">
+                        <input type="text" id="admin-locations-search" class="glass-input" placeholder="🔍 Search locations / rooms..." oninput="app.renderAdminLocations()" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 220px; max-width: 100%;">
                     </div>
                     <div class="glass-card mb-4"
                         style="padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04);">
@@ -2988,8 +2985,8 @@
                         </h3>
                     </div>
                     <p style="margin-bottom: 1rem; color: var(--text-muted); font-size: 0.875rem;">
-                        สำรองข้อมูลร่วมทั้ง 2 ระบบ (Lab Book+ และ Lab Care+) เป็นไฟล์ JSON รวม
-                        หรือกู้คืนข้อมูลเดิมข้ามระบบได้ 100%
+                        Back up both systems (Lab Book+ and Lab Care+) as a unified JSON file,
+                        or restore full cross-system data seamlessly.
                     </p>
                     <div class="flex gap-3 flex-wrap mb-4">
                         <button class="btn" style="background-color: var(--success);" onclick="app.backupData()">
@@ -3013,8 +3010,7 @@
                                 <i class="fa-solid fa-cloud text-teal-600 text-lg"></i>
                                 <div>
                                     <strong style="font-size: 0.9rem;">Firebase Cloud Database (Spark Plan)</strong>
-                                    <div class="text-xs text-muted" id="indexFbStatusDesc">กำลังตรวจสอบสถานะการเชื่อมต่อ
-                                        Cloud...</div>
+                                    <div class="text-xs text-muted" id="indexFbStatusDesc">Checking Cloud connection status...</div>
                                 </div>
                             </div>
                             <button type="button" id="index-cloud-config-btn" class="btn btn-outline"
@@ -3036,26 +3032,24 @@
                                 </div>
                                 <div>
                                     <strong
-                                        style="font-size: 0.92rem; color: var(--text-main); display: block;">เอกสารและคู่มือระบบ
-                                        (Documentation &amp; System Design)</strong>
-                                    <div class="text-xs text-muted">คู่มือผู้ใช้งาน (User Manual) และสถาปัตยกรรมระบบ
-                                        (System Design) v2.2 พร้อมภาพประกอบและไดอะแกรม</div>
+                                        style="font-size: 0.92rem; color: var(--text-main); display: block;">Documentation &amp; System Design</strong>
+                                    <div class="text-xs text-muted">User Manual &amp; System Architecture v2.2 with diagrams</div>
                                 </div>
                             </div>
                             <div class="flex gap-2 flex-wrap">
                                 <button type="button" class="btn btn-outline"
                                     style="font-size: 0.8rem; padding: 0.4rem 0.8rem; cursor: pointer;"
                                     onclick="app.openDocsModal('manual')">
-                                    <i class="fa-solid fa-book text-teal-600"></i> คู่มือผู้ใช้งาน (Manual)
+                                    <i class="fa-solid fa-book text-teal-600"></i> User Manual
                                 </button>
                                 <button type="button" class="btn btn-outline"
                                     style="font-size: 0.8rem; padding: 0.4rem 0.8rem; cursor: pointer;"
                                     onclick="app.openDocsModal('design')">
-                                    <i class="fa-solid fa-layer-group text-sky-600"></i> สถาปัตยกรรม (Design)
+                                    <i class="fa-solid fa-layer-group text-sky-600"></i> System Design
                                 </button>
                                 <a href="docs.html" target="_blank" class="btn"
                                     style="background: #0f766e; color: #fff; font-size: 0.8rem; padding: 0.4rem 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
-                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดพอร์ทัลเต็มจอ
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Portal
                                 </a>
                             </div>
                         </div>
@@ -3067,7 +3061,7 @@
                         <div class="flex items-center gap-2 mb-2">
                             <i class="fa-solid fa-broom text-amber-600 text-lg"></i>
                             <h4 style="font-size: 0.95rem; font-weight: 700; margin: 0; color: var(--text-main);">
-                                เครื่องมือเคลียร์ข้อมูลคืนพื้นที่ (Storage Cleanup & Quota Purge)
+                                Storage Cleanup &amp; Quota Purge Tool
                             </h4>
                             <span class="badge"
                                 style="background: #fef3c7; color: #92400e; font-size: 0.7rem; font-weight: 700;">Admin
@@ -3075,30 +3069,26 @@
                         </div>
                         <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.5;">
                             <i class="fa-solid fa-shield-halved text-emerald-600"></i>
-                            <strong>ความปลอดภัยสูงสุด:</strong> ระบบจะลบเฉพาะ<strong>ประวัติการจอง (Bookings) ใน Lab
-                                Book+ และประวัติซ่อม (Records) ใน Lab Care+</strong> ที่เก่ากว่าช่วงเวลาที่เลือก
-                            เพื่อคืนพื้นที่โควตา 1GB ของแผนฟรี โดย<strong>ไม่มีทางลบข้อมูลหลักของผู้ดูแลระบบ (Users,
-                                Equipments, Buildings, Techs, Reporters) เด็ดขาด</strong>
+                            <strong>Maximum Safety:</strong> Only removes <strong>old Booking History in Lab Book+ and Maintenance Records in Lab Care+</strong> older than the selected period to reclaim 1GB free quota. <strong>Core master data (Users, Equipments, Buildings, Techs, Reporters) will NEVER be deleted.</strong>
                         </p>
                         <div class="flex gap-3 items-end flex-wrap">
                             <div style="flex: 1; min-width: 220px;">
                                 <label
-                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 0.25rem;">เลือกช่วงเวลาข้อมูลที่จะล้าง</label>
+                                    style="font-size: 0.8rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 0.25rem;">Select Retention Period to Purge</label>
                                 <select id="indexPurgePeriodSelect" class="glass-input"
                                     style="width: 100%; padding: 0.5rem; border-radius: 8px;">
-                                    <option value="1_month">เก่ากว่า 1 เดือน (> 30 วันที่ผ่านมา)</option>
-                                    <option value="3_months" selected>เก่ากว่า 1 ไตรมาส (> 90 วันที่ผ่านมา)</option>
-                                    <option value="6_months">เก่ากว่า 6 เดือน (> 180 วันที่ผ่านมา)</option>
-                                    <option value="1_year">เก่ากว่า 1 ปี (> 365 วันที่ผ่านมา)</option>
-                                    <option value="2_years">เก่ากว่า 2 ปี (> 730 วันที่ผ่านมา)</option>
-                                    <option value="all_user_records">⚠️ ลบประวัติการใช้งานทั้งหมดของ User
-                                        (ล้างกระดานเฉพาะรายการจองและซ่อม)</option>
+                                    <option value="1_month">Older than 1 Month (&gt; 30 days ago)</option>
+                                    <option value="3_months" selected>Older than 1 Quarter (&gt; 90 days ago)</option>
+                                    <option value="6_months">Older than 6 Months (&gt; 180 days ago)</option>
+                                    <option value="1_year">Older than 1 Year (&gt; 365 days ago)</option>
+                                    <option value="2_years">Older than 2 Years (&gt; 730 days ago)</option>
+                                    <option value="all_user_records">⚠️ Delete All User Usage &amp; Maintenance Records (Reset Transactions Only)</option>
                                 </select>
                             </div>
                             <button class="btn"
                                 style="background: linear-gradient(135deg, #f59e0b, #ef4444); color: white;"
                                 onclick="app.handleAdminPurge()">
-                                <i class="fa-solid fa-trash-can"></i> ตรวจสอบและเคลียร์ข้อมูล
+                                <i class="fa-solid fa-trash-can"></i> Preview &amp; Purge Data
                             </button>
                         </div>
                     </div>
@@ -3112,7 +3102,7 @@
                         <span style="width: 8px; height: 8px; border-radius: 50%; background: #ec4899;"></span>
                         Equipment Inventory
                     </h3>
-                    <input type="text" id="admin-equipments-search" class="glass-input" placeholder="🔍 ค้นหาเครื่องมือ (ชื่อ, Model, Serial, Location)..." oninput="app.renderAdminEquipments(true)" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 300px; max-width: 100%;">
+                    <input type="text" id="admin-equipments-search" class="glass-input" placeholder="🔍 Search equipment (Name, Model, Serial, Location)..." oninput="app.renderAdminEquipments(true)" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; width: 300px; max-width: 100%;">
                 </div>
                 <div class="glass-card mb-4"
                     style="padding: 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.04);">
@@ -3153,7 +3143,7 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
-                                <th>Name (ชื่อเครื่องมือ)</th>
+                                <th>Name</th>
                                 <th>Model</th>
                                 <th>Serial Num</th>
                                 <th>Location</th>
@@ -3179,16 +3169,16 @@
                         <h3
                             style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
                             <span style="width: 8px; height: 8px; border-radius: 50%; background: #6366f1;"></span>
-                            Audit Log (ประวัติรายการจองและกิจกรรม)
+                            Audit Log (Bookings &amp; System Activity)
                         </h3>
                         <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0.25rem 0 0 0;">
-                            บันทึกการจองและกิจกรรมระบบทั้งหมด สามารถฟิลเตอร์รายเดือน/ปี หรือลบข้อมูลเก่าเพื่อคืนพื้นที่
+                            Complete log of bookings and system activity. Filter by month/year or purge old logs to reclaim space.
                         </p>
                     </div>
 
                     <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
                         <button type="button" class="btn btn-outline text-danger" onclick="app.openAdminAuditPurgeModal()" style="font-size: 0.8rem; padding: 0.4rem 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
-                            <i class="fa-solid fa-trash-can"></i> ลบข้อมูล Audit Log (รายเดือน/ปี)
+                            <i class="fa-solid fa-trash-can"></i> Purge Audit Logs (Month/Year)
                         </button>
                     </div>
                 </div>
@@ -3196,47 +3186,47 @@
                 <!-- Subtabs: Bookings Audit & System Activity Log -->
                 <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
                     <button type="button" id="tab-btn-audit-bookings" class="btn btn-sm" onclick="app.switchAdminAuditTab('bookings')" style="font-size: 0.8rem; padding: 0.35rem 0.85rem; border-radius: 8px;">
-                        <i class="fa-solid fa-calendar-check"></i> รายการจอง (Bookings Audit)
+                        <i class="fa-solid fa-calendar-check"></i> Bookings Audit
                     </button>
                     <button type="button" id="tab-btn-audit-activity" class="btn btn-outline btn-sm" onclick="app.switchAdminAuditTab('activity')" style="font-size: 0.8rem; padding: 0.35rem 0.85rem; border-radius: 8px;">
-                        <i class="fa-solid fa-clock-rotate-left"></i> ประวัติกิจกรรมระบบ (System Activity Log)
+                        <i class="fa-solid fa-clock-rotate-left"></i> System Activity Log
                     </button>
                 </div>
 
                 <!-- Filter Controls Toolbar -->
                 <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; padding: 0.75rem; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px;">
                     <div style="display: flex; align-items: center; gap: 0.35rem;">
-                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">เดือน:</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Month:</span>
                         <select id="admin-audit-filter-month" class="glass-input" onchange="app.handleAdminAuditFilterChange()" style="font-size: 0.8rem; padding: 0.35rem 0.6rem; min-width: 140px;">
-                            <option value="all">📅 ทุกเดือน (All Months)</option>
-                            <option value="1">01 - มกราคม (Jan)</option>
-                            <option value="2">02 - กุมภาพันธ์ (Feb)</option>
-                            <option value="3">03 - มีนาคม (Mar)</option>
-                            <option value="4">04 - เมษายน (Apr)</option>
-                            <option value="5">05 - พฤษภาคม (May)</option>
-                            <option value="6">06 - มิถุนายน (Jun)</option>
-                            <option value="7">07 - กรกฎาคม (Jul)</option>
-                            <option value="8">08 - สิงหาคม (Aug)</option>
-                            <option value="9">09 - กันยายน (Sep)</option>
-                            <option value="10">10 - ตุลาคม (Oct)</option>
-                            <option value="11">11 - พฤศจิกายน (Nov)</option>
-                            <option value="12">12 - ธันวาคม (Dec)</option>
+                            <option value="all">📅 All Months</option>
+                            <option value="1">01 - January</option>
+                            <option value="2">02 - February</option>
+                            <option value="3">03 - March</option>
+                            <option value="4">04 - April</option>
+                            <option value="5">05 - May</option>
+                            <option value="6">06 - June</option>
+                            <option value="7">07 - July</option>
+                            <option value="8">08 - August</option>
+                            <option value="9">09 - September</option>
+                            <option value="10">10 - October</option>
+                            <option value="11">11 - November</option>
+                            <option value="12">12 - December</option>
                         </select>
                     </div>
 
                     <div style="display: flex; align-items: center; gap: 0.35rem;">
-                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">ปี:</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Year:</span>
                         <select id="admin-audit-filter-year" class="glass-input" onchange="app.handleAdminAuditFilterChange()" style="font-size: 0.8rem; padding: 0.35rem 0.6rem; min-width: 110px;">
-                            <option value="all">🗓️ ทุกปี (All Years)</option>
+                            <option value="all">🗓️ All Years</option>
                         </select>
                     </div>
 
                     <div style="flex: 1; min-width: 220px;">
-                        <input type="text" id="admin-bookings-search" class="glass-input" placeholder="🔍 ค้นหา (ID, ผู้ใช้งาน, เครื่องมือ, สถานะ, รายละเอียด)..." oninput="app.handleAdminAuditFilterChange()" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; width: 100%;">
+                        <input type="text" id="admin-bookings-search" class="glass-input" placeholder="🔍 Search (ID, User, Equipment, Status, Details)..." oninput="app.handleAdminAuditFilterChange()" style="font-size: 0.8rem; padding: 0.35rem 0.75rem; width: 100%;">
                     </div>
 
-                    <button type="button" class="btn btn-outline" onclick="app.resetAdminAuditFilter()" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" title="ล้างตัวกรอง">
-                        <i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง
+                    <button type="button" class="btn btn-outline" onclick="app.resetAdminAuditFilter()" style="font-size: 0.75rem; padding: 0.35rem 0.65rem;" title="Reset Filters">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
                     </button>
                 </div>
 
@@ -3298,25 +3288,25 @@
     <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
         <button type="button" class="mobile-nav-item active" id="bnav-dashboard" onclick="app.showView('dashboard-view')">
             <i class="fa-solid fa-house"></i>
-            <span>หน้าหลัก</span>
+            <span>Home</span>
         </button>
         <button type="button" class="mobile-nav-item" id="bnav-equipment" onclick="app.showView('equipment-view')">
             <i class="fa-solid fa-microscope"></i>
-            <span>เครื่องมือ</span>
+            <span>Equip</span>
         </button>
         <div class="mobile-fab-wrap">
-            <button type="button" class="mobile-fab-btn" id="bnav-fab-add" onclick="app.openAddEntry()" title="จองเครื่องมือด่วน">
+            <button type="button" class="mobile-fab-btn" id="bnav-fab-add" onclick="app.openAddEntry()" title="Quick Book">
                 <i class="fa-solid fa-plus"></i>
             </button>
-            <span class="mobile-fab-label">จองด่วน</span>
+            <span class="mobile-fab-label">Book</span>
         </div>
         <button type="button" class="mobile-nav-item" id="bnav-datatable" onclick="app.showView('data-table-view')">
             <i class="fa-solid fa-table-list"></i>
-            <span>ตารางข้อมูล</span>
+            <span>Logs</span>
         </button>
         <button type="button" class="mobile-nav-item" id="bnav-profile" onclick="app.openMobileProfileOrAdmin()">
             <i class="fa-solid fa-user-gear"></i>
-            <span id="bnav-profile-label">ตั้งค่า</span>
+            <span id="bnav-profile-label">Profile</span>
         </button>
     </nav>
 
@@ -3329,15 +3319,15 @@
             </div>
             <form onsubmit="app.saveEquipment(event)">
                 <input type="hidden" id="admin-eq-id">
-                <div class="form-group"><label>Instrument Name (ชื่อเครื่องมือ)</label><input type="text"
+                <div class="form-group"><label>Instrument Name</label><input type="text"
                         id="admin-eq-name" list="list-names" required autocomplete="off"></div>
-                <div class="form-group"><label>Model (รุ่น/โมเดล)</label><input type="text" id="admin-eq-model"
+                <div class="form-group"><label>Model</label><input type="text" id="admin-eq-model"
                         placeholder="e.g. B-290, Lynx 4000" autocomplete="off"></div>
-                <div class="form-group"><label>Serial Number (ซีเรียล)</label><input type="text" id="admin-eq-serial"
+                <div class="form-group"><label>Serial Number</label><input type="text" id="admin-eq-serial"
                         required></div>
-                <div class="form-group"><label>Location (สถานที่)</label><input type="text" id="admin-eq-location"
+                <div class="form-group"><label>Location</label><input type="text" id="admin-eq-location"
                         list="list-locations" required autocomplete="off"></div>
-                <div class="form-group"><label>Custodian (ผู้ดูแล)</label><input type="text" id="admin-eq-custodian"
+                <div class="form-group"><label>Custodian</label><input type="text" id="admin-eq-custodian"
                         list="list-custodians" required autocomplete="off"></div>
                 <div class="flex justify-between mt-4">
                     <button type="button" class="btn btn-danger hidden" id="admin-eq-delete"
@@ -3364,7 +3354,7 @@
                         required></div>
                 <div class="form-group"><label>Password</label><input type="text" id="admin-user-password" required>
                 </div>
-                <div class="form-group"><label>Full Name (ชื่อ-สกุลที่ปรากฏในฟอร์ม)</label><input type="text"
+                <div class="form-group"><label>Full Name (Displayed in Forms)</label><input type="text"
                         id="admin-user-fullname" required></div>
                 <div class="form-group">
                     <label>Role</label>
@@ -3467,7 +3457,7 @@
         <div class="modal-content" style="max-width: 500px; border-radius: 20px;">
             <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.85rem; margin-bottom: 1rem;">
                 <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; color: #0284c7;">
-                    <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage (ขอขยายเวลาใช้งาน)
+                    <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
                 </h3>
                 <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;" onclick="app.closeModal('extend')">
                     <i class="fa-solid fa-times"></i>
@@ -3481,7 +3471,7 @@
 
                 <div class="form-group mb-3">
                     <label style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem; display: block; color: var(--text-main);">
-                        ⚡ Quick Add Duration (เพิ่มเวลาด่วน)
+                        ⚡ Quick Add Duration
                     </label>
                     <div class="flex flex-wrap gap-2">
                         <button type="button" class="btn btn-outline text-xs py-1.5 px-3 font-bold" onclick="app.applyQuickExtend(15)">+15 Mins</button>
@@ -3493,14 +3483,14 @@
 
                 <div class="form-group mb-3">
                     <label for="extend-new-end" style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem; display: block; color: var(--text-main);">
-                        New End Time (กำหนดเวลาสิ้นสุดใหม่) *
+                        New End Time *
                     </label>
                     <input type="datetime-local" id="extend-new-end" required class="glass-input w-full" onchange="app.validateExtendEnd()" style="padding: 0.55rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
                 </div>
 
                 <div class="form-group mb-3">
                     <label for="extend-reason" style="font-weight: 600; font-size: 0.8rem; margin-bottom: 0.35rem; display: block; color: var(--text-muted);">
-                        Extension Reason / Note (เหตุผลการขอขยายเวลาเพิ่มเติม)
+                        Extension Reason / Note
                     </label>
                     <input type="text" id="extend-reason" class="glass-input w-full" placeholder="e.g. Processing additional test runs..." style="padding: 0.5rem 0.75rem; font-size: 0.85rem; border-radius: 8px;">
                 </div>
@@ -3623,19 +3613,19 @@
                 <button type="button" id="notify-tab-mine" onclick="app.setNotificationTab('mine')"
                     class="flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-white dark:bg-slate-700 text-teal-700 dark:text-teal-400 shadow-xs">
                     <i class="fa-solid fa-user-tag text-teal-600 dark:text-teal-400"></i>
-                    <span>ของฉัน (My Alerts)</span>
+                    <span>My Alerts</span>
                     <span id="badge-tab-mine" class="px-1.5 py-0.2 rounded-full text-[10px] bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400 font-extrabold hidden">0</span>
                 </button>
                 <button type="button" id="notify-tab-others" onclick="app.setNotificationTab('others')"
                     class="flex-1 py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200">
                     <i class="fa-solid fa-users text-amber-500"></i>
-                    <span>ของบุคคลอื่น (Others)</span>
+                    <span>Others</span>
                     <span id="badge-tab-others" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 font-extrabold hidden">0</span>
                 </button>
                 <button type="button" id="notify-tab-all" onclick="app.setNotificationTab('all')"
                     class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-gray-500 hover:text-gray-800 dark:text-slate-400 dark:hover:text-slate-200">
                     <i class="fa-solid fa-layer-group"></i>
-                    <span>ทั้งหมด</span>
+                    <span>All</span>
                 </button>
             </div>
 
@@ -3645,7 +3635,7 @@
                         <h4 id="notify-overdue-title"
                             style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger, #ef4444);"></i>
-                            Overdue Bookings (รายการค้างส่งคืน)
+                            Overdue Bookings
                         </h4>
                         <span id="notify-overdue-count" class="badge badge-danger">0</span>
                     </div>
@@ -3659,7 +3649,7 @@
                         <h4 id="notify-today-title"
                             style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i>
-                            Today's Bookings (คิวใช้งานวันนี้)
+                            Today's Bookings
                         </h4>
                         <span id="notify-today-count" class="badge badge-booked">0</span>
                     </div>
@@ -3691,15 +3681,14 @@
                     onclick="app.closeModal('firebase-config')"><i class="fa-solid fa-times"></i></button>
             </div>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.4;">
-                กำหนดค่าเชื่อมต่อ Firebase Web App (รับค่าจาก Firebase Console &gt; Project settings &gt; General &gt;
-                Your apps) เพื่อเปิดใช้งาน Cloud Real-time Synchronization ในแพ็กเกจฟรี (Spark)
+                Configure Firebase Web App credentials (from Firebase Console &gt; Project settings &gt; General &gt;
+                Your apps) to enable Cloud Real-time Synchronization on the Spark free tier.
             </p>
             <div
                 style="background: rgba(37,99,235,0.08); border: 1px solid rgba(37,99,235,0.2); border-radius: 12px; padding: 0.75rem; margin-bottom: 1rem; font-size: 0.78rem; line-height: 1.4; color: var(--text-color);">
-                <strong style="color: #2563eb;">💡 รองรับโหมดเชื่อมต่ออัตโนมัติ (Zero-Config Auto-Connect):</strong><br>
-                เมื่อผู้ดูแลระบบระบุค่ากลางไว้ใน <code>DEFAULT_CONFIG</code> ของไฟล์ <code>shared-core.js</code> แล้ว
-                ผู้ใช้งานคนอื่นบนเครื่องอื่น<strong>ไม่ต้องกรอกข้อมูลใดๆ</strong> ระบบจะเชื่อมต่อฐานข้อมูล Cloud
-                ให้โดยอัตโนมัติทันที
+                <strong style="color: #2563eb;">💡 Zero-Config Auto-Connect Supported:</strong><br>
+                Once an administrator sets the central <code>DEFAULT_CONFIG</code> in <code>shared-core.js</code>,
+                other users <strong>do not need to enter any credentials</strong>—Cloud sync activates automatically.
             </div>
             <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem;">
                 <div>
@@ -3721,12 +3710,12 @@
             <div class="flex justify-between items-center mt-4"
                 style="border-top: 1px solid var(--border-color); padding-top: 1rem;">
                 <button class="btn btn-outline text-danger" style="border-color: #ef4444; font-size: 0.8rem;"
-                    onclick="app.clearFirebaseConfig()">ล้างการเชื่อมต่อ</button>
+                    onclick="app.clearFirebaseConfig()">Clear Connection</button>
                 <div class="flex gap-2">
                     <button class="btn btn-outline" style="font-size: 0.8rem;"
-                        onclick="app.closeModal('firebase-config')">ยกเลิก</button>
+                        onclick="app.closeModal('firebase-config')">Cancel</button>
                     <button class="btn btn-primary" style="font-size: 0.8rem;"
-                        onclick="app.saveFirebaseConfigFromModal()">บันทึกและเชื่อมต่อ</button>
+                        onclick="app.saveFirebaseConfigFromModal()">Save &amp; Connect</button>
                 </div>
             </div>
         </div>
@@ -3789,7 +3778,7 @@
                     </div>
                     <div>
                         <h3 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text-main);">MPIR Lab
-                            Suite - คู่มือ &amp; สถาปัตยกรรมระบบ</h3>
+                            Suite - Manual &amp; System Design</h3>
                         <span style="font-size: 0.72rem; color: var(--text-muted);">Documentation, User Manual &amp;
                             System Architecture v2.2</span>
                     </div>
@@ -3800,22 +3789,22 @@
                         <button type="button" class="btn btn-primary" id="docsModalTabManual"
                             style="padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer;"
                             onclick="app.switchDocsModalTab('manual')">
-                            <i class="fa-solid fa-book"></i> คู่มือ (Manual)
+                            <i class="fa-solid fa-book"></i> Manual
                         </button>
                         <button type="button" class="btn btn-outline" id="docsModalTabDesign"
                             style="padding: 0.35rem 0.85rem; font-size: 0.8rem; font-weight: 700; cursor: pointer;"
                             onclick="app.switchDocsModalTab('design')">
-                            <i class="fa-solid fa-layer-group"></i> สถาปัตยกรรม (Design)
+                            <i class="fa-solid fa-layer-group"></i> System Design
                         </button>
                     </div>
                     <a href="docs.html" target="_blank" class="btn btn-outline"
                         style="padding: 0.35rem 0.75rem; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;"
-                        title="เปิดหน้าต่างใหม่เต็มจอ (Open Fullscreen)">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>เต็มจอ</span>
+                        title="Open Fullscreen in New Tab">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Fullscreen</span>
                     </a>
                     <button type="button" class="btn-outline btn-icon-only"
                         style="border: none; font-size: 1.3rem; padding: 0.3rem 0.6rem; cursor: pointer;"
-                        onclick="app.closeDocsModal()" title="ปิดหน้าต่าง">
+                        onclick="app.closeDocsModal()" title="Close Window">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -4262,7 +4251,7 @@
                     document.getElementById('nav-user-role').innerHTML = `${escapeHtml(this.state.user.role)}`;
 
                     const mobGreet = document.getElementById('mob-greeting-name');
-                    if (mobGreet) mobGreet.textContent = (this.state.user.name || 'ผู้ใช้งาน').split(' ')[0];
+                    if (mobGreet) mobGreet.textContent = (this.state.user.name || 'User').split(' ')[0];
 
                     // Render User Avatar
                     const navAvatar = document.getElementById('nav-user-avatar');
@@ -4274,7 +4263,7 @@
                     document.getElementById('nav-admin-btn')?.classList.toggle('hidden', !isAdmin);
                     document.getElementById('nav-admin-btn-mobile')?.classList.toggle('hidden', !isAdmin);
                     const bnavProfLabel = document.getElementById('bnav-profile-label');
-                    if (bnavProfLabel) bnavProfLabel.textContent = isAdmin ? 'แอดมิน' : 'โปรไฟล์';
+                    if (bnavProfLabel) bnavProfLabel.textContent = isAdmin ? 'Admin' : 'Profile';
 
                     document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
                     document.querySelectorAll('.nav-pill-mobile').forEach(el => el.classList.remove('active'));
@@ -4390,7 +4379,7 @@
                         const mobGreet = document.getElementById('mob-greeting-name');
                         if (navName) navName.textContent = this.state.user.name || '';
                         if (navRole) navRole.textContent = this.state.user.role || '';
-                        if (mobGreet) mobGreet.textContent = (this.state.user.name || 'ผู้ใช้งาน').split(' ')[0];
+                        if (mobGreet) mobGreet.textContent = (this.state.user.name || 'User').split(' ')[0];
                     }
                     this.checkWarnings();
                 } else {
@@ -4561,18 +4550,18 @@
                 if (this._activeNotifyTab === 'mine') {
                     targetOverdue = myOverdue;
                     targetToday = myToday;
-                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> My Overdue Returns (รายการค้างส่งคืนของฉัน)`;
-                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i> My Bookings Today (คิวใช้งานของฉันวันนี้)`;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> My Overdue Returns`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i> My Bookings Today`;
                 } else if (this._activeNotifyTab === 'others') {
                     targetOverdue = otherOverdue;
                     targetToday = otherToday;
-                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-users text-amber-500"></i> Other Users' Overdue (รายการค้างส่งคืนของผู้อื่น)`;
-                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-users" style="color: var(--primary, #0f766e);"></i> Other Users' Bookings Today (คิวของผู้อื่นวันนี้)`;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-users text-amber-500"></i> Other Users' Overdue`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-users" style="color: var(--primary, #0f766e);"></i> Other Users' Bookings Today`;
                 } else {
                     targetOverdue = warnings.globalWarnings;
                     targetToday = allToday;
-                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-layer-group" style="color: #ef4444;"></i> All Overdue Bookings (รายการค้างส่งคืนทั้งหมด)`;
-                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-days" style="color: var(--primary, #0f766e);"></i> All Bookings Today (คิวใช้งานทั้งหมดวันนี้)`;
+                    if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-layer-group" style="color: #ef4444;"></i> All Overdue Bookings`;
+                    if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-days" style="color: var(--primary, #0f766e);"></i> All Bookings Today`;
                 }
 
                 if (overdueCount) overdueCount.textContent = targetOverdue.length;
@@ -4582,8 +4571,8 @@
                 if (list) {
                     if (targetOverdue.length === 0) {
                         const emptyMsg = this._activeNotifyTab === 'mine' 
-                            ? 'คุณไม่มีรายการเครื่องมือที่เกินกำหนดส่งคืนในขณะนี้ (All clear)' 
-                            : (this._activeNotifyTab === 'others' ? 'ไม่มีผู้ใช้งานคนอื่นค้างส่งคืนเครื่องมือ' : 'ไม่มีรายการค้างส่งคืนในระบบ');
+                            ? 'You have no overdue equipment returns (All clear).' 
+                            : (this._activeNotifyTab === 'others' ? 'No overdue returns from other users.' : 'No overdue returns in the system.');
                         list.innerHTML = `
                             <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success, #10b981); padding: 12px 16px; border-radius: 8px;">
                                 <div style="font-weight: 700; color: #10B981; display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem;">
@@ -4615,7 +4604,7 @@
                                         </div>
                                     </div>
                                     <span class="badge ${bookingIsMe ? 'badge-danger' : 'badge-warning'}" style="font-size: 0.7rem; white-space: nowrap;">
-                                        ${bookingIsMe ? 'Your Booking (ของคุณ)' : 'Other User (ผู้อื่น)'}
+                                        ${bookingIsMe ? 'Your Booking' : 'Other User'}
                                     </span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.4rem;">
@@ -4649,8 +4638,8 @@
                 if (todayList) {
                     if (targetToday.length === 0) {
                         const emptyMsg = this._activeNotifyTab === 'mine' 
-                            ? 'คุณไม่มีคิวจองใช้งานในวันนี้ (No bookings scheduled for you today)' 
-                            : (this._activeNotifyTab === 'others' ? 'ไม่มีผู้ใช้งานคนอื่นมีคิวจองในวันนี้' : 'ไม่มีรายการจองในวันนี้');
+                            ? 'You have no bookings scheduled for today.' 
+                            : (this._activeNotifyTab === 'others' ? 'No bookings from other users today.' : 'No bookings scheduled today.');
                         todayList.innerHTML = `<li style="font-size: 0.85rem; color: var(--text-muted); padding: 0.75rem; text-align: center;">${emptyMsg}</li>`;
                     } else {
                         const now = new Date();
@@ -4713,7 +4702,7 @@
                     return String(b.name || '').toLowerCase().includes(query);
                 });
                 if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="2" class="text-center text-muted py-4">ไม่พบสถานที่/ห้องที่ตรงกับเงื่อนไขค้นหา</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="2" class="text-center text-muted py-4">No locations found matching criteria.</td></tr>`;
                     return;
                 }
                 tbody.innerHTML = filtered.map(b => `
@@ -4742,7 +4731,7 @@
                 const rawName = (document.getElementById('adminLocName').value || '').trim();
                 if (!rawName) {
                     if (window.LabAlert && typeof LabAlert.warning === 'function') {
-                        LabAlert.warning('กรุณากรอกชื่อสถานที่');
+                        LabAlert.warning('Please enter a location name.');
                     }
                     return;
                 }
@@ -4752,7 +4741,7 @@
 
                 if (id) {
                     if ((this.state.buildings || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
-                        if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                        if (window.LabAlert) LabAlert.error('This location name already exists.');
                         return;
                     }
                     const b = this.state.buildings.find(x => String(x.id) === String(id));
@@ -4775,14 +4764,14 @@
                         });
                         this.state.records = recList;
                     }
-                    if (window.LabAlert) LabAlert.toast('success', 'แก้ไขข้อมูลสถานที่เรียบร้อย');
+                    if (window.LabAlert) LabAlert.toast('success', 'Location updated successfully.');
                 } else {
                     if ((this.state.buildings || []).some(x => (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
-                        if (window.LabAlert) LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                        if (window.LabAlert) LabAlert.error('This location name already exists.');
                         return;
                     }
                     this.state.buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
-                    if (window.LabAlert) LabAlert.toast('success', 'เพิ่มสถานที่ใหม่เรียบร้อย');
+                    if (window.LabAlert) LabAlert.toast('success', 'New location added successfully.');
                 }
                 this.saveState();
                 if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
@@ -4802,8 +4791,8 @@
                 if (!b) return;
                 const inUseCount = (this.state.equipments || []).filter(e => String(e.building_id) === String(id)).length;
                 const msg = inUseCount > 0 
-                    ? `ต้องการลบสถานที่ "${b.name}" หรือไม่?\n(มีเครื่องมืออยู่ในสถานที่นี้ ${inUseCount} รายการ)` 
-                    : `ต้องการลบสถานที่ "${b.name}" หรือไม่?`;
+                    ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) assigned here)` 
+                    : `Delete location "${b.name}"?`;
                 const doDelete = () => {
                     this.state.buildings = this.state.buildings.filter(x => String(x.id) !== String(id));
                     if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
@@ -4814,10 +4803,10 @@
                         LabStateBridge.flushSync();
                     }
                     this.renderAdminLocations();
-                    if (window.LabAlert) LabAlert.toast('success', 'ลบสถานที่เรียบร้อย');
+                    if (window.LabAlert) LabAlert.toast('success', 'Location deleted successfully.');
                 };
                 if (window.LabAlert && typeof LabAlert.confirm === 'function') {
-                    LabAlert.confirm(msg, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบสถานที่', 'ยกเลิก').then(confirmed => {
+                    LabAlert.confirm(msg, 'This action will be saved to the database.', 'Delete Location', 'Cancel').then(confirmed => {
                         if (confirmed) doDelete();
                     });
                 } else if (confirm(msg)) {
@@ -4860,7 +4849,7 @@
                 const page = filtered.slice(start, start + perPage);
 
                 if (page.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-6">ไม่พบเครื่องมือที่ตรงกับเงื่อนไขค้นหา</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-6">No equipment found matching criteria.</td></tr>`;
                 } else {
                     tbody.innerHTML = page.map((eq, idx) => `
                     <tr style="border-bottom: 1px solid var(--border-color);">
@@ -4949,9 +4938,9 @@
                     }
                     this.renderAdminEquipments();
                     this.adminCancelEquipment();
-                    if (window.LabAlert) LabAlert.toast('success', 'บันทึกข้อมูลเครื่องมือเรียบร้อย');
+                    if (window.LabAlert) LabAlert.toast('success', 'Equipment saved successfully.');
                 } else {
-                    if (window.LabAlert) LabAlert.warning('กรุณากรอกชื่อเครื่องมือและเลือกสถานที่');
+                    if (window.LabAlert) LabAlert.warning('Please enter equipment name and select a location.');
                 }
             },
             adminCancelEquipment() {
@@ -4992,7 +4981,7 @@
                     this.state.equipment = this.state.equipments;
 
                     if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
-                        LabStateBridge.addAuditLog('Delete Equipment', `ลบเครื่องมือ "${eqName || id}"`, this.state.user ? this.state.user.name : 'Administrator');
+                        LabStateBridge.addAuditLog('Delete Equipment', `Deleted equipment "${eqName || id}"`, this.state.user ? this.state.user.name : 'Administrator');
                     }
 
                     this.saveState();
@@ -5004,15 +4993,15 @@
                         this.renderAdminActivityAudit(true);
                     }
                     if (window.LabAlert) {
-                        LabAlert.toast('success', `ลบเครื่องมือ "${eqName || id}" เรียบร้อย`);
+                        LabAlert.toast('success', `Equipment "${eqName || id}" deleted.`);
                     }
                 };
 
                 if (window.LabAlert) {
-                    LabAlert.confirm(`ต้องการลบเครื่องมือ "${eqName || id}"?`, 'ข้อมูลจะถูกลบออกจากทั้งสองระบบทันที', 'ลบเครื่องมือ', 'ยกเลิก').then(confirmed => {
+                    LabAlert.confirm(`Delete equipment "${eqName || id}"?`, 'This will remove the equipment from both systems.', 'Delete Equipment', 'Cancel').then(confirmed => {
                         if (confirmed) executeDelete();
                     });
-                } else if (confirm(`ต้องการลบเครื่องมือ "${eqName || id}"?`)) {
+                } else if (confirm(`Delete equipment "${eqName || id}"?`)) {
                     executeDelete();
                 }
             },
@@ -5029,7 +5018,7 @@
                 });
 
                 if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-6">ไม่พบผู้ใช้งานที่ตรงกับเงื่อนไขค้นหา</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-6">No users found matching criteria.</td></tr>`;
                     return;
                 }
 
@@ -5044,9 +5033,9 @@
                     });
                     const isAdmin = this.state.user && this.state.user.role === 'admin';
                     const clearBtn = (isAdmin && wCount > 0)
-                        ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="margin-left: 0.35rem; width: 22px; height: 22px; font-size: 0.65rem; border-radius: 6px; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center;" onclick="event.stopPropagation(); app.adminClearUserWarnings('${u.id || u.username}')" title="ลบ Warnings ของ ${escapeHtml(u.name || u.username)}"><i class="fa-solid fa-trash-can"></i></button>`
+                        ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="margin-left: 0.35rem; width: 22px; height: 22px; font-size: 0.65rem; border-radius: 6px; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center;" onclick="event.stopPropagation(); app.adminClearUserWarnings('${u.id || u.username}')" title="Clear warnings for ${escapeHtml(u.name || u.username)}"><i class="fa-solid fa-trash-can"></i></button>`
                         : '';
-                    const wBadge = wCount > 0 ? `<span class="badge badge-danger font-bold cursor-pointer" onclick="app.showAdminHistory('${u.username}')" title="คลิกดูประวัติ Warnings">${wCount} Warnings</span>${clearBtn}` : '<span class="text-muted">0</span>';
+                    const wBadge = wCount > 0 ? `<span class="badge badge-danger font-bold cursor-pointer" onclick="app.showAdminHistory('${u.username}')" title="Click to view warning history">${wCount} Warnings</span>${clearBtn}` : '<span class="text-muted">0</span>';
                     return `
                 <tr style="border-bottom: 1px solid var(--border-color);">
                     <td style="font-weight: 600; color: #64748b;">${idx + 1}</td>
@@ -5108,9 +5097,9 @@
                     }
                     this.renderAdminUsers();
                     this.adminCancelUser();
-                    if (window.LabAlert) LabAlert.toast('success', 'บันทึกข้อมูลผู้ใช้เรียบร้อยแล้ว');
+                    if (window.LabAlert) LabAlert.toast('success', 'User saved successfully.');
                 } else {
-                    if (window.LabAlert) LabAlert.toast('warning', 'กรุณากรอกข้อมูลให้ครบถ้วน');
+                    if (window.LabAlert) LabAlert.toast('warning', 'Please fill in all required fields.');
                 }
             },
             adminCancelUser() {
@@ -5131,19 +5120,19 @@
                 const u = this.state.users.find(x => String(x.id) === String(id));
                 if (!u) return;
                 if (u.username === 'admin@lab.com') {
-                    if (window.LabAlert) LabAlert.error('ไม่สามารถลบ Super Administrator ของระบบได้', 'การดำเนินการถูกปฏิเสธ');
+                    if (window.LabAlert) LabAlert.error('Cannot delete the system Super Administrator.', 'Action Denied');
                     return;
                 }
                 if (this.state.user && String(this.state.user.id) === String(id)) {
-                    if (window.LabAlert) LabAlert.error('ไม่สามารถลบผู้ใช้งานที่กำลังเข้าสู่ระบบอยู่ได้', 'การดำเนินการถูกปฏิเสธ');
+                    if (window.LabAlert) LabAlert.error('Cannot delete the currently signed-in account.', 'Action Denied');
                     return;
                 }
 
                 if (window.LabAlert) {
                     LabAlert.confirm({
-                        title: 'ยืนยันการลบผู้ใช้?',
-                        text: `ต้องการลบ ${u.name} (${u.username}) ออกจากระบบหรือไม่?`,
-                        confirmText: 'ลบผู้ใช้',
+                        title: 'Confirm Delete User?',
+                        text: `Remove ${u.name} (${u.username}) from the system?`,
+                        confirmText: 'Delete User',
                         confirmColor: '#EF4444'
                     }).then(confirmed => {
                         if (confirmed) {
@@ -5153,7 +5142,7 @@
                                 LabStateBridge.flushSync();
                             }
                             this.renderAdminUsers();
-                            LabAlert.toast('success', 'ลบผู้ใช้เรียบร้อยแล้ว');
+                            LabAlert.toast('success', 'User deleted successfully.');
                         }
                     });
                 } else {
@@ -5196,10 +5185,10 @@
             },
             logout() {
                 LabAlert.confirm({
-                    title: 'ยืนยันออกจากระบบ?',
-                    text: 'คุณต้องการออกจากระบบ Lab Book Plus หรือไม่',
-                    confirmText: 'ออกจากระบบ',
-                    cancelText: 'ยกเลิก'
+                    title: 'Sign Out?',
+                    text: 'Are you sure you want to sign out of MPIR Lab Book+?',
+                    confirmText: 'Sign Out',
+                    cancelText: 'Cancel'
                 }).then(yes => {
                     if (yes) {
                         LabAuth.logout();
@@ -5208,7 +5197,7 @@
                         window.location.hash = '';
                         document.body.classList.remove('logged-in');
                         this.showView('login-view');
-                        LabAlert.toast('info', 'ออกจากระบบเรียบร้อยแล้ว');
+                        LabAlert.toast('info', 'Signed out successfully.');
                     }
                 });
             },
@@ -5222,10 +5211,10 @@
                 return 'InUse';
             },
             getBadgeHTML(status) {
-                if (status === 'Booked') return `<span class="lab-badge lab-badge-calibration">Advance (จองล่วงหน้า)</span>`;
-                if (status === 'InUse') return `<span class="lab-badge lab-badge-inuse">In Use (กำลังใช้งาน)</span>`;
-                if (status === 'Deleted') return `<span class="lab-badge lab-badge-repair">Cancelled (ยกเลิก)</span>`;
-                return `<span class="lab-badge lab-badge-complete">Finished (เสร็จสิ้น)</span>`;
+                if (status === 'Booked') return `<span class="lab-badge lab-badge-calibration">Advance</span>`;
+                if (status === 'InUse') return `<span class="lab-badge lab-badge-inuse">In Use</span>`;
+                if (status === 'Deleted') return `<span class="lab-badge lab-badge-repair">Cancelled</span>`;
+                return `<span class="lab-badge lab-badge-complete">Finished</span>`;
             },
             getEventColor(status) {
                 if (status === 'Booked') return '#0284C7';
@@ -5342,7 +5331,7 @@
                         }
                     });
                     const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
-                    yearSelect.innerHTML = '<option value="">All Years (ทุกปี)</option>' +
+                    yearSelect.innerHTML = '<option value="">All Years</option>' +
                         sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
                     if (keepSelection && curYear && sortedYears.includes(Number(curYear))) {
                         yearSelect.value = curYear;
@@ -6046,7 +6035,7 @@
                                 const labelText = (isStart || isRowStart)
                                     ? `🔧 ${escapeHtml(evt.equipment_name)}`
                                     : (isEnd ? `✓ ${escapeHtml(evt.equipment_name)}` : `→ ${escapeHtml(evt.equipment_name)}`);
-                                const tooltip = `[Lab Care+] ${evt.equipment_name} (${evt.careLabel}) ${evt.startDate} ถึง ${evt.endDate}`;
+                                const tooltip = `[Lab Care+] ${evt.equipment_name} (${evt.careLabel}) ${evt.startDate} to ${evt.endDate}`;
 
                                 html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} ${opacity} text-white cursor-pointer select-none" onclick="event.stopPropagation(); app.openCalendarDay('${dateStr}')" title="${escapeHtml(tooltip)}">
                                     <span class="truncate">${labelText}</span>
@@ -6057,7 +6046,7 @@
                                 const labelText = (isStart || isRowStart)
                                     ? `${escapeHtml(evt.equipment_name)} &bull; ${escapeHtml(evt.raw.user || '')}`
                                     : (isEnd ? `✓ ${escapeHtml(evt.equipment_name)}` : `→ ${escapeHtml(evt.equipment_name)}`);
-                                const tooltip = `${evt.equipment_name} | Booked by: ${evt.raw.user} (${evt.startDate} ถึง ${evt.endDate})`;
+                                const tooltip = `${evt.equipment_name} | Booked by: ${evt.raw.user} (${evt.startDate} to ${evt.endDate})`;
 
                                 html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} text-white cursor-pointer select-none" onclick="event.stopPropagation(); app.showBookingDetails('${evt.raw.id}')" title="${escapeHtml(tooltip)}">
                                     <span class="truncate">${labelText}</span>
@@ -6571,9 +6560,9 @@
                 const mobBusy = document.getElementById('mobHeroBusyCount');
                 const mobCare = document.getElementById('mobHeroCareCount');
                 if (mobTotal) mobTotal.textContent = totalEquips;
-                if (mobAvail) mobAvail.textContent = `${availNowCount} ว่างพร้อมใช้`;
-                if (mobBusy) mobBusy.textContent = `${activeNowCount} กำลังใช้งาน`;
-                if (mobCare) mobCare.textContent = `${careNowCount} ซ่อม/สอบเทียบ`;
+                if (mobAvail) mobAvail.textContent = `${availNowCount} Available`;
+                if (mobBusy) mobBusy.textContent = `${activeNowCount} In Use`;
+                if (mobCare) mobCare.textContent = `${careNowCount} Care+`;
 
                 // 1. Total Equipments
                 const elEquip = document.getElementById('dashKpiEquip');
@@ -7333,7 +7322,7 @@
                     const nameB = (typeof b === 'object' ? b.name : b) || '';
                     return nameA.localeCompare(nameB, 'th', { numeric: true, sensitivity: 'base' });
                 });
-                areaSelect.innerHTML = '<option value="">เลือกพื้นที่ / อาคาร (Select Area)</option>' + areas.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+                areaSelect.innerHTML = '<option value="">Select Area / Building</option>' + areas.map(a => `<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
 
                 const eq = this.findEquipment(existingBooking || eqId);
                 if (eq) {
@@ -7380,7 +7369,7 @@
                 const area = document.getElementById('bk-area').value;
                 if (area) localStorage.setItem('last_selected_area', area);
                 const eqSelect = document.getElementById('bk-equipment');
-                eqSelect.innerHTML = '<option value="">เลือกเครื่องมือ (Select Equipment)</option>';
+                eqSelect.innerHTML = '<option value="">Select Equipment</option>';
 
                 const bObj = (this.state.buildings || []).find(b => String(b.id) === String(area));
                 const bName = bObj ? (bObj.name || '').toLowerCase() : '';
@@ -7474,16 +7463,16 @@
                     const sTime = new Date(start).getTime();
                     const eTime = new Date(end).getTime();
                     if (sTime >= eTime) {
-                        LabSmart.setInlineError(endEl, 'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น');
-                        if (summaryEl) summaryEl.innerHTML = '<span class="text-red-500">เวลาไม่ถูกต้อง: สิ้นสุดต้องหลังเวลาเริ่ม</span>';
+                        LabSmart.setInlineError(endEl, 'End time must be after start time');
+                        if (summaryEl) summaryEl.innerHTML = '<span class="text-red-500">Invalid time range: End must be after Start</span>';
                         if (rangeEl) rangeEl.textContent = '';
                     } else {
                         LabSmart.clearInlineError(endEl);
                         const diffMins = Math.round((eTime - sTime) / 60000);
                         const hrs = Math.floor(diffMins / 60);
                         const mins = diffMins % 60;
-                        const durText = `${hrs > 0 ? hrs + ' ชั่วโมง ' : ''}${mins > 0 ? mins + ' นาที' : (hrs === 0 ? '0 นาที' : '')}`;
-                        if (summaryEl) summaryEl.textContent = `ระยะเวลารวม: ${durText} (${diffMins} นาที)`;
+                        const durText = `${hrs > 0 ? hrs + ' hr ' : ''}${mins > 0 ? mins + ' min' : (hrs === 0 ? '0 min' : '')}`;
+                        if (summaryEl) summaryEl.textContent = `Total Duration: ${durText} (${diffMins} mins)`;
                         if (rangeEl && typeof moment !== 'undefined') {
                             rangeEl.textContent = `${moment(start).format('DD/MM HH:mm')} - ${moment(end).format('DD/MM HH:mm')}`;
                         }
@@ -7535,7 +7524,7 @@
                 }
 
                 if (new Date(startStr).getTime() >= new Date(endStr).getTime()) {
-                    return Swal.fire('Invalid Time Range', 'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น', 'warning');
+                    return Swal.fire('Invalid Time Range', 'End time must be after start time.', 'warning');
                 }
 
                 const repeatRadio = document.querySelector('input[name="bk_repeat"]:checked');
@@ -7597,40 +7586,41 @@
 
                         if (conflictingMaintenance) {
                             const cType = (conflictingMaintenance.type || '').toLowerCase();
-                            const typeThai = cType === 'repair' ? 'ซ่อมแซม (Repair)' :
-                                            (cType === 'calibration' ? 'สอบเทียบ (Calibration)' :
-                                            (cType === 'pm' ? 'บำรุงรักษาเชิงป้องกัน (PM)' : 'เบิก/เปลี่ยนอะไหล่ (Spare parts)'));
+                            const typeLabel = cType === 'repair' ? 'Repair' :
+                                            (cType === 'calibration' ? 'Calibration' :
+                                            (cType === 'pm' ? 'Preventive Maintenance (PM)' :
+                                            (cType === 'installation' ? 'Installation' : 'Spare parts')));
                             const targetDate = (conflictingMaintenance.end_date && conflictingMaintenance.end_date !== conflictingMaintenance.service_date)
-                                ? `${conflictingMaintenance.service_date} ถึง ${conflictingMaintenance.end_date}`
+                                ? `${conflictingMaintenance.service_date} to ${conflictingMaintenance.end_date}`
                                 : (conflictingMaintenance.service_date || conflictingMaintenance.next_service_date || '-');
                             const provider = (conflictingMaintenance.technicians && conflictingMaintenance.technicians[0]) ? conflictingMaintenance.technicians[0] : '-';
                             const reporter = conflictingMaintenance.reporter || '-';
 
                             Swal.fire({
-                                title: '⚠️ ไม่สามารถจองเครื่องมือได้!',
+                                title: '⚠️ Equipment Unavailable!',
                                 html: `
                                     <div style="text-align: left; font-size: 0.95rem; line-height: 1.6; color: #1e293b;">
                                         <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
                                             <div style="font-weight: 700; color: #be123c; margin-bottom: 4px;">
-                                                🔧 เครื่องมือนี้ติดกำหนดการใน Lab Care+
+                                                🔧 Scheduled in Lab Care+
                                             </div>
-                                            <div style="font-size: 0.85rem; color: #64748b;">มีรายการบำรุงรักษาในระบบเชื่อมโยงในช่วงเวลาเดียวกัน</div>
+                                            <div style="font-size: 0.85rem; color: #64748b;">This equipment has an active maintenance/calibration schedule during this period.</div>
                                         </div>
                                         <table style="width: 100%; font-size: 0.88rem; border-collapse: collapse;">
-                                            <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ประเภทงาน:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(typeThai)}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">วันที่กำหนด:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(targetDate)}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้ให้บริการ:</td><td style="color: #334155;">${escapeHtml(provider)}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">ผู้แจ้ง/รับผิดชอบ:</td><td style="color: #334155;">${escapeHtml(reporter)}</td></tr>
-                                            <tr><td style="padding: 4px 0; color: #64748b;">สถานะ:</td><td><span style="background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem;">${escapeHtml(conflictingMaintenance.calendar_status || 'Pending')}</span></td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">Equipment:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">Task Type:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(typeLabel)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">Scheduled Date:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(targetDate)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">Provider:</td><td style="color: #334155;">${escapeHtml(provider)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">Reporter:</td><td style="color: #334155;">${escapeHtml(reporter)}</td></tr>
+                                            <tr><td style="padding: 4px 0; color: #64748b;">Status:</td><td><span style="background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.75rem;">${escapeHtml(conflictingMaintenance.calendar_status || 'Pending')}</span></td></tr>
                                         </table>
                                         <p style="margin-top: 12px; margin-bottom: 0; font-size: 0.82rem; color: #e11d48; font-weight: 600;">
-                                            *กรุณาเลือกช่วงเวลาอื่นที่ไม่มีกำหนดการบำรุงรักษาเครื่องมือ
+                                            *Please choose a time slot outside the scheduled maintenance window.
                                         </p>
                                     </div>
                                 `,
                                 icon: 'warning',
-                                confirmButtonText: 'รับทราบ',
+                                confirmButtonText: 'OK',
                                 confirmButtonColor: '#0F766E'
                             });
                             return null;
@@ -7649,34 +7639,34 @@
                             const cbStart = moment(conflictingBooking.start).format('DD/MM/YYYY HH:mm');
                             const cbEnd = moment(conflictingBooking.end).format('DD/MM/YYYY HH:mm');
                             const cbBookedAt = moment((conflictingBooking.history && conflictingBooking.history[0]?.timestamp) || conflictingBooking.start).format('DD/MM/YYYY HH:mm');
-                            const cbProject = conflictingBooking.project || conflictingBooking.title || 'ไม่ระบุ';
+                            const cbProject = conflictingBooking.project || conflictingBooking.title || 'Unspecified';
                             const cbUser = conflictingBooking.user || 'Unknown';
 
                             if (!skipConflicts && repeatType === 'None') {
                                 Swal.fire({
-                                    title: '⚠️ ไม่สามารถจองได้ (ช่วงเวลาซ้ำซ้อน)',
+                                    title: '⚠️ Time Slot Conflict',
                                     html: `
                                         <div style="text-align: left; font-size: 0.95rem; line-height: 1.6; color: #1e293b;">
                                             <div style="background: #fff7ed; border: 1px solid #ffedd5; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
                                                 <div style="font-weight: 700; color: #c2410c; margin-bottom: 4px;">
-                                                    ⏰ มีผู้ใช้งานจองเครื่องมือนี้ในช่วงเวลาดังกล่าวแล้ว
+                                                    ⏰ Equipment Already Booked
                                                 </div>
-                                                <div style="font-size: 0.85rem; color: #64748b;">เครื่องมือถูกจองไว้แล้ว ไม่สามารถบันทึกการจองซ้ำเวลาได้</div>
+                                                <div style="font-size: 0.85rem; color: #64748b;">Another user has already reserved this equipment during the selected time slot.</div>
                                             </div>
                                             <table style="width: 100%; font-size: 0.88rem; border-collapse: collapse;">
-                                                <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">เครื่องมือ:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">ผู้จอง:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(cbUser)}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">โครงการ/เรื่อง:</td><td style="color: #334155;">${escapeHtml(cbProject)}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาเริ่มต้น:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbStart)}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">เวลาสิ้นสุด:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbEnd)}</td></tr>
-                                                <tr><td style="padding: 4px 0; color: #64748b;">ทำรายการเมื่อ:</td><td style="color: #64748b; font-size: 0.8rem;">${escapeHtml(cbBookedAt)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b; width: 35%;">Equipment:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(eqName)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">Booked By:</td><td style="font-weight: 700; color: #0284c7;">${escapeHtml(cbUser)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">Project:</td><td style="color: #334155;">${escapeHtml(cbProject)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">Start Time:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbStart)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">End Time:</td><td style="font-weight: 600; color: #0f172a;">${escapeHtml(cbEnd)}</td></tr>
+                                                <tr><td style="padding: 4px 0; color: #64748b;">Booked At:</td><td style="color: #64748b; font-size: 0.8rem;">${escapeHtml(cbBookedAt)}</td></tr>
                                             </table>
                                         </div>
                                     `,
                                     icon: 'warning',
                                     showCancelButton: true,
-                                    confirmButtonText: 'ดูรายละเอียดการจอง',
-                                    cancelButtonText: 'ปิด',
+                                    confirmButtonText: 'View Booking Details',
+                                    cancelButtonText: 'Close',
                                     confirmButtonColor: '#0284C7',
                                     cancelButtonColor: '#94A3B8'
                                 }).then((result) => {
@@ -7687,8 +7677,8 @@
                                 return null;
                             } else if (!skipConflicts) {
                                 Swal.fire({
-                                    title: 'พบการจองซ้ำซ้อน',
-                                    text: `พบการจองทับซ้อนในวันที่ ${currentStart.format('DD/MM/YYYY')} โดย ${cbUser} (ทำเครื่องหมาย "ข้ามรายการซ้ำในอดีต" หากต้องการข้าม)`,
+                                    title: 'Booking Conflict Detected',
+                                    text: `Overlapping booking on ${currentStart.format('DD/MM/YYYY')} by ${cbUser} (enable "Skip past conflicts" to skip).`,
                                     icon: 'error',
                                     confirmButtonColor: '#0F766E'
                                 });
@@ -7797,8 +7787,8 @@
 
                 Swal.fire({
                     icon: 'success',
-                    title: editId ? 'บันทึกการแก้ไขสำเร็จ!' : 'Saved!',
-                    text: editId ? 'ข้อมูลการจองได้รับการอัปเดตเรียบร้อยแล้ว' : `Successfully saved ${series.length} booking(s).`,
+                    title: editId ? 'Booking Updated!' : 'Saved!',
+                    text: editId ? 'The booking has been updated successfully.' : `Successfully saved ${series.length} booking(s).`,
                     timer: 1800,
                     showConfirmButton: false
                 });
@@ -7859,10 +7849,10 @@
                             <div>
                                 <div style="font-weight: 800; color: #0284c7; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem;">
                                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    In Use Right Now (กำลังอยู่ในระยะเวลาใช้งาน)
+                                    In Use Right Now
                                 </div>
                                 <div style="font-size: 0.8rem; color: #475569; margin-top: 2px;">
-                                    Scheduled End: <strong>${moment(b.end).format('HH:mm')}</strong> (เหลือเวลาอีก <strong>${remMins} นาที</strong>)
+                                    Scheduled End: <strong>${moment(b.end).format('HH:mm')}</strong> (<strong>${remMins} mins</strong> remaining)
                                 </div>
                             </div>
                             ${isBookingOwner ? `
@@ -8040,7 +8030,7 @@
                 this._returnToCalDay = false;
                 Swal.fire({
                     title: 'Cancel / Delete Booking?',
-                    text: "รายการจองจะถูกยกเลิกและลบออกจากปฏิทิน รวมถึงตัดออกจากยอดคำนวณในหน้า Dashboard ทันที",
+                    text: "This booking will be cancelled, removed from the calendar, and excluded from Dashboard metrics immediately.",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#EF4444',
@@ -8189,8 +8179,8 @@
                 this.closeModal('finish');
 
                 const successMsg = earlyReleased
-                    ? `คืนเครื่องเรียบร้อยแล้ว! ตัดรอบการใช้งานและคืนช่วงเวลาว่างตั้งแต่ ${moment(b.end).format('HH:mm')} น. ให้ผู้อื่นจองต่อได้ทันที`
-                    : 'บันทึกการส่งคืนเครื่องมือเรียบร้อยแล้ว (Usage marked as finished)';
+                    ? `Equipment returned! Usage ended early and time slot released from ${moment(b.end).format('HH:mm')} for others to book.`
+                    : 'Usage marked as finished successfully.';
 
                 Swal.fire({
                     icon: 'success',
@@ -8227,7 +8217,7 @@
                     Swal.fire({
                         icon: 'error',
                         title: 'Permission Denied',
-                        text: 'เฉพาะผู้ที่จองเท่านั้นที่สามารถกดปุ่มขอขยายระยะเวลาการใช้งานได้ (Only the booking owner can extend usage)'
+                        text: 'Only the booking owner or an administrator can extend usage.'
                     });
                     return;
                 }
@@ -8241,7 +8231,7 @@
                     Swal.fire({
                         icon: 'warning',
                         title: 'Cannot Extend',
-                        text: 'สามารถขอขยายระยะเวลาได้เฉพาะในช่วงที่กำลังอยู่ในระยะเวลาใช้งานเท่านั้น (Only permitted during active usage period)'
+                        text: 'Usage can only be extended while the equipment is actively in use.'
                     });
                     return;
                 }
@@ -8299,7 +8289,7 @@
                 const submitBtn = document.getElementById('btn-confirm-extend');
 
                 if (!newEndStr) {
-                    if (conflictBox) { conflictBox.classList.remove('hidden'); conflictBox.innerHTML = 'กรุณาเลือกเวลาสิ้นสุดใหม่ (Please select a new end time)'; }
+                    if (conflictBox) { conflictBox.classList.remove('hidden'); conflictBox.innerHTML = 'Please select a new end time.'; }
                     if (submitBtn) submitBtn.disabled = true;
                     return false;
                 }
@@ -8310,7 +8300,7 @@
                 if (!proposedEnd.isAfter(currentEnd)) {
                     if (conflictBox) {
                         conflictBox.classList.remove('hidden');
-                        conflictBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> เวลาสิ้นสุดใหม่ต้องมากกว่าเวลาสิ้นสุดเดิม (${currentEnd.format('DD/MM/YYYY HH:mm')})`;
+                        conflictBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> New end time must be after current end time (${currentEnd.format('DD/MM/YYYY HH:mm')})`;
                     }
                     if (submitBtn) submitBtn.disabled = true;
                     return false;
@@ -8330,9 +8320,9 @@
                     if (conflictBox) {
                         conflictBox.classList.remove('hidden');
                         conflictBox.innerHTML = `
-                            <strong><i class="fa-solid fa-triangle-exclamation mr-1"></i> ไม่สามารถขยายเวลาได้ (มีคิวจองถัดไป):</strong>
+                            <strong><i class="fa-solid fa-triangle-exclamation mr-1"></i> Cannot extend (next booking conflict):</strong>
                             <div style="margin-top: 0.25rem;">
-                                ติดการจองของ <strong>${escapeHtml(conflicting.user || 'Unknown')}</strong> 
+                                Overlaps booking by <strong>${escapeHtml(conflicting.user || 'Unknown')}</strong> 
                                 (${moment(conflicting.start).format('DD/MM HH:mm')} - ${moment(conflicting.end).format('HH:mm')})
                             </div>
                         `;
@@ -8364,7 +8354,7 @@
                     if (conflictBox) {
                         conflictBox.classList.remove('hidden');
                         conflictBox.innerHTML = `
-                            <strong><i class="fa-solid fa-screwdriver-wrench mr-1"></i> ไม่สามารถขยายเวลาได้ (ติดแผนบำรุงรักษา Lab Care+):</strong>
+                            <strong><i class="fa-solid fa-screwdriver-wrench mr-1"></i> Cannot extend (Lab Care+ maintenance scheduled):</strong>
                             <div style="margin-top: 0.25rem;">
                                 ${escapeHtml(conflictingMaint.type || 'Maintenance')} (${conflictingMaint.service_date})
                             </div>
@@ -8398,7 +8388,7 @@
                 ) : false;
 
                 if (!isBookingOwner && this.state.user?.role !== 'admin') {
-                    Swal.fire('Unauthorized', 'เฉพาะผู้ที่จองเท่านั้นที่สามารถขยายเวลาได้', 'error');
+                    Swal.fire('Unauthorized', 'Only the booking owner or an administrator can extend usage.', 'error');
                     return;
                 }
 
@@ -8424,7 +8414,7 @@
                 Swal.fire({
                     icon: 'success',
                     title: 'Extension Confirmed!',
-                    text: `ขยายเวลาสำเร็จ! สิ้นสุดการใช้งานเวลา ${moment(newEndStr).format('HH:mm')} น. (+${addedMins} นาที)`,
+                    text: `Usage extended until ${moment(newEndStr).format('HH:mm')} (+${addedMins} mins).`,
                     timer: 2500,
                     showConfirmButton: false
                 });
@@ -8455,7 +8445,7 @@
                     Swal.fire({
                         icon: 'success',
                         title: 'Imported',
-                        text: 'ข้อมูลทั้ง 2 ระบบได้รับการซิงค์และอัปเดตเรียบร้อยแล้ว!'
+                        text: 'Both systems have been synchronized and updated successfully!'
                     }).then(() => {
                         location.reload();
                     });
@@ -8466,7 +8456,7 @@
             async handleAdminPurge() {
                 const user = this.state.user || LabAuth.getCurrentUser();
                 if (!user || user.role !== 'admin') {
-                    LabAlert.error('คุณไม่มีสิทธิ์เข้าถึงฟังก์ชันนี้ (เฉพาะ Admin เท่านั้น)', 'สิทธิ์ไม่เพียงพอ');
+                    LabAlert.error('You do not have permission for this feature (Admin only).', 'Insufficient Permissions');
                     return;
                 }
 
@@ -8475,40 +8465,40 @@
                 const preview = LabStateBridge.previewPurgeCount(period);
 
                 const periodLabel = {
-                    '1_month': 'เก่ากว่า 1 เดือน (30 วัน)',
-                    '3_months': 'เก่ากว่า 1 ไตรมาส (90 วัน)',
-                    '6_months': 'เก่ากว่า 6 เดือน (180 วัน)',
-                    '1_year': 'เก่ากว่า 1 ปี (365 วัน)',
-                    '2_years': 'เก่ากว่า 2 ปี (730 วัน)',
-                    'all_user_records': 'ประวัติการทำรายการทั้งหมดของ User'
+                    '1_month': 'Older than 1 Month (30 days)',
+                    '3_months': 'Older than 1 Quarter (90 days)',
+                    '6_months': 'Older than 6 Months (180 days)',
+                    '1_year': 'Older than 1 Year (365 days)',
+                    '2_years': 'Older than 2 Years (730 days)',
+                    'all_user_records': 'All User Usage & Maintenance Records'
                 }[period] || period;
 
                 if (preview.bookingsToPurge === 0 && preview.recordsToPurge === 0) {
-                    LabAlert.toast('info', `ไม่พบรายการที่เข้าเกณฑ์ช่วงเวลา "${periodLabel}" ที่ต้องล้าง`);
+                    LabAlert.toast('info', `No records match "${periodLabel}" for cleanup.`);
                     return;
                 }
 
                 const confirmHtml = `
                     <div style="text-align: left; font-size: 0.875rem; line-height: 1.5;">
-                        <p style="color: var(--text-main); margin-bottom: 0.75rem;">คุณกำลังจะล้างข้อมูลที่ <strong>${periodLabel}</strong>:</p>
+                        <p style="color: var(--text-main); margin-bottom: 0.75rem;">You are about to purge records matching <strong>${periodLabel}</strong>:</p>
                         <div style="background: rgba(245, 158, 11, 0.1); padding: 0.75rem; border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.8rem; margin-bottom: 0.75rem;">
-                            <div>📅 รายการจองใน Lab Book+: <strong>${preview.bookingsToPurge}</strong> จาก ${preview.totalBookings} รายการ</div>
-                            <div>🔧 รายการซ่อมใน Lab Care+: <strong>${preview.recordsToPurge}</strong> จาก ${preview.totalRecords} รายการ</div>
-                            <div style="color: #059669; font-weight: 600; margin-top: 0.5rem;">🛡️ ข้อมูลเครื่องมือ, ห้อง, ผู้ใช้, ช่าง จะปลอดภัยไม่ถูกลบ</div>
+                            <div>📅 Lab Book+ Bookings: <strong>${preview.bookingsToPurge}</strong> of ${preview.totalBookings} item(s)</div>
+                            <div>🔧 Lab Care+ Records: <strong>${preview.recordsToPurge}</strong> of ${preview.totalRecords} item(s)</div>
+                            <div style="color: #059669; font-weight: 600; margin-top: 0.5rem;">🛡️ Master data (Users, Equipments, Locations, Techs, Reporters) remains completely untouched.</div>
                         </div>
-                        <p style="font-size: 0.75rem; color: #ef4444; font-weight: 700; margin: 0;">⚠️ ข้อมูลที่ถูกลบไม่สามารถกู้คืนได้ แนะนำดาวน์โหลด Backup ก่อนดำเนินการ</p>
+                        <p style="font-size: 0.75rem; color: #ef4444; font-weight: 700; margin: 0;">⚠️ Deleted data cannot be recovered. We recommend creating a Backup before proceeding.</p>
                     </div>
                 `;
 
                 Swal.fire({
-                    title: 'ยืนยันเคลียร์ข้อมูล?',
+                    title: 'Confirm Data Purge?',
                     html: confirmHtml,
                     icon: 'warning',
                     showCancelButton: true,
                     showDenyButton: true,
-                    confirmButtonText: 'ยืนยันล้างข้อมูล',
-                    denyButtonText: '💾 แบ็คอัพก่อนล้าง',
-                    cancelButtonText: 'ยกเลิก',
+                    confirmButtonText: 'Confirm Purge',
+                    denyButtonText: '💾 Backup First',
+                    cancelButtonText: 'Cancel',
                     confirmButtonColor: '#EF4444',
                     denyButtonColor: '#10B981',
                     cancelButtonColor: '#6B7280'
@@ -8531,15 +8521,15 @@
 
                     Swal.fire({
                         icon: 'success',
-                        title: 'เคลียร์ข้อมูลสำเร็จ!',
+                        title: 'Data Purge Complete!',
                         html: `
                             <div style="text-align: left; font-size: 0.875rem;">
-                                <p>คืนพื้นที่จัดเก็บเรียบร้อยแล้ว:</p>
+                                <p>Storage space reclaimed successfully:</p>
                                 <ul style="margin-left: 1.25rem; list-style: disc; line-height: 1.6;">
-                                    <li>ลบรายการจอง Lab Book+: <strong>${res.purgedBookings}</strong> รายการ</li>
-                                    <li>ลบประวัติซ่อม Lab Care+: <strong>${res.purgedRecords}</strong> รายการ</li>
-                                    <li>ลบไฟล์แนบ PO: <strong>${res.purgedPoFiles}</strong> ไฟล์</li>
-                                    <li>ลบ Audit Log Care+: <strong>${res.purgedAuditLogs || 0}</strong> รายการ</li>
+                                    <li>Purged Lab Book+ Bookings: <strong>${res.purgedBookings}</strong></li>
+                                    <li>Purged Lab Care+ Records: <strong>${res.purgedRecords}</strong></li>
+                                    <li>Purged PO Attachments: <strong>${res.purgedPoFiles}</strong></li>
+                                    <li>Purged Care+ Audit Logs: <strong>${res.purgedAuditLogs || 0}</strong></li>
                                 </ul>
                             </div>
                         `
@@ -8547,7 +8537,7 @@
                         location.reload();
                     });
                 } catch (e) {
-                    LabAlert.error(e.message || 'เกิดข้อผิดพลาดในการเคลียร์ข้อมูล', 'ล้มเหลว');
+                    LabAlert.error(e.message || 'An error occurred during data purge.', 'Failed');
                 }
             },
 
@@ -8575,7 +8565,7 @@
                 const appId = (document.getElementById('fbIndexAppId')?.value || '').trim();
 
                 if (!apiKey || !projectId) {
-                    LabAlert.error('กรุณากรอก API Key และ Project ID', 'ข้อมูลไม่ครบ');
+                    LabAlert.error('Please enter both API Key and Project ID.', 'Incomplete Credentials');
                     return;
                 }
 
@@ -8584,7 +8574,7 @@
                 }
                 this.closeModal('firebase-config');
                 this.updateFirebaseStatusUI();
-                LabAlert.toast('success', 'บันทึกการตั้งค่า Cloud Firebase เรียบร้อย');
+                LabAlert.toast('success', 'Cloud Firebase configuration saved.');
             },
 
             clearFirebaseConfig() {
@@ -8599,7 +8589,7 @@
                 if (a) a.value = '';
                 this.closeModal('firebase-config');
                 this.updateFirebaseStatusUI();
-                LabAlert.toast('info', 'ล้างการตั้งค่า Firebase แล้ว (กลับสู่โหมด Local-first)');
+                LabAlert.toast('info', 'Firebase configuration cleared (switched to Local-first mode).');
             },
 
             switchAdminTab(tabId) {
@@ -8693,8 +8683,8 @@
                 });
 
                 const sorted = Array.from(years).sort((a, b) => b - a);
-                yearSelect.innerHTML = `<option value="all">🗓️ ทุกปี (All Years)</option>` +
-                    sorted.map(y => `<option value="${y}" ${String(y) === String(currentVal) ? 'selected' : ''}>ปี ${y}</option>`).join('');
+                yearSelect.innerHTML = `<option value="all">🗓️ All Years</option>` +
+                    sorted.map(y => `<option value="${y}" ${String(y) === String(currentVal) ? 'selected' : ''}>${y}</option>`).join('');
             },
 
             renderAdminAuditMonths() {
@@ -8706,10 +8696,10 @@
                 const curYear = yearSelect ? yearSelect.value : 'all';
 
                 const monthNames = [
-                    '01 - มกราคม (Jan)', '02 - กุมภาพันธ์ (Feb)', '03 - มีนาคม (Mar)',
-                    '04 - เมษายน (Apr)', '05 - พฤษภาคม (May)', '06 - มิถุนายน (Jun)',
-                    '07 - กรกฎาคม (Jul)', '08 - สิงหาคม (Aug)', '09 - กันยายน (Sep)',
-                    '10 - ตุลาคม (Oct)', '11 - พฤศจิกายน (Nov)', '12 - ธันวาคม (Dec)'
+                    '01 - January', '02 - February', '03 - March',
+                    '04 - April', '05 - May', '06 - June',
+                    '07 - July', '08 - August', '09 - September',
+                    '10 - October', '11 - November', '12 - December'
                 ];
                 const mCounts = Array(13).fill(0);
                 let totalYearItems = 0;
@@ -8747,7 +8737,7 @@
                     });
                 }
 
-                let html = `<option value="all" ${curMonth === 'all' ? 'selected' : ''}>📅 ทุกเดือน (All Months) (${totalYearItems})</option>`;
+                let html = `<option value="all" ${curMonth === 'all' ? 'selected' : ''}>📅 All Months (${totalYearItems})</option>`;
                 for (let m = 1; m <= 12; m++) {
                     const isSel = String(curMonth) === String(m);
                     html += `<option value="${m}" ${isSel ? 'selected' : ''}>${monthNames[m - 1]} (${mCounts[m]})</option>`;
@@ -8801,7 +8791,7 @@
                 const page = filtered.slice(start, start + perPage);
 
                 if (page.length === 0) {
-                    bkTbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-6">ไม่พบรายการจองที่ตรงกับเงื่อนไขค้นหา</td></tr>`;
+                    bkTbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-6">No bookings found matching criteria.</td></tr>`;
                 } else {
                     bkTbody.innerHTML = page.map(b => {
                         const eqName = this.getBookingEquipmentName(b);
@@ -8824,7 +8814,7 @@
                 const infoEl = document.getElementById('admin-bookings-info');
                 const prevBtn = document.getElementById('admin-bookings-prev');
                 const nextBtn = document.getElementById('admin-bookings-next');
-                if (infoEl) infoEl.textContent = `${total} รายการ (จากทั้งหมด ${(this.state.bookings || []).length}) | หน้า ${this.bookingAuditPage_ + 1}/${maxPage + 1}`;
+                if (infoEl) infoEl.textContent = `${total} records (of ${(this.state.bookings || []).length} total) | Page ${this.bookingAuditPage_ + 1}/${maxPage + 1}`;
                 if (prevBtn) prevBtn.disabled = this.bookingAuditPage_ <= 0;
                 if (nextBtn) nextBtn.disabled = this.bookingAuditPage_ >= maxPage;
             },
@@ -8887,19 +8877,19 @@
                 const page = filtered.slice(start, start + perPage);
 
                 if (page.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-6">ไม่พบประวัติกิจกรรมที่ตรงกับเงื่อนไขค้นหา</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-6">No activity logs found matching criteria.</td></tr>`;
                 } else {
                     const esc = (txt) => String(txt || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
                     tbody.innerHTML = page.map((log, i) => `<tr>
                         <td style="color: var(--text-muted); font-size: 0.75rem;">${start + i + 1}</td>
-                        <td style="white-space: nowrap; font-size: 0.75rem;">${new Date(log.timestamp).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                        <td style="white-space: nowrap; font-size: 0.75rem;">${new Date(log.timestamp).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</td>
                         <td style="font-weight: 600; font-size: 0.8rem;">${esc(log.user)}</td>
                         <td><span style="display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; background: rgba(99, 102, 241, 0.15); color: #6366f1;">${esc(log.action)}</span></td>
                         <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; color: var(--text-muted);" title="${esc(log.details)}">${esc(log.details || '-')}</td>
                     </tr>`).join('');
                 }
 
-                if (infoEl) infoEl.textContent = `${total} รายการ (จากทั้งหมด ${(logs || []).length}) | หน้า ${this.adminActivityAuditPage_ + 1}/${maxPage + 1}`;
+                if (infoEl) infoEl.textContent = `${total} records (of ${(logs || []).length} total) | Page ${this.adminActivityAuditPage_ + 1}/${maxPage + 1}`;
                 if (prevBtn) prevBtn.disabled = this.adminActivityAuditPage_ <= 0;
                 if (nextBtn) nextBtn.disabled = this.adminActivityAuditPage_ >= maxPage;
             },
@@ -8912,7 +8902,7 @@
             openAdminAuditPurgeModal() {
                 const user = this.state.user || LabAuth.getCurrentUser();
                 if (!user || user.role !== 'admin') {
-                    LabAlert.error('คุณไม่มีสิทธิ์ล้างข้อมูล Audit Log (เฉพาะ Admin เท่านั้น)', 'สิทธิ์ไม่เพียงพอ');
+                    LabAlert.error('Only Administrators can purge Audit Logs.', 'Insufficient Permissions');
                     return;
                 }
 
@@ -8936,102 +8926,102 @@
                 const sortedYears = Array.from(years).sort((a, b) => b - a);
 
                 const months = [
-                    { val: 1, name: 'มกราคม (Jan)' },
-                    { val: 2, name: 'กุมภาพันธ์ (Feb)' },
-                    { val: 3, name: 'มีนาคม (Mar)' },
-                    { val: 4, name: 'เมษายน (Apr)' },
-                    { val: 5, name: 'พฤษภาคม (May)' },
-                    { val: 6, name: 'มิถุนายน (Jun)' },
-                    { val: 7, name: 'กรกฎาคม (Jul)' },
-                    { val: 8, name: 'สิงหาคม (Aug)' },
-                    { val: 9, name: 'กันยายน (Sep)' },
-                    { val: 10, name: 'ตุลาคม (Oct)' },
-                    { val: 11, name: 'พฤศจิกายน (Nov)' },
-                    { val: 12, name: 'ธันวาคม (Dec)' }
+                    { val: 1, name: 'January' },
+                    { val: 2, name: 'February' },
+                    { val: 3, name: 'March' },
+                    { val: 4, name: 'April' },
+                    { val: 5, name: 'May' },
+                    { val: 6, name: 'June' },
+                    { val: 7, name: 'July' },
+                    { val: 8, name: 'August' },
+                    { val: 9, name: 'September' },
+                    { val: 10, name: 'October' },
+                    { val: 11, name: 'November' },
+                    { val: 12, name: 'December' }
                 ];
 
                 const html = `
                     <div style="text-align: left; font-size: 0.825rem; line-height: 1.5;">
                         <p style="color: var(--text-main); margin-bottom: 0.75rem;">
-                            เลือกขอบเขตและรูปแบบการล้างข้อมูล Audit Log เพื่อคืนพื้นที่และลดความหน่วงของระบบ:
+                            Select scope and retention rule to purge Audit Log entries and reclaim storage:
                         </p>
 
                         <div style="background: rgba(255, 255, 255, 0.05); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--border-color); margin-bottom: 0.75rem;">
-                            <label style="font-weight: 700; display: block; margin-bottom: 0.35rem; color: var(--text-main);">1. เลือกขอบเขตข้อมูลที่ต้องการล้าง:</label>
+                            <label style="font-weight: 700; display: block; margin-bottom: 0.35rem; color: var(--text-main);">1. Select Log Scope:</label>
                             <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
                                     <input type="radio" name="idxPurgeScope" value="bookings" checked onchange="window.updateIdxPurgePreview()">
-                                    <span>📅 รายการจอง (Bookings)</span>
+                                    <span>📅 Bookings</span>
                                 </label>
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
                                     <input type="radio" name="idxPurgeScope" value="activity" onchange="window.updateIdxPurgePreview()">
-                                    <span>🛡️ กิจกรรมระบบ (System Logs)</span>
+                                    <span>🛡️ System Logs</span>
                                 </label>
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
                                     <input type="radio" name="idxPurgeScope" value="both" onchange="window.updateIdxPurgePreview()">
-                                    <span>🔄 ทั้งหมด (Both)</span>
+                                    <span>🔄 Both</span>
                                 </label>
                             </div>
 
-                            <label style="font-weight: 700; display: block; margin-bottom: 0.35rem; color: var(--text-main);">2. เลือกเงื่อนไขเวลา:</label>
+                            <label style="font-weight: 700; display: block; margin-bottom: 0.35rem; color: var(--text-main);">2. Select Time Condition:</label>
                             <div style="display: flex; flex-direction: column; gap: 0.4rem;">
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer;">
                                     <input type="radio" name="idxPurgeMode" value="month" checked onchange="window.updateIdxPurgePreview()">
-                                    <span>ลบเฉพาะเดือนและปีที่ระบุ</span>
+                                    <span>Specific Month &amp; Year</span>
                                 </label>
                                 <div id="idxPurgeMonthFields" style="display: flex; gap: 0.5rem; margin-left: 1.5rem;">
                                     <select id="idxPurgeMonthSelect" class="glass-input" style="padding: 0.35rem 0.5rem; font-size: 0.8rem; flex: 1;" onchange="window.updateIdxPurgePreview()">
                                         ${months.map(m => `<option value="${m.val}">${m.name}</option>`).join('')}
                                     </select>
                                     <select id="idxPurgeYearSelect" class="glass-input" style="padding: 0.35rem 0.5rem; font-size: 0.8rem; width: 100px;" onchange="window.updateIdxPurgePreview()">
-                                        ${sortedYears.map(y => `<option value="${y}">ปี ${y}</option>`).join('')}
+                                        ${sortedYears.map(y => `<option value="${y}">${y}</option>`).join('')}
                                     </select>
                                 </div>
 
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer; margin-top: 0.35rem;">
                                     <input type="radio" name="idxPurgeMode" value="year" onchange="window.updateIdxPurgePreview()">
-                                    <span>ลบข้อมูลทั้งปีที่ระบุ (ทั้ง 12 เดือน)</span>
+                                    <span>Entire Selected Year (all 12 months)</span>
                                 </label>
                                 <div id="idxPurgeYearFields" style="display: none; margin-left: 1.5rem;">
                                     <select id="idxPurgeOnlyYearSelect" class="glass-input" style="padding: 0.35rem 0.5rem; font-size: 0.8rem; width: 100%;" onchange="window.updateIdxPurgePreview()">
-                                        ${sortedYears.map(y => `<option value="${y}">ปี ${y}</option>`).join('')}
+                                        ${sortedYears.map(y => `<option value="${y}">${y}</option>`).join('')}
                                     </select>
                                 </div>
 
                                 <label style="display: flex; align-items: center; gap: 0.35rem; cursor: pointer; margin-top: 0.35rem;">
                                     <input type="radio" name="idxPurgeMode" value="older_than" onchange="window.updateIdxPurgePreview()">
-                                    <span>ลบข้อมูลที่เก่ากว่าช่วงเวลาที่กำหนด</span>
+                                    <span>Records older than selected period</span>
                                 </label>
                                 <div id="idxPurgeOlderFields" style="display: none; margin-left: 1.5rem;">
                                     <select id="idxPurgeOlderSelect" class="glass-input" style="padding: 0.35rem 0.5rem; font-size: 0.8rem; width: 100%;" onchange="window.updateIdxPurgePreview()">
-                                        <option value="1_month">เก่ากว่า 1 เดือน (> 30 วันที่ผ่านมา)</option>
-                                        <option value="3_months" selected>เก่ากว่า 3 เดือน (> 90 วันที่ผ่านมา)</option>
-                                        <option value="6_months">เก่ากว่า 6 เดือน (> 180 วันที่ผ่านมา)</option>
-                                        <option value="1_year">เก่ากว่า 1 ปี (> 365 วันที่ผ่านมา)</option>
+                                        <option value="1_month">Older than 1 Month (&gt; 30 days ago)</option>
+                                        <option value="3_months" selected>Older than 3 Months (&gt; 90 days ago)</option>
+                                        <option value="6_months">Older than 6 Months (&gt; 180 days ago)</option>
+                                        <option value="1_year">Older than 1 Year (&gt; 365 days ago)</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
 
                         <div id="idxPurgePreviewBox" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); padding: 0.6rem; border-radius: 8px; font-weight: 600; color: #d97706; margin-bottom: 0.5rem;">
-                            กำลังคำนวณจำนวนรายการ...
+                            Calculating record count...
                         </div>
 
                         <p style="font-size: 0.75rem; color: #ef4444; font-weight: 700; margin: 0;">
-                            ⚠️ ข้อมูลที่ถูกลบจะไม่สามารถกู้คืนได้ แนะนำให้กดดาวน์โหลด Backup ก่อนดำเนินการ
+                            ⚠️ Deleted logs cannot be recovered. Download a Backup first if needed.
                         </p>
                     </div>
                 `;
 
                 Swal.fire({
-                    title: '🗑️ ลบ Audit Log รายเดือน / รายปี',
+                    title: '🗑️ Purge Audit Logs (Month / Year)',
                     html: html,
                     icon: 'warning',
                     showCancelButton: true,
                     showDenyButton: true,
-                    confirmButtonText: 'ยืนยันการลบ',
-                    denyButtonText: '💾 แบ็คอัพก่อนลบ',
-                    cancelButtonText: 'ยกเลิก',
+                    confirmButtonText: 'Confirm Purge',
+                    denyButtonText: '💾 Backup First',
+                    cancelButtonText: 'Cancel',
                     confirmButtonColor: '#EF4444',
                     denyButtonColor: '#10B981',
                     cancelButtonColor: '#6B7280',
@@ -9084,9 +9074,9 @@
 
                             if (prevBox) {
                                 let txt = '';
-                                if (scope === 'bookings') txt = `รายการจองที่จะถูกลบ: <strong>${countBookings}</strong> จาก ${curBookings.length} รายการ`;
-                                else if (scope === 'activity') txt = `กิจกรรมระบบที่จะถูกลบ: <strong>${countLogs}</strong> จาก ${curLogs.length} รายการ`;
-                                else txt = `จะลบรายการจอง: <strong>${countBookings}</strong> รายการ | กิจกรรมระบบ: <strong>${countLogs}</strong> รายการ`;
+                                if (scope === 'bookings') txt = `Bookings to delete: <strong>${countBookings}</strong> of ${curBookings.length}`;
+                                else if (scope === 'activity') txt = `System logs to delete: <strong>${countLogs}</strong> of ${curLogs.length}`;
+                                else txt = `Bookings to delete: <strong>${countBookings}</strong> | System logs: <strong>${countLogs}</strong>`;
                                 prevBox.innerHTML = txt;
                             }
                         };
@@ -9142,7 +9132,7 @@
 
                         const totalDel = delBk + delAct;
                         if (totalDel === 0) {
-                            LabAlert.toast('info', 'ไม่พบรายการที่ตรงกับเงื่อนไขที่เลือก (ไม่มีข้อมูลถูกลบ)');
+                            LabAlert.toast('info', 'No matching records found to delete.');
                             return;
                         }
 
@@ -9153,13 +9143,13 @@
 
                         Swal.fire({
                             icon: 'success',
-                            title: 'ลบ Audit Log สำเร็จ!',
+                            title: 'Audit Logs Purged!',
                             html: `
                                 <div style="text-align: left; font-size: 0.85rem;">
-                                    <p>คืนพื้นที่จัดเก็บเรียบร้อยแล้ว:</p>
+                                    <p>Storage space reclaimed successfully:</p>
                                     <ul style="margin-left: 1.25rem; list-style: disc; line-height: 1.6;">
-                                        ${delBk > 0 ? `<li>ลบรายการจอง Lab Book+: <strong>${delBk}</strong> รายการ</li>` : ''}
-                                        ${delAct > 0 ? `<li>ลบกิจกรรมระบบ (Audit Log): <strong>${delAct}</strong> รายการ</li>` : ''}
+                                        ${delBk > 0 ? `<li>Purged Lab Book+ Bookings: <strong>${delBk}</strong></li>` : ''}
+                                        ${delAct > 0 ? `<li>Purged System Activity Logs: <strong>${delAct}</strong></li>` : ''}
                                     </ul>
                                 </div>
                             `
@@ -9264,7 +9254,7 @@
                     this.state.equipment = this.state.equipments;
 
                     if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
-                        LabStateBridge.addAuditLog('Delete Equipment', `ลบเครื่องมือ "${eqName || id}"`, this.state.user ? this.state.user.name : 'Administrator');
+                        LabStateBridge.addAuditLog('Delete Equipment', `Deleted equipment "${eqName || id}"`, this.state.user ? this.state.user.name : 'Administrator');
                     }
 
                     this.saveState();
@@ -9277,29 +9267,29 @@
                         this.renderAdminActivityAudit(true);
                     }
                     if (window.LabAlert) {
-                        LabAlert.toast('success', `ลบเครื่องมือ "${eqName || id}" เรียบร้อย`);
+                        LabAlert.toast('success', `Equipment "${eqName || id}" deleted.`);
                     } else if (typeof Swal !== 'undefined') {
-                        Swal.fire('Deleted!', 'ลบเครื่องมือเรียบร้อยแล้ว', 'success');
+                        Swal.fire('Deleted!', 'Equipment deleted successfully.', 'success');
                     }
                 };
 
                 if (window.LabAlert) {
-                    LabAlert.confirm(`ต้องการลบเครื่องมือ "${eqName || id}"?`, 'ข้อมูลจะถูกลบออกจากทั้งสองระบบทันที', 'ลบเครื่องมือ', 'ยกเลิก').then(confirmed => {
+                    LabAlert.confirm(`Delete equipment "${eqName || id}"?`, 'This will remove the equipment from both systems.', 'Delete Equipment', 'Cancel').then(confirmed => {
                         if (confirmed) executeDelete();
                     });
                 } else if (typeof Swal !== 'undefined') {
                     Swal.fire({
-                        title: `ต้องการลบเครื่องมือ "${eqName || id}"?`,
-                        text: "ข้อมูลจะถูกลบออกจากทั้งสองระบบทันที",
+                        title: `Delete equipment "${eqName || id}"?`,
+                        text: "This will remove the equipment from both systems.",
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#EF4444',
-                        confirmButtonText: 'ลบเครื่องมือ',
-                        cancelButtonText: 'ยกเลิก'
+                        confirmButtonText: 'Delete Equipment',
+                        cancelButtonText: 'Cancel'
                     }).then((result) => {
                         if (result.isConfirmed) executeDelete();
                     });
-                } else if (confirm(`ต้องการลบเครื่องมือ "${eqName || id}"?`)) {
+                } else if (confirm(`Delete equipment "${eqName || id}"?`)) {
                     executeDelete();
                 }
             },
@@ -9426,7 +9416,7 @@
                 this.renderAdminUsers();
                 this.checkWarnings();
                 this.showAdminHistory(user.username);
-                LabAlert.toast('success', 'ลบรายการ Warning เรียบร้อยแล้ว');
+                LabAlert.toast('success', 'Warning record deleted.');
             },
 
             editUser(id) {

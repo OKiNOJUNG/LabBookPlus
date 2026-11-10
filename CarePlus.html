@@ -829,13 +829,13 @@
         <nav class="sticky top-2 md:top-4 z-40 mx-2 md:mx-4 lg:mx-8">
             <div
                 class="glass glass-dark rounded-2xl shadow-sm px-4 lg:px-6 py-3 flex items-center justify-between backdrop-blur-xl" style="border-top: 4px solid #0284C7;">
-                <div class="flex items-center gap-3 md:gap-5">
-                    <div class="flex items-center gap-2">
+                <div class="flex items-center gap-3 md:gap-5 min-w-0">
+                    <div class="flex items-center gap-2 min-w-0">
                         <div class="brand-icon"
                             style="background: linear-gradient(135deg, #0284C7, #38BDF8); color: white; font-weight: 800; font-family: sans-serif; font-size: 0.85rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15); flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
                             LC+</div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-sm sm:text-base md:text-lg font-bold text-gray-800 dark:text-slate-100 tracking-tight whitespace-nowrap">MPIR Lab Care+</span>
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-sm sm:text-base md:text-lg font-bold text-gray-800 dark:text-slate-100 tracking-tight whitespace-nowrap truncate">MPIR Lab Care+</span>
                         </div>
                     </div>
 
@@ -851,15 +851,15 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 sm:gap-2 md:gap-3">
-                    <div id="nav-active-presence" class="flex items-center"></div>
+                <div class="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0">
+                    <div id="nav-active-presence" class="hidden sm:flex items-center"></div>
 
-                    <button class="nav-action-btn relative" id="nav-notify-btn-cp" onclick="openUpcomingModal()" title="การแจ้งเตือนงานซ่อมบำรุงและสอบเทียบ (Next 90 Days)">
+                    <button class="nav-action-btn relative hidden sm:flex mobile-hide-top-dup" id="nav-notify-btn-cp" onclick="openUpcomingModal()" title="Maintenance & Calibration Alerts (Next 90 Days)">
                         <i class="fa-solid fa-bell"></i>
                         <span id="nav-notify-badge-cp" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow-xs">0</span>
                     </button>
 
-                    <a href="index.html" class="app-switch-btn" style="border-color: rgba(15, 118, 110, 0.4); background: rgba(15, 118, 110, 0.08); color: #0F766E; padding: 0.35rem 0.65rem; font-size: 0.75rem; white-space: nowrap;" onclick="LabAuth.syncSession()" title="สลับไปใช้งาน Lab Book+ (จองเครื่องมือ)">
+                    <a href="index.html" class="app-switch-btn hidden sm:inline-flex mobile-hide-top-dup" style="border-color: rgba(15, 118, 110, 0.4); background: rgba(15, 118, 110, 0.08); color: #0F766E; padding: 0.35rem 0.65rem; font-size: 0.75rem; white-space: nowrap;" onclick="LabAuth.syncSession()" title="Switch to Lab Book+ (Equipment Booking)">
                         <i class="fa-solid fa-book"></i> <span>Lab Book+</span>
                     </a>
 
@@ -872,8 +872,8 @@
                         </div>
                     </div>
 
-                    <button onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)"
-                        class="nav-action-btn lab-fullscreen-btn"
+                    <button onclick="LabFullscreen.toggle()" title="Toggle Fullscreen"
+                        class="nav-action-btn lab-fullscreen-btn hidden sm:flex mobile-hide-top-dup"
                         style="color: #0284C7; border-color: rgba(2, 132, 199, 0.35); background: rgba(2, 132, 199, 0.08);">
                         <i class="fa-solid fa-expand"></i>
                     </button>
@@ -884,7 +884,7 @@
                         <i class="fa-solid fa-lock"></i>
                     </button>
 
-                    <button onclick="logout()" title="ออกจากระบบ"
+                    <button onclick="logout()" title="Logout"
                         class="nav-action-btn" style="color: var(--color-accent-rose); border-color: rgba(244, 63, 94, 0.3);">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
@@ -912,22 +912,22 @@
                 <!-- KosMate-Inspired Mobile Hub for MPIR Lab Care+ (Sky Blue Primary Theme) -->
                 <div class="mobile-kosmate-hub no-print" id="careplus-mobile-hub">
                     <div class="mobile-greeting-bar">
-                        <div>
+                        <div class="min-w-0 flex-1">
                             <div class="mobile-greeting-title">
-                                <span>สวัสดี, <span id="cp-mob-greeting-name">ผู้ใช้งาน</span></span>
+                                <span>Hello, <span id="cp-mob-greeting-name">User</span></span>
                                 <span>👋</span>
                             </div>
-                            <div class="mobile-greeting-sub">ยินดีต้อนรับสู่ระบบซ่อมบำรุง MPIR Lab Care+</div>
+                            <div class="mobile-greeting-sub">Welcome to MPIR Lab Care+ Maintenance</div>
                         </div>
                         <div class="mobile-greeting-actions">
-                            <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="ขยายเต็มหน้าจอ (Fullscreen)">
+                            <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen">
                                 <i class="fa-solid fa-expand"></i>
                             </button>
-                            <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="แจ้งเตือนแผนซ่อมบำรุง 90 วัน">
+                            <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="90-Day Maintenance Alerts">
                                 <i class="fa-regular fa-bell"></i>
                                 <span id="cp-mob-notify-dot" class="hidden" style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;"></span>
                             </button>
-                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:#99F6E4;background:#F0FDFA;" title="สลับไป Lab Book+">
+                            <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:#99F6E4;background:#F0FDFA;" title="Switch to Lab Book+">
                                 <i class="fa-solid fa-book"></i>
                             </a>
                         </div>
@@ -937,7 +937,7 @@
                     <div class="mobile-hero-card">
                         <div class="mobile-hero-top">
                             <div>
-                                <div class="mobile-hero-label">Total Maintenance &amp; Calibration (รายการทั้งหมด)</div>
+                                <div class="mobile-hero-label">Total Maintenance &amp; Calibration</div>
                                 <div class="mobile-hero-value" id="cpMobHeroTotal">0</div>
                             </div>
                             <div class="mobile-hero-icon-box">
@@ -947,15 +947,15 @@
                         <div class="mobile-hero-pills">
                             <span class="mobile-hero-pill" onclick="quickFilterCareRecords('complete')">
                                 <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
-                                <span id="cpMobHeroComplete">0 เสร็จสิ้น</span>
+                                <span id="cpMobHeroComplete">0 Complete</span>
                             </span>
                             <span class="mobile-hero-pill" onclick="quickFilterCareRecords('pending')">
                                 <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
-                                <span id="cpMobHeroPending">0 รอดำเนินการ</span>
+                                <span id="cpMobHeroPending">0 Pending</span>
                             </span>
                             <span class="mobile-hero-pill" onclick="openUpcomingModal()">
                                 <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
-                                <span id="cpMobHeroUpcoming">0 แผน 90 วัน</span>
+                                <span id="cpMobHeroUpcoming">0 Due in 90d</span>
                             </span>
                         </div>
                     </div>
@@ -967,37 +967,37 @@
                                 <div class="mobile-quick-icon" style="background:#F0F9FF; color:#0284C7; border:1px solid #BAE6FD;">
                                     <i class="fa-solid fa-calendar-plus"></i>
                                 </div>
-                                <span class="mobile-quick-label">เพิ่มรายการ</span>
+                                <span class="mobile-quick-label">Add Record</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="showPage('records')">
                                 <div class="mobile-quick-icon" style="background:#EEF2FF; color:#4F46E5; border:1px solid #E0E7FF;">
                                     <i class="fa-solid fa-table-list"></i>
                                 </div>
-                                <span class="mobile-quick-label">ตารางประวัติ</span>
+                                <span class="mobile-quick-label">Records</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="openUpcomingModal()">
                                 <div class="mobile-quick-icon" style="background:#FFF1F2; color:#E11D48; border:1px solid #FFE4E6;">
                                     <i class="fa-solid fa-bell"></i>
                                 </div>
-                                <span class="mobile-quick-label">แผน 90 วัน</span>
+                                <span class="mobile-quick-label">90-Day Plan</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="document.getElementById('calendarContainer')?.scrollIntoView({behavior:'smooth'})">
                                 <div class="mobile-quick-icon" style="background:#FFFBEB; color:#D97706; border:1px solid #FEF3C7;">
                                     <i class="fa-solid fa-calendar-days"></i>
                                 </div>
-                                <span class="mobile-quick-label">ปฏิทินซ่อม</span>
+                                <span class="mobile-quick-label">Calendar</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('repair')">
                                 <div class="mobile-quick-icon" style="background:#ECFDF5; color:#059669; border:1px solid #D1FAE5;">
                                     <i class="fa-solid fa-wrench"></i>
                                 </div>
-                                <span class="mobile-quick-label">งานซ่อม</span>
+                                <span class="mobile-quick-label">Repairs</span>
                             </button>
                             <button type="button" class="mobile-quick-item" onclick="quickFilterCareRecords('calibration')">
                                 <div class="mobile-quick-icon" style="background:#FAF5FF; color:#7C3AED; border:1px solid #F3E8FF;">
                                     <i class="fa-solid fa-scale-balanced"></i>
                                 </div>
-                                <span class="mobile-quick-label">งานสอบเทียบ</span>
+                                <span class="mobile-quick-label">Calibration</span>
                             </button>
                             <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-quick-item">
                                 <div class="mobile-quick-icon" style="background:#F0FDFA; color:#0F766E; border:1px solid #CCFBF1;">
@@ -1009,7 +1009,7 @@
                                 <div class="mobile-quick-icon" style="background:#F8FAFC; color:#334155; border:1px solid #E2E8F0;">
                                     <i class="fa-solid fa-user-gear"></i>
                                 </div>
-                                <span class="mobile-quick-label">ตั้งค่า/โปรไฟล์</span>
+                                <span class="mobile-quick-label">Settings</span>
                             </button>
                         </div>
                     </div>
@@ -1034,22 +1034,22 @@
                             </select>
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-gray-400 uppercase ml-1">Month (เดือน)</label>
+                            <label class="text-[10px] font-bold text-gray-400 uppercase ml-1">Month</label>
                             <select id="dashFilterMonth" onchange="onDashDateFilterChange('month')"
                                 class="w-full glass-input px-3 py-2 rounded-xl text-xs font-medium">
-                                <option value="">All Months (ทุกเดือน)</option>
-                                <option value="1">Jan (มกราคม)</option>
-                                <option value="2">Feb (กุมภาพันธ์)</option>
-                                <option value="3">Mar (มีนาคม)</option>
-                                <option value="4">Apr (เมษายน)</option>
-                                <option value="5">May (พฤษภาคม)</option>
-                                <option value="6">Jun (มิถุนายน)</option>
-                                <option value="7">Jul (กรกฎาคม)</option>
-                                <option value="8">Aug (สิงหาคม)</option>
-                                <option value="9">Sep (กันยายน)</option>
-                                <option value="10">Oct (ตุลาคม)</option>
-                                <option value="11">Nov (พฤศจิกายน)</option>
-                                <option value="12">Dec (ธันวาคม)</option>
+                                <option value="">All Months</option>
+                                <option value="1">Jan</option>
+                                <option value="2">Feb</option>
+                                <option value="3">Mar</option>
+                                <option value="4">Apr</option>
+                                <option value="5">May</option>
+                                <option value="6">Jun</option>
+                                <option value="7">Jul</option>
+                                <option value="8">Aug</option>
+                                <option value="9">Sep</option>
+                                <option value="10">Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
                             </select>
                         </div>
                         <div>
@@ -1196,7 +1196,7 @@
                         </div>
                     </div>
 
-                    <div id="calendarContainer" class="w-full overflow-x-auto">
+                    <div id="calendarContainer" class="w-full overflow-hidden">
                         <div class="grid grid-cols-7 gap-1 sm:gap-2 md:gap-3 mb-2 text-center text-gray-400 dark:text-slate-400 font-bold text-[10px] sm:text-xs uppercase tracking-wider">
                             <div><span class="sm:hidden">S</span><span class="hidden sm:inline">Sun</span></div>
                             <div><span class="sm:hidden">M</span><span class="hidden sm:inline">Mon</span></div>
@@ -1291,7 +1291,7 @@
                         </div>
                     </div>
 
-                    <div id="costChartContainer" class="w-full relative overflow-x-auto min-h-[380px]">
+                    <div id="costChartContainer" class="w-full relative overflow-hidden min-h-[380px]">
                         <canvas id="costChart"></canvas>
                     </div>
                 </div>
@@ -1304,7 +1304,7 @@
                     <div class="flex gap-2.5 flex-wrap">
                         <button onclick="showPage('addRecord')"
                             class="ios-btn bg-gradient-to-r from-sky-600 to-blue-600 text-white px-4 py-2.5 shadow-lg shadow-sky-500/20 flex items-center gap-2 text-sm">
-                            <i class="fa-solid fa-plus"></i> เพิ่มรายการ
+                            <i class="fa-solid fa-plus"></i> Add Record
                         </button>
                         <button onclick="exportToPDF()"
                             class="ios-btn bg-gradient-to-r from-red-500 to-pink-500 text-white px-5 py-2.5 shadow-lg shadow-red-500/20 flex items-center gap-2 text-sm">
@@ -1317,22 +1317,22 @@
                     </div>
                 </div>
 
-                <!-- KosMate-Style Horizontal Scrollable Filter Pills for Lab Care+ -->
+                <!-- KosMate-Style Filter Pills for Lab Care+ -->
                 <div class="mobile-filter-pills" id="cp-rec-pills">
                     <button type="button" class="mobile-filter-pill active" data-cp-pill="all" onclick="setCareRecordPillFilter('all')">
-                        ทั้งหมด (All) <span class="pill-count" id="cpPillAll">0</span>
+                        All <span class="pill-count" id="cpPillAll">0</span>
                     </button>
                     <button type="button" class="mobile-filter-pill" data-cp-pill="complete" onclick="setCareRecordPillFilter('complete')">
-                        🟢 เสร็จสิ้น (Complete) <span class="pill-count" id="cpPillComplete">0</span>
+                        🟢 Complete <span class="pill-count" id="cpPillComplete">0</span>
                     </button>
                     <button type="button" class="mobile-filter-pill" data-cp-pill="pending" onclick="setCareRecordPillFilter('pending')">
-                        🟡 รอดำเนินการ (Pending) <span class="pill-count" id="cpPillPending">0</span>
+                        🟡 Pending <span class="pill-count" id="cpPillPending">0</span>
                     </button>
                     <button type="button" class="mobile-filter-pill" data-cp-pill="repair" onclick="setCareRecordPillFilter('repair')">
-                        🔧 ซ่อมแซม (Repair) <span class="pill-count" id="cpPillRepair">0</span>
+                        🔧 Repair <span class="pill-count" id="cpPillRepair">0</span>
                     </button>
                     <button type="button" class="mobile-filter-pill" data-cp-pill="calibration" onclick="setCareRecordPillFilter('calibration')">
-                        ⚖️ สอบเทียบ (Calibration) <span class="pill-count" id="cpPillCalib">0</span>
+                        ⚖️ Calibration <span class="pill-count" id="cpPillCalib">0</span>
                     </button>
                     <button type="button" class="mobile-filter-pill" data-cp-pill="pm" onclick="setCareRecordPillFilter('pm')">
                         🛡️ PM <span class="pill-count" id="cpPillPM">0</span>
@@ -1392,57 +1392,57 @@
                                     <th class="px-3 py-3.5 text-center w-12 text-gray-500 font-bold">#</th>
                                     <th class="px-4 py-3.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('equipment')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('equipment')" title="Click to sort">
                                                 Equipment / Loc <span id="sortIcon_equipment" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_equipment" onclick="openColumnFilter(event, 'equipment', 'Equipment / Location')" title="กรองข้อมูล Equipment">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_equipment" onclick="openColumnFilter(event, 'equipment', 'Equipment / Location')" title="Filter Equipment">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
                                     </th>
                                     <th class="px-4 py-3.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('type')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('type')" title="Click to sort">
                                                 Type <span id="sortIcon_type" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_type" onclick="openColumnFilter(event, 'type', 'Job Type')" title="กรองข้อมูล Type">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_type" onclick="openColumnFilter(event, 'type', 'Job Type')" title="Filter Type">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
                                     </th>
                                     <th class="px-4 py-3.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('service_date')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('service_date')" title="Click to sort">
                                                 Date <span id="sortIcon_service_date" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_service_date" onclick="openColumnFilter(event, 'service_date', 'Service Date')" title="กรองข้อมูล Date">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_service_date" onclick="openColumnFilter(event, 'service_date', 'Service Date')" title="Filter Date">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
                                     </th>
                                     <th class="px-4 py-3.5 text-right">
                                         <div class="flex items-center justify-end">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('cost')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('cost')" title="Click to sort">
                                                 Cost <span id="sortIcon_cost" class="text-gray-400">↕</span>
                                             </span>
                                         </div>
                                     </th>
                                     <th class="px-4 py-3.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('provider')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('provider')" title="Click to sort">
                                                 Provider <span id="sortIcon_provider" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_provider" onclick="openColumnFilter(event, 'provider', 'Provider')" title="กรองข้อมูล Provider">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_provider" onclick="openColumnFilter(event, 'provider', 'Provider')" title="Filter Provider">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
                                     </th>
                                     <th class="px-4 py-3.5">
                                         <div class="flex items-center justify-between">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('reporter')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('reporter')" title="Click to sort">
                                                 Reporter <span id="sortIcon_reporter" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_reporter" onclick="openColumnFilter(event, 'reporter', 'Reporter')" title="กรองข้อมูล Reporter">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_reporter" onclick="openColumnFilter(event, 'reporter', 'Reporter')" title="Filter Reporter">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
@@ -1450,10 +1450,10 @@
                                     <th class="px-4 py-3.5 text-center">PO</th>
                                     <th class="px-4 py-3.5 text-center">
                                         <div class="flex items-center justify-center">
-                                            <span class="col-sort-btn" onclick="handleHeaderSort('status')" title="คลิกเพื่อเรียงลำดับ">
+                                            <span class="col-sort-btn" onclick="handleHeaderSort('status')" title="Click to sort">
                                                 Status <span id="sortIcon_status" class="text-gray-400">↕</span>
                                             </span>
-                                            <button type="button" class="col-filter-trigger" id="filterBtn_status" onclick="openColumnFilter(event, 'status', 'Status')" title="กรองข้อมูล Status">
+                                            <button type="button" class="col-filter-trigger" id="filterBtn_status" onclick="openColumnFilter(event, 'status', 'Status')" title="Filter Status">
                                                 <i class="fa-solid fa-filter text-[10px]"></i>
                                             </button>
                                         </div>
@@ -1520,15 +1520,15 @@
                                 </select>
                             </div>
                             <div class="space-y-1">
-                                <label class="text-xs font-bold text-gray-500 uppercase ml-1">Start Date / วันที่เริ่มต้น</label>
+                                <label class="text-xs font-bold text-gray-500 uppercase ml-1">Start Date</label>
                                 <input type="date" id="serviceDate" required
                                     class="w-full glass-input px-4 py-3 rounded-xl"
                                     onchange="if(document.getElementById('serviceEndDate') && !document.getElementById('serviceEndDate').value) document.getElementById('serviceEndDate').value = this.value;">
                             </div>
                             <div class="space-y-1">
-                                <label class="text-xs font-bold text-gray-500 uppercase ml-1">End Date / วันที่สิ้นสุด (ถ้ามากกว่า 1 วัน)</label>
+                                <label class="text-xs font-bold text-gray-500 uppercase ml-1">End Date (If Multi-Day)</label>
                                 <input type="date" id="serviceEndDate"
-                                    class="w-full glass-input px-4 py-3 rounded-xl" placeholder="ปล่อยว่างหากเสร็จในวันเดียว">
+                                    class="w-full glass-input px-4 py-3 rounded-xl" placeholder="Leave blank for single-day job">
                             </div>
                             <div id="nextServiceDateContainer" class="hidden space-y-1">
                                 <label class="text-xs font-bold text-blue-500 uppercase ml-1">Next Calibration
@@ -1553,9 +1553,9 @@
                             <div class="space-y-1">
                                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Status</label>
                                 <select id="recordStatus" class="w-full glass-input px-4 py-3 rounded-xl">
-                                    <option value="pending">Pending (รอดำเนินการ)</option>
-                                    <option value="complete">Complete (เสร็จสิ้น)</option>
-                                    <option value="cancelled">Cancelled (ยกเลิกรายการ)</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="complete">Complete</option>
+                                    <option value="cancelled">Cancelled</option>
                                 </select>
                             </div>
                             <div class="space-y-1 md:col-span-2">
@@ -1594,7 +1594,7 @@
                         <div class="flex items-center gap-2">
                             <div class="relative w-full sm:w-64">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                                <input type="text" id="adminUserSearch" oninput="renderAdminUsers()" placeholder="ค้นหาผู้ใช้ (Email, Name, Role)..."
+                                <input type="text" id="adminUserSearch" oninput="renderAdminUsers()" placeholder="Search users (Email, Name, Role)..."
                                     class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                                 <button type="button" onclick="document.getElementById('adminUserSearch').value=''; renderAdminUsers();"
                                     class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearUserSearch">✕</button>
@@ -1638,7 +1638,7 @@
                                     <th class="p-3">Email</th>
                                     <th class="p-3">Name</th>
                                     <th class="p-3">Role</th>
-                                    <th class="p-3">Password / รหัสผ่าน</th>
+                                    <th class="p-3">Password</th>
                                     <th class="p-3 text-right">Actions</th>
                                 </tr>
                             </thead>
@@ -1666,7 +1666,7 @@
                         </div>
                         <div class="relative mb-3">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input type="text" id="adminLocSearch" oninput="renderAdminLocations()" placeholder="ค้นหาสถานที่..."
+                            <input type="text" id="adminLocSearch" oninput="renderAdminLocations()" placeholder="Search locations..."
                                 class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                             <button type="button" onclick="document.getElementById('adminLocSearch').value=''; renderAdminLocations();"
                                 class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearLocSearch">✕</button>
@@ -1696,7 +1696,7 @@
                         </div>
                         <div class="relative mb-3">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                            <input type="text" id="adminCompSearch" oninput="renderAdminCompanies()" placeholder="ค้นหาผู้ให้บริการ / บริษัท..."
+                            <input type="text" id="adminCompSearch" oninput="renderAdminCompanies()" placeholder="Search providers / companies..."
                                 class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                             <button type="button" onclick="document.getElementById('adminCompSearch').value=''; renderAdminCompanies();"
                                 class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearCompSearch">✕</button>
@@ -1717,7 +1717,7 @@
                         <div class="flex items-center gap-2">
                             <div class="relative w-full sm:w-64">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                                <input type="text" id="adminEquipSearch" oninput="renderAdminEquipment()" placeholder="ค้นหาเครื่องมือ (ชื่อ, รุ่น, สถานที่)..."
+                                <input type="text" id="adminEquipSearch" oninput="renderAdminEquipment()" placeholder="Search equipment (name, model, location)..."
                                     class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                                 <button type="button" onclick="document.getElementById('adminEquipSearch').value=''; renderAdminEquipment();"
                                     class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearEquipSearch">✕</button>
@@ -1733,7 +1733,7 @@
                                 class="glass-input w-full p-2 rounded-lg text-sm mt-1">
                         </div>
                         <div class="flex-1 min-w-[160px]">
-                            <label class="text-[10px] font-bold text-gray-400 uppercase">Model (รุ่น)</label>
+                            <label class="text-[10px] font-bold text-gray-400 uppercase">Model</label>
                             <input type="text" id="adminEquipModel" placeholder="e.g. UV-1800"
                                 class="glass-input w-full p-2 rounded-lg text-sm mt-1">
                         </div>
@@ -1783,7 +1783,7 @@
                     </div>
                     <div class="relative mb-3">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
-                        <input type="text" id="adminReporterSearch" oninput="renderAdminReporters()" placeholder="ค้นหาผู้รายงาน..."
+                        <input type="text" id="adminReporterSearch" oninput="renderAdminReporters()" placeholder="Search reporters..."
                             class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                         <button type="button" onclick="document.getElementById('adminReporterSearch').value=''; renderAdminReporters();"
                             class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearReporterSearch">✕</button>
@@ -1809,7 +1809,7 @@
                                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Database Storage & Backup (Unified)
                             </h3>
                             <p class="text-xs text-gray-500 dark:text-slate-400 mt-1">
-                                ระบบสำรองข้อมูลร่วมทั้ง 2 ระบบ (Lab Book+ และ Lab Care+) และการบริหารจัดการพื้นที่ Cloud Firebase แผนฟรี
+                                Unified backup across both systems (Lab Book+ &amp; Lab Care+) and Cloud Firebase Spark Plan storage management.
                             </p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
@@ -1834,7 +1834,7 @@
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300">Spark Plan (Free Tier)</span>
                             </div>
                             <div class="text-xs text-gray-500 dark:text-slate-400 mt-1" id="careplusFbStatusDesc">
-                                กำลังตรวจสอบสถานะการเชื่อมต่อ Cloud...
+                                Checking Cloud connection status...
                             </div>
                         </div>
                         <button onclick="openFirebaseConfigModal()" class="px-3 py-1.5 rounded-lg border border-teal-300 dark:border-teal-700 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-50 dark:hover:bg-slate-700 transition">
@@ -1848,58 +1848,58 @@
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-clipboard-list text-indigo-600 dark:text-indigo-400 text-lg"></i>
                                 <h4 class="text-sm font-bold text-gray-800 dark:text-slate-200">
-                                    Audit Log (ประวัติกิจกรรมทั้งหมด)
+                                    Audit Log (Activity History)
                                 </h4>
                                 <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 px-2 py-0.5 rounded-full">Admin Only</span>
                             </div>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="openCarePlusAuditPurgeModal()" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/50 dark:hover:bg-red-900/60 text-red-600 dark:text-red-300 border border-red-200 dark:border-red-800 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs">
-                                    <i class="fa-solid fa-trash-can"></i> ลบ Audit Log (รายเดือน/ปี)
+                                    <i class="fa-solid fa-trash-can"></i> Purge Audit Log (Monthly/Yearly)
                                 </button>
                             </div>
                         </div>
                         <p class="text-xs text-gray-600 dark:text-slate-300 leading-relaxed">
                             <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>
-                            บันทึกการดำเนินการทั้งหมดในระบบ Lab Care+ เช่น เพิ่ม/แก้ไข/ลบ เรคอร์ด, เปลี่ยนแปลงข้อมูลผู้ใช้, อุปกรณ์ ฯลฯ
+                            Logs all Lab Care+ activities including adding/editing/deleting records, user updates, and equipment changes.
                         </p>
 
                         <!-- Filter Controls Bar: Month, Year, Search, Reset -->
                         <div class="p-3 bg-white/70 dark:bg-slate-900/70 rounded-xl border border-indigo-100 dark:border-indigo-900/60 flex flex-wrap items-center gap-2.5">
                             <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-semibold text-gray-600 dark:text-slate-300">เดือน:</span>
+                                <span class="text-xs font-semibold text-gray-600 dark:text-slate-300">Month:</span>
                                 <select id="carePlusAuditMonth" onchange="renderCarePlusAudit(true)" class="px-2.5 py-1.5 text-xs rounded-lg glass-input border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 font-medium">
-                                    <option value="all">📅 ทุกเดือน (All Months)</option>
-                                    <option value="1">01 - มกราคม (Jan)</option>
-                                    <option value="2">02 - กุมภาพันธ์ (Feb)</option>
-                                    <option value="3">03 - มีนาคม (Mar)</option>
-                                    <option value="4">04 - เมษายน (Apr)</option>
-                                    <option value="5">05 - พฤษภาคม (May)</option>
-                                    <option value="6">06 - มิถุนายน (Jun)</option>
-                                    <option value="7">07 - กรกฎาคม (Jul)</option>
-                                    <option value="8">08 - สิงหาคม (Aug)</option>
-                                    <option value="9">09 - กันยายน (Sep)</option>
-                                    <option value="10">10 - ตุลาคม (Oct)</option>
-                                    <option value="11">11 - พฤศจิกายน (Nov)</option>
-                                    <option value="12">12 - ธันวาคม (Dec)</option>
+                                    <option value="all">📅 All Months</option>
+                                    <option value="1">01 - Jan</option>
+                                    <option value="2">02 - Feb</option>
+                                    <option value="3">03 - Mar</option>
+                                    <option value="4">04 - Apr</option>
+                                    <option value="5">05 - May</option>
+                                    <option value="6">06 - Jun</option>
+                                    <option value="7">07 - Jul</option>
+                                    <option value="8">08 - Aug</option>
+                                    <option value="9">09 - Sep</option>
+                                    <option value="10">10 - Oct</option>
+                                    <option value="11">11 - Nov</option>
+                                    <option value="12">12 - Dec</option>
                                 </select>
                             </div>
 
                             <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-semibold text-gray-600 dark:text-slate-300">ปี:</span>
+                                <span class="text-xs font-semibold text-gray-600 dark:text-slate-300">Year:</span>
                                 <select id="carePlusAuditYear" onchange="renderCarePlusAudit(true)" class="px-2.5 py-1.5 text-xs rounded-lg glass-input border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800 font-medium">
-                                    <option value="all">🗓️ ทุกปี (All Years)</option>
+                                    <option value="all">🗓️ All Years</option>
                                 </select>
                             </div>
 
                             <div class="relative flex-1 min-w-[200px]">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none z-10"></i>
-                                <input type="text" id="carePlusAuditSearch" placeholder="ค้นหากิจกรรม, ผู้ใช้, หรือรายละเอียด..." oninput="renderCarePlusAudit(true)"
+                                <input type="text" id="carePlusAuditSearch" placeholder="Search actions, users, or details..." oninput="renderCarePlusAudit(true)"
                                     style="padding-left: 2.25rem !important;"
                                     class="w-full pr-3 py-1.5 text-xs rounded-lg glass-input border border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-800">
                             </div>
 
-                            <button type="button" onclick="resetCarePlusAuditFilter()" class="px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1 font-semibold" title="ล้างตัวกรอง">
-                                <i class="fa-solid fa-rotate-left"></i> ล้างตัวกรอง
+                            <button type="button" onclick="resetCarePlusAuditFilter()" class="px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-slate-700 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition flex items-center gap-1 font-semibold" title="Reset Filters">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Filters
                             </button>
                         </div>
 
@@ -1934,28 +1934,28 @@
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-broom text-amber-600 dark:text-amber-400 text-lg"></i>
                                 <h4 class="text-sm font-bold text-gray-800 dark:text-slate-200">
-                                    เครื่องมือเคลียร์ข้อมูลคืนพื้นที่ (Storage Cleanup & Quota Purge)
+                                    Storage Cleanup &amp; Quota Purge Tool
                                 </h4>
                                 <span class="text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 px-2 py-0.5 rounded-full">Admin Only</span>
                             </div>
                         </div>
                         <p class="text-xs text-gray-600 dark:text-slate-300 leading-relaxed">
-                            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> <strong>ความปลอดภัยสูงสุด:</strong> ระบบจะลบเฉพาะ<strong>ประวัติการทำรายการของผู้ใช้ (User Bookings & Maintenance Records)</strong> ที่เก่ากว่าช่วงเวลาที่เลือก เพื่อคืนพื้นที่โควตา 1GB ของแผนฟรี โดย<strong>ไม่มีทางลบข้อมูลหลักของผู้ดูแลระบบ (Users, Equipments, Buildings, Techs, Reporters) เด็ดขาด</strong>
+                            <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i> <strong>Strict Protection:</strong> Only <strong>user transaction history (User Bookings &amp; Maintenance Records)</strong> older than the selected period will be removed to reclaim 1GB Spark Plan quota. <strong>Admin master data (Users, Equipment, Locations, Techs, Reporters) will NEVER be deleted.</strong>
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                             <div class="flex-1">
-                                <label class="text-[11px] font-bold text-gray-600 dark:text-slate-300 uppercase block mb-1">เลือกช่วงเวลาข้อมูลที่จะล้าง</label>
+                                <label class="text-[11px] font-bold text-gray-600 dark:text-slate-300 uppercase block mb-1">Select Retention Period to Purge</label>
                                 <select id="purgePeriodSelect" class="w-full glass-input px-3 py-2 rounded-xl text-xs font-semibold">
-                                    <option value="1_month">เก่ากว่า 1 เดือน (> 30 วันที่ผ่านมา)</option>
-                                    <option value="3_months" selected>เก่ากว่า 1 ไตรมาส (> 90 วันที่ผ่านมา)</option>
-                                    <option value="6_months">เก่ากว่า 6 เดือน (> 180 วันที่ผ่านมา)</option>
-                                    <option value="1_year">เก่ากว่า 1 ปี (> 365 วันที่ผ่านมา)</option>
-                                    <option value="2_years">เก่ากว่า 2 ปี (> 730 วันที่ผ่านมา)</option>
-                                    <option value="all_user_records">⚠️ ลบประวัติการใช้งานทั้งหมดของ User (ล้างกระดานเฉพาะรายการจองและซ่อม)</option>
+                                    <option value="1_month">Older than 1 Month (&gt; 30 days)</option>
+                                    <option value="3_months" selected>Older than 1 Quarter (&gt; 90 days)</option>
+                                    <option value="6_months">Older than 6 Months (&gt; 180 days)</option>
+                                    <option value="1_year">Older than 1 Year (&gt; 365 days)</option>
+                                    <option value="2_years">Older than 2 Years (&gt; 730 days)</option>
+                                    <option value="all_user_records">⚠️ Delete All User Transaction History (Clear Bookings &amp; Records Only)</option>
                                 </select>
                             </div>
                             <button onclick="handleAdminPurgeClick()" class="ios-btn bg-gradient-to-r from-amber-500 to-red-500 hover:from-amber-600 hover:to-red-600 text-white px-5 py-2.5 text-xs font-bold shadow-md shadow-amber-500/20 flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-trash-can"></i> ตรวจสอบและเคลียร์ข้อมูล
+                                <i class="fa-solid fa-trash-can"></i> Preview &amp; Cleanup
                             </button>
                         </div>
                     </div>
@@ -1968,25 +1968,25 @@
     <nav class="mobile-bottom-nav no-print" id="cp-mobile-bottom-nav" aria-label="Care+ Mobile Bottom Navigation">
         <button type="button" class="mobile-nav-item active" id="cp-bnav-dashboard" onclick="showPage('dashboard')">
             <i class="fa-solid fa-house"></i>
-            <span>หน้าหลัก</span>
+            <span>Home</span>
         </button>
         <button type="button" class="mobile-nav-item" id="cp-bnav-records" onclick="showPage('records')">
             <i class="fa-solid fa-table-list"></i>
-            <span>ประวัติซ่อม</span>
+            <span>Records</span>
         </button>
         <div class="mobile-fab-wrap">
-            <button type="button" class="mobile-fab-btn" id="cp-bnav-fab-add" onclick="showPage('addRecord')" title="เพิ่มรายการซ่อม/สอบเทียบ">
+            <button type="button" class="mobile-fab-btn" id="cp-bnav-fab-add" onclick="showPage('addRecord')" title="Add Maintenance / Calibration Record">
                 <i class="fa-solid fa-plus"></i>
             </button>
-            <span class="mobile-fab-label">เพิ่มงาน</span>
+            <span class="mobile-fab-label">Add</span>
         </div>
         <button type="button" class="mobile-nav-item" id="cp-bnav-upcoming" onclick="openUpcomingModal()">
             <i class="fa-solid fa-bell"></i>
-            <span>แผน 90 วัน</span>
+            <span>90-Day</span>
         </button>
         <button type="button" class="mobile-nav-item" id="cp-bnav-profile" onclick="openCareMobileProfileOrAdmin()">
             <i class="fa-solid fa-user-gear"></i>
-            <span id="cp-bnav-profile-label">ตั้งค่า</span>
+            <span id="cp-bnav-profile-label">Settings</span>
         </button>
     </nav>
 
@@ -2040,11 +2040,11 @@
                 <button onclick="closeFirebaseConfigModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
             </div>
             <p class="text-xs text-gray-500 dark:text-slate-400 leading-relaxed">
-                ใส่การตั้งค่า Firebase Web App (จาก Firebase Console &gt; Project settings &gt; General &gt; Your apps) เพื่อเปิดใช้งาน Cloud Real-time Sync บนแผนฟรี (Spark)
+                Enter your Firebase Web App config (from Firebase Console &gt; Project settings &gt; General &gt; Your apps) to enable Cloud Real-time Sync on Spark Plan.
             </p>
             <div class="p-3 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 rounded-2xl text-[11px] text-blue-700 dark:text-blue-300 leading-relaxed">
-                <strong class="font-bold">💡 โหมดเชื่อมต่ออัตโนมัติ (Zero-Config Auto-Connect):</strong><br>
-                เมื่อกำหนด <code>DEFAULT_CONFIG</code> ในไฟล์ <code>shared-core.js</code> เรียบร้อยแล้ว ผู้ใช้งานคนอื่น<strong>ไม่ต้องกรอกข้อมูลใดๆ</strong> ระบบจะเชื่อมต่อฐานข้อมูล Cloud ให้โดยอัตโนมัติเมื่อเปิดใช้งาน
+                <strong class="font-bold">💡 Zero-Config Auto-Connect:</strong><br>
+                Once <code>DEFAULT_CONFIG</code> is set in <code>shared-core.js</code>, other users do <strong>not</strong> need to enter credentials—Cloud sync connects automatically on launch.
             </div>
             <div class="space-y-3 text-xs">
                 <div>
@@ -2061,10 +2061,10 @@
                 </div>
             </div>
             <div class="flex justify-between items-center pt-3 border-t border-gray-200/50 dark:border-slate-700/50">
-                <button onclick="clearFirebaseConfig()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30">ล้างการเชื่อมต่อ</button>
+                <button onclick="clearFirebaseConfig()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30">Clear Connection</button>
                 <div class="flex gap-2">
-                    <button onclick="closeFirebaseConfigModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:bg-gray-100">ปิด</button>
-                    <button onclick="saveFirebaseConfigFromModal()" class="ios-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-1.5 text-xs font-bold rounded-lg shadow">บันทึกและเชื่อมต่อ</button>
+                    <button onclick="closeFirebaseConfigModal()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 hover:bg-gray-100">Close</button>
+                    <button onclick="saveFirebaseConfigFromModal()" class="ios-btn bg-teal-600 hover:bg-teal-700 text-white px-4 py-1.5 text-xs font-bold rounded-lg shadow">Save &amp; Connect</button>
                 </div>
             </div>
         </div>
@@ -2209,10 +2209,10 @@
 
         if (!_backupData.auditLogs || !Array.isArray(_backupData.auditLogs) || _backupData.auditLogs.length === 0) {
             _backupData.auditLogs = [
-                { id: 1770450000000, timestamp: "2024-07-16T08:30:00.000Z", user: "Administrator", action: "System Init", details: "ระบบ MPIR Lab Care+ เริ่มต้นฐานข้อมูลสมบูรณ์" },
-                { id: 1770458821533, timestamp: "2024-07-16T10:15:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "บันทึกการ Calibration: Pilot Spray Dry (บ.เกรทเทค ไซเบอร์เนติกส์)" },
-                { id: 1770460788184, timestamp: "2024-08-09T14:20:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "บันทึกการ Repair: Centrifuge Floor Type (บ.เอ็นวิชั่น แล็บซิสเต็ม)" },
-                { id: 1770464269413, timestamp: "2025-10-16T09:00:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "บันทึกการ Calibration: Moisture analyzer (บ.เมทเล่อร์-โทเลโด)" }
+                { id: 1770450000000, timestamp: "2024-07-16T08:30:00.000Z", user: "Administrator", action: "System Init", details: "MPIR Lab Care+ system database initialized" },
+                { id: 1770458821533, timestamp: "2024-07-16T10:15:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "Calibration record saved: Pilot Spray Dry (Greattech Cybernetics Co., Ltd.)" },
+                { id: 1770460788184, timestamp: "2024-08-09T14:20:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "Repair record saved: Centrifuge Floor Type (Envision Lab System Co., Ltd.)" },
+                { id: 1770464269413, timestamp: "2025-10-16T09:00:00.000Z", user: "Kridsana Krisomdee", action: "Add Record", details: "Calibration record saved: Moisture analyzer (Mettler-Toledo Co., Ltd.)" }
             ];
         }
 
@@ -2571,10 +2571,10 @@
             document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
 
             const mobGreetEl = document.getElementById('cp-mob-greeting-name');
-            if (mobGreetEl) mobGreetEl.textContent = (currentUser.name || 'ผู้ใช้งาน').split(' ')[0];
+            if (mobGreetEl) mobGreetEl.textContent = (currentUser.name || 'User').split(' ')[0];
 
             const mobProfLbl = document.getElementById('cp-bnav-profile-label');
-            if (mobProfLbl) mobProfLbl.textContent = currentUser.role === 'admin' ? 'แอดมิน' : 'โปรไฟล์';
+            if (mobProfLbl) mobProfLbl.textContent = currentUser.role === 'admin' ? 'Admin' : 'Profile';
 
             // Render user avatar in header (using numeric size 36px)
             const avatarContainer = document.getElementById('nav-user-avatar');
@@ -2712,7 +2712,7 @@
             if (!Array.isArray(tempPoFiles)) tempPoFiles = [];
 
             if (tempPoFiles.length + rawFiles.length > 5) {
-                LabAlert.error(`อัปโหลดไฟล์ได้สูงสุดรวมไม่เกิน 5 ไฟล์ (ปัจจุบันเลือกไว้แล้ว ${tempPoFiles.length} ไฟล์)`, 'ข้อผิดพลาด');
+                LabAlert.error(`You can upload up to 5 files total (currently ${tempPoFiles.length} selected).`, 'Upload Limit Exceeded');
                 e.target.value = '';
                 return;
             }
@@ -2723,7 +2723,7 @@
                 }
             });
             if (!valid) {
-                LabAlert.error('อนุญาตให้อัปโหลดเฉพาะไฟล์ PDF เท่านั้น', 'รูปแบบไฟล์ไม่ถูกต้อง');
+                LabAlert.error('Only PDF files are allowed.', 'Invalid File Type');
                 e.target.value = '';
                 return;
             }
@@ -2733,7 +2733,7 @@
             const list = document.getElementById('poFilesList');
             const processingMsg = document.createElement('div');
             processingMsg.className = 'text-xs text-blue-600 animate-pulse py-1 flex items-center gap-1.5';
-            processingMsg.innerHTML = '<i class="fa-solid fa-compress fa-spin"></i> กำลังประมวลผลและบีบอัดไฟล์เพิ่มเติม...';
+            processingMsg.innerHTML = '<i class="fa-solid fa-compress fa-spin"></i> Processing and compressing files...';
             list.appendChild(processingMsg);
 
             for (const file of rawFiles) {
@@ -2781,7 +2781,7 @@
             list.innerHTML = '';
             tempPoFiles.forEach((file, index) => {
                 const badge = (file.compressed && file.ratio)
-                    ? `<span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">ลด ${file.ratio} (${Math.round((file.compSize || 0) / 1024)} KB)</span>`
+                    ? `<span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">Saved ${file.ratio} (${Math.round((file.compSize || 0) / 1024)} KB)</span>`
                     : '';
                 list.innerHTML += `<div class="flex justify-between items-center px-2.5 py-1.5 bg-blue-50/70 dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700 rounded-xl text-xs mb-1.5">
                      <div class="flex items-center gap-2 truncate mr-2">
@@ -3154,10 +3154,10 @@
 
         function logout() {
             LabAlert.confirm({
-                title: 'ยืนยันออกจากระบบ?',
-                text: 'คุณต้องการออกจากระบบ MPIR Lab Care+ หรือไม่',
-                confirmText: 'ออกจากระบบ',
-                cancelText: 'ยกเลิก'
+                title: 'Confirm Logout?',
+                text: 'Do you want to sign out of MPIR Lab Care+?',
+                confirmText: 'Logout',
+                cancelText: 'Cancel'
             }).then(yes => {
                 if (yes) {
                     if (window.LabFirebase) {
@@ -3509,9 +3509,9 @@ function loadDashboard() {
             const mobUpEl = document.getElementById('cpMobHeroUpcoming');
             const mobDotEl = document.getElementById('cp-mob-notify-dot');
             if (mobTotalEl) mobTotalEl.textContent = allActive.length;
-            if (mobCompEl) mobCompEl.textContent = completeCount + ' เสร็จสิ้น';
-            if (mobPendEl) mobPendEl.textContent = pendingCount + ' รอดำเนินการ';
-            if (mobUpEl) mobUpEl.textContent = upcoming + ' แผน 90 วัน';
+            if (mobCompEl) mobCompEl.textContent = completeCount + ' Complete';
+            if (mobPendEl) mobPendEl.textContent = pendingCount + ' Pending';
+            if (mobUpEl) mobUpEl.textContent = upcoming + ' Due in 90d';
             if (mobDotEl) mobDotEl.classList.toggle('hidden', upcoming <= 0);
         }
 
@@ -3696,7 +3696,7 @@ function loadDashboard() {
                             ? `${escapeHtml(evt.equipment_name)}`
                             : (isEnd ? `✓ ${escapeHtml(evt.equipment_name)}` : `→ ${escapeHtml(evt.equipment_name)}`);
 
-                        html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} ${opacity} text-white cursor-pointer select-none" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', null, '${escapeHtml(String(evt.raw.id))}')" title="${escapeHtml(evt.equipment_name)} (${evt.startDate} ถึง ${evt.endDate})">
+                        html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} ${opacity} text-white cursor-pointer select-none" onclick="event.stopPropagation(); openCalendarDay('${dateStr}', null, '${escapeHtml(String(evt.raw.id))}')" title="${escapeHtml(evt.equipment_name)} (${evt.startDate} to ${evt.endDate})">
                             <span class="truncate">${labelText}</span>
                         </div>`;
                     } else if (tracksForDay.some((_, idx) => idx > t && tracksForDay[idx])) {
@@ -3998,8 +3998,8 @@ function loadDashboard() {
                 content.innerHTML = `
                     <div class="py-16 text-center text-gray-400 dark:text-slate-500">
                         <i class="fa-solid fa-clipboard-question text-4xl mb-3 opacity-40"></i>
-                        <p class="font-bold text-sm">ไม่พบรายการที่ตรงกับเงื่อนไข</p>
-                        <p class="text-xs opacity-75 mt-1">ลองเปลี่ยนคำค้นหา หรือสลับแท็บฟิลเตอร์</p>
+                        <p class="font-bold text-sm">No matching records found</p>
+                        <p class="text-xs opacity-75 mt-1">Try changing your search keyword or filter tab</p>
                     </div>`;
                 return;
             }
@@ -4222,18 +4222,18 @@ function loadDashboard() {
             const r = (records || []).find(r => String(r.id) === String(id));
             if (!r) return;
             if (!canUserEditRecord(r)) {
-                LabAlert.toast('error', 'คุณไม่มีสิทธิ์เปลี่ยนสถานะรายการนี้ (เฉพาะผู้สร้างหรือ Admin)');
+                LabAlert.toast('error', 'You do not have permission to update this record status (Creator or Admin only).');
                 return;
             }
             r.calendar_status = status;
             r.updatedAt = new Date().toISOString();
             _lastCpChartSig = null;
             saveCarePlusState();
-            addCarePlusAudit('Update Status', `เปลี่ยนสถานะ ${r.equipment_name} เป็น ${status.toUpperCase()}`);
+            addCarePlusAudit('Update Status', `Updated status for ${r.equipment_name} to ${status.toUpperCase()}`);
             closeCalendarModal();
             loadRecords();
             updateDashboard();
-            LabAlert.toast('success', `อัปเดตสถานะเป็น ${status.toUpperCase()} เรียบร้อย`);
+            LabAlert.toast('success', `Status updated to ${status.toUpperCase()}`);
         }
         function goToTodayCalendar() {
             currentCalendarMonth = new Date();
@@ -4506,7 +4506,7 @@ function loadDashboard() {
                         if (!items || items.length === 0) return '';
                         const idx = items[0].dataIndex;
                         const item = displayList[idx];
-                        return item ? `--------------------\nยอดรวม: ฿${item.total.toLocaleString()}` : '';
+                        return item ? `--------------------\nTotal: ฿${item.total.toLocaleString()}` : '';
                     };
                     charts.cost.update('none');
                 } else {
@@ -4552,7 +4552,7 @@ function loadDashboard() {
                                             if (!items || items.length === 0) return '';
                                             const idx = items[0].dataIndex;
                                             const item = displayList[idx];
-                                            return item ? `--------------------\nยอดรวม: ฿${item.total.toLocaleString()}` : '';
+                                            return item ? `--------------------\nTotal: ฿${item.total.toLocaleString()}` : '';
                                         }
                                     }
                                 },
@@ -4651,7 +4651,7 @@ function loadDashboard() {
                     valMap.set(String(val), (valMap.get(String(val)) || 0) + 1);
                 }
             });
-            return Array.from(valMap.entries()).sort((a, b) => a[0].localeCompare(b[0], 'th'));
+            return Array.from(valMap.entries()).sort((a, b) => a[0].localeCompare(b[0], 'en'));
         }
 
         function openColumnFilter(event, colKey, colTitle) {
@@ -4702,7 +4702,7 @@ function loadDashboard() {
             const filtered = entries.filter(([val]) => !q || val.toLowerCase().includes(q));
 
             if (filtered.length === 0) {
-                listEl.innerHTML = '<div class="text-center text-gray-400 py-4 italic text-xs">ไม่พบตัวเลือกที่ตรงกับคำค้น</div>';
+                listEl.innerHTML = '<div class="text-center text-gray-400 py-4 italic text-xs">No matching options found</div>';
                 return;
             }
 
@@ -4871,7 +4871,7 @@ function loadDashboard() {
 
                     const strA = String(valA || '').toLowerCase();
                     const strB = String(valB || '').toLowerCase();
-                    const cmp = strA.localeCompare(strB, 'th');
+                    const cmp = strA.localeCompare(strB, 'en');
                     return recordsSortDirection === 'asc' ? cmp : -cmp;
                 });
             } else {
@@ -5014,7 +5014,7 @@ function loadDashboard() {
         async function backupData() {
             saveCarePlusState();
             await LabStateBridge.exportCombinedBackup();
-            addCarePlusAudit('Backup', 'สำรองข้อมูลทั้ง 2 ระบบ');
+            addCarePlusAudit('Backup', 'Unified backup exported for both systems');
         }
 
         function importData(input) {
@@ -5042,7 +5042,7 @@ function loadDashboard() {
         async function handleAdminPurgeClick() {
             const user = LabAuth.getCurrentUser();
             if (!user || user.role !== 'admin') {
-                LabAlert.error('คุณไม่มีสิทธิ์เข้าถึงฟังก์ชันนี้ (เฉพาะ Admin เท่านั้น)', 'สิทธิ์ไม่เพียงพอ');
+                LabAlert.error('You do not have permission to access this feature (Admin only).', 'Insufficient Permissions');
                 return;
             }
 
@@ -5050,40 +5050,40 @@ function loadDashboard() {
             const preview = LabStateBridge.previewPurgeCount(period);
 
             const periodLabel = {
-                '1_month': 'เก่ากว่า 1 เดือน (30 วัน)',
-                '3_months': 'เก่ากว่า 1 ไตรมาส (90 วัน)',
-                '6_months': 'เก่ากว่า 6 เดือน (180 วัน)',
-                '1_year': 'เก่ากว่า 1 ปี (365 วัน)',
-                '2_years': 'เก่ากว่า 2 ปี (730 วัน)',
-                'all_user_records': 'ประวัติการทำรายการทั้งหมดของ User'
+                '1_month': 'Older than 1 Month (30 days)',
+                '3_months': 'Older than 1 Quarter (90 days)',
+                '6_months': 'Older than 6 Months (180 days)',
+                '1_year': 'Older than 1 Year (365 days)',
+                '2_years': 'Older than 2 Years (730 days)',
+                'all_user_records': 'All User Transaction History'
             }[period];
 
             if (preview.bookingsToPurge === 0 && preview.recordsToPurge === 0) {
-                LabAlert.toast('info', `ไม่พบรายการที่เข้าเกณฑ์ช่วงเวลา "${periodLabel}" ที่ต้องล้าง`);
+                LabAlert.toast('info', `No records found matching "${periodLabel}" to purge.`);
                 return;
             }
 
             const confirmHtml = `
                 <div class="text-left text-sm space-y-3">
-                    <p class="text-gray-600 dark:text-slate-300">คุณกำลังจะล้างข้อมูลที่ <strong>${periodLabel}</strong>:</p>
+                    <p class="text-gray-600 dark:text-slate-300">You are about to purge records that are <strong>${periodLabel}</strong>:</p>
                     <div class="bg-amber-50 dark:bg-amber-900/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800 text-xs space-y-1.5">
-                        <div>📅 รายการจองใน Lab Book+: <strong>${preview.bookingsToPurge}</strong> จาก ${preview.totalBookings} รายการ</div>
-                        <div>🔧 รายการซ่อมใน Lab Care+: <strong>${preview.recordsToPurge}</strong> จาก ${preview.totalRecords} รายการ</div>
-                        <div class="text-emerald-600 dark:text-emerald-400 font-semibold mt-1">🛡️ ข้อมูลเครื่องมือ, ห้อง, ผู้ใช้, ช่าง จะปลอดภัยและไม่ถูกลบ</div>
+                        <div>📅 Lab Book+ Bookings: <strong>${preview.bookingsToPurge}</strong> of ${preview.totalBookings} items</div>
+                        <div>🔧 Lab Care+ Records: <strong>${preview.recordsToPurge}</strong> of ${preview.totalRecords} items</div>
+                        <div class="text-emerald-600 dark:text-emerald-400 font-semibold mt-1">🛡️ Equipment, Locations, Users, and Providers will stay protected.</div>
                     </div>
-                    <p class="text-xs text-red-500 font-bold">⚠️ การลบจะไม่สามารถย้อนกลับได้ แนะนำให้ดาวน์โหลด Backup ก่อนดำเนินการ</p>
+                    <p class="text-xs text-red-500 font-bold">⚠️ This deletion cannot be undone. Downloading a Backup first is recommended.</p>
                 </div>
             `;
 
             Swal.fire({
-                title: 'ยืนยันการเคลียร์ข้อมูล?',
+                title: 'Confirm Data Cleanup?',
                 html: confirmHtml,
                 icon: 'warning',
                 showCancelButton: true,
                 showDenyButton: true,
-                confirmButtonText: 'ยืนยันล้างข้อมูล',
-                denyButtonText: '💾 แบคอัพก่อนแล้วล้าง',
-                cancelButtonText: 'ยกเลิก',
+                confirmButtonText: 'Confirm Purge',
+                denyButtonText: '💾 Backup First & Purge',
+                cancelButtonText: 'Cancel',
                 confirmButtonColor: '#EF4444',
                 denyButtonColor: '#10B981',
                 cancelButtonColor: '#6B7280'
@@ -5103,11 +5103,11 @@ function loadDashboard() {
                 records = LabStateBridge.getState().records || [];
                 loadDashboard();
                 loadRecords();
-                addCarePlusAudit('Purge Data', `ล้างข้อมูล: Bookings=${res.purgedBookings}, Records=${res.purgedRecords}, AuditLogs=${res.purgedAuditLogs || 0}`);
+                addCarePlusAudit('Purge Data', `Purged records: Bookings=${res.purgedBookings}, Records=${res.purgedRecords}, AuditLogs=${res.purgedAuditLogs || 0}`);
                 renderCarePlusAudit();
-                LabAlert.success('เคลียร์ข้อมูลสำเร็จ', `ลบรายการจอง ${res.purgedBookings} รายการ, ประวัติซ่อม ${res.purgedRecords} รายการ, Audit Log ${res.purgedAuditLogs || 0} รายการ`);
+                LabAlert.success('Cleanup Complete', `Deleted ${res.purgedBookings} bookings, ${res.purgedRecords} maintenance records, and ${res.purgedAuditLogs || 0} audit logs.`);
             } catch (err) {
-                LabAlert.error(err.message, 'เกิดข้อผิดพลาด');
+                LabAlert.error(err.message, 'Error');
             }
         }
 
@@ -5139,7 +5139,7 @@ function loadDashboard() {
             const appId = document.getElementById('fbCfgAppId').value.trim();
 
             if (!apiKey || !projectId) {
-                LabAlert.error('กรุณากรอก API Key และ Project ID', 'ข้อมูลไม่ครบถ้วน');
+                LabAlert.error('Please enter both API Key and Project ID.', 'Missing Information');
                 return;
             }
 
@@ -5240,8 +5240,8 @@ function loadDashboard() {
                     }
                 });
                 const sortedYears = Array.from(years).sort((a, b) => b - a);
-                yearSelect.innerHTML = `<option value="all" ${currentVal === 'all' ? 'selected' : ''}>📅 ทุกปี (All Years)</option>` +
-                    sortedYears.map(y => `<option value="${y}" ${String(currentVal) === String(y) ? 'selected' : ''}>ปี ${y}</option>`).join('');
+                yearSelect.innerHTML = `<option value="all" ${currentVal === 'all' ? 'selected' : ''}>📅 All Years</option>` +
+                    sortedYears.map(y => `<option value="${y}" ${String(currentVal) === String(y) ? 'selected' : ''}>${y}</option>`).join('');
             }
 
             const selectedYear = yearSelect ? yearSelect.value : 'all';
@@ -5250,10 +5250,10 @@ function loadDashboard() {
             if (monthSelect) {
                 const curMonthVal = monthSelect.value || 'all';
                 const monthNames = [
-                    '01 - มกราคม (Jan)', '02 - กุมภาพันธ์ (Feb)', '03 - มีนาคม (Mar)',
-                    '04 - เมษายน (Apr)', '05 - พฤษภาคม (May)', '06 - มิถุนายน (Jun)',
-                    '07 - กรกฎาคม (Jul)', '08 - สิงหาคม (Aug)', '09 - กันยายน (Sep)',
-                    '10 - ตุลาคม (Oct)', '11 - พฤศจิกายน (Nov)', '12 - ธันวาคม (Dec)'
+                    '01 - Jan', '02 - Feb', '03 - Mar',
+                    '04 - Apr', '05 - May', '06 - Jun',
+                    '07 - Jul', '08 - Aug', '09 - Sep',
+                    '10 - Oct', '11 - Nov', '12 - Dec'
                 ];
                 const mCounts = Array(13).fill(0);
                 let totalYearLogs = 0;
@@ -5270,7 +5270,7 @@ function loadDashboard() {
                     }
                 });
 
-                let monthOptionsHtml = `<option value="all" ${curMonthVal === 'all' ? 'selected' : ''}>📅 ทุกเดือน (All Months) (${totalYearLogs})</option>`;
+                let monthOptionsHtml = `<option value="all" ${curMonthVal === 'all' ? 'selected' : ''}>📅 All Months (${totalYearLogs})</option>`;
                 for (let m = 1; m <= 12; m++) {
                     const isSel = String(curMonthVal) === String(m);
                     monthOptionsHtml += `<option value="${m}" ${isSel ? 'selected' : ''}>${monthNames[m - 1]} (${mCounts[m]})</option>`;
@@ -5306,18 +5306,18 @@ function loadDashboard() {
             const page = filtered.slice(start, start + CAREPLUS_AUDIT_PER_PAGE);
 
             if (page.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-400 py-6">ไม่พบประวัติกิจกรรมที่ตรงกับเงื่อนไขการค้นหา</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-gray-400 py-6">No matching activity logs found</td></tr>';
             } else {
                 tbody.innerHTML = page.map((log, i) => `<tr class="border-b border-gray-100 hover:bg-gray-50/80 transition">
                     <td class="p-2.5 text-gray-400 text-xs font-mono">${start + i + 1}</td>
-                    <td class="p-2.5 text-xs text-gray-600 whitespace-nowrap font-medium">${new Date(log.timestamp).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                    <td class="p-2.5 text-xs text-gray-600 whitespace-nowrap font-medium">${new Date(log.timestamp).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</td>
                     <td class="p-2.5 text-xs font-bold text-gray-700 dark:text-slate-200">${escapeHtml(log.user)}</td>
                     <td class="p-2.5 text-xs"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${getAuditActionBadge(log.action)}">${escapeHtml(log.action)}</span></td>
                     <td class="p-2.5 text-xs text-gray-500 max-w-[240px] truncate" title="${(escapeHtml(log.details) || '').replace(/"/g, '&quot;')}">${escapeHtml(log.details || '-')}</td>
                 </tr>`).join('');
             }
 
-            if (info) info.textContent = `${total} รายการ (จากทั้งหมด ${logs.length}) | หน้า ${carePlusAuditCurrentPage + 1}/${maxPage + 1}`;
+            if (info) info.textContent = `${total} items (of ${logs.length} total) | Page ${carePlusAuditCurrentPage + 1}/${maxPage + 1}`;
             if (prevBtn) prevBtn.disabled = carePlusAuditCurrentPage <= 0;
             if (nextBtn) nextBtn.disabled = carePlusAuditCurrentPage >= maxPage;
         }
@@ -5335,7 +5335,7 @@ function loadDashboard() {
         function openCarePlusAuditPurgeModal() {
             const user = LabAuth.getCurrentUser();
             if (!user || user.role !== 'admin') {
-                LabAlert.error('คุณไม่มีสิทธิ์ลบข้อมูล Audit Log (เฉพาะ Admin เท่านั้น)', 'สิทธิ์ไม่เพียงพอ');
+                LabAlert.error('You do not have permission to purge Audit Logs (Admin only).', 'Insufficient Permissions');
                 return;
             }
 
@@ -5351,80 +5351,80 @@ function loadDashboard() {
             const sortedYears = Array.from(years).sort((a, b) => b - a);
 
             const months = [
-                { val: 1, name: 'มกราคม (Jan)' },
-                { val: 2, name: 'กุมภาพันธ์ (Feb)' },
-                { val: 3, name: 'มีนาคม (Mar)' },
-                { val: 4, name: 'เมษายน (Apr)' },
-                { val: 5, name: 'พฤษภาคม (May)' },
-                { val: 6, name: 'มิถุนายน (Jun)' },
-                { val: 7, name: 'กรกฎาคม (Jul)' },
-                { val: 8, name: 'สิงหาคม (Aug)' },
-                { val: 9, name: 'กันยายน (Sep)' },
-                { val: 10, name: 'ตุลาคม (Oct)' },
-                { val: 11, name: 'พฤศจิกายน (Nov)' },
-                { val: 12, name: 'ธันวาคม (Dec)' }
+                { val: 1, name: 'January (01)' },
+                { val: 2, name: 'February (02)' },
+                { val: 3, name: 'March (03)' },
+                { val: 4, name: 'April (04)' },
+                { val: 5, name: 'May (05)' },
+                { val: 6, name: 'June (06)' },
+                { val: 7, name: 'July (07)' },
+                { val: 8, name: 'August (08)' },
+                { val: 9, name: 'September (09)' },
+                { val: 10, name: 'October (10)' },
+                { val: 11, name: 'November (11)' },
+                { val: 12, name: 'December (12)' }
             ];
 
             const htmlContent = `
                 <div class="text-left text-xs space-y-3 pt-2">
                     <p class="text-gray-600 leading-relaxed">
-                        เลือกรูปแบบการล้างข้อมูล <strong>Care+ Audit Log</strong> เพื่อคืนพื้นที่และลดภาระฐานข้อมูล:
+                        Select how to purge the <strong>Care+ Audit Log</strong> to reclaim storage and reduce database load:
                     </p>
 
                     <div class="space-y-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
                         <label class="flex items-center gap-2 cursor-pointer font-semibold text-gray-800">
                             <input type="radio" name="cpPurgeMode" value="month" checked onchange="updateCpPurgePreview()">
-                            <span>ลบเฉพาะเดือนและปีที่ระบุ</span>
+                            <span>Delete specific month &amp; year</span>
                         </label>
                         <div id="cpPurgeMonthFields" class="flex gap-2 pl-6 mt-1">
                             <select id="cpPurgeMonthSelect" class="p-1.5 rounded-lg border text-xs bg-white flex-1" onchange="updateCpPurgePreview()">
                                 ${months.map(m => `<option value="${m.val}">${m.name}</option>`).join('')}
                             </select>
                             <select id="cpPurgeYearSelect" class="p-1.5 rounded-lg border text-xs bg-white w-28" onchange="updateCpPurgePreview()">
-                                ${sortedYears.map(y => `<option value="${y}">ปี ${y}</option>`).join('')}
+                                ${sortedYears.map(y => `<option value="${y}">${y}</option>`).join('')}
                             </select>
                         </div>
 
                         <label class="flex items-center gap-2 cursor-pointer font-semibold text-gray-800 pt-2">
                             <input type="radio" name="cpPurgeMode" value="year" onchange="updateCpPurgePreview()">
-                            <span>ลบข้อมูลทั้งปีที่ระบุ</span>
+                            <span>Delete entire selected year</span>
                         </label>
                         <div id="cpPurgeYearFields" class="pl-6 mt-1 hidden">
                             <select id="cpPurgeOnlyYearSelect" class="p-1.5 rounded-lg border text-xs bg-white w-full" onchange="updateCpPurgePreview()">
-                                ${sortedYears.map(y => `<option value="${y}">ปี ${y} (ทั้งหมด 12 เดือน)</option>`).join('')}
+                                ${sortedYears.map(y => `<option value="${y}">${y} (All 12 months)</option>`).join('')}
                             </select>
                         </div>
 
                         <label class="flex items-center gap-2 cursor-pointer font-semibold text-gray-800 pt-2">
                             <input type="radio" name="cpPurgeMode" value="older_than" onchange="updateCpPurgePreview()">
-                            <span>ลบข้อมูลที่เก่ากว่าช่วงเวลาที่กำหนด</span>
+                            <span>Delete entries older than selected period</span>
                         </label>
                         <div id="cpPurgeOlderFields" class="pl-6 mt-1 hidden">
                             <select id="cpPurgeOlderSelect" class="p-1.5 rounded-lg border text-xs bg-white w-full" onchange="updateCpPurgePreview()">
-                                <option value="1_month">เก่ากว่า 1 เดือน (> 30 วันที่ผ่านมา)</option>
-                                <option value="3_months" selected>เก่ากว่า 3 เดือน (> 90 วันที่ผ่านมา)</option>
-                                <option value="6_months">เก่ากว่า 6 เดือน (> 180 วันที่ผ่านมา)</option>
-                                <option value="1_year">เก่ากว่า 1 ปี (> 365 วันที่ผ่านมา)</option>
+                                <option value="1_month">Older than 1 Month (&gt; 30 days)</option>
+                                <option value="3_months" selected>Older than 3 Months (&gt; 90 days)</option>
+                                <option value="6_months">Older than 6 Months (&gt; 180 days)</option>
+                                <option value="1_year">Older than 1 Year (&gt; 365 days)</option>
                             </select>
                         </div>
                     </div>
 
                     <div id="cpPurgePreviewBox" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-medium">
-                        กำลังคำนวณจำนวนรายการ...
+                        Calculating matching logs...
                     </div>
-                    <p class="text-[11px] text-red-500 font-bold">⚠️ การลบข้อมูลจะไม่สามารถกู้คืนได้ แนะนำให้ดาวน์โหลด Backup ก่อนดำเนินการ</p>
+                    <p class="text-[11px] text-red-500 font-bold">⚠️ Deletion cannot be undone. Downloading a Backup first is recommended.</p>
                 </div>
             `;
 
             Swal.fire({
-                title: '🗑️ ลบ Audit Log รายเดือน / รายปี',
+                title: '🗑️ Purge Audit Log (Monthly / Yearly)',
                 html: htmlContent,
                 icon: 'warning',
                 showCancelButton: true,
                 showDenyButton: true,
-                confirmButtonText: 'ยืนยันการลบ',
-                denyButtonText: '💾 แบ็คอัพก่อนลบ',
-                cancelButtonText: 'ยกเลิก',
+                confirmButtonText: 'Confirm Delete',
+                denyButtonText: '💾 Backup First',
+                cancelButtonText: 'Cancel',
                 confirmButtonColor: '#EF4444',
                 denyButtonColor: '#10B981',
                 cancelButtonColor: '#6B7280',
@@ -5474,7 +5474,7 @@ function loadDashboard() {
                         }
 
                         if (prevBox) {
-                            prevBox.innerHTML = `รายการที่จะถูกลบ: <strong class="text-red-600 text-sm">${count}</strong> รายการ (จากทั้งหมด ${allLogs.length} รายการ)`;
+                            prevBox.innerHTML = `Items to delete: <strong class="text-red-600 text-sm">${count}</strong> entries (of ${allLogs.length} total)`;
                         }
                     };
                     window.updateCpPurgePreview();
@@ -5524,14 +5524,14 @@ function loadDashboard() {
 
                     deletedCount = allLogs.length - kept.length;
                     if (deletedCount === 0) {
-                        LabAlert.toast('info', 'ไม่พบรายการที่ตรงกับเงื่อนไขที่เลือก (ไม่มีข้อมูลถูกลบ)');
+                        LabAlert.toast('info', 'No matching audit log entries found (nothing deleted).');
                         return;
                     }
 
                     saveCarePlusAuditLog(kept);
-                    addCarePlusAudit('Purge Audit Log', `ลบประวัติ Audit Log จำนวน ${deletedCount} รายการ`);
+                    addCarePlusAudit('Purge Audit Log', `Purged ${deletedCount} audit log entries`);
                     renderCarePlusAudit(true);
-                    LabAlert.success('ลบ Audit Log สำเร็จ', `ลบข้อมูลออกไป ${deletedCount} รายการเรียบร้อยแล้ว คืนพื้นที่สำเร็จ`);
+                    LabAlert.success('Audit Log Purged', `Successfully removed ${deletedCount} audit log entries to reclaim storage.`);
                 }
             });
         }
@@ -5539,12 +5539,12 @@ function loadDashboard() {
         function getAuditActionBadge(action) {
             if (!action) return 'bg-gray-100 text-gray-600';
             const a = action.toLowerCase();
-            if (a.includes('add') || a.includes('create') || a.includes('เพิ่ม')) return 'bg-green-100 text-green-700';
-            if (a.includes('edit') || a.includes('update') || a.includes('แก้ไข')) return 'bg-blue-100 text-blue-700';
-            if (a.includes('delete') || a.includes('ลบ')) return 'bg-red-100 text-red-700';
-            if (a.includes('login') || a.includes('เข้าสู่ระบบ')) return 'bg-indigo-100 text-indigo-700';
-            if (a.includes('backup') || a.includes('สำรอง')) return 'bg-amber-100 text-amber-700';
-            if (a.includes('purge') || a.includes('ล้าง')) return 'bg-rose-100 text-rose-700';
+            if (/add|create|\u0e40\u0e1e\u0e34\u0e48\u0e21/.test(a)) return 'bg-green-100 text-green-700';
+            if (/edit|update|\u0e41\u0e01\u0e49\u0e44\u0e02/.test(a)) return 'bg-blue-100 text-blue-700';
+            if (/delete|\u0e25\u0e1a/.test(a)) return 'bg-red-100 text-red-700';
+            if (/login|\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e23\u0e30\u0e1a\u0e1a/.test(a)) return 'bg-indigo-100 text-indigo-700';
+            if (/backup|\u0e2a\u0e33\u0e23\u0e2d\u0e07/.test(a)) return 'bg-amber-100 text-amber-700';
+            if (/purge|\u0e25\u0e49\u0e32\u0e07/.test(a)) return 'bg-rose-100 text-rose-700';
             return 'bg-gray-100 text-gray-600';
         }
 
@@ -5604,14 +5604,14 @@ function loadDashboard() {
             });
 
             if (countEl) {
-                countEl.textContent = q ? `${filteredUsers.length} / ${users.length} รายการ` : `${users.length} รายการ`;
+                countEl.textContent = q ? `${filteredUsers.length} / ${users.length} items` : `${users.length} items`;
             }
 
             const tbody = document.querySelector('#adminUserTable tbody');
             if (!tbody) return;
 
             if (filteredUsers.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400 text-xs">ไม่พบข้อมูลผู้ใช้ที่ตรงกับ "${escapeHtml(q)}"</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-gray-400 text-xs">No users found matching "${escapeHtml(q)}"</td></tr>`;
                 return;
             }
 
@@ -5621,7 +5621,7 @@ function loadDashboard() {
                     <td class="p-3 text-gray-500 dark:text-slate-400">${escapeHtml(u.name)}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider ${u.role === 'admin' ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'}">${escapeHtml(u.role)}</span></td>
                     <td class="p-3">
-                        <div class="inline-flex items-center gap-1.5 bg-gray-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-gray-200 dark:border-slate-700 font-mono text-xs text-gray-800 dark:text-slate-200 shadow-xs" title="รหัสผ่านปัจจุบัน">
+                        <div class="inline-flex items-center gap-1.5 bg-gray-50 dark:bg-slate-800/80 px-2.5 py-1 rounded-lg border border-gray-200 dark:border-slate-700 font-mono text-xs text-gray-800 dark:text-slate-200 shadow-xs" title="Current Password">
                             <i class="fa-solid fa-key text-[10px] text-teal-600 dark:text-teal-400"></i>
                             <span class="font-bold select-all">${escapeHtml(u.password || '-')}</span>
                         </div>
@@ -5664,7 +5664,7 @@ function loadDashboard() {
             const p = document.getElementById('adminUserPass').value.trim();
             const r = document.getElementById('adminUserRole').value;
             if (!e || !n || !p) {
-                LabAlert.warning('กรุณากรอกข้อมูล Email, Name และ Password ให้ครบถ้วน');
+                LabAlert.warning('Please enter Email, Name, and Password.');
                 return;
             }
             if (id) {
@@ -5677,16 +5677,16 @@ function loadDashboard() {
                     u.updatedAt = new Date().toISOString();
                 }
                 saveCarePlusState();
-                LabAlert.toast('success', 'แก้ไขข้อมูลผู้ใช้เรียบร้อย');
+                LabAlert.toast('success', 'User updated successfully');
             } else {
                 if (users.some(x => x.username.toLowerCase() === e.toLowerCase())) {
-                    LabAlert.error('Email นี้มีอยู่ในระบบแล้ว');
+                    LabAlert.error('This email already exists');
                     return;
                 }
                 const newId = 'U-' + String(Date.now()).slice(-6);
                 users.push({ id: newId, username: e, name: n, password: p, role: r, updatedAt: new Date().toISOString() });
                 saveCarePlusState();
-                LabAlert.toast('success', 'เพิ่มผู้ใช้ใหม่เรียบร้อย');
+                LabAlert.toast('success', 'New user added successfully');
             }
             renderAdminUsers();
             adminCancelUser();
@@ -5712,19 +5712,19 @@ function loadDashboard() {
             const u = users.find(x => String(x.id) === String(id));
             if (!u) return;
             if (u.username === 'admin@lab.com') {
-                LabAlert.error('ไม่อนุญาตให้ลบบัญชีผู้ดูแลระบบหลัก (admin@lab.com)');
+                LabAlert.error('Deleting the primary admin account (admin@lab.com) is not allowed');
                 return;
             }
             if (currentUser && (String(currentUser.id) === String(id) || currentUser.email === u.username)) {
-                LabAlert.error('ไม่สามารถลบบัญชีที่กำลังเข้าสู่ระบบอยู่ได้');
+                LabAlert.error('Cannot delete the currently logged-in account');
                 return;
             }
-            LabAlert.confirm(`ต้องการลบผู้ใช้ "${u.name}" (${u.username}) หรือไม่?`, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบผู้ใช้', 'ยกเลิก').then(confirmed => {
+            LabAlert.confirm(`Delete user "${u.name}" (${u.username})?`, 'This action will be saved to the database.', 'Delete User', 'Cancel').then(confirmed => {
                 if (confirmed) {
                     users = users.filter(x => String(x.id) !== String(id));
                     saveCarePlusState();
                     renderAdminUsers();
-                    LabAlert.toast('success', 'ลบผู้ใช้เรียบร้อย');
+                    LabAlert.toast('success', 'User deleted successfully');
                 }
             });
         }
@@ -5742,17 +5742,17 @@ function loadDashboard() {
             const filteredLocs = buildings.filter(b => {
                 if (!q) return true;
                 return (b.name || '').toLowerCase().includes(q);
-            }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th', { numeric: true, sensitivity: 'base' }));
+            }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
 
             if (countEl) {
-                countEl.textContent = q ? `${filteredLocs.length} / ${buildings.length} รายการ` : `${buildings.length} รายการ`;
+                countEl.textContent = q ? `${filteredLocs.length} / ${buildings.length} items` : `${buildings.length} items`;
             }
 
             const tbody = document.querySelector('#adminLocationTable tbody');
             if (!tbody) return;
 
             if (filteredLocs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">ไม่พบสถานที่ที่ตรงกับ "${escapeHtml(q)}"</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">No locations found matching "${escapeHtml(q)}"</td></tr>`;
                 return;
             }
 
@@ -5786,7 +5786,7 @@ function loadDashboard() {
             const rawName = document.getElementById('adminLocName').value.trim();
             const id = document.getElementById('adminLocId').value;
             if (!rawName) {
-                LabAlert.warning('กรุณากรอกชื่อสถานที่');
+                LabAlert.warning('Please enter a location name');
                 return;
             }
             const name = window.LabStateBridge && typeof LabStateBridge.normalizeBuildingName === 'function'
@@ -5795,7 +5795,7 @@ function loadDashboard() {
 
             if (id) {
                 if (buildings.some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
-                    LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                    LabAlert.error('This location name already exists');
                     return;
                 }
                 const b = buildings.find(x => String(x.id) === String(id));
@@ -5820,11 +5820,11 @@ function loadDashboard() {
                 if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
                     LabStateBridge.flushSync();
                 }
-                addCarePlusAudit('Update Location', `แก้ไขสถานที่ "${id}" เป็น "${name}"`);
-                LabAlert.toast('success', 'แก้ไขข้อมูลสถานที่เรียบร้อย');
+                addCarePlusAudit('Update Location', `Updated location "${id}" to "${name}"`);
+                LabAlert.toast('success', 'Location updated successfully');
             } else {
                 if (buildings.some(x => (x.name || '').toLowerCase() === name.toLowerCase())) {
-                    LabAlert.error('ชื่อสถานที่นี้มีอยู่ในระบบแล้ว');
+                    LabAlert.error('This location name already exists');
                     return;
                 }
                 buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
@@ -5832,8 +5832,8 @@ function loadDashboard() {
                 if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
                     LabStateBridge.flushSync();
                 }
-                addCarePlusAudit('Add Location', `เพิ่มสถานที่ใหม่ "${name}"`);
-                LabAlert.toast('success', 'เพิ่มสถานที่ใหม่เรียบร้อย');
+                addCarePlusAudit('Add Location', `Added new location "${name}"`);
+                LabAlert.toast('success', 'New location added successfully');
             }
             renderAdminLocations();
             renderAdminEquipment();
@@ -5854,9 +5854,9 @@ function loadDashboard() {
             if (!b) return;
             const inUseCount = equipment.filter(e => String(e.building_id) === String(id)).length;
             const msg = inUseCount > 0 
-                ? `ต้องการลบสถานที่ "${b.name}" หรือไม่?\n(มีเครื่องมืออยู่ในสถานที่นี้ ${inUseCount} รายการ)` 
-                : `ต้องการลบสถานที่ "${b.name}" หรือไม่?`;
-            LabAlert.confirm(msg, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบสถานที่', 'ยกเลิก').then(confirmed => {
+                ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) currently assigned here)` 
+                : `Delete location "${b.name}"?`;
+            LabAlert.confirm(msg, 'This action will be saved to the database.', 'Delete Location', 'Cancel').then(confirmed => {
                 if (confirmed) {
                     buildings = buildings.filter(x => String(x.id) !== String(id));
                     if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
@@ -5866,10 +5866,10 @@ function loadDashboard() {
                     if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
                         LabStateBridge.flushSync();
                     }
-                    addCarePlusAudit('Delete Location', `ลบสถานที่ "${b.name}"`);
+                    addCarePlusAudit('Delete Location', `Deleted location "${b.name}"`);
                     renderAdminLocations();
                     renderAdminEquipment();
-                    LabAlert.toast('success', 'ลบสถานที่เรียบร้อย');
+                    LabAlert.toast('success', 'Location deleted successfully');
                 }
             });
         }
@@ -5887,17 +5887,17 @@ function loadDashboard() {
             const filteredComps = technicians.filter(t => {
                 if (!q) return true;
                 return (t || '').toLowerCase().includes(q);
-            }).sort((a, b) => (a || '').localeCompare(b || '', 'th', { numeric: true, sensitivity: 'base' }));
+            }).sort((a, b) => (a || '').localeCompare(b || '', 'en', { numeric: true, sensitivity: 'base' }));
 
             if (countEl) {
-                countEl.textContent = q ? `${filteredComps.length} / ${technicians.length} รายการ` : `${technicians.length} รายการ`;
+                countEl.textContent = q ? `${filteredComps.length} / ${technicians.length} items` : `${technicians.length} items`;
             }
 
             const tbody = document.querySelector('#adminCompanyTable tbody');
             if (!tbody) return;
 
             if (filteredComps.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">ไม่พบผู้ให้บริการที่ตรงกับ "${escapeHtml(q)}"</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">No providers found matching "${escapeHtml(q)}"</td></tr>`;
                 return;
             }
 
@@ -5929,7 +5929,7 @@ function loadDashboard() {
             const name = document.getElementById('adminCompName').value.trim();
             const oldName = document.getElementById('adminCompOldName').value.trim();
             if (!name) {
-                LabAlert.warning('กรุณากรอกชื่อผู้ให้บริการ / บริษัท');
+                LabAlert.warning('Please enter a provider / company name');
                 return;
             }
             if (oldName) {
@@ -5943,17 +5943,17 @@ function loadDashboard() {
                     }
                 });
                 saveCarePlusState();
-                addCarePlusAudit('Update Provider', `แก้ไขผู้ให้บริการ "${oldName}" เป็น "${name}"`);
-                LabAlert.toast('success', 'แก้ไขผู้ให้บริการเรียบร้อย');
+                addCarePlusAudit('Update Provider', `Updated provider "${oldName}" to "${name}"`);
+                LabAlert.toast('success', 'Provider updated successfully');
             } else {
                 if (technicians.some(t => t.toLowerCase() === name.toLowerCase())) {
-                    LabAlert.error('ชื่อผู้ให้บริการนี้มีอยู่ในระบบแล้ว');
+                    LabAlert.error('This provider name already exists');
                     return;
                 }
                 technicians.push(name);
                 saveCarePlusState();
-                addCarePlusAudit('Add Provider', `เพิ่มผู้ให้บริการใหม่ "${name}"`);
-                LabAlert.toast('success', 'เพิ่มผู้ให้บริการใหม่เรียบร้อย');
+                addCarePlusAudit('Add Provider', `Added new provider "${name}"`);
+                LabAlert.toast('success', 'New provider added successfully');
             }
             renderAdminCompanies();
             adminCancelCompany();
@@ -5969,13 +5969,13 @@ function loadDashboard() {
         }
 
         function adminDeleteCompany(name) {
-            LabAlert.confirm(`ต้องการลบผู้ให้บริการ "${name}" หรือไม่?`, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบผู้ให้บริการ', 'ยกเลิก').then(confirmed => {
+            LabAlert.confirm(`Delete provider "${name}"?`, 'This action will be saved to the database.', 'Delete Provider', 'Cancel').then(confirmed => {
                 if (confirmed) {
                     technicians = technicians.filter(t => t !== name);
                     saveCarePlusState();
-                    addCarePlusAudit('Delete Provider', `ลบผู้ให้บริการ "${name}"`);
+                    addCarePlusAudit('Delete Provider', `Deleted provider "${name}"`);
                     renderAdminCompanies();
-                    LabAlert.toast('success', 'ลบผู้ให้บริการเรียบร้อย');
+                    LabAlert.toast('success', 'Provider deleted successfully');
                 }
             });
         }
@@ -5984,7 +5984,7 @@ function loadDashboard() {
             const locSelect = document.getElementById('adminEquipLoc');
             if (locSelect) {
                 const currentVal = locSelect.value;
-                const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th', { numeric: true, sensitivity: 'base' }));
+                const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
                 locSelect.innerHTML = sortedBuildings.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
                 if (currentVal && buildings.some(b => String(b.id) === String(currentVal))) {
                     locSelect.value = currentVal;
@@ -6006,17 +6006,17 @@ function loadDashboard() {
                 const eqModel = (e.model || '').toLowerCase();
                 const bName = (buildings.find(b => String(b.id) === String(e.building_id))?.name || '').toLowerCase();
                 return eqName.includes(q) || eqModel.includes(q) || bName.includes(q);
-            }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th', { numeric: true, sensitivity: 'base' }));
+            }).sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
 
             if (countEl) {
-                countEl.textContent = q ? `${filteredEquip.length} / ${equipment.length} รายการ` : `${equipment.length} รายการ`;
+                countEl.textContent = q ? `${filteredEquip.length} / ${equipment.length} items` : `${equipment.length} items`;
             }
 
             const tbody = document.querySelector('#adminEquipmentTable tbody');
             if (!tbody) return;
 
             if (filteredEquip.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-gray-400 text-xs">ไม่พบเครื่องมือที่ตรงกับ "${escapeHtml(q)}"</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-gray-400 text-xs">No equipment found matching "${escapeHtml(q)}"</td></tr>`;
                 return;
             }
 
@@ -6041,11 +6041,11 @@ function loadDashboard() {
             const bid = parseInt(bidVal) || bidVal;
             const id = document.getElementById('adminEquipId').value;
             if (!name) {
-                LabAlert.warning('กรุณากรอกชื่อเครื่องมือ');
+                LabAlert.warning('Please enter an equipment name');
                 return;
             }
             if (!bid) {
-                LabAlert.warning('กรุณาเลือกสถานที่ของเครื่องมือ');
+                LabAlert.warning('Please select an equipment location');
                 return;
             }
             const bObj = (buildings || []).find(b => String(b.id) === String(bid));
@@ -6072,7 +6072,7 @@ function loadDashboard() {
                         }
                     });
                     saveCarePlusState();
-                    addCarePlusAudit('Update Equipment', `แก้ไขเครื่องมือ ${name} (รุ่น: ${model})`);
+                    addCarePlusAudit('Update Equipment', `Updated equipment ${name} (Model: ${model})`);
                 }
             } else {
                 const newId = 'EQ-' + String(Date.now()).slice(-6);
@@ -6081,11 +6081,11 @@ function loadDashboard() {
                     LabStateBridge.unblockEquipment(newId);
                 }
                 saveCarePlusState();
-                addCarePlusAudit('Add Equipment', `เพิ่มเครื่องมือใหม่ ${name} (รุ่น: ${model})`);
+                addCarePlusAudit('Add Equipment', `Added new equipment ${name} (Model: ${model})`);
             }
             const sInput = document.getElementById('adminEquipSearch');
             if (sInput) sInput.value = '';
-            LabAlert.toast('success', 'บันทึกข้อมูลเครื่องมือเรียบร้อย');
+            LabAlert.toast('success', 'Equipment saved successfully');
             renderAdminEquipment();
             renderAdminLocations();
             adminCancelEquipment();
@@ -6126,7 +6126,7 @@ function loadDashboard() {
         function adminDeleteEquipment(id) {
             const e = equipment.find(x => String(x.id) === String(id));
             const name = e ? e.name : '';
-            LabAlert.confirm(`ต้องการลบเครื่องมือ "${name || id}"?`, 'ข้อมูลจะถูกลบออกจากทั้งสองระบบทันที', 'ลบเครื่องมือ', 'ยกเลิก').then(confirmed => {
+            LabAlert.confirm(`Delete equipment "${name || id}"?`, 'This item will be removed from both systems immediately.', 'Delete Equipment', 'Cancel').then(confirmed => {
                 if (confirmed) {
                     const targetId = String(id).trim();
 
@@ -6137,13 +6137,13 @@ function loadDashboard() {
                     equipment = equipment.filter(item => item && !LabStateBridge.isEquipmentDeleted(item, [targetId]));
                     window.equipment = equipment;
 
-                    addCarePlusAudit('Delete Equipment', `ลบเครื่องมือ ${name || id}`);
+                    addCarePlusAudit('Delete Equipment', `Deleted equipment ${name || id}`);
                     if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
                         LabStateBridge.flushSync();
                     }
                     renderAdminEquipment();
                     renderAdminLocations();
-                    LabAlert.toast('success', 'ลบเครื่องมือเรียบร้อย');
+                    LabAlert.toast('success', 'Equipment deleted successfully');
                 }
             });
         }
@@ -6161,17 +6161,17 @@ function loadDashboard() {
             const filteredReps = reporters.filter(r => {
                 if (!q) return true;
                 return (r || '').toLowerCase().includes(q);
-            }).sort((a, b) => (a || '').localeCompare(b || '', 'th', { numeric: true, sensitivity: 'base' }));
+            }).sort((a, b) => (a || '').localeCompare(b || '', 'en', { numeric: true, sensitivity: 'base' }));
 
             if (countEl) {
-                countEl.textContent = q ? `${filteredReps.length} / ${reporters.length} รายการ` : `${reporters.length} รายการ`;
+                countEl.textContent = q ? `${filteredReps.length} / ${reporters.length} items` : `${reporters.length} items`;
             }
 
             const tbody = document.querySelector('#adminReporterTable tbody');
             if (!tbody) return;
 
             if (filteredReps.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">ไม่พบผู้รายงานที่ตรงกับ "${escapeHtml(q)}"</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="2" class="p-6 text-center text-gray-400 text-xs">No reporters found matching "${escapeHtml(q)}"</td></tr>`;
                 return;
             }
 
@@ -6202,7 +6202,7 @@ function loadDashboard() {
             const name = document.getElementById('adminReporterName').value.trim();
             const oldName = document.getElementById('adminReporterOldName').value.trim();
             if (!name) {
-                LabAlert.warning('กรุณากรอกชื่อผู้รายงาน');
+                LabAlert.warning('Please enter a reporter name');
                 return;
             }
             if (oldName) {
@@ -6213,17 +6213,17 @@ function loadDashboard() {
                 // Cascade update records
                 records.forEach(r => { if (r.reporter === oldName) r.reporter = name; });
                 saveCarePlusState();
-                addCarePlusAudit('Update Reporter', `แก้ไขผู้รายงาน "${oldName}" เป็น "${name}"`);
-                LabAlert.toast('success', 'แก้ไขข้อมูลผู้รายงานเรียบร้อย');
+                addCarePlusAudit('Update Reporter', `Updated reporter "${oldName}" to "${name}"`);
+                LabAlert.toast('success', 'Reporter updated successfully');
             } else {
                 if (reporters.some(r => r.toLowerCase() === name.toLowerCase())) {
-                    LabAlert.error('ชื่อผู้รายงานนี้มีอยู่ในระบบแล้ว');
+                    LabAlert.error('This reporter name already exists');
                     return;
                 }
                 reporters.push(name);
                 saveCarePlusState();
-                addCarePlusAudit('Add Reporter', `เพิ่มผู้รายงานใหม่ "${name}"`);
-                LabAlert.toast('success', 'เพิ่มผู้รายงานใหม่เรียบร้อย');
+                addCarePlusAudit('Add Reporter', `Added new reporter "${name}"`);
+                LabAlert.toast('success', 'New reporter added successfully');
             }
             renderAdminReporters();
             adminCancelReporter();
@@ -6239,13 +6239,13 @@ function loadDashboard() {
         }
 
         function adminDeleteReporter(name) {
-            LabAlert.confirm(`ต้องการลบผู้รายงาน "${name}" หรือไม่?`, 'การดำเนินการนี้จะบันทึกลงฐานข้อมูล', 'ลบผู้รายงาน', 'ยกเลิก').then(confirmed => {
+            LabAlert.confirm(`Delete reporter "${name}"?`, 'This action will be saved to the database.', 'Delete Reporter', 'Cancel').then(confirmed => {
                 if (confirmed) {
                     reporters = reporters.filter(r => r !== name);
                     saveCarePlusState();
-                    addCarePlusAudit('Delete Reporter', `ลบผู้รายงาน "${name}"`);
+                    addCarePlusAudit('Delete Reporter', `Deleted reporter "${name}"`);
                     renderAdminReporters();
-                    LabAlert.toast('success', 'ลบผู้รายงานเรียบร้อย');
+                    LabAlert.toast('success', 'Reporter deleted successfully');
                 }
             });
         }
@@ -6257,7 +6257,7 @@ function loadDashboard() {
                 return;
             }
             if (!canUserEditRecord(r)) {
-                if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์แก้ไขรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
+                if (window.LabAlert) LabAlert.error('You do not have permission to edit this record (Creator or Admin only).', 'Access Denied');
                 return;
             }
             loadAddRecordForm();
@@ -6388,10 +6388,10 @@ function loadDashboard() {
         function deleteAttachedPO(recordId) {
             const r = records.find(x => String(x.id) === String(recordId));
             if (r && !canUserEditRecord(r)) {
-                if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์ลบไฟล์แนบของรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
+                if (window.LabAlert) LabAlert.error('You do not have permission to delete attachments for this record (Creator or Admin only).', 'Access Denied');
                 return;
             }
-            LabAlert.confirm('ต้องการลบไฟล์แนบ PO?', 'การลบไฟล์จะลบออกจากระบบทันที คุณแน่ใจหรือไม่?', 'ลบไฟล์', 'ยกเลิก').then(async confirmed => {
+            LabAlert.confirm('Delete PO attachment(s)?', 'Deleted attachments will be permanently removed immediately.', 'Delete Files', 'Cancel').then(async confirmed => {
                 if (confirmed) {
                     if (r) {
                         r.po_file = '';
@@ -6411,7 +6411,7 @@ function loadDashboard() {
                         loadEditForm(recordId);
                         if (typeof loadRecords === 'function') loadRecords();
                         if (typeof updateDashboardCards === 'function') updateDashboardCards();
-                        LabAlert.toast('success', 'ลบไฟล์แนบสำเร็จ');
+                        LabAlert.toast('success', 'Attachment deleted successfully');
                     }
                 }
             });
@@ -6428,13 +6428,13 @@ function loadDashboard() {
             document.getElementById('saveBtn').innerText = 'Save Record';
 
             const bSel = document.getElementById('buildingSelect');
-            const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'th', { numeric: true, sensitivity: 'base' }));
+            const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
             bSel.innerHTML = '<option value="">Select location</option>' + sortedBuildings.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
             const tSel = document.getElementById('technicianSelect');
-            const sortedTechs = [...technicians].sort((a, b) => a.localeCompare(b, 'th', { numeric: true, sensitivity: 'base' }));
+            const sortedTechs = [...technicians].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
             tSel.innerHTML = '<option value="">Select Provider</option>' + sortedTechs.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
             const rSel = document.getElementById('reporterSelect');
-            const sortedReps = [...reporters].sort((a, b) => a.localeCompare(b, 'th', { numeric: true, sensitivity: 'base' }));
+            const sortedReps = [...reporters].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
             rSel.innerHTML = '<option value="">Select Reporter</option>' + sortedReps.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
 
             const eqSel = document.getElementById('equipmentSelect');
@@ -6515,7 +6515,7 @@ function loadDashboard() {
                     const index = records.findIndex(r => String(r.id).trim() === editId);
                     if (index !== -1) {
                         if (!canUserEditRecord(records[index])) {
-                            if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์แก้ไขรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
+                            if (window.LabAlert) LabAlert.error('You do not have permission to edit this record (Creator or Admin only).', 'Access Denied');
                             return;
                         }
                         records[index] = { ...records[index], ...recordData, updatedAt: nowIso };
@@ -6542,9 +6542,9 @@ function loadDashboard() {
                         }
                         _lastCpChartSig = null;
                         saveCarePlusState();
-                        addCarePlusAudit('Edit Record', `แก้ไขเรคอร์ด ID:${editId} - ${recordData.equipment_name}`);
+                        addCarePlusAudit('Edit Record', `Updated record ID:${editId} - ${recordData.equipment_name}`);
                         updateDashboard();
-                        LabAlert.toast('success', 'บันทึกการแก้ไขข้อมูลสำเร็จ');
+                        LabAlert.toast('success', 'Record updated successfully');
                     }
                 } else {
                     const newId = Date.now();
@@ -6570,9 +6570,9 @@ function loadDashboard() {
                     records.push(newRec);
                     _lastCpChartSig = null;
                     saveCarePlusState();
-                    addCarePlusAudit('Add Record', `เพิ่มเรคอร์ดใหม่ - ${recordData.equipment_name} (${recordData.type})`);
+                    addCarePlusAudit('Add Record', `Added record - ${recordData.equipment_name} (${recordData.type})`);
                     updateDashboard();
-                    LabAlert.toast('success', 'บันทึกประวัติการบำรุงรักษาสำเร็จ');
+                    LabAlert.toast('success', 'Maintenance record saved successfully');
                 }
                 showPage('records');
             };
@@ -6613,40 +6613,40 @@ function loadDashboard() {
                         const bEndStr = formatBookingTime(b.end);
                         return `
                             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px;">
-                                <div style="font-weight: 700; color: #0284c7;">👤 ${b.user || 'Unknown'} <span style="font-weight: 400; color: #64748b; font-size: 0.8rem;">(${b.project || b.title || 'ไม่มีระบุโครงการ'})</span></div>
+                                <div style="font-weight: 700; color: #0284c7;">👤 ${b.user || 'Unknown'} <span style="font-weight: 400; color: #64748b; font-size: 0.8rem;">(${b.project || b.title || 'No project specified'})</span></div>
                                 <div style="font-size: 0.82rem; color: #334155; margin-top: 2px;">⏰ ${bStartStr} - ${bEndStr}</div>
                             </div>
                         `;
                     }).join('');
 
-                    const typeThai = recordData.type === 'repair' ? 'ซ่อมแซม (Repair)' :
-                                    (recordData.type === 'calibration' ? 'สอบเทียบ (Calibration)' :
-                                    (recordData.type === 'spare_parts' ? 'เปลี่ยนอะไหล่ (Spare parts)' :
-                                    (recordData.type === 'installation' ? 'ติดตั้งเครื่องมือ (Installation)' : 'บำรุงรักษาเชิงป้องกัน (PM)')));
+                    const typeLabel = recordData.type === 'repair' ? 'Repair' :
+                                    (recordData.type === 'calibration' ? 'Calibration' :
+                                    (recordData.type === 'spare_parts' ? 'Spare parts' :
+                                    (recordData.type === 'installation' ? 'Installation' : 'Preventive Maintenance (PM)')));
 
                     Swal.fire({
-                        title: '⚠️ ตรวจพบการจองเครื่องมือใน Lab Book+!',
+                        title: '⚠️ Booking Conflict Detected in Lab Book+!',
                         html: `
                             <div style="text-align: left; font-size: 0.95rem; line-height: 1.6; color: #1e293b;">
                                 <div style="background: #fff7ed; border: 1px solid #ffedd5; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;">
                                     <div style="font-weight: 700; color: #c2410c; margin-bottom: 4px;">
-                                        📅 เครื่องมือ <strong>${eqName}</strong> มีผู้ลงทะเบียนใช้งานไว้แล้วในระบบ Lab Book+
+                                        📅 Equipment <strong>${eqName}</strong> already has active booking(s) in Lab Book+.
                                     </div>
-                                    <div style="font-size: 0.85rem; color: #64748b;">คุณกำลังลงรายละเอียดงาน ${typeThai} ในวันที่ ${recordData.service_date} ซึ่งตรงกับช่วงเวลาที่มีการจองใช้งาน</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">You are scheduling a ${typeLabel} job on ${recordData.service_date}, which overlaps with existing reservations:</div>
                                 </div>
-                                <div style="font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 6px;">รายการจองที่ทับซ้อน (${overlappingBookings.length} รายการ):</div>
+                                <div style="font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 6px;">Conflicting Bookings (${overlappingBookings.length}):</div>
                                 <div style="max-height: 180px; overflow-y: auto; margin-bottom: 12px;">
                                     ${bookingListHtml}
                                 </div>
                                 <p style="margin: 0; font-size: 0.85rem; color: #dc2626; font-weight: 600;">
-                                    คุณต้องการยืนยันบันทึกงานบำรุงรักษานี้ต่อไปหรือไม่?
+                                    Do you want to proceed and save this maintenance record anyway?
                                 </p>
                             </div>
                         `,
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonText: 'ยืนยันบันทึกต่อไป',
-                        cancelButtonText: 'ยกเลิก / เปลี่ยนวัน',
+                        confirmButtonText: 'Save Anyway',
+                        cancelButtonText: 'Cancel / Change Date',
                         confirmButtonColor: '#0F766E',
                         cancelButtonColor: '#94A3B8'
                     }).then(result => {
@@ -6663,10 +6663,10 @@ function loadDashboard() {
         function deleteRecord(id) {
             const delRec = records.find(r => String(r.id).trim() === String(id).trim());
             if (delRec && !canUserEditRecord(delRec)) {
-                if (window.LabAlert) LabAlert.error('คุณไม่มีสิทธิ์ลบรายการนี้ (เฉพาะผู้สร้างหรือ Admin)', 'ไม่มีสิทธิ์เข้าถึง');
+                if (window.LabAlert) LabAlert.error('You do not have permission to delete this record (Creator or Admin only).', 'Access Denied');
                 return;
             }
-            LabAlert.confirm('ต้องการลบประวัติตรวจสอบ/ซ่อมบำรุง?', 'ข้อมูลนี้ไม่สามารถกู้คืนได้เมื่อลบไปแล้ว', 'ลบประวัติ', 'ยกเลิก').then(async confirmed => {
+            LabAlert.confirm('Delete maintenance/inspection record?', 'This record cannot be recovered once deleted.', 'Delete Record', 'Cancel').then(async confirmed => {
                 if (confirmed) {
                     records = records.filter(r => String(r.id).trim() !== String(id).trim());
                     delete poFilesDb[id];
@@ -6682,12 +6682,12 @@ function loadDashboard() {
                         saveCarePlusState();
                     }
                     _lastCpChartSig = null;
-                    addCarePlusAudit('Delete Record', `ลบเรคอร์ด ID:${id}${delRec ? ' - ' + delRec.equipment_name : ''}`);
+                    addCarePlusAudit('Delete Record', `Deleted record ID:${id}${delRec ? ' - ' + delRec.equipment_name : ''}`);
                     loadRecords();
                     updateDashboard();
                     renderCharts(null, true);
                     renderCalendar();
-                    LabAlert.toast('success', 'ลบประวัติและอัปเดต Dashboard เรียบร้อยแล้ว');
+                    LabAlert.toast('success', 'Record deleted and Dashboard updated');
                 }
             });
         }
@@ -6701,7 +6701,7 @@ function loadDashboard() {
                 delete poFilesDb[String(id)];
                 if (!isNaN(Number(id))) delete poFilesDb[Number(id)];
                 deletePoFileFromIDB(id);
-                if (window.LabAlert) LabAlert.toast('info', 'รายการนี้ไม่มีไฟล์แนบ');
+                if (window.LabAlert) LabAlert.toast('info', 'No attachments for this record');
                 return;
             }
 
@@ -6709,7 +6709,7 @@ function loadDashboard() {
             const preview = document.getElementById('poPdfPreviewArea');
 
             sidebar.innerHTML = '';
-            preview.innerHTML = '<div class="flex items-center justify-center h-full text-gray-400">กำลังเตรียมเอกสาร...</div>';
+            preview.innerHTML = '<div class="flex items-center justify-center h-full text-gray-400">Preparing document...</div>';
 
             // Ensure poFilesDb has this record's attachments from memory, IDB, or Cloud
             let files = poFilesDb[id] || poFilesDb[String(id)] || poFilesDb[Number(id)];
@@ -6751,7 +6751,7 @@ function loadDashboard() {
             }
 
             if (filesList.length === 0) {
-                sidebar.innerHTML = '<div class="text-gray-500 text-sm italic p-4 text-center">ไม่พบไฟล์เอกสารแนบ</div>';
+                sidebar.innerHTML = '<div class="text-gray-500 text-sm italic p-4 text-center">No attached documents found</div>';
             } else {
                 filesList.forEach(file => {
                     const btn = document.createElement('button');
@@ -6804,8 +6804,8 @@ function loadDashboard() {
                 preview.innerHTML = `
                     <div style="display:flex; justify-content:center; align-items:center; height:100%; font-family:sans-serif; color:#2563eb; background:#f0f9ff; flex-direction:column; border-radius:12px; border:2px dashed #93c5fd;">
                         <svg class="animate-spin" style="width:36px;height:36px;margin-bottom:12px;" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                        <h3 style="margin:0 0 6px;font-size:16px;font-weight:600;">กำลังดาวน์โหลดและขยายไฟล์จาก Firebase Cloud...</h3>
-                        <p style="margin:0;font-size:13px;color:#64748b;">กำลังดึงเอกสารแนบจากฐานข้อมูลก้อนเมฆ (Spark Plan)</p>
+                        <h3 style="margin:0 0 6px;font-size:16px;font-weight:600;">Downloading and decompressing file from Firebase Cloud...</h3>
+                        <p style="margin:0;font-size:13px;color:#64748b;">Fetching attachment from Cloud database (Spark Plan)</p>
                     </div>
                 `;
                 try {
@@ -6864,11 +6864,11 @@ function loadDashboard() {
                                         <span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-mono shrink-0">${sizeStr}</span>
                                     </div>
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <a href="${currentPoBlobUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-bold transition flex items-center gap-1.5" title="เปิดเอกสารในหน้าต่างใหม่">
-                                            <i class="fa-solid fa-up-right-from-square"></i> <span class="hidden sm:inline">เปิดแท็บใหม่</span>
+                                        <a href="${currentPoBlobUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-bold transition flex items-center gap-1.5" title="Open document in new tab">
+                                            <i class="fa-solid fa-up-right-from-square"></i> <span class="hidden sm:inline">Open Tab</span>
                                         </a>
-                                        <a href="${currentPoBlobUrl}" download="${escapeHtml(targetName)}" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs font-bold transition flex items-center gap-1.5" title="ดาวน์โหลดไฟล์ลงเครื่อง">
-                                            <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">ดาวน์โหลด</span>
+                                        <a href="${currentPoBlobUrl}" download="${escapeHtml(targetName)}" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs font-bold transition flex items-center gap-1.5" title="Download file">
+                                            <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Download</span>
                                         </a>
                                     </div>
                                 </div>
@@ -6913,19 +6913,19 @@ function loadDashboard() {
                 doc.setFont("THSarabunNew");
             }
 
-            doc.setFontSize(22); doc.setTextColor(40); doc.text('รายงานการซ่อมบำรุง (Lab Maintenance Report)', 14, 20);
-            doc.setFontSize(14); doc.text(`วันที่ออกรายงาน: ${new Date().toLocaleString('th-TH')}`, 14, 28);
+            doc.setFontSize(22); doc.setTextColor(40); doc.text('Lab Maintenance Report', 14, 20);
+            doc.setFontSize(14); doc.text(`Report Generated: ${new Date().toLocaleString('en-US')}`, 14, 28);
 
-            const tableColumn = ["ชื่อเครื่องมือ (Equipment)", "ประเภท (Type)", "วันที่ (Date)", "ราคา (Cost)", "ผู้ให้บริการ (Provider)", "ผู้แจ้ง (Reporter)", "สถานะ (Status)"];
+            const tableColumn = ["Equipment", "Type", "Date", "Cost", "Provider", "Reporter", "Status"];
 
             const tableRows = filteredRecords.map(r => [
                 r.equipment_name,
-                r.type === 'repair' ? 'ซ่อมแซม' : (r.type === 'calibration' ? 'สอบเทียบ' : (r.type === 'spare_parts' ? 'เปลี่ยนอะไหล่' : (r.type === 'installation' ? 'ติดตั้งเครื่องมือ' : 'บำรุงรักษา (PM)'))),
+                r.type === 'repair' ? 'Repair' : (r.type === 'calibration' ? 'Calibration' : (r.type === 'spare_parts' ? 'Spare parts' : (r.type === 'installation' ? 'Installation' : 'PM'))),
                 r.service_date,
                 r.maintenance_cost ? parseFloat(r.maintenance_cost).toLocaleString() : '-',
                 r.technicians[0] || '',
                 r.reporter || '',
-                r.calendar_status === 'complete' ? 'เสร็จสิ้น' : 'รอดำเนินการ'
+                r.calendar_status === 'complete' ? 'Complete' : (r.calendar_status === 'cancelled' ? 'Cancelled' : 'Pending')
             ]);
 
             doc.autoTable({
@@ -6983,7 +6983,7 @@ function loadDashboard() {
 
             const content = document.getElementById('historyModalContent');
             if (histRecords.length === 0) {
-                content.innerHTML = `<div class="text-center text-gray-400 mt-10 font-medium flex flex-col items-center"><span class="text-3xl mb-2">📄</span>ไม่มีประวัติ ${type} สำหรับเครื่องมือนี้</div>`;
+                content.innerHTML = `<div class="text-center text-gray-400 mt-10 font-medium flex flex-col items-center"><span class="text-3xl mb-2">📄</span>No ${type} history found for this equipment</div>`;
                 return;
             }
 
@@ -7073,21 +7073,21 @@ function loadDashboard() {
         <div class="p-2.5 border-b border-gray-100 dark:border-slate-800">
             <div class="relative">
                 <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none z-10"></i>
-                <input type="text" id="colFilterSearch" placeholder="ค้นหาตัวเลือก..." oninput="renderColumnFilterList()"
+                <input type="text" id="colFilterSearch" placeholder="Search options..." oninput="renderColumnFilterList()"
                     style="padding-left: 2.25rem !important;"
                     class="w-full pr-3 py-1.5 text-xs rounded-lg glass-input border border-gray-200 dark:border-slate-700">
             </div>
             <div class="flex justify-between items-center mt-2 px-0.5">
-                <button type="button" onclick="selectAllColumnFilter(true)" class="text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:underline">เลือกทั้งหมด</button>
-                <button type="button" onclick="selectAllColumnFilter(false)" class="text-[11px] font-semibold text-gray-500 hover:underline">ล้างการเลือก</button>
+                <button type="button" onclick="selectAllColumnFilter(true)" class="text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:underline">Select All</button>
+                <button type="button" onclick="selectAllColumnFilter(false)" class="text-[11px] font-semibold text-gray-500 hover:underline">Clear Selection</button>
             </div>
         </div>
         <div id="colFilterList" class="p-2 max-h-52 overflow-y-auto custom-scroll space-y-1 text-xs">
             <!-- Checkbox options dynamically inserted -->
         </div>
         <div class="p-2.5 bg-gray-50/90 dark:bg-slate-800/90 border-t border-gray-100 dark:border-slate-800 flex justify-between items-center gap-2">
-            <button type="button" onclick="resetThisColumnFilter()" class="px-3 py-1.5 text-xs text-gray-500 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg font-medium transition">ล้างตัวกรองนี้</button>
-            <button type="button" onclick="applyColumnFilter()" class="px-4 py-1.5 text-xs bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg shadow-sm transition">ตกลง</button>
+            <button type="button" onclick="resetThisColumnFilter()" class="px-3 py-1.5 text-xs text-gray-500 hover:bg-gray-200 dark:hover:bg-slate-700 rounded-lg font-medium transition">Reset Filter</button>
+            <button type="button" onclick="applyColumnFilter()" class="px-4 py-1.5 text-xs bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-lg shadow-sm transition">Apply</button>
         </div>
     </div>
 </body>

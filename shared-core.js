@@ -45,15 +45,15 @@
             { id: 1770461142946, name: "Micro Lab" }
         ],
         technicians: [
-            "บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด",
-            "บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด",
-            "บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด",
-            "บริษัท บูชิ (ไทยแลนด์) จำกัด",
-            "นายปรีชา ภูวโชติธนากุล",
-            "ห้างหุ้นส่วนจำกัด เอ็น.วาย.อาร์",
-            "บริษัท เอ็นวิชั่น แล็บซิสเต็ม จำกัด",
-            "บริษัท เอส.เอ.(ขอนแก่น) จำกัด",
-            "บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"
+            "Greattech Cybernetics Co., Ltd.",
+            "NextBio (Thailand) Co., Ltd.",
+            "Alfa Laval (Thailand) Co., Ltd.",
+            "Buchi (Thailand) Co., Ltd.",
+            "Preecha Phuachotthanakul",
+            "N.Y.R. Limited Partnership",
+            "Envision Lab System Co., Ltd.",
+            "S.A. (Khon Kaen) Co., Ltd.",
+            "Mettler-Toledo (Thailand) Co., Ltd."
         ],
         reporters: [
             "Laboratory Technician",
@@ -154,29 +154,29 @@
             { id: "EQ-084", name: "Peristaltic pump (Lab N3), Shenchen no.2", building_id: 6, serial: "PP-N32", custodian: "Admin" },
             { id: "EQ-085", name: "Peristaltic pump (Lab N3), Shenchen no.3", building_id: 6, serial: "PP-N33", custodian: "Admin" },
             { id: "EQ-086", name: "Peristaltic pump (BT101F) from N'Ae", building_id: 6, serial: "PP-AE", custodian: "Admin" },
-            { id: "EQ-087", name: "Spray dry (ฺB-290)", building_id: 1770461142946, serial: "SD-ML", custodian: "Kridsana Krisomdee" },
+            { id: "EQ-087", name: "Spray dry (B-290)", building_id: 1770461142946, serial: "SD-ML", custodian: "Kridsana Krisomdee" },
             { id: "EQ-088", name: "Refrigerator, Panasonic", building_id: 1770461142946, serial: "PAN-ML", custodian: "Kridsana Krisomdee" },
             { id: "EQ-089", name: "Rotary evaporator, Eyela", building_id: 1770461142946, serial: "EYE-ML", custodian: "Kridsana Krisomdee" },
             { id: "EQ-090", name: "pH & CD meter", building_id: 6, serial: "PH-CD", custodian: "Admin" }
         ],
         records: [
-            { id: 1770458821533, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-07-16", next_service_date: "2026-07-16", maintenance_cost: "8000", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "", additional_files: ["Demo_Manual_v1.pdf", "Calibration_Cert.pdf"] },
-            { id: 1770459393734, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2024-07-24", next_service_date: "2025-08-07", maintenance_cost: "15300", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770459648390, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-08-07", next_service_date: "", maintenance_cost: "29200", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770459871942, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-03-31", next_service_date: "", maintenance_cost: "51100", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770460540632, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-11-17", next_service_date: "", maintenance_cost: "6650", technicians: ["บริษัท เน็กซ์ไบโอ (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770460788184, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-06-18", next_service_date: "2026-06-18", maintenance_cost: "93000", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770461421061, equipment_name: "Spray dry (ฺB-290)", building: "Micro Lab", type: "repair", service_date: "2025-07-09", next_service_date: "", maintenance_cost: "5200", technicians: ["บริษัท บูชิ (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770461915055, equipment_name: "Refrigerator, Panasonic", building: "Micro Lab", type: "repair", service_date: "2025-04-03", next_service_date: "", maintenance_cost: "3400", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462031456, equipment_name: "3-Door Refrigerator (4C), Natural (no.2)", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-03-13", next_service_date: "", maintenance_cost: "9000", technicians: ["นายปรีชา ภูวโชติธนากุล"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462398376, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-07", next_service_date: "", maintenance_cost: "290000", technicians: ["ห้างหุ้นส่วนจำกัด เอ็น.วาย.อาร์"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462497841, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-09", next_service_date: "", maintenance_cost: "349245", technicians: ["บริษัท เอ็นวิชั่น แล็บซิสเต็ม จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462803655, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2024-12-12", next_service_date: "", maintenance_cost: "28000", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770462917214, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2025-06-19", next_service_date: "", maintenance_cost: "14800", technicians: ["บริษัท เอส.เอ.(ขอนแก่น) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770463587072, equipment_name: "pH & CD meter", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-01-31", next_service_date: "", maintenance_cost: "1475", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770464269413, equipment_name: "Moisture analyzer", building: "PP2_General Micro Lab", type: "calibration", service_date: "2025-10-16", next_service_date: "2026-10-16", maintenance_cost: "14590", technicians: ["บริษัท เมทเล่อร์-โทเลโด (ประเทศไทย) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770464690031, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-07-06", next_service_date: "2024-07-06", maintenance_cost: "16500", technicians: ["บริษัท เกรทเทค ไซเบอร์เนติกส์ จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
-            { id: 1770465149396, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-02-16", next_service_date: "2024-02-16", maintenance_cost: "99278", technicians: ["บริษัท อัลฟา ลาวาล (ไทยแลนด์) จำกัด"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" }
+            { id: 1770458821533, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-07-16", next_service_date: "2026-07-16", maintenance_cost: "8000", technicians: ["Greattech Cybernetics Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "", additional_files: ["Demo_Manual_v1.pdf", "Calibration_Cert.pdf"] },
+            { id: 1770459393734, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2024-07-24", next_service_date: "2025-08-07", maintenance_cost: "15300", technicians: ["NextBio (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770459648390, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-08-07", next_service_date: "", maintenance_cost: "29200", technicians: ["NextBio (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770459871942, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-03-31", next_service_date: "", maintenance_cost: "51100", technicians: ["NextBio (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770460540632, equipment_name: "Water Purifier (Arioso UP900))", building: "PP2_Washing room", type: "repair", service_date: "2025-11-17", next_service_date: "", maintenance_cost: "6650", technicians: ["NextBio (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770460788184, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2024-06-18", next_service_date: "2026-06-18", maintenance_cost: "93000", technicians: ["Alfa Laval (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770461421061, equipment_name: "Spray dry (B-290)", building: "Micro Lab", type: "repair", service_date: "2025-07-09", next_service_date: "", maintenance_cost: "5200", technicians: ["Buchi (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770461915055, equipment_name: "Refrigerator, Panasonic", building: "Micro Lab", type: "repair", service_date: "2025-04-03", next_service_date: "", maintenance_cost: "3400", technicians: ["Preecha Phuachotthanakul"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462031456, equipment_name: "3-Door Refrigerator (4C), Natural (no.2)", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-03-13", next_service_date: "", maintenance_cost: "9000", technicians: ["Preecha Phuachotthanakul"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462398376, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-07", next_service_date: "", maintenance_cost: "290000", technicians: ["N.Y.R. Limited Partnership"], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462497841, equipment_name: "Centrifuge Floor Type (Lynx4000))", building: "PP2_General Micro Lab", type: "repair", service_date: "2024-08-09", next_service_date: "", maintenance_cost: "349245", technicians: ["Envision Lab System Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462803655, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2024-12-12", next_service_date: "", maintenance_cost: "28000", technicians: ["S.A. (Khon Kaen) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770462917214, equipment_name: "Rotary evaporator, Eyela", building: "Micro Lab", type: "repair", service_date: "2025-06-19", next_service_date: "", maintenance_cost: "14800", technicians: ["S.A. (Khon Kaen) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770463587072, equipment_name: "pH & CD meter", building: "PP2_Production Trial Unit (P16)", type: "repair", service_date: "2025-01-31", next_service_date: "", maintenance_cost: "1475", technicians: ["Mettler-Toledo (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770464269413, equipment_name: "Moisture analyzer", building: "PP2_General Micro Lab", type: "calibration", service_date: "2025-10-16", next_service_date: "2026-10-16", maintenance_cost: "14590", technicians: ["Mettler-Toledo (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770464690031, equipment_name: "Pilot Spray Dry", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-07-06", next_service_date: "2024-07-06", maintenance_cost: "16500", technicians: ["Greattech Cybernetics Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" },
+            { id: 1770465149396, equipment_name: "Separator (Alfa Laval)", building: "PP2_Production Trial Unit (P16)", type: "calibration", service_date: "2023-02-16", next_service_date: "2024-02-16", maintenance_cost: "99278", technicians: ["Alfa Laval (Thailand) Co., Ltd."], reporter: "Kridsana Krisomdee", calendar_status: "complete", po_file: "" }
         ],
         bookings: [
             {
@@ -206,28 +206,28 @@
                 timestamp: "2024-07-16T08:30:00.000Z",
                 user: "Administrator",
                 action: "System Init",
-                details: "ระบบ MPIR Lab Suite เริ่มต้นฐานข้อมูล Seed Data สมบูรณ์"
+                details: "MPIR Lab Suite seed database initialized."
             },
             {
                 id: 1770458821533,
                 timestamp: "2024-07-16T10:15:00.000Z",
                 user: "Kridsana Krisomdee",
                 action: "Add Record",
-                details: "บันทึกการ Calibration: Pilot Spray Dry (บ.เกรทเทค ไซเบอร์เนติกส์)"
+                details: "Calibration recorded: Pilot Spray Dry (Greattech Cybernetics Co., Ltd.)"
             },
             {
                 id: 1770460788184,
                 timestamp: "2024-08-09T14:20:00.000Z",
                 user: "Kridsana Krisomdee",
                 action: "Add Record",
-                details: "บันทึกการ Repair: Centrifuge Floor Type (บ.เอ็นวิชั่น แล็บซิสเต็ม)"
+                details: "Repair recorded: Centrifuge Floor Type (Envision Lab System Co., Ltd.)"
             },
             {
                 id: 1770464269413,
                 timestamp: "2025-10-16T09:00:00.000Z",
                 user: "Kridsana Krisomdee",
                 action: "Add Record",
-                details: "บันทึกการ Calibration: Moisture analyzer (บ.เมทเล่อร์-โทเลโด)"
+                details: "Calibration recorded: Moisture analyzer (Mettler-Toledo (Thailand) Co., Ltd.)"
             }
         ]
     };
@@ -1014,8 +1014,8 @@
                     state.auditLogs.forEach(log => {
                         if (log && typeof log === 'object' && (log.action === 'Delete Equipment' || log.action === 'ลบเครื่องมือ') && log.details) {
                             const rawDetails = String(log.details);
-                            const match = rawDetails.match(/ลบเครื่องมือ\s*["']?([^"']+)["']?/i);
-                            const rawTarget = match ? match[1].trim() : rawDetails.replace(/^Delete Equipment\s*[:\-]?\s*/i, '').trim();
+                            const match = rawDetails.match(/(?:ลบเครื่องมือ|Deleted\s+equipment)\s*["']?([^"']+)["']?/i);
+                            const rawTarget = match ? match[1].trim() : rawDetails.replace(/^Delete\s*Equipment\s*[:\-]?\s*/i, '').trim();
                             if (rawTarget) {
                                 // If the equipment is actively present in eqList, or is Vacuum packager / Packing machine, never re-delete it!
                                 const isCurrentlyActive = (eqList || []).some(e =>
@@ -1592,11 +1592,11 @@
                 a.click();
                 document.body.removeChild(a);
                 setTimeout(() => URL.revokeObjectURL(url), 2000);
-                LabAlert.toast('success', 'สำรองข้อมูลรวมทั้ง 2 ระบบ (พร้อมบีบอัดไฟล์แนบ) เรียบร้อยแล้ว');
+                LabAlert.toast('success', 'Unified backup (with compressed attachments) created successfully.');
                 return true;
             } catch (err) {
                 console.error("exportCombinedBackup error:", err);
-                LabAlert.error('เกิดข้อผิดพลาดในการสร้างไฟล์สำรองข้อมูล', 'Backup Failed');
+                LabAlert.error('Failed to create backup file.', 'Backup Failed');
                 return false;
             }
         },
@@ -1613,7 +1613,7 @@
                 } else if (typeof fileOrJson === 'object' && fileOrJson !== null) {
                     payload = fileOrJson;
                 } else {
-                    throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");
+                    throw new Error("Invalid file format");
                 }
 
                 const hasUsers = payload.users && (Array.isArray(payload.users) || typeof payload.users === 'object');
@@ -1622,7 +1622,7 @@
                 const hasBookings = Array.isArray(payload.bookings);
 
                 if (!hasUsers && !hasEquip && !hasRecords && !hasBookings) {
-                    throw new Error("โครงสร้างไฟล์ JSON ไม่ใช่ข้อมูลของระบบ Lab Suite");
+                    throw new Error("JSON file structure is not a valid Lab Suite backup");
                 }
 
                 const currentState = this.getState();
@@ -1737,7 +1737,7 @@
                     localStorage.setItem('carePlusAuditLog', JSON.stringify(importedAudit));
                 }
 
-                LabAlert.toast('success', `นำเข้าข้อมูลเรียบร้อยแล้ว (การจอง: ${importedBookings.length} รายการ, การซ่อม: ${importedRecords.length} รายการ)`);
+                LabAlert.toast('success', `Data imported successfully (Bookings: ${importedBookings.length}, Maintenance Records: ${importedRecords.length})`);
 
                 if (typeof onSuccess === 'function') {
                     onSuccess(newState);
@@ -1747,7 +1747,7 @@
                 return true;
             } catch (err) {
                 console.error("importCombinedBackup error:", err);
-                LabAlert.error(`เกิดข้อผิดพลาด: ${err.message || 'โครงสร้างไฟล์ไม่ถูกต้อง'}`, 'นำเข้าข้อมูลไม่สำเร็จ');
+                LabAlert.error(`Error: ${err.message || 'Invalid file structure'}`, 'Import Failed');
                 return false;
             }
         },
@@ -1804,11 +1804,11 @@
         // --- Admin Data Retention Purge: Cleans old user transactions to free Firebase Spark quota ---
         async purgeUserTransactions(period, adminUser) {
             if (!adminUser || adminUser.role !== 'admin') {
-                throw new Error("สิทธิ์ไม่ถูกต้อง: เฉพาะผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถล้างข้อมูลได้");
+                throw new Error("Unauthorized: Only Administrators can purge data.");
             }
 
             const cutoff = this.getCutoffDate(period);
-            if (!cutoff) throw new Error("กรุณาเลือกช่วงเวลาการลบที่ถูกต้อง");
+            if (!cutoff) throw new Error("Please select a valid retention period.");
 
             const state = this.getState();
             const originalBookings = (state.bookings || []).length;
@@ -1985,20 +1985,20 @@
         changePassword(oldPassword, newPassword) {
             const currentUser = this.getCurrentUser();
             if (!currentUser) {
-                return { success: false, message: 'กรุณาเข้าสู่ระบบก่อนเปลี่ยนรหัสผ่าน' };
+                return { success: false, message: 'Please sign in before changing your password.' };
             }
             if (!oldPassword || !newPassword) {
-                return { success: false, message: 'กรุณากรอกรหัสผ่านเดิมและรหัสผ่านใหม่' };
+                return { success: false, message: 'Please enter both current password and new password.' };
             }
             if (String(currentUser.password) !== String(oldPassword).trim()) {
-                return { success: false, message: 'รหัสผ่านเดิมไม่ถูกต้อง' };
+                return { success: false, message: 'Current password is incorrect.' };
             }
             const cleanNew = String(newPassword).trim();
             if (cleanNew.length < 4) {
-                return { success: false, message: 'รหัสผ่านใหม่ต้องมีความยาวอย่างน้อย 4 ตัวอักษร' };
+                return { success: false, message: 'New password must be at least 4 characters long.' };
             }
             if (String(oldPassword).trim() === cleanNew) {
-                return { success: false, message: 'รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านเดิม' };
+                return { success: false, message: 'New password must be different from current password.' };
             }
 
             const state = LabStateBridge.getState();
@@ -2008,7 +2008,7 @@
             );
 
             if (uIdx === -1) {
-                return { success: false, message: 'ไม่พบข้อมูลผู้ใช้ในระบบ' };
+                return { success: false, message: 'User account not found in the system.' };
             }
 
             state.users[uIdx].password = cleanNew;
@@ -2018,7 +2018,7 @@
             // Update current memory user reference if needed
             currentUser.password = cleanNew;
 
-            return { success: true, message: 'เปลี่ยนรหัสผ่านสำเร็จเรียบร้อย' };
+            return { success: true, message: 'Password changed successfully.' };
         },
 
         syncSession() {
@@ -2143,12 +2143,12 @@
 
             if (typeof Swal !== 'undefined') {
                 const defaults = this.getSwalDefaults();
-                let title = 'ยืนยันการดำเนินการ?';
+                let title = 'Confirm Action?';
                 let text = '';
                 let html = undefined;
                 let icon = 'warning';
-                let confirmText = 'ยืนยัน';
-                let cancelText = 'ยกเลิก';
+                let confirmText = 'Confirm';
+                let cancelText = 'Cancel';
                 let confirmColor = defaults.confirmButtonColor;
 
                 if (typeof options === 'string') {
@@ -2198,7 +2198,7 @@
                 const defaults = this.getSwalDefaults();
                 return Swal.fire({
                     icon: 'success',
-                    title: title || 'สำเร็จ',
+                    title: title || 'Success',
                     text: text || '',
                     confirmButtonColor: defaults.confirmButtonColor,
                     background: defaults.background,
@@ -2213,7 +2213,7 @@
                 const defaults = this.getSwalDefaults();
                 return Swal.fire({
                     icon: 'error',
-                    title: title || 'เกิดข้อผิดพลาด',
+                    title: title || 'Error',
                     text: text || '',
                     confirmButtonColor: '#F43F5E',
                     background: defaults.background,
@@ -2255,7 +2255,7 @@
             try {
                 const d = new Date(dateStr);
                 if (isNaN(d.getTime())) return dateStr;
-                return d.toLocaleDateString('th-TH', {
+                return d.toLocaleDateString('en-US', {
                     day: 'numeric',
                     month: 'short',
                     year: 'numeric'
@@ -2277,7 +2277,7 @@
 
         formatMoney(val) {
             const num = parseFloat(val) || 0;
-            return '฿' + num.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            return '฿' + num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
         },
 
         setInlineError(inputEl, msg) {
@@ -2331,7 +2331,7 @@
                 pInput.value = p;
                 this.clearInlineError(pInput);
             }
-            LabAlert.toast('info', `ใช้บัญชีทดสอบ: ${u}`, 1500);
+            LabAlert.toast('info', `Demo account selected: ${u}`, 1500);
         }
     };
 
@@ -2409,18 +2409,18 @@
                 this.isConnecting = false;
                 this._initPromise = null;
                 window.dispatchEvent(new CustomEvent('labCloudStatusChange', { detail: this.getStatus() }));
-                LabAlert.toast('info', 'ตัดการเชื่อมต่อ Cloud เรียบร้อยแล้ว (กำลังทำงานแบบ Local-first)');
+                LabAlert.toast('info', 'Cloud disconnected (running in Local-first mode)');
                 return;
             }
             localStorage.setItem(this.CONFIG_KEY, JSON.stringify(cfg));
             this.init().then(ok => {
                 window.dispatchEvent(new CustomEvent('labCloudStatusChange', { detail: this.getStatus() }));
                 if (ok) {
-                    LabAlert.toast('success', 'เชื่อมต่อ Firebase Cloud สำเร็จ');
+                    LabAlert.toast('success', 'Connected to Firebase Cloud successfully');
                     // Initial push
                     this.syncToCloud(LabStateBridge.getState());
                 } else {
-                    LabAlert.toast('warning', 'บันทึกการตั้งค่าแล้ว แต่ยังไม่สามารถเชื่อมต่อ Cloud ได้ (กำลังทำงานแบบ Local)');
+                    LabAlert.toast('warning', 'Config saved, but could not connect to Cloud (running Locally)');
                 }
             });
         },
@@ -3115,7 +3115,7 @@
             const remaining = users.length - maxDisplay;
             const safeList = LabSmart.escapeHtml(users.map(u => u.name || u.username).join(', '));
 
-            let html = `<div class="lab-presence-stack flex items-center" style="display: inline-flex; align-items: center; margin-right: 0.5rem;" title="ผู้ใช้ออนไลน์ในระบบ ${users.length} คน: ${safeList}">`;
+            let html = `<div class="lab-presence-stack flex items-center" style="display: inline-flex; align-items: center; margin-right: 0.5rem;" title="${users.length} active user(s) online: ${safeList}">`;
             displayUsers.forEach((u, i) => {
                 const [c1, c2] = this.getColorPair(u.username || u.name);
                 const init = LabSmart.escapeHtml(this.getInitials(u.name || u.username));
@@ -3128,7 +3128,7 @@
             });
             if (remaining > 0) {
                 html += `
-                    <div style="width: 28px; height: 28px; border-radius: 50%; background: #64748B; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; border: 2px solid #ffffff; margin-left: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 1;" title="และอีก ${remaining} คน">
+                    <div style="width: 28px; height: 28px; border-radius: 50%; background: #64748B; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; border: 2px solid #ffffff; margin-left: -8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); z-index: 1;" title="and ${remaining} more">
                         +${remaining}
                     </div>
                 `;
@@ -3158,14 +3158,14 @@
             btns.forEach(btn => {
                 btn.classList.toggle('active', active);
                 btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-                btn.title = active ? 'ย่อหน้าจอกลับขนาดปกติ (Exit Fullscreen)' : 'ขยายเต็มหน้าจอ (Fullscreen)';
+                btn.title = active ? 'Exit Fullscreen' : 'Enter Fullscreen';
                 const icon = btn.querySelector('i');
                 if (icon) {
                     icon.className = active ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
                 }
                 const label = btn.querySelector('.fs-btn-label');
                 if (label) {
-                    label.textContent = active ? 'ย่อหน้าจอ' : 'เต็มหน้าจอ';
+                    label.textContent = active ? 'Exit Full' : 'Fullscreen';
                 }
             });
 
@@ -3196,7 +3196,7 @@
                     // Fallback to CSS immersive fullscreen on iOS Safari / restricted webviews
                 }
                 this.updateButtonsUI();
-                LabAlert.toast('info', 'เปิดโหมดขยายเต็มหน้าจอแล้ว', 1400);
+                LabAlert.toast('info', 'Fullscreen mode enabled', 1400);
             } else {
                 document.documentElement.classList.remove('lab-fullscreen-active');
                 document.body?.classList.remove('lab-fullscreen-active');
@@ -3212,7 +3212,7 @@
                     }
                 } catch (e) { }
                 this.updateButtonsUI();
-                LabAlert.toast('info', 'ออกจากโหมดขยายเต็มหน้าจอ', 1400);
+                LabAlert.toast('info', 'Exited fullscreen mode', 1400);
             }
         },
 

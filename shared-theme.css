@@ -484,6 +484,12 @@ html.dark .swal2-html-container {
 }
 
 /* --- 3. Base Styles & Reset Helpers --- */
+html, body {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+    overscroll-behavior-x: none !important;
+}
+
 body {
     font-family: var(--font-sans);
     background-color: var(--color-bg-base);
@@ -1976,32 +1982,47 @@ body.theme-careplus {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
     padding: 0.25rem 0.15rem 0.75rem 0.15rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.mobile-greeting-bar > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .mobile-greeting-title {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 800;
     color: #0F172A;
     line-height: 1.25;
     letter-spacing: -0.02em;
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .mobile-greeting-sub {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     color: #64748B;
     margin-top: 0.15rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .mobile-greeting-actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     flex-shrink: 0;
 }
 
@@ -2192,16 +2213,14 @@ body.theme-careplus {
     white-space: nowrap;
 }
 
-/* Horizontal Scrollable Filter Pills (KosMate "Semua | Terisi | Kosong" Style) */
+/* Wrapped Filter Pills (No sideways page/container scroll required) */
 .mobile-filter-pills {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding: 0.25rem 0.1rem 0.65rem 0.1rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.25rem 0.1rem 0.5rem 0.1rem;
+    max-width: 100%;
 }
 
 .mobile-filter-pills::-webkit-scrollbar {
@@ -2371,7 +2390,37 @@ html.lab-fullscreen-active #mainApp>div {
     padding-right: 0.75rem !important;
 }
 
-/* Responsive Breakpoints & Anti-Overlap Safeguards */
+/* Responsive Breakpoints, Single-Direction Vertical Scroll & Top Bar De-duplication */
+#app,
+#mainApp,
+#app > .container,
+#mainApp > div,
+.page,
+.ios-card,
+.glass {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#app > .container,
+#mainApp > div,
+.page {
+    overflow-x: clip;
+}
+
+/* Preserve horizontal scrolling strictly for Data Tables */
+.table-container,
+.data-table-scroll-wrap,
+.table-responsive,
+.glass-table-scroll,
+.overflow-x-auto:has(table) {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-x: contain !important;
+}
+
 @media (min-width: 901px) {
     .mobile-bottom-nav {
         display: none !important;
@@ -2379,6 +2428,55 @@ html.lab-fullscreen-active #mainApp>div {
 }
 
 @media (max-width: 900px) {
+    /* Remove duplicate buttons (Fullscreen, Bell, Switch System) from top nav on mobile */
+    .navbar-container .mobile-hide-top-dup,
+    #mainApp > nav .mobile-hide-top-dup,
+    .navbar-container .app-switch-btn,
+    #mainApp > nav .app-switch-btn,
+    .navbar-container .lab-fullscreen-btn,
+    #mainApp > nav .lab-fullscreen-btn,
+    #nav-notify-btn,
+    #nav-notify-btn-cp {
+        display: none !important;
+    }
+
+    /* Ensure topmost navbar fits cleanly inside mobile viewport with zero right-edge overflow */
+    .navbar-container,
+    #mainApp > nav {
+        max-width: 100% !important;
+        width: auto !important;
+        margin-left: 0.5rem !important;
+        margin-right: 0.5rem !important;
+        box-sizing: border-box !important;
+    }
+
+    .navbar-container .glass-nav,
+    #mainApp > nav > div:first-child {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0.6rem 0.75rem !important;
+        gap: 0.5rem !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .nav-brand-group,
+    #mainApp > nav > div:first-child > div:first-child {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        overflow: hidden !important;
+    }
+
+    .navbar-container .glass-nav > div:last-child,
+    #mainApp > nav > div:first-child > div:last-child {
+        flex-shrink: 0 !important;
+        gap: 0.35rem !important;
+    }
+
+    #nav-active-presence {
+        display: none !important;
+    }
+
     .mobile-kosmate-hub {
         display: block;
     }
@@ -2401,6 +2499,19 @@ html.lab-fullscreen-active #mainApp>div {
 
     body {
         padding-bottom: 96px !important;
+    }
+
+    /* Prevent horizontal overflow from calendar/chart containers on mobile */
+    #calendarContainer,
+    #calendar,
+    #costChartContainer {
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    #calendar > div,
+    .calendar-day {
+        min-width: 0 !important;
     }
 
     /* Prevent floating elements or footer buttons from colliding with bottom nav */
