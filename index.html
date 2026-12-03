@@ -21,15 +21,16 @@
       corePlugins: { preflight: false }
     };
   </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="THSarabunNew.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script defer src="THSarabunNew.js"></script>
 
   <style>
     :root {
@@ -1874,9 +1875,10 @@
   <datalist id="list-locations"></datalist>
   <datalist id="list-custodians"></datalist>
 
-  <div id="app">
+  <main id="app" role="main">
+    <h1 class="sr-only">MPIR Lab Book+ Equipment Scheduler</h1>
 
-    <nav id="navbar" class="navbar-container hidden">
+    <nav id="navbar" class="navbar-container hidden" aria-label="Primary Navigation">
       <div class="glass-nav" style="border-top: 4px solid #0F766E;">
         <div class="nav-brand-group">
           <div class="brand-icon"
@@ -1907,8 +1909,14 @@
 
           <div id="nav-active-presence" class="hidden sm:flex items-center mr-1"></div>
 
+          <button type="button" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-teal-500 hover:text-teal-700 transition cursor-pointer"
+            onclick="LabCommandBar.open()" title="Quick Command Palette (Ctrl+K)" aria-label="Open quick command palette">
+            <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+            <span class="lab-cmd-kbd">Ctrl+K</span>
+          </button>
+
           <button class="nav-action-btn mobile-hide-top-dup" id="nav-notify-btn" onclick="app.showWarningsModal()"
-            title="Notifications">
+            title="Notifications" aria-label="Open notifications">
             <i class="fa-solid fa-bell"></i>
             <span id="nav-notify-badge" class="hidden">0</span>
           </button>
@@ -1931,17 +1939,17 @@
           </div>
 
           <button class="nav-action-btn lab-fullscreen-btn mobile-hide-top-dup" onclick="LabFullscreen.toggle()"
-            title="Enter Fullscreen"
+            title="Enter Fullscreen" aria-label="Toggle fullscreen mode"
             style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.3);">
             <i class="fa-solid fa-expand"></i>
           </button>
 
-          <button class="nav-action-btn" onclick="app.openChangePasswordModal()" title="Change Password"
+          <button class="nav-action-btn" onclick="app.openChangePasswordModal()" title="Change Password" aria-label="Change password"
             style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.3);">
             <i class="fa-solid fa-lock"></i>
           </button>
 
-          <button class="nav-action-btn" onclick="app.logout()" title="Sign Out"
+          <button class="nav-action-btn" onclick="app.logout()" title="Sign Out" aria-label="Sign out"
             style="color: var(--color-accent-rose); border-color: rgba(244, 63, 94, 0.3);">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
@@ -1998,7 +2006,7 @@
             <div class="login-input-group">
               <i class="fa-solid fa-lock login-input-icon"></i>
               <input type="password" id="login-pass" required placeholder="••••••••" autocomplete="current-password">
-              <button type="button" class="login-password-toggle" onclick="LabSmart.togglePassword('login-pass', this)" title="Show/Hide Password">
+              <button type="button" class="login-password-toggle" onclick="LabSmart.togglePassword('login-pass', this)" title="Show/Hide Password" aria-label="Toggle password visibility">
                 <i class="fa-solid fa-eye"></i>
               </button>
             </div>
@@ -2026,14 +2034,14 @@
             <div class="mobile-greeting-sub">Welcome to MPIR Lab Book+ Equipment Suite</div>
           </div>
           <div class="mobile-greeting-actions">
-            <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen">
+            <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
               <i class="fa-solid fa-expand"></i>
             </button>
-            <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="Notifications">
+            <button type="button" class="mobile-icon-circle-btn" onclick="app.showWarningsModal()" title="Notifications" aria-label="Open notifications">
               <i class="fa-regular fa-bell"></i>
               <span id="mob-notify-dot" class="hidden" style="position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:#EF4444; border:1.5px solid #fff;"></span>
             </button>
-            <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0284C7; border-color:#BAE6FD; background:#F0F9FF;" title="Switch to Lab Care+">
+            <a href="CarePlus.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0284C7; border-color:#BAE6FD; background:#F0F9FF;" title="Switch to Lab Care+" aria-label="Switch to Lab Care+">
               <i class="fa-solid fa-screwdriver-wrench"></i>
             </a>
           </div>
@@ -2050,15 +2058,15 @@
             </div>
           </div>
           <div class="mobile-hero-pills">
-            <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('avail')">
+            <span class="mobile-hero-pill" role="button" tabindex="0" onclick="app.quickFilterEquipments('avail')">
               <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
               <span><strong id="mobHeroAvailCount">0</strong> Available</span>
             </span>
-            <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('busy')">
+            <span class="mobile-hero-pill" role="button" tabindex="0" onclick="app.quickFilterEquipments('busy')">
               <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
               <span><strong id="mobHeroBusyCount">0</strong> In Use</span>
             </span>
-            <span class="mobile-hero-pill" onclick="app.quickFilterEquipments('care')">
+            <span class="mobile-hero-pill" role="button" tabindex="0" onclick="app.quickFilterEquipments('care')">
               <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
               <span><strong id="mobHeroCareCount">0</strong> Care+</span>
             </span>
@@ -2727,7 +2735,7 @@
 
             <div class="form-group">
               <label><i class="fa-regular fa-calendar-check text-teal-600 mr-1"></i> Start Date & Time</label>
-              <input type="datetime-local" id="bk-start" required onchange="app.validateDates()"
+              <input type="datetime-local" id="bk-start" required onchange="app.validateDates()" title="Select booking start date and time"
                 class="glass-input w-full font-medium">
             </div>
             <div class="form-group">
@@ -2745,7 +2753,7 @@
                     onclick="app.addDurationMinutes(120)" title="Add 2 hours">+2h</button>
                 </div>
               </div>
-              <input type="datetime-local" id="bk-end" required onchange="app.validateDates()"
+              <input type="datetime-local" id="bk-end" required onchange="app.validateDates()" title="Select booking end date and time"
                 class="glass-input w-full font-medium">
             </div>
 
@@ -2811,7 +2819,7 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label>Repeat end date</label>
-                  <input type="date" id="bk-repeat-end" disabled>
+                  <input type="date" id="bk-repeat-end" disabled title="Select repeat end date">
                 </div>
                 <div class="form-group flex items-center" style="margin-top: 1.5rem;">
                   <label style="display:flex; align-items:center; gap: 0.5rem; cursor: pointer;">
@@ -2971,7 +2979,7 @@
               <i class="fa-solid fa-download"></i> Backup All (2 Systems)
             </button>
             <div>
-              <input type="file" id="import-json" accept=".json" class="hidden"
+              <input type="file" id="import-json" accept=".json" class="hidden" title="Choose JSON backup file"
                 onchange="app.importData(event)">
               <button class="btn" style="background-color: var(--warning);"
                 onclick="document.getElementById('import-json').click()">
@@ -3253,7 +3261,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
   <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" aria-label="Mobile Navigation">
     <button type="button" class="mobile-nav-item active" id="bnav-dashboard" onclick="app.showView('dashboard-view')">
@@ -3265,7 +3273,7 @@
       <span>Equip</span>
     </button>
     <div class="mobile-fab-wrap">
-      <button type="button" class="mobile-fab-btn" id="bnav-fab-add" onclick="app.openAddEntry()" title="Quick Book">
+      <button type="button" class="mobile-fab-btn" id="bnav-fab-add" onclick="app.openAddEntry()" title="Quick Book" aria-label="Quick book equipment">
         <i class="fa-solid fa-plus"></i>
       </button>
       <span class="mobile-fab-label">Book</span>
@@ -3280,11 +3288,11 @@
     </button>
   </nav>
 
-  <div id="modal-eq" class="modal hidden">
+  <div id="modal-eq" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-eq-title">
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modal-eq-title">Add Equipment</h3>
-        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('eq')"><i
+        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('eq')" aria-label="Close modal"><i
             class="fa-solid fa-times"></i></button>
       </div>
       <form onsubmit="app.saveEquipment(event)">
@@ -3311,11 +3319,11 @@
     </div>
   </div>
 
-  <div id="modal-user" class="modal hidden">
+  <div id="modal-user" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-user-title">
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modal-user-title">Add User</h3>
-        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('user')"><i
+        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('user')" aria-label="Close modal"><i
             class="fa-solid fa-times"></i></button>
       </div>
       <form onsubmit="app.saveUser(event)">
@@ -3345,7 +3353,7 @@
     </div>
   </div>
 
-  <div id="modal-cal-day" class="modal hidden">
+  <div id="modal-cal-day" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cal-day-modal-title">
     <div class="modal-content wide">
       <div class="modal-header">
         <div class="flex items-center justify-between flex-wrap gap-2 w-full mr-3">
@@ -3355,7 +3363,7 @@
           </h3>
           <div id="cal-day-header-action"></div>
         </div>
-        <button class="btn-outline btn-icon-only modal-close-btn" style="border:none;" onclick="app.closeModal('cal-day')">
+        <button class="btn-outline btn-icon-only modal-close-btn" style="border:none;" onclick="app.closeModal('cal-day')" aria-label="Close modal">
           <i class="fa-solid fa-times"></i>
         </button>
       </div>
@@ -3366,11 +3374,11 @@
     </div>
   </div>
 
-  <div id="modal-booking" class="modal hidden">
+  <div id="modal-booking" class="modal hidden" role="dialog" aria-modal="true" aria-label="Booking Details">
     <div class="modal-content wide">
       <div class="modal-header">
         <h3><i class="fa-solid fa-calendar-check"></i> Booking Details</h3>
-        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('booking')"><i
+        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('booking')" aria-label="Close modal"><i
             class="fa-solid fa-times"></i></button>
       </div>
       <div id="booking-detail-content" style="font-family: var(--font-data);">
@@ -3389,11 +3397,11 @@
     </div>
   </div>
 
-  <div id="modal-finish" class="modal hidden">
+  <div id="modal-finish" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-finish-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h3><i class="fa-solid fa-flag-checkered"></i> Finish Usage</h3>
-        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('finish')"><i
+        <h3 id="modal-finish-title"><i class="fa-solid fa-clipboard-check"></i> Usage Note / Release Details</h3>
+        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('finish')" aria-label="Close modal"><i
             class="fa-solid fa-times"></i></button>
       </div>
       <form onsubmit="app.submitFinish(event)">
@@ -3405,29 +3413,29 @@
         </div>
 
         <div class="form-group">
-          <label>Usage Details</label>
-          <textarea id="finish-details" rows="3" required></textarea>
+          <label>Usage Details <span style="font-weight:400; color:var(--text-muted); font-size:0.8rem;">(Optional)</span></label>
+          <textarea id="finish-details" rows="3" placeholder="Optional usage summary or outcome..."></textarea>
         </div>
         <div class="form-group">
-          <label>Remarks</label>
-          <textarea id="finish-remarks" rows="2"></textarea>
+          <label>Remarks / Equipment Condition <span style="font-weight:400; color:var(--text-muted); font-size:0.8rem;">(Optional)</span></label>
+          <textarea id="finish-remarks" rows="2" placeholder="Report any equipment issue or note for the next user..."></textarea>
         </div>
 
         <div class="flex justify-end gap-2 mt-4">
           <button type="button" class="btn btn-outline" onclick="app.closeModal('finish')">Cancel</button>
-          <button type="submit" class="btn btn-success"><i class="fa-solid fa-check"></i> Complete</button>
+          <button type="submit" id="btn-submit-finish" class="btn btn-success"><i class="fa-solid fa-check"></i> Save & Release</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="modal-extend" class="modal hidden">
+  <div id="modal-extend" class="modal hidden" role="dialog" aria-modal="true" aria-label="Extend Usage">
     <div class="modal-content" style="max-width: 500px; border-radius: 20px;">
       <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.85rem; margin-bottom: 1rem;">
         <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; color: #0284c7;">
           <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
         </h3>
-        <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;" onclick="app.closeModal('extend')">
+        <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;" onclick="app.closeModal('extend')" aria-label="Close modal">
           <i class="fa-solid fa-times"></i>
         </button>
       </div>
@@ -3453,7 +3461,7 @@
           <label for="extend-new-end" style="font-weight: 700; font-size: 0.82rem; margin-bottom: 0.35rem; display: block; color: var(--text-main);">
             New End Time *
           </label>
-          <input type="datetime-local" id="extend-new-end" required class="glass-input w-full" onchange="app.validateExtendEnd()" style="padding: 0.55rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
+          <input type="datetime-local" id="extend-new-end" required class="glass-input w-full" onchange="app.validateExtendEnd()" title="Select new extended end date and time" style="padding: 0.55rem 0.75rem; font-size: 0.9rem; border-radius: 8px;">
         </div>
 
         <div class="form-group mb-3">
@@ -3476,12 +3484,12 @@
     </div>
   </div>
 
-  <div id="modal-history" class="modal hidden">
+  <div id="modal-history" class="modal hidden" role="dialog" aria-modal="true" aria-label="Equipment History">
     <div class="modal-content wide">
       <div class="modal-header">
         <h3><i class="fa-solid fa-clock-rotate-left"></i> Equipment History: <span id="history-eq-name"></span>
         </h3>
-        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('history')"><i
+        <button class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('history')" aria-label="Close modal"><i
             class="fa-solid fa-times"></i></button>
       </div>
       <div class="table-container">
@@ -3503,7 +3511,7 @@
     </div>
   </div>
 
-  <div id="modal-admin-history" class="modal hidden">
+  <div id="modal-admin-history" class="modal hidden" role="dialog" aria-modal="true" aria-label="Warning History">
     <div class="modal-content wide">
       <div class="modal-header">
         <div class="flex items-center justify-between gap-2.5 w-full mr-2 min-w-0">
@@ -3514,7 +3522,7 @@
           <div id="admin-history-modal-actions" class="shrink-0 flex items-center" style="white-space: nowrap;"></div>
         </div>
         <button class="btn-outline btn-icon-only modal-close-btn" style="border:none;"
-          onclick="app.closeModal('admin-history')"><i class="fa-solid fa-times"></i></button>
+          onclick="app.closeModal('admin-history')" aria-label="Close modal"><i class="fa-solid fa-times"></i></button>
       </div>
       <div class="table-container">
         <table>
@@ -3532,11 +3540,11 @@
     </div>
   </div>
 
-  <div id="modal-eq-qr" class="modal hidden" style="z-index: 1100;">
+  <div id="modal-eq-qr" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-eq-qr-name" style="z-index: 1100;">
     <div class="modal-content text-center" style="max-width: 360px; border-radius: 24px; padding: 1.75rem 1.5rem;">
       <div class="flex justify-between items-center mb-2">
         <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 px-2.5 py-1 rounded-full border border-teal-200/50 dark:border-teal-800/40">Equipment QR Code</span>
-        <button type="button" class="btn-outline btn-icon-only modal-close-btn" style="border:none;" onclick="app.closeModal('eq-qr')">
+        <button type="button" class="btn-outline btn-icon-only modal-close-btn" style="border:none;" onclick="app.closeModal('eq-qr')" aria-label="Close modal">
           <i class="fa-solid fa-times"></i>
         </button>
       </div>
@@ -3556,7 +3564,7 @@
     </div>
   </div>
 
-  <div id="modal-user-warnings" class="modal hidden">
+  <div id="modal-user-warnings" class="modal hidden" role="dialog" aria-modal="true" aria-label="Notifications and Schedule">
     <div class="modal-content" style="max-width: 620px; border-radius: 20px;">
       <div class="modal-header"
         style="border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
@@ -3566,13 +3574,13 @@
             <i class="fa-solid fa-bell" style="color: var(--danger, #ef4444); font-size: 1.1rem;"></i>
           </div>
           <div>
-            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800;">Notifications & Alerts</h3>
+            <h3 style="margin: 0; font-size: 1.15rem; font-weight: 800;">Notifications & Schedule</h3>
             <p style="margin: 0; font-size: 0.8rem; color: var(--text-muted);">
-              Overdue returns and today's equipment schedule</p>
+              Auto-finish status and today's equipment schedule</p>
           </div>
         </div>
         <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;"
-          onclick="app.closeModal('user-warnings')"><i class="fa-solid fa-times"></i></button>
+          onclick="app.closeModal('user-warnings')" aria-label="Close modal"><i class="fa-solid fa-times"></i></button>
       </div>
 
       <div class="flex items-center gap-1.5 p-1 bg-gray-100/90 dark:bg-slate-800/90 rounded-xl mb-4 border border-gray-200/60 dark:border-slate-700/60 select-none">
@@ -3600,10 +3608,10 @@
           <div class="flex justify-between items-center mb-2">
             <h4 id="notify-overdue-title"
               style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-              <i class="fa-solid fa-triangle-exclamation" style="color: var(--danger, #ef4444);"></i>
-              Overdue Bookings
+              <i class="fa-solid fa-circle-check" style="color: var(--success, #10b981);"></i>
+              Auto-Finish Status
             </h4>
-            <span id="notify-overdue-count" class="badge badge-danger">0</span>
+            <span id="notify-overdue-count" class="badge badge-finished">0</span>
           </div>
           <ul id="user-warnings-list"
             style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.6rem;">
@@ -3634,7 +3642,7 @@
     </div>
   </div>
 
-  <div id="modal-firebase-config" class="modal hidden">
+  <div id="modal-firebase-config" class="modal hidden" role="dialog" aria-modal="true" aria-label="Firebase Spark Plan Config">
     <div class="modal-content" style="max-width: 520px; border-radius: 20px;">
       <div class="modal-header"
         style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 1rem;">
@@ -3643,7 +3651,7 @@
           <i class="fa-solid fa-cloud text-teal-600"></i> Firebase Spark Plan Config
         </h3>
         <button class="btn-outline btn-icon-only" style="border:none; font-size: 1.2rem;"
-          onclick="app.closeModal('firebase-config')"><i class="fa-solid fa-times"></i></button>
+          onclick="app.closeModal('firebase-config')" aria-label="Close modal"><i class="fa-solid fa-times"></i></button>
       </div>
       <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.4;">
         Configure Firebase Web App credentials (from Firebase Console &gt; Project settings &gt; General &gt;
@@ -3686,13 +3694,13 @@
     </div>
   </div>
 
-  <div id="modal-change-password" class="modal hidden" style="z-index: 1100;">
+  <div id="modal-change-password" class="modal hidden" role="dialog" aria-modal="true" aria-label="Change Password" style="z-index: 1100;">
     <div class="modal-content" style="max-width: 440px; padding: 1.5rem; border-radius: 20px;">
       <div class="modal-header" style="padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
         <h3 style="font-size: 1.1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
           <i class="fa-solid fa-key" style="color: var(--primary);"></i> Change Password
         </h3>
-        <button type="button" class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('change-password')">
+        <button type="button" class="btn-outline btn-icon-only" style="border:none;" onclick="app.closeModal('change-password')" aria-label="Close modal">
           <i class="fa-solid fa-times"></i>
         </button>
       </div>
@@ -3729,7 +3737,7 @@
     </div>
   </div>
 
-  <div id="modal-docs" class="modal hidden" style="z-index: 1200; display: none;">
+  <div id="modal-docs" class="modal hidden" role="dialog" aria-modal="true" aria-label="Manual and System Design" style="z-index: 1200; display: none;">
     <div class="modal-content"
       style="max-width: 1250px; width: 96vw; height: 92vh; padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);">
       <div class="modal-header"
@@ -4097,6 +4105,31 @@
 
         this.updateUI();
         this.updateFirebaseStatusUI();
+
+        if (!this._autoFinishTimer) {
+          this._autoFinishTimer = setInterval(() => {
+            this.syncAutoFinishExpired();
+          }, 60000);
+        }
+      },
+
+      syncAutoFinishExpired() {
+        if (!this.state || !window.LabStateBridge || typeof LabStateBridge.autoFinishExpiredBookings !== 'function') return false;
+        const changed = LabStateBridge.autoFinishExpiredBookings(this.state);
+        if (changed) {
+          this.saveState();
+          if (typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync();
+          this._lastChartSig = null;
+          const dashVisible = !document.getElementById('dashboard-view')?.classList.contains('hidden');
+          const equipVisible = !document.getElementById('equipment-view')?.classList.contains('hidden');
+          const dtVisible = !document.getElementById('data-table-view')?.classList.contains('hidden');
+          const adminVisible = !document.getElementById('admin-view')?.classList.contains('hidden');
+          if (dashVisible) { this.initCalendar(); this.renderCharts(true); this.updateDashboardMetrics(); }
+          else if (equipVisible) { this.renderEquipmentGrid(); }
+          else if (dtVisible) { this.renderDataTable(false); }
+          else if (adminVisible) { this.renderAdminData(); }
+        }
+        return changed;
       },
 
       loadState() {
@@ -4370,89 +4403,37 @@
 
       checkWarnings() {
         if (!this.state.user) return { userWarnings: [], globalWarnings: [] };
-        const now = new Date();
 
-        const globalWarnings = (this.state.bookings || []).filter(b => {
-          return !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !b.finishDetails && !b.warningDismissed && now > new Date(b.end);
-        });
-
-        let stateChanged = false;
-        globalWarnings.forEach(wBooking => {
-          let userIdx = (this.state.users || []).findIndex(u =>
-            u.username === wBooking.creatorUsername ||
-            u.username === wBooking.userEmail ||
-            u.name === wBooking.user
-          );
-          if (userIdx !== -1) {
-            if (!this.state.users[userIdx].warnings) this.state.users[userIdx].warnings = [];
-            const alreadyLogged = this.state.users[userIdx].warnings.some(w => String(w.bookingId) === String(wBooking.id));
-            if (!alreadyLogged) {
-              const eqName = this.getBookingEquipmentName(wBooking);
-              this.state.users[userIdx].warnings.push({
-                bookingId: wBooking.id,
-                eqName: eqName,
-                warnedAt: new Date().toISOString()
-              });
-              stateChanged = true;
-            }
+        if (window.LabStateBridge && typeof LabStateBridge.autoFinishExpiredBookings === 'function') {
+          const autoFinished = LabStateBridge.autoFinishExpiredBookings(this.state);
+          if (autoFinished && !this._inWarningSave) {
+            this._inWarningSave = true;
+            this.saveState();
+            if (typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync();
+            this._inWarningSave = false;
           }
-        });
-        if (stateChanged && !this._inWarningSave) {
-          this._inWarningSave = true;
-          this.saveState();
-          this._inWarningSave = false;
         }
 
         const badge = document.getElementById('nav-notify-badge');
         const mobDot = document.getElementById('mob-notify-dot');
         if (badge) {
-          if (globalWarnings.length > 0) {
-            badge.innerText = globalWarnings.length;
-            badge.classList.remove('hidden');
-            if (mobDot) mobDot.classList.remove('hidden');
-            const notifyBtn = document.getElementById('nav-notify-btn');
-            if (notifyBtn) {
-              notifyBtn.style.borderColor = '#ef4444';
-              notifyBtn.style.color = '#ef4444';
-            }
-          } else {
-            badge.classList.add('hidden');
-            if (mobDot) mobDot.classList.add('hidden');
-            const notifyBtn = document.getElementById('nav-notify-btn');
-            if (notifyBtn) {
-              notifyBtn.style.borderColor = '';
-              notifyBtn.style.color = '';
-            }
+          badge.classList.add('hidden');
+          if (mobDot) mobDot.classList.add('hidden');
+          const notifyBtn = document.getElementById('nav-notify-btn');
+          if (notifyBtn) {
+            notifyBtn.style.borderColor = '';
+            notifyBtn.style.color = '';
           }
         }
 
-        const userWarnings = globalWarnings.filter(b => {
-          if (!this.state.user) return false;
-          return b.creatorUsername === this.state.user.username ||
-            b.userEmail === this.state.user.username ||
-            b.user === this.state.user.name;
-        });
-        return { userWarnings, globalWarnings };
+        return { userWarnings: [], globalWarnings: [] };
       },
 
       manageOverdueBooking(bkId) {
-
         this.closeModal('user-warnings');
         const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
         if (!b) return;
-
-        const isOwnerOrAdmin = this.state.user ? (
-          this.state.user.role === 'admin' ||
-          this.state.user.username === b.creatorUsername ||
-          this.state.user.username === b.userEmail ||
-          this.state.user.name === b.user
-        ) : false;
-
-        if (isOwnerOrAdmin) {
-          this.openFinishModal(b.id);
-        } else {
-          this.showBookingDetails(b.id);
-        }
+        this.quickReleaseBooking(b.id);
       },
 
       setNotificationTab(tab) {
@@ -4526,17 +4507,17 @@
         if (this._activeNotifyTab === 'mine') {
           targetOverdue = myOverdue;
           targetToday = myToday;
-          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i> My Overdue Returns`;
+          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Auto-Finish Status`;
           if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-day" style="color: var(--primary, #0f766e);"></i> My Bookings Today`;
         } else if (this._activeNotifyTab === 'others') {
           targetOverdue = otherOverdue;
           targetToday = otherToday;
-          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-users text-amber-500"></i> Other Users' Overdue`;
+          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Auto-Finish Status`;
           if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-users" style="color: var(--primary, #0f766e);"></i> Other Users' Bookings Today`;
         } else {
           targetOverdue = warnings.globalWarnings;
           targetToday = allToday;
-          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-layer-group" style="color: #ef4444;"></i> All Overdue Bookings`;
+          if (overdueTitle) overdueTitle.innerHTML = `<i class="fa-solid fa-circle-check" style="color: #10b981;"></i> Auto-Finish Status`;
           if (todayTitle) todayTitle.innerHTML = `<i class="fa-solid fa-calendar-days" style="color: var(--primary, #0f766e);"></i> All Bookings Today`;
         }
 
@@ -4545,16 +4526,13 @@
 
         if (list) {
           if (targetOverdue.length === 0) {
-            const emptyMsg = this._activeNotifyTab === 'mine'
-              ? 'You have no overdue equipment returns (All clear).'
-              : (this._activeNotifyTab === 'others' ? 'No overdue returns from other users.' : 'No overdue returns in the system.');
             list.innerHTML = `
               <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success, #10b981); padding: 12px 16px; border-radius: 8px;">
                 <div style="font-weight: 700; color: #10B981; display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem;">
-                  <i class="fa-solid fa-circle-check"></i> No overdue returns
+                  <i class="fa-solid fa-circle-check"></i> Auto-Finish Active
                 </div>
                 <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
-                  ${emptyMsg}
+                  Bookings complete automatically at their scheduled end time. Use 1-Click Release on active sessions if you finish early.
                 </div>
               </div>
             `;
@@ -4569,7 +4547,8 @@
               const borderCol = bookingIsMe ? '#ef4444' : '#f59e0b';
               const bgCol = bookingIsMe ? 'rgba(239, 68, 68, 0.08)' : 'rgba(245, 158, 11, 0.08)';
 
-              return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')"
+              const safeOverdueId = escapeHtml(String(b.id));
+              return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${safeOverdueId}')"
                 style="background: ${bgCol}; padding: 12px 14px; border-radius: 10px; border-left: 4px solid ${borderCol}; cursor: pointer; transition: all 0.2s;" class="hover:shadow-xs">
                 <div class="flex justify-between items-start gap-2">
                   <div>
@@ -4588,16 +4567,16 @@
                   </span>
                   <div style="display: flex; gap: 0.4rem; align-items: center;">
                     ${canManage ? `
-                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.editBooking('${b.id}')"
+                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.editBooking('${safeOverdueId}')"
                         class="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition inline-flex items-center gap-1 cursor-pointer" title="Edit Equipment / Location">
                         <i class="fa-solid fa-edit"></i> Edit
                       </button>
-                      <button type="button" onclick="event.stopPropagation(); app.manageOverdueBooking('${b.id}')"
+                      <button type="button" onclick="event.stopPropagation(); app.manageOverdueBooking('${safeOverdueId}')"
                         class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition inline-flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-flag-checkered"></i> Finish Usage
+                        <i class="fa-solid fa-bolt"></i> Release Now
                       </button>
                     ` : `
-                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')"
+                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.showBookingDetails('${safeOverdueId}')"
                         class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition inline-flex items-center gap-1 cursor-pointer">
                         <span>View Details</span> <i class="fa-solid fa-arrow-right"></i>
                       </button>
@@ -4627,7 +4606,8 @@
               const endTime = new Date(b.end);
               const isCurrentlyInUse = now >= startTime && now <= endTime && !b.finishDetails;
 
-              return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${b.id}')"
+              const safeTodayId = escapeHtml(String(b.id));
+              return `<li onclick="app.closeModal('user-warnings'); app.showBookingDetails('${safeTodayId}')"
                 style="background: ${isCurrentlyInUse ? 'rgba(2, 132, 199, 0.07)' : 'var(--color-bg-subtle, rgba(0,0,0,0.03))'}; padding: 11px 14px; border-radius: 10px; border: 1px solid ${isCurrentlyInUse ? '#0284c7' : 'var(--border-color)'}; cursor: pointer; transition: all 0.15s;" class="hover:shadow-xs">
                 <div class="flex justify-between items-center gap-2">
                   <div style="font-weight: 700; color: var(--text-main); font-size: 0.9rem;">
@@ -4642,19 +4622,19 @@
                 <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
                   📍 ${escapeHtml(locName)} &bull; ⏰ <strong>${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')}</strong> | By: ${escapeHtml(b.user)}
                 </div>
-                ${isCurrentlyInUse && bookingIsMe ? `
-                  <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(2, 132, 199, 0.3); padding-top: 0.4rem;" onclick="event.stopPropagation()">
+                ${isCurrentlyInUse && (bookingIsMe || (currentUser && currentUser.role === 'admin')) ? `
+                  <div style="margin-top: 0.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed rgba(2, 132, 199, 0.3); padding-top: 0.4rem; flex-wrap: wrap; gap: 0.4rem;" onclick="event.stopPropagation()">
                     <span style="font-size: 0.75rem; color: #0284c7; font-weight: 600;">
-                      <i class="fa-solid fa-spinner fa-spin mr-1"></i> Active now (${moment(b.end).fromNow()})
+                      <i class="fa-solid fa-spinner fa-spin mr-1"></i> Active now (Auto-finish ${moment(b.end).fromNow()})
                     </span>
                     <div style="display: flex; gap: 0.4rem;">
-                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.openExtendModal('${b.id}')"
+                      ${bookingIsMe ? `<button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.openExtendModal('${escapeHtml(String(b.id))}')"
                         style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: white; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; box-shadow: 0 2px 8px rgba(37,99,235,0.3);">
                         <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
-                      </button>
-                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.openFinishModal('${b.id}')"
-                        class="btn btn-success text-xs py-1 px-2.5 font-bold" style="font-size: 0.75rem;">
-                        <i class="fa-solid fa-flag-checkered mr-1"></i> Finish
+                      </button>` : ''}
+                      <button type="button" onclick="event.stopPropagation(); app.closeModal('user-warnings'); app.quickReleaseBooking('${escapeHtml(String(b.id))}')"
+                        class="btn btn-success text-xs py-1 px-2.5 font-bold" style="font-size: 0.75rem;" title="Release remaining time slot immediately">
+                        <i class="fa-solid fa-bolt mr-1"></i> Release Now
                       </button>
                     </div>
                   </div>
@@ -5068,13 +5048,6 @@
 
         tbody.innerHTML = filtered.map((u, idx) => {
           let wCount = u.warnings ? u.warnings.length : 0;
-          (this.state.bookings || []).forEach(b => {
-            const isMatch = (b.user && (b.user === u.username || b.user === u.name || b.user === u.email)) ||
-              (b.creatorUsername && (b.creatorUsername === u.username || b.creatorUsername === u.email));
-            if (isMatch && !b.deleted && !b.warningDismissed && (b.status === 'InUse' || b.status === 'Booked') && new Date(b.end) < now) {
-              wCount++;
-            }
-          });
           const isAdmin = this.state.user && this.state.user.role === 'admin';
           const encUser = encodeJsArg(u.username || '');
           const encIdOrUser = encodeJsArg(u.id || u.username || '');
@@ -5306,10 +5279,12 @@
       },
 
       getBookingStatus(b) {
-        if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return 'Deleted';
-        if (b.finishDetails) return 'Finished';
+        if (!b || b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return 'Deleted';
+        if (b.finishDetails || b.status === 'Finished' || b.status === 'completed') return 'Finished';
         const now = new Date();
         const start = new Date(b.start);
+        const end = new Date(b.end);
+        if (!isNaN(end.getTime()) && now >= end) return 'Finished';
         if (now < start) return 'Booked';
         return 'InUse';
       },
@@ -5332,10 +5307,11 @@
           !b.deleted &&
           b.status !== 'Deleted' &&
           b.status !== 'Cancelled' &&
+          b.status !== 'Finished' &&
           String(b.eqId || b.equipmentId) === String(eqId) &&
           !b.finishDetails &&
           new Date(b.start) <= now &&
-          new Date(b.end) >= now
+          new Date(b.end) > now
         );
       },
 
@@ -6127,7 +6103,7 @@
                   : (isEnd ? `✓ ${escapeHtml(evt.equipment_name)}` : `→ ${escapeHtml(evt.equipment_name)}`);
                 const tooltip = `${evt.equipment_name} | Booked by: ${evt.raw.user} (${evt.startDate} to ${evt.endDate})`;
 
-                html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} text-white cursor-pointer select-none" onclick="event.stopPropagation(); app.showBookingDetails('${evt.raw.id}')" title="${escapeHtml(tooltip)}">
+                html += `<div class="cal-multiday-bar ${bgClass} ${spanClass} text-white cursor-pointer select-none" onclick="event.stopPropagation(); app.showBookingDetails('${escapeHtml(String(evt.raw.id))}')" title="${escapeHtml(tooltip)}">
                   <span class="truncate">${labelText}</span>
                 </div>`;
               }
@@ -6363,9 +6339,15 @@
                   ${b.project ? `<div class="text-xs text-teal-700 dark:text-teal-300"><i class="fa-solid fa-diagram-project mr-1"></i> <strong>Project:</strong> ${escapeHtml(b.project)}</div>` : ''}
                   ${(b.desc || b.purpose) ? `<div class="text-xs text-gray-500 dark:text-slate-400">📝 <strong>Purpose:</strong> ${escapeHtml(b.desc || b.purpose)}</div>` : ''}
                 </div>
-                <button type="button" class="btn btn-outline text-xs px-3 py-2 self-end sm:self-center whitespace-nowrap flex items-center gap-1.5" onclick="app.showBookingDetails('${b.id}', true)">
-                  <i class="fa-solid fa-eye text-teal-600"></i> View Details
-                </button>
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                  ${status === 'InUse' && this.state.user && (this.state.user.role === 'admin' || this.state.user.username === b.creatorUsername || this.state.user.username === b.userEmail || this.state.user.name === b.user) ? `
+                  <button type="button" class="btn btn-success text-xs px-2.5 py-2 whitespace-nowrap flex items-center gap-1" onclick="app.closeModal('cal-day'); app.quickReleaseBooking('${escapeHtml(String(b.id))}')" title="1-Click Release Slot Now">
+                    <i class="fa-solid fa-bolt"></i> Release
+                  </button>` : ''}
+                  <button type="button" class="btn btn-outline text-xs px-3 py-2 whitespace-nowrap flex items-center gap-1.5" onclick="app.showBookingDetails('${escapeHtml(String(b.id))}', true)">
+                    <i class="fa-solid fa-eye text-teal-600"></i> View Details
+                  </button>
+                </div>
               </div>`;
             }).join('');
           }
@@ -6383,7 +6365,12 @@
         const eqUsage = {};
         filtered.forEach(b => {
           const name = this.getBookingEquipmentName(b);
-          eqUsage[name] = (eqUsage[name] || 0) + (b.durationMins || 0);
+          let mins = Number(b.durationMins);
+          if (isNaN(mins) || mins <= 0) {
+            const diff = new Date(b.end) - new Date(b.start);
+            mins = !isNaN(diff) && diff > 0 ? Math.round(diff / 60000) : 0;
+          }
+          eqUsage[name] = (eqUsage[name] || 0) + mins;
         });
         const sortedEq = Object.entries(eqUsage).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
@@ -6448,13 +6435,26 @@
           hr: hourBuckets
         });
 
-        if (!force && this._lastChartSig === chartSig && this.charts['chart-monthly'] && this.charts['chart- monthly'] !== null) {
+        if (!force && this._lastChartSig === chartSig && this.charts['chart-monthly'] && this.charts['chart-monthly'] !== null) {
           const c = document.getElementById('chart-monthly');
           if (c && this.charts['chart-monthly'].canvas === c) {
             return;
           }
         }
         this._lastChartSig = chartSig;
+
+        if (!this._dlRegistered && typeof ChartDataLabels !== 'undefined') {
+          Chart.register(ChartDataLabels);
+          this._dlRegistered = true;
+        }
+
+        const piePercentFormatter = (value, ctx) => {
+          const dataArr = (ctx && ctx.dataset && Array.isArray(ctx.dataset.data)) ? ctx.dataset.data : [];
+          const total = dataArr.reduce((acc, n) => acc + (Number(n) || 0), 0);
+          if (!value || !total) return '';
+          const pct = Math.round((value / total) * 100);
+          return pct >= 5 ? `${value} (${pct}%)` : `${value}`;
+        };
 
         const upsertChart = (id, config) => {
           const canvas = document.getElementById(id);
@@ -6468,6 +6468,10 @@
               });
             } else {
               existing.data.datasets = config.data.datasets;
+            }
+            if (config.options && config.options.plugins && config.options.plugins.datalabels) {
+              existing.options.plugins = existing.options.plugins || {};
+              existing.options.plugins.datalabels = config.options.plugins.datalabels;
             }
             existing.update('none');
             return;
@@ -6497,8 +6501,17 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 24 } },
             plugins: {
               legend: { display: false },
+              datalabels: {
+                anchor: 'end',
+                align: 'top',
+                offset: 2,
+                color: '#0F766E',
+                font: { weight: 'bold', size: 11 },
+                formatter: (val) => (val && Number(val) > 0) ? `${val}h` : ''
+              },
               tooltip: {
                 callbacks: {
                   label: (context) => ` ${context.parsed.y} Hours`
@@ -6529,7 +6542,16 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            plugins: {
+              legend: { position: 'bottom' },
+              datalabels: {
+                color: '#ffffff',
+                font: { weight: 'bold', size: 11 },
+                textShadowBlur: 4,
+                textShadowColor: 'rgba(0,0,0,0.35)',
+                formatter: piePercentFormatter
+              }
+            }
           }
         });
 
@@ -6539,13 +6561,22 @@
             labels: Object.keys(areaCounts).length ? Object.keys(areaCounts) : ['No Data'],
             datasets: [{
               data: Object.keys(areaCounts).length ? Object.values(areaCounts) : [0],
-              backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6']
+              backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#6366F1']
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            plugins: {
+              legend: { position: 'bottom' },
+              datalabels: {
+                color: '#ffffff',
+                font: { weight: 'bold', size: 11 },
+                textShadowBlur: 4,
+                textShadowColor: 'rgba(0,0,0,0.35)',
+                formatter: piePercentFormatter
+              }
+            }
           }
         });
 
@@ -6561,7 +6592,16 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            plugins: {
+              legend: { position: 'bottom' },
+              datalabels: {
+                color: '#ffffff',
+                font: { weight: 'bold', size: 11 },
+                textShadowBlur: 4,
+                textShadowColor: 'rgba(0,0,0,0.35)',
+                formatter: piePercentFormatter
+              }
+            }
           }
         });
 
@@ -6571,13 +6611,23 @@
             labels: ['Internal', 'External'],
             datasets: [{
               data: [typeCounts['Internal'], typeCounts['External']],
-              backgroundColor: ['rgba(15, 118, 110, 0.7)', 'rgba(245, 158, 11, 0.7)']
+              backgroundColor: ['rgba(15, 118, 110, 0.72)', 'rgba(245, 158, 11, 0.72)']
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            plugins: {
+              legend: { position: 'bottom' },
+              datalabels: {
+                color: '#0f172a',
+                backgroundColor: 'rgba(255,255,255,0.88)',
+                borderRadius: 4,
+                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                font: { weight: 'bold', size: 11 },
+                formatter: piePercentFormatter
+              }
+            }
           }
         });
 
@@ -6595,7 +6645,18 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
+            layout: { padding: { top: 22 } },
+            plugins: {
+              legend: { display: false },
+              datalabels: {
+                anchor: 'end',
+                align: 'top',
+                offset: 2,
+                color: '#4338CA',
+                font: { weight: 'bold', size: 11 },
+                formatter: (val) => (val && Number(val) > 0) ? String(val) : ''
+              }
+            },
             scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
           }
         });
@@ -6850,17 +6911,21 @@
           }
         }
 
-        // 2. Build fast busy equipment set
+        // 2. Build fast busy equipment set & active booking map
         const nowTime = Date.now();
         const busySet = new Set();
+        const busyBookingMap = new Map();
         for (let i = 0; i < bookings.length; i++) {
           const b = bookings[i];
-          if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled' || b.finishDetails) continue;
+          if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled' || b.finishDetails || b.status === 'Finished') continue;
           const sTime = new Date(b.start).getTime();
           const eTime = new Date(b.end).getTime();
-          if (sTime <= nowTime && eTime >= nowTime) {
+          if (sTime <= nowTime && eTime > nowTime) {
             const eid = String(b.eqId || b.equipmentId || '');
-            if (eid) busySet.add(eid);
+            if (eid) {
+              busySet.add(eid);
+              if (!busyBookingMap.has(eid)) busyBookingMap.set(eid, b);
+            }
           }
         }
 
@@ -6923,10 +6988,13 @@
 
         if (filtered.length === 0) {
           container.innerHTML = `
-            <div class="p-12 text-center text-gray-400 dark:text-slate-500 w-full col-span-full">
-              <i class="fa-solid fa-magnifying-glass text-4xl mb-3 opacity-40"></i>
-              <p class="text-base font-semibold">No equipment found matching criteria.</p>
-              <p class="text-xs text-gray-400 dark:text-slate-400 mt-1">Try adjusting your filters or clearing search terms.</p>
+            <div class="lab-empty-state w-full col-span-full">
+              <div class="lab-empty-state-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+              <p class="text-base font-bold text-slate-700 dark:text-slate-200 m-0">No equipment found</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 m-0">No items match the current search or status filters.</p>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+                <button type="button" class="btn btn-outline text-xs px-3 py-1.5" onclick="app.clearEquipmentFilters()"><i class="fa-solid fa-rotate-left"></i> Reset Filters</button>
+              </div>
             </div>
           `;
           return;
@@ -6963,15 +7031,26 @@
                 : (careRecord.service_date || '');
               statusBadge = `<span class="eq-card-status-pill ${careInfo.badgeClass}" title="Lab Care+: ${careInfo.label} (${rangeStr})"><span class="w-1.5 h-1.5 rounded-full ${careInfo.dotClass} animate-pulse"></span> ${careInfo.label}</span>`;
             } else if (isBusy) {
-              statusBadge = `<span class="eq-card-status-pill eq-status-busy"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> In Use</span>`;
+              const activeBk = busyBookingMap.get(String(eq.id));
+              const curU = this.state.user;
+              const canQuickRelease = activeBk && curU && (
+                curU.role === 'admin' ||
+                curU.username === activeBk.creatorUsername ||
+                curU.username === activeBk.userEmail ||
+                curU.name === activeBk.user
+              );
+              const releaseChip = canQuickRelease
+                ? ` <button type="button" onclick="event.stopPropagation(); app.quickReleaseBooking('${escapeHtml(String(activeBk.id))}')" class="ml-1 px-2 py-0.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold shadow-xs transition cursor-pointer" title="1-Click Release Slot Now"><i class="fa-solid fa-bolt"></i> Release</button>`
+                : '';
+              statusBadge = `<span class="eq-card-status-pill eq-status-busy"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> In Use</span>${releaseChip}`;
             } else {
               statusBadge = `<span class="eq-card-status-pill eq-status-avail">Available</span>`;
             }
 
             cardsHtml += `
-              <div class="eq-card" onclick="window.location.hash = '#add?eq=${escapeHtml(String(eq.id))}';">
+              <div class="eq-card" role="button" tabindex="0" aria-label="Book ${escapeHtml(eq.name)}" onclick="window.location.hash = '#add?eq=${escapeHtml(String(eq.id))}';">
                 <div class="eq-card-status-badge">${statusBadge}</div>
-                <button class="btn-history" onclick="event.stopPropagation(); app.showEqHistoryModal('${escapeHtml(String(eq.id))}')" title="View History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+                <button type="button" class="btn-history" onclick="event.stopPropagation(); app.showEqHistoryModal('${escapeHtml(String(eq.id))}')" title="View History" aria-label="View usage history for ${escapeHtml(eq.name)}"><i class="fa-solid fa-clock-rotate-left"></i></button>
                 <div class="eq-qr-trigger-wrap" style="display:flex; justify-content:center; align-items:center; margin: 1.25rem 0 0.75rem 0;">
                   <button type="button" class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-xl bg-teal-50 text-teal-700 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-400 dark:hover:bg-teal-900/50 border border-teal-200/80 dark:border-teal-800/60 transition-all shadow-xs" onclick="event.stopPropagation(); app.showEqQrModal('${escapeHtml(String(eq.id))}');">
                     <i class="fa-solid fa-qrcode text-sm"></i>
@@ -7231,7 +7310,7 @@
         const paged = filtered.slice(startIndex, startIndex + pageSize);
 
         if (paged.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-6">No matching booking records found.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" class="p-0"><div class="lab-empty-state"><div class="lab-empty-state-icon"><i class="fa-solid fa-calendar-xmark"></i></div><p class="text-sm font-bold text-slate-700 dark:text-slate-200 m-0">No matching booking records found</p><p class="text-xs text-slate-500 dark:text-slate-400 m-0">Clear active filters or create a new equipment booking.</p><div class="flex flex-wrap items-center justify-center gap-2 mt-2"><button type="button" class="btn btn-outline text-xs px-3 py-1.5" onclick="app.clearDataTableFilters()"><i class="fa-solid fa-rotate-left"></i> Reset Filters</button><button type="button" class="btn text-xs px-3 py-1.5" onclick="app.openAddEntry()"><i class="fa-solid fa-plus"></i> New Booking</button></div></div></td></tr>`;
         } else {
           paged.forEach(b => {
             const eqName = this.getBookingEquipmentName(b);
@@ -7255,7 +7334,13 @@
             ) : false;
 
             const safeId = escapeHtml(String(b.id));
+            const releaseRowBtn = (isOwnerOrAdmin && status === 'InUse') ? `
+              <button type="button" class="btn btn-success text-xs px-2 py-1 inline-flex items-center gap-1" onclick="event.stopPropagation(); app.quickReleaseBooking('${safeId}')" title="1-Click Release Slot Now">
+                <i class="fa-solid fa-bolt"></i> Release
+              </button>
+            ` : '';
             const editDeleteBtns = isOwnerOrAdmin ? `
+              ${releaseRowBtn}
               <button type="button" class="btn btn-outline text-xs px-2 py-1 inline-flex items-center gap-1" onclick="event.stopPropagation(); app.editBooking('${safeId}')" title="Edit Booking">
                 <i class="fa-solid fa-pen-to-square text-amber-600"></i> Edit
               </button>
@@ -7556,16 +7641,7 @@
         e.preventDefault();
 
         const editId = String(document.getElementById('bk-edit-id').value || '').trim();
-        const isAdmin = this.state.user && this.state.user.role === 'admin';
-        const warnings = this.checkWarnings();
-        if (!editId && !isAdmin && warnings.userWarnings.length > 0) {
-          Swal.fire({
-            icon: 'error',
-            title: 'Action Blocked',
-            text: 'You have overdue bookings. You cannot book new equipments until you Finish Usage for the overdue ones.'
-          });
-          return;
-        }
+        this.checkWarnings();
 
         const startStr = document.getElementById('bk-start').value;
         const endStr = document.getElementById('bk-end').value;
@@ -7772,8 +7848,6 @@
                   by: this.state.user.name,
                   timestamp: new Date().toISOString()
                 }];
-
-                finishDetailsData = oldBookingForDiff.finishDetails || null;
               } else {
                 historyEntry = [{
                   action: 'Created Booking',
@@ -7782,9 +7856,29 @@
                 }];
               }
 
+              const nowDt = new Date();
+              const isPastSlot = currentEnd.toDate().getTime() <= nowDt.getTime();
+              if (oldBookingForDiff) {
+                finishDetailsData = oldBookingForDiff.finishDetails || null;
+                if (finishDetailsData && finishDetailsData.autoFinished && !isPastSlot) {
+                  finishDetailsData = null;
+                }
+              }
+              if (!finishDetailsData && isPastSlot) {
+                finishDetailsData = {
+                  details: 'Auto-completed at scheduled end time',
+                  remarks: '',
+                  dynamicData: {},
+                  finishedAt: currentEnd.toISOString(),
+                  originalEnd: currentEnd.format('YYYY-MM-DDTHH:mm'),
+                  earlyReleased: false,
+                  autoFinished: true
+                };
+              }
+
               const resolvedEq = this.findEquipment(eqId);
               const resolvedEqName = resolvedEq ? resolvedEq.name : (eqName || 'Unknown');
-              const nowIso = new Date().toISOString();
+              const nowIso = nowDt.toISOString();
 
               newBookings.push({
                 ...(oldBookingForDiff || {}),
@@ -7799,7 +7893,7 @@
                 start: currentStart.format('YYYY-MM-DDTHH:mm'),
                 end: currentEnd.format('YYYY-MM-DDTHH:mm'),
                 durationMins: dur,
-                status: finishDetailsData ? 'Finished' : (new Date(currentStart) > new Date() ? 'Booked' : 'InUse'),
+                status: finishDetailsData ? 'Finished' : (currentStart.toDate() > nowDt ? 'Booked' : 'InUse'),
                 finishDetails: finishDetailsData || null,
                 deleted: false,
                 updatedAt: nowIso,
@@ -7893,6 +7987,7 @@
           this.state.user.role === 'admin' || isBookingOwner
         ) : false;
 
+        const safeBkId = escapeHtml(String(b.id));
         let inUseBanner = '';
         if (isCurrentlyInUse) {
           const remMins = Math.max(0, Math.round((endTime - now) / 60000));
@@ -7904,16 +7999,23 @@
                   In Use Right Now
                 </div>
                 <div style="font-size: 0.8rem; color: #475569; margin-top: 2px;">
-                  Scheduled End: <strong>${moment(b.end).format('HH:mm')}</strong> (<strong>${remMins} mins</strong> remaining)
+                  Auto-finish at <strong>${moment(b.end).format('HH:mm')}</strong> (<strong>${remMins} mins</strong> remaining)
                 </div>
               </div>
-              ${isBookingOwner ? `
-                <button type="button" class="btn" onclick="app.openExtendModal('${b.id}')"
-                  style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 0.5rem 1.15rem; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 14px rgba(37,99,235,0.4); transition: transform 0.15s;"
-                  onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">
-                  <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
-                </button>
-              ` : ''}
+              <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                ${isBookingOwner ? `
+                  <button type="button" class="btn" onclick="app.openExtendModal('${safeBkId}')"
+                    style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 14px rgba(37,99,235,0.4);">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
+                  </button>
+                ` : ''}
+                ${isOwnerOrAdmin ? `
+                  <button type="button" class="btn btn-success" onclick="app.quickReleaseBooking('${safeBkId}')"
+                    style="font-weight: 800; font-size: 0.82rem; padding: 0.5rem 1rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.4rem;" title="End usage early and release remaining time slot in 1 click">
+                    <i class="fa-solid fa-bolt"></i> Release Slot Now
+                  </button>
+                ` : ''}
+              </div>
             </div>
           `;
         }
@@ -7938,14 +8040,16 @@
       `;
 
         if (b.finishDetails) {
+          const finishLabel = b.finishDetails.autoFinished ? 'Completion Details (Auto-Finished)' : 'Completion Details';
           html += `<hr style="margin:1rem 0; border:0; border-top:1px solid var(--border-color);">
-        <h5 style="color:var(--success); margin-bottom:0.5rem;"><i class="fa-solid fa-flag-checkered"></i> Finished Details</h5>
+        <h5 style="color:var(--success); margin-bottom:0.5rem;"><i class="fa-solid fa-flag-checkered"></i> ${finishLabel}</h5>
         <div style="font-size:0.9rem;">
           <div><strong>Usage Details:</strong> ${escapeHtml(b.finishDetails.details || '-')}</div>
           <div><strong>Remarks:</strong> ${escapeHtml(b.finishDetails.remarks || '-')}</div>
-          ${b.finishDetails.earlyReleased ? `<div style="margin-top:0.4rem; color:#059669; font-weight:600; font-size:0.85rem;"><i class="fa-solid fa-circle-check"></i> Released early at ${moment(b.end).format('HH:mm')} (Original End: ${moment(b.finishDetails.originalEnd || b.originalEnd).format('HH:mm')})</div>` : ''}
+          ${b.finishDetails.earlyReleased ? `<div style="margin-top:0.4rem; color:#059669; font-weight:600; font-size:0.85rem;"><i class="fa-solid fa-bolt"></i> Released early at ${moment(b.end).format('HH:mm')} (Original End: ${moment(b.finishDetails.originalEnd || b.originalEnd).format('HH:mm')})</div>` : ''}
+          ${b.finishDetails.autoFinished ? `<div style="margin-top:0.4rem; color:#0284c7; font-weight:600; font-size:0.85rem;"><i class="fa-solid fa-clock"></i> Auto-completed at scheduled end time (${moment(b.end).format('DD MMM YYYY, HH:mm')})</div>` : ''}
         </div>`;
-          if (b.finishDetails.dynamicData) {
+          if (b.finishDetails.dynamicData && Object.keys(b.finishDetails.dynamicData).length > 0) {
             html += `<div style="background:#f9fafb; padding:0.5rem; margin-top:0.5rem; border-radius:4px; font-size:0.85rem;">`;
             for (const [k, v] of Object.entries(b.finishDetails.dynamicData)) {
               html += `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`;
@@ -7971,68 +8075,46 @@
           actions.innerHTML = '';
 
           if (isOwnerOrAdmin && status !== 'Deleted') {
-            const btnDelete = `<button class="btn btn-danger" onclick="app.deleteBooking('${b.id}')"><i class="fa-solid fa-trash"></i> Cancel/Delete</button>`;
-            const btnEdit = `<button class="btn btn-outline" onclick="app.editBooking('${b.id}')"><i class="fa-solid fa-edit"></i> Edit</button>`;
-            const btnFinish = `<button class="btn btn-success" onclick="app.openFinishModal('${b.id}')"><i class="fa-solid fa-flag-checkered"></i> Finish Usage</button>`;
+            const btnDelete = `<button class="btn btn-danger" onclick="app.deleteBooking('${safeBkId}')"><i class="fa-solid fa-trash"></i> Cancel/Delete</button>`;
+            const btnEdit = `<button class="btn btn-outline" onclick="app.editBooking('${safeBkId}')"><i class="fa-solid fa-edit"></i> Edit</button>`;
+            const btnRelease = `<button class="btn btn-success" onclick="app.quickReleaseBooking('${safeBkId}')" title="End usage early and release slot immediately"><i class="fa-solid fa-bolt"></i> Release Slot Now</button>`;
+            const btnNote = `<button class="btn btn-outline" onclick="app.openFinishModal('${safeBkId}')" title="Optional usage note or issue report"><i class="fa-solid fa-clipboard-check"></i> ${status === 'Finished' ? 'Add / Edit Note' : 'Release with Note'}</button>`;
 
             const canExtend = isBookingOwner && isCurrentlyInUse;
             const btnExtend = canExtend ? `
-              <button class="btn btn-extend-usage" onclick="app.openExtendModal('${b.id}')"
-                style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 800; font-size: 0.85rem; padding: 0.55rem 1.15rem; border-radius: 8px; border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; transition: all 0.2s;"
-                onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 6px 18px rgba(37, 99, 235, 0.5)'"
-                onmouseout="this.style.transform='none'; this.style.boxShadow='0 4px 14px rgba(37, 99, 235, 0.4)'">
+              <button class="btn btn-extend-usage" onclick="app.openExtendModal('${safeBkId}')"
+                style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 800; font-size: 0.85rem; padding: 0.55rem 1.15rem; border-radius: 8px; border: none; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4); display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer; transition: all 0.2s;">
                 <i class="fa-solid fa-clock-rotate-left"></i> Extend Usage
               </button>
             ` : '';
 
             if (status === 'Booked') {
-              if (!hasStarted) {
-                actions.innerHTML = `
-                  ${btnDelete}
-                  <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
-                    ${btnEdit}
-                  </div>
-                `;
-              } else {
-                actions.innerHTML = `
-                  ${btnDelete}
-                  <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                    ${btnEdit}
-                    ${btnExtend}
-                    ${btnFinish}
-                  </div>
-                `;
-              }
+              actions.innerHTML = `
+                ${btnDelete}
+                <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
+                  ${btnEdit}
+                </div>
+              `;
             } else if (status === 'InUse') {
-              if (!hasStarted) {
-                actions.innerHTML = `
-                  ${btnDelete}
-                  <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center;">
-                    ${btnEdit}
-                    ${btnFinish}
-                  </div>
-                `;
-              } else {
-                actions.innerHTML = `
-                  <div style="display:flex; gap:0.5rem; align-items:center;">
-                    ${btnDelete}
-                    ${btnEdit}
-                  </div>
-                  <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                    ${btnExtend}
-                    ${btnFinish}
-                  </div>
-                `;
-              }
-            } else {
-
               actions.innerHTML = `
                 <div style="display:flex; gap:0.5rem; align-items:center;">
                   ${btnDelete}
                   ${btnEdit}
                 </div>
                 <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
-                  ${btnFinish}
+                  ${btnExtend}
+                  ${btnNote}
+                  ${btnRelease}
+                </div>
+              `;
+            } else {
+              actions.innerHTML = `
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                  ${btnDelete}
+                  ${btnEdit}
+                </div>
+                <div style="margin-left:auto; display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                  ${btnNote}
                 </div>
               `;
             }
@@ -8151,27 +8233,123 @@
         });
       },
 
+      quickReleaseBooking(bkId) {
+        this._returnToCalDay = false;
+        const b = (this.state.bookings || []).find(x => String(x.id).trim() === String(bkId).trim());
+        if (!b || b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return;
+
+        const curUser = this.state.user;
+        const isOwnerOrAdmin = curUser ? (
+          curUser.role === 'admin' ||
+          curUser.username === b.creatorUsername ||
+          curUser.username === b.userEmail ||
+          curUser.name === b.user
+        ) : false;
+        if (!isOwnerOrAdmin) {
+          if (window.LabAlert) LabAlert.error('Only the booking owner or an administrator can release this slot.', 'Access Denied');
+          return;
+        }
+
+        const now = new Date();
+        const origEnd = new Date(b.end);
+        const startTime = new Date(b.start);
+        const originalEndStr = b.originalEnd || b.end;
+        let earlyReleased = false;
+
+        if (!isNaN(origEnd.getTime()) && now < origEnd) {
+          b.originalEnd = originalEndStr;
+          let newEndMoment = moment(now);
+          if (!isNaN(startTime.getTime()) && newEndMoment.isBefore(moment(startTime))) {
+            newEndMoment = moment(startTime).add(1, 'minute');
+          }
+          b.end = newEndMoment.format('YYYY-MM-DDTHH:mm');
+          b.durationMins = Math.max(1, Math.round(moment.duration(newEndMoment.diff(moment(startTime))).asMinutes()));
+          earlyReleased = true;
+        }
+
+        const nowIso = now.toISOString();
+        b.status = 'Finished';
+        b.updatedAt = nowIso;
+        b.finishDetails = {
+          details: (b.finishDetails && b.finishDetails.details) || (earlyReleased ? 'Released early via 1-Click Release' : 'Completed'),
+          remarks: (b.finishDetails && b.finishDetails.remarks) || '',
+          dynamicData: (b.finishDetails && b.finishDetails.dynamicData) || {},
+          finishedAt: nowIso,
+          originalEnd: originalEndStr,
+          earlyReleased: earlyReleased,
+          autoFinished: false
+        };
+
+        if (!Array.isArray(b.history)) b.history = [];
+        b.history.push({
+          action: earlyReleased
+            ? `Released Slot Early (Slot released at ${moment(b.end).format('HH:mm')} instead of ${moment(originalEndStr).format('HH:mm')})`
+            : 'Completed Usage (1-Click Release)',
+          by: curUser ? curUser.name : 'User',
+          timestamp: nowIso
+        });
+
+        this._lastChartSig = null;
+        this.saveState();
+        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+          LabStateBridge.flushSync(true);
+        }
+        this.closeModal('booking');
+
+        const toastMsg = earlyReleased
+          ? `Slot released at ${moment(b.end).format('HH:mm')} — available for others to book.`
+          : 'Usage marked as finished.';
+        if (window.LabAlert) LabAlert.toast('success', toastMsg, 2600);
+
+        this.initCalendar();
+        this.renderDataTable(false);
+        this.renderEquipmentGrid();
+        if (this.renderAdminData) this.renderAdminData();
+        if (this.renderCharts) this.renderCharts(true);
+        if (this.updateDashboardMetrics) this.updateDashboardMetrics();
+        this.checkWarnings();
+      },
+
       openFinishModal(bkId) {
         this._returnToCalDay = false;
         this.closeModal('booking');
         const b = (this.state.bookings || []).find(x => String(x.id) === String(bkId));
         if (!b) return;
         const eq = this.state.equipments.find(e => String(e.id) === String(b.eqId || b.equipmentId));
+        const isAlreadyFinished = this.getBookingStatus(b) === 'Finished';
+
         document.getElementById('finish-bk-id').value = bkId;
-        document.getElementById('finish-details').value = '';
-        document.getElementById('finish-remarks').value = '';
+        const prevDetails = (b.finishDetails && b.finishDetails.details && !/^Auto-completed|^Released early via 1-Click/i.test(b.finishDetails.details))
+          ? b.finishDetails.details : '';
+        document.getElementById('finish-details').value = prevDetails;
+        document.getElementById('finish-remarks').value = (b.finishDetails && b.finishDetails.remarks) || '';
+
+        const titleEl = document.getElementById('modal-finish-title');
+        if (titleEl) {
+          titleEl.innerHTML = isAlreadyFinished
+            ? '<i class="fa-solid fa-clipboard-check"></i> Add / Edit Usage Note'
+            : '<i class="fa-solid fa-bolt"></i> Release Slot with Note';
+        }
+        const submitBtn = document.getElementById('btn-submit-finish');
+        if (submitBtn) {
+          submitBtn.innerHTML = isAlreadyFinished
+            ? '<i class="fa-solid fa-check"></i> Save Note'
+            : '<i class="fa-solid fa-bolt"></i> Save & Release Slot';
+        }
 
         const dynSection = document.getElementById('finish-dynamic-fields');
         dynSection.innerHTML = '';
         if (eq && eq.fields && eq.fields.length > 0) {
           const allowedTypes = new Set(['text', 'number', 'date', 'time', 'email']);
+          const prevDyn = (b.finishDetails && b.finishDetails.dynamicData) || {};
           dynSection.innerHTML = `<div class="full-width" style="font-weight:600; margin-bottom:0.5rem; color:var(--primary);"><i class="fa-solid fa-sliders"></i> Equipment Specific Parameters</div>`;
           eq.fields.forEach(f => {
             const safeType = allowedTypes.has(String(f.type || '').toLowerCase()) ? String(f.type).toLowerCase() : 'text';
+            const prevVal = prevDyn[f.label] !== undefined ? escapeHtml(String(prevDyn[f.label])) : '';
             dynSection.innerHTML += `
             <div class="form-group">
               <label>${escapeHtml(f.label)}</label>
-              <input type="${safeType}" id="finish_dyn_${escapeHtml(f.id)}" required>
+              <input type="${safeType}" id="finish_dyn_${escapeHtml(f.id)}" value="${prevVal}">
             </div>`;
           });
         } else {
@@ -8191,71 +8369,76 @@
         const dynData = {};
         if (eq && eq.fields) {
           eq.fields.forEach(f => {
-            dynData[f.label] = document.getElementById(`finish_dyn_${f.id}`).value;
+            const el = document.getElementById(`finish_dyn_${f.id}`);
+            if (el) dynData[f.label] = el.value;
           });
         }
 
         const now = new Date();
+        const nowIso = now.toISOString();
+        const wasAlreadyFinished = this.getBookingStatus(b) === 'Finished';
         const origEnd = new Date(b.end);
         const startTime = new Date(b.start);
-        let earlyReleased = false;
-        const originalEndStr = b.end;
+        let earlyReleased = !!(b.finishDetails && b.finishDetails.earlyReleased);
+        const originalEndStr = b.originalEnd || b.end;
 
-        if (now < origEnd) {
-          b.originalEnd = b.originalEnd || originalEndStr;
+        if (!wasAlreadyFinished && !isNaN(origEnd.getTime()) && now < origEnd) {
+          b.originalEnd = originalEndStr;
           let newEndMoment = moment(now);
-          if (newEndMoment.isBefore(moment(startTime))) {
+          if (!isNaN(startTime.getTime()) && newEndMoment.isBefore(moment(startTime))) {
             newEndMoment = moment(startTime).add(1, 'minute');
           }
           b.end = newEndMoment.format('YYYY-MM-DDTHH:mm');
-
           b.durationMins = Math.max(1, Math.round(moment.duration(newEndMoment.diff(moment(startTime))).asMinutes()));
           earlyReleased = true;
         }
 
-        b.status = 'Finished';
-        b.updatedAt = now.toISOString();
+        const detailsVal = (document.getElementById('finish-details').value || '').trim();
+        const remarksVal = (document.getElementById('finish-remarks').value || '').trim();
 
+        b.status = 'Finished';
+        b.updatedAt = nowIso;
         b.finishDetails = {
-          details: document.getElementById('finish-details').value,
-          remarks: document.getElementById('finish-remarks').value,
+          details: detailsVal || (b.finishDetails && b.finishDetails.details) || (earlyReleased ? 'Released early' : 'Completed'),
+          remarks: remarksVal,
           dynamicData: dynData,
-          finishedAt: now.toISOString(),
-          originalEnd: b.originalEnd || originalEndStr,
-          earlyReleased: earlyReleased
+          finishedAt: (b.finishDetails && b.finishDetails.finishedAt) || nowIso,
+          originalEnd: originalEndStr,
+          earlyReleased: earlyReleased,
+          autoFinished: wasAlreadyFinished ? !!(b.finishDetails && b.finishDetails.autoFinished) : false
         };
 
-        if (!b.history) b.history = [];
+        if (!Array.isArray(b.history)) b.history = [];
         b.history.push({
-          action: earlyReleased
-            ? `Finished Usage Early (Slot released: ${moment(b.end).format('HH:mm')} instead of ${moment(b.originalEnd || originalEndStr).format('HH:mm')})`
-            : 'Finished Usage',
+          action: wasAlreadyFinished
+            ? 'Updated Usage Note'
+            : (earlyReleased
+              ? `Released Slot Early (Slot released at ${moment(b.end).format('HH:mm')} instead of ${moment(originalEndStr).format('HH:mm')})`
+              : 'Completed Usage'),
           by: this.state.user ? this.state.user.name : 'User',
-          timestamp: now.toISOString()
+          timestamp: nowIso
         });
 
+        this._lastChartSig = null;
         this.saveState();
         if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-          LabStateBridge.flushSync();
+          LabStateBridge.flushSync(true);
         }
         this.closeModal('finish');
 
-        const successMsg = earlyReleased
-          ? `Equipment returned! Usage ended early and time slot released from ${moment(b.end).format('HH:mm')} for others to book.`
-          : 'Usage marked as finished successfully.';
+        const successMsg = wasAlreadyFinished
+          ? 'Usage note saved successfully.'
+          : (earlyReleased
+            ? `Slot released early at ${moment(b.end).format('HH:mm')} — available for others to book.`
+            : 'Usage marked as finished successfully.');
 
-        Swal.fire({
-          icon: 'success',
-          title: 'Finish Usage Complete!',
-          text: successMsg,
-          timer: 2500,
-          showConfirmButton: false
-        });
+        if (window.LabAlert) LabAlert.toast('success', successMsg, 2600);
 
         this.initCalendar();
-        this.renderDataTable();
+        this.renderDataTable(false);
         this.renderEquipmentGrid();
-        if (this.renderCharts) this.renderCharts();
+        if (this.renderAdminData) this.renderAdminData();
+        if (this.renderCharts) this.renderCharts(true);
         if (this.updateDashboardMetrics) this.updateDashboardMetrics();
         this.checkWarnings();
       },
@@ -8487,29 +8670,45 @@
       },
 
       async backupData() {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only Administrators can export backups.', 'Access Denied');
+          return;
+        }
         this.saveState();
-        await LabStateBridge.exportCombinedBackup();
+        const ok = await LabStateBridge.exportCombinedBackup();
+        if (ok && typeof LabStateBridge.addAuditLog === 'function') {
+          LabStateBridge.addAuditLog('Backup', 'Unified backup exported for both systems', this.state.user?.name);
+          this.loadState();
+          if (typeof this.renderAdminActivityAudit === 'function') this.renderAdminActivityAudit(true);
+        }
       },
 
-      importData(event) {
-        const file = event.target.files[0];
+      async importData(event) {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only Administrators can import backups.', 'Access Denied');
+          if (event && event.target) event.target.value = '';
+          return;
+        }
+        const file = event?.target?.files?.[0];
         if (!file) return;
 
-        LabStateBridge.importCombinedBackup(file, (newState) => {
-          this.state.bookings = newState.bookings || [];
-          this.state.equipments = newState.equipments || newState.equipment || [];
-          this.state.users = newState.users || [];
-          this.state.buildings = newState.buildings || [];
-          this.updateUI();
-          Swal.fire({
-            icon: 'success',
-            title: 'Imported',
-            text: 'Both systems have been synchronized and updated successfully!'
-          }).then(() => {
-            location.reload();
+        try {
+          await LabStateBridge.importCombinedBackup(file, (newState) => {
+            this.state = { ...newState, user: LabAuth.getCurrentUser() || this.state.user };
+            this.state.equipments = newState.equipments || newState.equipment || [];
+            this.state.equipment = this.state.equipments;
+            this.refreshAllRelatedViews();
+            Swal.fire({
+              icon: 'success',
+              title: 'Backup Restored',
+              text: 'Both systems (Book+ & Care+) have been restored and synchronized successfully!'
+            }).then(() => {
+              location.reload();
+            });
           });
-        });
-        event.target.value = '';
+        } finally {
+          if (event && event.target) event.target.value = '';
+        }
       },
 
       async handleAdminPurge() {
@@ -9395,18 +9594,6 @@
         if (!tbody) return;
 
         const warnings = [...(user.warnings || [])];
-        const now = new Date();
-        (this.state.bookings || []).forEach(b => {
-          const isMatch = (b.user && (b.user === user.username || b.user === user.name || b.user === user.email)) ||
-            (b.creatorUsername && (b.creatorUsername === user.username || b.creatorUsername === user.email));
-          if (isMatch && !b.deleted && !b.warningDismissed && (b.status === 'InUse' || b.status === 'Booked') && new Date(b.end) < now) {
-            warnings.push({
-              warnedAt: b.end,
-              eqName: this.getBookingEquipmentName(b),
-              bookingId: b.id + ' (Overdue)'
-            });
-          }
-        });
 
         const isAdmin = this.state.user && this.state.user.role === 'admin';
         const encUserKey = encodeJsArg(user.id || user.username || '');

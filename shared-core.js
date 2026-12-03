@@ -479,6 +479,10 @@
       });
     },
 
+    clearFiles() {
+      return this._tx(this.IDB_STORE, 'readwrite', store => store.clear());
+    },
+
     saveAppState(state) {
       if (!state || typeof state !== 'object') return Promise.resolve(false);
       return this._tx(this.STATE_STORE, 'readwrite', store => store.put(state, 'main'));
@@ -649,6 +653,75 @@
         });
       }
       return state;
+    },
+
+    autoFinishExpiredBookings(state) {
+      if (!state || typeof state !== 'object') return false;
+      const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
+      let changed = false;
+
+      if (Array.isArray(state.bookings)) {
+        state.bookings.forEach(b => {
+          if (!b || typeof b !== 'object') return;
+          if (b.deleted || b.status === 'Deleted' || b.status === 'Cancelled') return;
+          if (!b.end) return;
+          const endDate = new Date(b.end);
+          if (isNaN(endDate.getTime()) || endDate.getTime() > nowMs) return;
+
+          const needsFinish = !b.finishDetails || (b.status !== 'Finished');
+          if (needsFinish) {
+            const startDate = new Date(b.start);
+            if ((!b.durationMins || Number(b.durationMins) <= 0) && !isNaN(startDate.getTime())) {
+              const diffMins = Math.round((endDate.getTime() - startDate.getTime()) / 60000);
+              if (diffMins > 0) b.durationMins = diffMins;
+            }
+            b.status = 'Finished';
+            if (!b.finishDetails) {
+              b.finishDetails = {
+                details: 'Auto-completed at scheduled end time',
+                remarks: '',
+                dynamicData: {},
+                finishedAt: endDate.toISOString(),
+                originalEnd: b.originalEnd || b.end,
+                earlyReleased: false,
+                autoFinished: true
+              };
+            }
+            if (!Array.isArray(b.history)) b.history = [];
+            const alreadyLogged = b.history.some(h => h && /Auto-Finished|Finished Usage/i.test(String(h.action || '')));
+            if (!alreadyLogged) {
+              b.history.push({
+                action: 'Auto-Finished (Scheduled end time reached)',
+                by: 'System',
+                timestamp: endDate.toISOString()
+              });
+            }
+            b.updatedAt = nowIso;
+            changed = true;
+          }
+        });
+      }
+
+      if (Array.isArray(state.users)) {
+        const activeBkIds = new Set(
+          (state.bookings || [])
+            .filter(b => b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !b.finishDetails && b.status !== 'Finished')
+            .map(b => String(b.id).trim())
+        );
+        state.users.forEach(u => {
+          if (u && Array.isArray(u.warnings) && u.warnings.length > 0) {
+            const kept = u.warnings.filter(w => w && activeBkIds.has(String(w.bookingId || '').replace(/\s*\(Overdue\)$/i, '').trim()));
+            if (kept.length !== u.warnings.length) {
+              u.warnings = kept;
+              u.updatedAt = nowIso;
+              changed = true;
+            }
+          }
+        });
+      }
+
+      return changed;
     },
 
     trackDeletedBuildingId(id) {
@@ -1248,6 +1321,10 @@
           }
         });
 
+        if (this.autoFinishExpiredBookings(state)) {
+          modified = true;
+        }
+
         if (modified) {
           this._persistLocal(state);
         } else {
@@ -1334,6 +1411,7 @@
           });
           merged.bookings = Array.from(bkMap.values());
         }
+        this.autoFinishExpiredBookings(merged);
 
         const recordDelFromItems = (Array.isArray(merged.records) ? merged.records : [])
           .filter(r => r && r.deleted)
@@ -1519,123 +1597,176 @@
       }
     },
 
+    async buildCombinedBackupPayload() {
+      await this.hydrateFromIDB();
+      const state = JSON.parse(JSON.stringify(this.getState()));
+      let poFilesDb = await LabPoStorage.getAll();
+
+      if (poFilesDb && typeof poFilesDb === 'object') {
+        for (const fList of Object.values(poFilesDb)) {
+          if (!Array.isArray(fList)) continue;
+          for (let i = 0; i < fList.length; i++) {
+            const f = fList[i];
+            if (f && f.data && !f.compressed) {
+              const comp = await LabCompressor.compressDataUrl(f.data, f.name);
+              fList[i] = {
+                name: f.name, compressed: comp.compressed, format: comp.format,
+                mimeType: comp.mimeType, origSize: comp.origSize, compSize: comp.compSize,
+                ratio: comp.ratio, data: comp.data
+              };
+            }
+          }
+        }
+      }
+
+      if (window.LabFirebase && LabFirebase.isConfigured() && navigator.onLine !== false) {
+        try {
+          const withTimeout = (p, ms = 6000) => Promise.race([
+            p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
+          ]);
+          const cloudState = await withTimeout(LabFirebase.fetchStateFromCloud());
+          if (cloudState) {
+            const mergeDel = (a, b) => Array.from(new Set([...(Array.isArray(a) ? a : []), ...(Array.isArray(b) ? b : [])].map(x => String(x || '').trim()).filter(Boolean)));
+            state.deletedBookingIds = mergeDel(state.deletedBookingIds, cloudState.deletedBookingIds);
+            state.deletedRecordIds = mergeDel(state.deletedRecordIds, cloudState.deletedRecordIds);
+            state.deletedBuildingIds = mergeDel(state.deletedBuildingIds, cloudState.deletedBuildingIds);
+            state.deletedEquipmentIds = mergeDel(state.deletedEquipmentIds, cloudState.deletedEquipmentIds);
+            state.deletedUserIds = mergeDel(state.deletedUserIds, cloudState.deletedUserIds);
+
+            if (Array.isArray(cloudState.bookings) && cloudState.bookings.length > 0) {
+              const bkMap = new Map((state.bookings || []).map(b => [String(b.id), b]));
+              cloudState.bookings.forEach(cb => {
+                if (!cb || cb.id == null) return;
+                const k = String(cb.id);
+                const loc = bkMap.get(k);
+                if (!loc || LabFirebase._parseTime(cb.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) bkMap.set(k, cb);
+              });
+              state.bookings = Array.from(bkMap.values());
+            }
+            if (Array.isArray(cloudState.records) && cloudState.records.length > 0) {
+              const delRecSet = new Set(state.deletedRecordIds);
+              const recMap = new Map((state.records || []).filter(r => r && !r.deleted && !delRecSet.has(String(r.id))).map(r => [String(r.id), r]));
+              cloudState.records.forEach(cr => {
+                if (!cr || cr.id == null || cr.deleted || delRecSet.has(String(cr.id))) return;
+                const k = String(cr.id);
+                const loc = recMap.get(k);
+                if (!loc || LabFirebase._parseTime(cr.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) recMap.set(k, cr);
+              });
+              state.records = Array.from(recMap.values());
+            }
+            const cloudEquip = Array.isArray(cloudState.equipments) ? cloudState.equipments : (Array.isArray(cloudState.equipment) ? cloudState.equipment : null);
+            if (cloudEquip && cloudEquip.length > 0) {
+              const eqMap = new Map();
+              (state.equipments || []).filter(e => e && !this.isEquipmentDeleted(e, state.deletedEquipmentIds)).forEach(e => eqMap.set(String(e.id), e));
+              cloudEquip.filter(e => e && !this.isEquipmentDeleted(e, state.deletedEquipmentIds)).forEach(ce => {
+                const k = String(ce.id);
+                const loc = eqMap.get(k);
+                if (!loc || LabFirebase._parseTime(ce.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) eqMap.set(k, ce);
+              });
+              state.equipments = this.deduplicateEquipments(Array.from(eqMap.values()));
+            }
+            if (Array.isArray(cloudState.buildings) && cloudState.buildings.length > 0) {
+              const delBld = new Set(state.deletedBuildingIds);
+              const bMap = new Map((state.buildings || []).filter(b => b && !delBld.has(String(b.id))).map(b => [String(b.id), b]));
+              cloudState.buildings.filter(b => b && !delBld.has(String(b.id))).forEach(cb => {
+                const k = String(cb.id);
+                const loc = bMap.get(k);
+                if (!loc || LabFirebase._parseTime(cb.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) bMap.set(k, cb);
+              });
+              state.buildings = Array.from(bMap.values());
+            }
+            if (Array.isArray(cloudState.users) && cloudState.users.length > 0) {
+              const delUsr = new Set(state.deletedUserIds);
+              const uKey = (u) => String(u.id || u.username || '').toLowerCase();
+              const uMap = new Map((state.users || []).filter(u => u && !delUsr.has(String(u.id))).map(u => [uKey(u), u]));
+              cloudState.users.filter(u => u && !delUsr.has(String(u.id))).forEach(cu => {
+                const k = uKey(cu);
+                const loc = uMap.get(k);
+                if (!loc || LabFirebase._parseTime(cu.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) uMap.set(k, cu);
+              });
+              state.users = Array.from(uMap.values());
+            }
+            if (Array.isArray(cloudState.technicians) && LabFirebase._parseTime(cloudState.techniciansUpdatedAt) > LabFirebase._parseTime(state.techniciansUpdatedAt)) {
+              state.technicians = cloudState.technicians;
+              state.techniciansUpdatedAt = cloudState.techniciansUpdatedAt;
+            }
+            if (Array.isArray(cloudState.reporters) && LabFirebase._parseTime(cloudState.reportersUpdatedAt) > LabFirebase._parseTime(state.reportersUpdatedAt)) {
+              state.reporters = cloudState.reporters;
+              state.reportersUpdatedAt = cloudState.reportersUpdatedAt;
+            }
+            if (Array.isArray(cloudState.auditLogs) && cloudState.auditLogs.length > 0) {
+              const audMap = new Map();
+              (state.auditLogs || []).forEach(a => { if (a && a.id) audMap.set(String(a.id), a); });
+              cloudState.auditLogs.forEach(a => { if (a && a.id) audMap.set(String(a.id), a); });
+              state.auditLogs = Array.from(audMap.values()).sort((x, y) => new Date(y.timestamp) - new Date(x.timestamp));
+            }
+          }
+          const cloudAttachments = await withTimeout(LabFirebase.fetchAllAttachmentsFromCloud(), 12000);
+          poFilesDb = { ...cloudAttachments, ...poFilesDb };
+        } catch (e) {
+          console.warn("[LabStateBridge] Offline/cloud merge skipped for backup:", e.message || e);
+        }
+      }
+
+      const currentUser = LabAuth.getCurrentUser();
+      const exportEquipments = this.deduplicateEquipments(state.equipments || state.equipment || []).map(eq => ({
+        ...eq,
+        id: String(eq.id),
+        name: eq.name || '',
+        model: (eq.model !== undefined && eq.model !== null && String(eq.model).trim() !== '') ? String(eq.model).trim() : '-',
+        building_id: eq.building_id !== undefined ? eq.building_id : (eq.location_id !== undefined ? eq.location_id : ''),
+        serial: eq.serial || '-',
+        custodian: eq.custodian || '-'
+      }));
+
+      const auditData = (Array.isArray(state.auditLogs) && state.auditLogs.length > 0)
+        ? state.auditLogs
+        : (() => { try { return JSON.parse(localStorage.getItem('carePlusAuditLog') || '[]'); } catch { return []; } })();
+
+      const attachmentRecords = Object.keys(poFilesDb || {}).length;
+      return {
+        metadata: {
+          system: "Lab Book+ & Lab Care+ Unified Enterprise",
+          version: "2.3-unified",
+          exportedAt: new Date().toISOString(),
+          exportedBy: currentUser ? currentUser.username : 'admin',
+          totalUsers: (state.users || []).length,
+          totalBuildings: (state.buildings || []).length,
+          totalEquipments: exportEquipments.length,
+          totalProviders: (state.technicians || []).length,
+          totalReporters: (state.reporters || []).length,
+          totalBookings: (state.bookings || []).length,
+          totalRecords: (state.records || []).length,
+          totalAuditLogs: auditData.length,
+          totalAttachmentRecords: attachmentRecords,
+          attachmentsCompressed: true
+        },
+        users: state.users || [],
+        buildings: state.buildings || [],
+        equipments: exportEquipments,
+        technicians: state.technicians || [],
+        reporters: state.reporters || [],
+        timeSlots: state.timeSlots || [],
+        dynamicFields: state.dynamicFields || {},
+        settings: state.settings || {},
+        bookings: state.bookings || [],
+        records: state.records || [],
+        auditLogs: auditData,
+        deletedBookingIds: state.deletedBookingIds || [],
+        deletedRecordIds: state.deletedRecordIds || [],
+        deletedBuildingIds: state.deletedBuildingIds || [],
+        deletedEquipmentIds: state.deletedEquipmentIds || [],
+        deletedUserIds: state.deletedUserIds || [],
+        techniciansUpdatedAt: state.techniciansUpdatedAt || null,
+        reportersUpdatedAt: state.reportersUpdatedAt || null,
+        poFilesDb: poFilesDb || {}
+      };
+    },
+
     async exportCombinedBackup() {
       try {
-        await this.hydrateFromIDB();
-        const state = JSON.parse(JSON.stringify(this.getState()));
-        let poFilesDb = await LabPoStorage.getAll();
-
-        if (poFilesDb && typeof poFilesDb === 'object') {
-          for (const fList of Object.values(poFilesDb)) {
-            if (!Array.isArray(fList)) continue;
-            for (let i = 0; i < fList.length; i++) {
-              const f = fList[i];
-              if (f && f.data && !f.compressed) {
-                const comp = await LabCompressor.compressDataUrl(f.data, f.name);
-                fList[i] = {
-                  name: f.name, compressed: comp.compressed, format: comp.format,
-                  mimeType: comp.mimeType, origSize: comp.origSize, compSize: comp.compSize,
-                  ratio: comp.ratio, data: comp.data
-                };
-              }
-            }
-          }
-        }
-
-        if (window.LabFirebase && LabFirebase.isConfigured() && navigator.onLine !== false) {
-          try {
-            const withTimeout = (p, ms = 6000) => Promise.race([
-              p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))
-            ]);
-            const cloudState = await withTimeout(LabFirebase.fetchStateFromCloud());
-            if (cloudState) {
-              if (Array.isArray(cloudState.bookings) && cloudState.bookings.length > 0) {
-                const bkMap = new Map((state.bookings || []).map(b => [String(b.id), b]));
-                cloudState.bookings.forEach(cb => {
-                  if (!cb || cb.id == null) return;
-                  const k = String(cb.id);
-                  const loc = bkMap.get(k);
-                  if (!loc || LabFirebase._parseTime(cb.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) bkMap.set(k, cb);
-                });
-                state.bookings = Array.from(bkMap.values());
-              }
-              if (Array.isArray(cloudState.records) && cloudState.records.length > 0) {
-                const recMap = new Map((state.records || []).map(r => [String(r.id), r]));
-                cloudState.records.forEach(cr => {
-                  if (!cr || cr.id == null) return;
-                  const k = String(cr.id);
-                  const loc = recMap.get(k);
-                  if (!loc || LabFirebase._parseTime(cr.updatedAt) > LabFirebase._parseTime(loc.updatedAt)) recMap.set(k, cr);
-                });
-                state.records = Array.from(recMap.values());
-              }
-              const cloudEquip = Array.isArray(cloudState.equipments) ? cloudState.equipments : (Array.isArray(cloudState.equipment) ? cloudState.equipment : null);
-              if (cloudEquip && cloudEquip.length > 0) {
-                state.equipments = this.deduplicateEquipments([...(state.equipments || []), ...cloudEquip]);
-              }
-              if (Array.isArray(cloudState.auditLogs) && cloudState.auditLogs.length > 0) {
-                const audMap = new Map();
-                (state.auditLogs || []).forEach(a => { if (a && a.id) audMap.set(String(a.id), a); });
-                cloudState.auditLogs.forEach(a => { if (a && a.id) audMap.set(String(a.id), a); });
-                state.auditLogs = Array.from(audMap.values()).sort((x, y) => new Date(y.timestamp) - new Date(x.timestamp));
-              }
-            }
-            const cloudAttachments = await withTimeout(LabFirebase.fetchAllAttachmentsFromCloud(), 12000);
-            poFilesDb = { ...cloudAttachments, ...poFilesDb };
-          } catch (e) {
-            console.warn("[LabStateBridge] Offline/cloud merge skipped for backup:", e.message || e);
-          }
-        }
-
-        const currentUser = LabAuth.getCurrentUser();
-        const exportEquipments = this.deduplicateEquipments(state.equipments || state.equipment || []).map(eq => ({
-          ...eq,
-          id: String(eq.id),
-          name: eq.name || '',
-          model: (eq.model !== undefined && eq.model !== null && String(eq.model).trim() !== '') ? String(eq.model).trim() : '-',
-          building_id: eq.building_id || eq.location_id || 1,
-          serial: eq.serial || '-',
-          custodian: eq.custodian || '-'
-        }));
-
-        const auditData = (Array.isArray(state.auditLogs) && state.auditLogs.length > 0)
-          ? state.auditLogs
-          : (() => { try { return JSON.parse(localStorage.getItem('carePlusAuditLog') || '[]'); } catch { return []; } })();
-
-        const attachmentRecords = Object.keys(poFilesDb || {}).length;
-        const backupPayload = {
-          metadata: {
-            system: "Lab Book+ & Lab Care+ Unified Enterprise",
-            version: "2.2-unified",
-            exportedAt: new Date().toISOString(),
-            exportedBy: currentUser ? currentUser.username : 'admin',
-            totalBookings: (state.bookings || []).length,
-            totalRecords: (state.records || []).length,
-            totalEquipments: exportEquipments.length,
-            totalAttachmentRecords: attachmentRecords,
-            attachmentsCompressed: true
-          },
-          users: state.users || [],
-          buildings: state.buildings || [],
-          equipments: exportEquipments,
-          technicians: state.technicians || [],
-          reporters: state.reporters || [],
-          timeSlots: state.timeSlots || [],
-          dynamicFields: state.dynamicFields || {},
-          settings: state.settings || {},
-          bookings: state.bookings || [],
-          records: state.records || [],
-          auditLogs: auditData,
-          deletedBookingIds: state.deletedBookingIds || [],
-          deletedRecordIds: state.deletedRecordIds || [],
-          deletedBuildingIds: state.deletedBuildingIds || [],
-          deletedEquipmentIds: state.deletedEquipmentIds || [],
-          deletedUserIds: state.deletedUserIds || [],
-          techniciansUpdatedAt: state.techniciansUpdatedAt || null,
-          reportersUpdatedAt: state.reportersUpdatedAt || null,
-          poFilesDb: poFilesDb || {}
-        };
-
+        const backupPayload = await this.buildCombinedBackupPayload();
+        const attachmentRecords = Object.keys(backupPayload.poFilesDb || {}).length;
         const blob = new Blob([JSON.stringify(backupPayload)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1645,7 +1776,7 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 2000);
-        LabAlert.toast('success', `Backup saved (${backupPayload.bookings.length} bookings, ${backupPayload.records.length} records, ${attachmentRecords} attachment sets).`);
+        LabAlert.toast('success', `Backup saved (${backupPayload.bookings.length} bookings, ${backupPayload.records.length} records, ${backupPayload.equipments.length} equipment, ${attachmentRecords} attachment sets).`);
         return true;
       } catch (err) {
         console.error("exportCombinedBackup error:", err);
@@ -1654,8 +1785,12 @@
       }
     },
 
-    async importCombinedBackup(fileOrJson, onSuccess) {
+    async importCombinedBackup(fileOrJson, onSuccess, opts = {}) {
       try {
+        if (!opts.skipAuth && window.LabAuth && !LabAuth.isAdmin()) {
+          LabAlert.error('Only Administrators can import backup files.', 'Access Denied');
+          return false;
+        }
         let payload = null;
         if (typeof fileOrJson === 'string') {
           payload = JSON.parse(fileOrJson);
@@ -1671,8 +1806,35 @@
         const hasEquip = Array.isArray(payload.equipments) || Array.isArray(payload.equipment);
         const hasRecords = Array.isArray(payload.records);
         const hasBookings = Array.isArray(payload.bookings);
-        if (!hasUsers && !hasEquip && !hasRecords && !hasBookings) {
+        const hasBuildings = Array.isArray(payload.buildings);
+        if (!hasUsers && !hasEquip && !hasRecords && !hasBookings && !hasBuildings) {
           throw new Error("JSON file structure is not a valid Lab Suite backup");
+        }
+
+        if (!opts.skipConfirm && window.LabAlert && typeof LabAlert.confirm === 'function') {
+          const bkCnt = Array.isArray(payload.bookings) ? payload.bookings.length : 0;
+          const recCnt = Array.isArray(payload.records) ? payload.records.length : 0;
+          const eqCnt = Array.isArray(payload.equipments || payload.equipment) ? (payload.equipments || payload.equipment).length : 0;
+          const bldCnt = Array.isArray(payload.buildings) ? payload.buildings.length : 0;
+          const usrCnt = Array.isArray(payload.users) ? payload.users.length : (payload.users ? Object.keys(payload.users).length : 0);
+          const attCnt = payload.poFilesDb ? Object.keys(payload.poFilesDb).length : 0;
+          const expDate = payload.metadata?.exportedAt ? new Date(payload.metadata.exportedAt).toLocaleString('en-US') : 'Unknown date';
+          const ok = await LabAlert.confirm({
+            title: 'Restore Unified Backup?',
+            html: `<div style="text-align:left;font-size:0.85rem;line-height:1.6;">
+              <p>This will replace data across <strong>both MPIR Lab Book+ and Lab Care+</strong> with this backup:</p>
+              <ul style="margin:0.5rem 0 0 1.25rem;list-style:disc;">
+                <li>Exported: <strong>${escapeHtml(expDate)}</strong></li>
+                <li>Users: <strong>${usrCnt}</strong> · Locations: <strong>${bldCnt}</strong> · Equipment: <strong>${eqCnt}</strong></li>
+                <li>Bookings: <strong>${bkCnt}</strong> · Care+ Records: <strong>${recCnt}</strong> · PO Attachments: <strong>${attCnt}</strong></li>
+              </ul>
+            </div>`,
+            icon: 'warning',
+            confirmText: 'Restore Backup',
+            cancelText: 'Cancel',
+            confirmColor: '#0F766E'
+          });
+          if (!ok) return false;
         }
 
         const currentState = this.getState();
@@ -1682,7 +1844,7 @@
           importedUsers = payload.users;
         } else if (payload.users && typeof payload.users === 'object') {
           importedUsers = Object.entries(payload.users).map(([k, v], idx) => ({
-            id: v.id || idx + 1,
+            id: v.id || ('U-' + String(idx + 1).padStart(3, '0')),
             username: k,
             password: v.password || 'user123',
             role: v.role || 'user',
@@ -1694,7 +1856,7 @@
 
         const rawEquip = payload.equipments || payload.equipment;
         const importedEquip = this.deduplicateEquipments(
-          Array.isArray(rawEquip) && rawEquip.length > 0 ? rawEquip : (currentState.equipments || [])
+          Array.isArray(rawEquip) ? rawEquip : (currentState.equipments || [])
         );
 
         const rawBuildings = Array.isArray(payload.buildings) ? payload.buildings : (currentState.buildings || []);
@@ -1713,8 +1875,13 @@
 
         const activeBkIds = new Set(importedBookings.filter(b => b && !b.deleted && b.status !== 'Deleted').map(b => String(b.id).trim()));
         const activeRecIds = new Set(importedRecords.filter(r => r && !r.deleted).map(r => String(r.id).trim()));
+        const activeBldIds = new Set(importedBuildings.filter(Boolean).map(b => String(b.id).trim()));
+        const activeUsrIds = new Set(importedUsers.filter(Boolean).map(u => String(u.id).trim()));
         const importedDelBookings = (Array.isArray(payload.deletedBookingIds) ? payload.deletedBookingIds : []).filter(id => !activeBkIds.has(String(id).trim()));
         const importedDelRecords = (Array.isArray(payload.deletedRecordIds) ? payload.deletedRecordIds : []).filter(id => !activeRecIds.has(String(id).trim()));
+        const importedDelBuildings = (Array.isArray(payload.deletedBuildingIds) ? payload.deletedBuildingIds : []).filter(id => !activeBldIds.has(String(id).trim()));
+        const importedDelUsers = (Array.isArray(payload.deletedUserIds) ? payload.deletedUserIds : []).filter(id => !activeUsrIds.has(String(id).trim()));
+        const importedDelEquips = (Array.isArray(payload.deletedEquipmentIds) ? payload.deletedEquipmentIds : []).filter(id => !importedEquip.some(e => this.isEquipmentDeleted(e, [id])));
 
         const newState = {
           ...currentState,
@@ -1722,9 +1889,9 @@
           equipments: importedEquip,
           equipment: importedEquip,
           buildings: importedBuildings,
-          technicians: payload.technicians || currentState.technicians || [],
-          reporters: payload.reporters || currentState.reporters || [],
-          timeSlots: payload.timeSlots || currentState.timeSlots || [],
+          technicians: Array.isArray(payload.technicians) ? payload.technicians : (currentState.technicians || []),
+          reporters: Array.isArray(payload.reporters) ? payload.reporters : (currentState.reporters || []),
+          timeSlots: Array.isArray(payload.timeSlots) ? payload.timeSlots : (currentState.timeSlots || []),
           dynamicFields: payload.dynamicFields || currentState.dynamicFields || {},
           settings: payload.settings || currentState.settings || {},
           bookings: importedBookings,
@@ -1732,20 +1899,23 @@
           auditLogs: importedAudit,
           deletedBookingIds: importedDelBookings,
           deletedRecordIds: importedDelRecords,
-          deletedBuildingIds: Array.isArray(payload.deletedBuildingIds) ? payload.deletedBuildingIds : [],
-          deletedEquipmentIds: Array.isArray(payload.deletedEquipmentIds) ? payload.deletedEquipmentIds : [],
-          deletedUserIds: Array.isArray(payload.deletedUserIds) ? payload.deletedUserIds : [],
+          deletedBuildingIds: importedDelBuildings,
+          deletedEquipmentIds: importedDelEquips,
+          deletedUserIds: importedDelUsers,
           techniciansUpdatedAt: payload.techniciansUpdatedAt || new Date().toISOString(),
           reportersUpdatedAt: payload.reportersUpdatedAt || new Date().toISOString()
         };
 
-        this.saveState(newState, true, false, true);
+        const savedState = this.saveState(newState, true, false, true) || newState;
         if (this._lastPersistPromise) await this._lastPersistPromise;
 
         const poFiles = payload.poFilesDb || payload.poFiles;
         let skippedCloudPo = 0;
         if (poFiles && typeof poFiles === 'object') {
-          await LabPoStorage.saveMany(poFiles);
+          await LabPoStorage.clearFiles();
+          if (Object.keys(poFiles).length > 0) {
+            await LabPoStorage.saveMany(poFiles);
+          }
           if (window.LabFirebase && LabFirebase.isConfigured() && navigator.onLine !== false) {
             for (const [rid, fList] of Object.entries(poFiles)) {
               if (Array.isArray(fList) && fList.length > 0) {
@@ -1757,17 +1927,30 @@
         }
 
         if (window.LabFirebase && LabFirebase.isConfigured() && navigator.onLine !== false) {
-          await LabFirebase.syncToCloud(newState, { forceFull: true });
+          try {
+            const remoteSnap = await LabFirebase.fetchStateFromCloud();
+            if (remoteSnap) {
+              const keepBkIds = new Set((savedState.bookings || []).map(b => String(b.id).trim()));
+              const keepRecIds = new Set((savedState.records || []).map(r => String(r.id).trim()));
+              const staleBkIds = (remoteSnap.bookings || []).map(b => String(b.id).trim()).filter(id => id && !keepBkIds.has(id));
+              const staleRecIds = (remoteSnap.records || []).map(r => String(r.id).trim()).filter(id => id && !keepRecIds.has(id));
+              if (staleBkIds.length > 0) await LabFirebase.deleteDocsBatch('lab_bookings', staleBkIds);
+              if (staleRecIds.length > 0) await LabFirebase.deleteDocsBatch('lab_records', staleRecIds);
+            }
+          } catch (e) {
+            console.warn("[LabStateBridge] Remote stale doc cleanup skipped:", e);
+          }
+          await LabFirebase.syncToCloud(savedState, { forceFull: true });
         }
 
         LabHaptic.success();
         try { localStorage.setItem('carePlusAuditLog', JSON.stringify(importedAudit)); } catch (e) { }
 
         const warnSuffix = skippedCloudPo > 0 ? ` (${skippedCloudPo} oversized attachment set(s) kept locally only)` : '';
-        LabAlert.toast('success', `Imported ${importedBookings.length} bookings & ${importedRecords.length} records${warnSuffix}`);
+        LabAlert.toast('success', `Imported ${savedState.bookings.length} bookings, ${savedState.records.length} records & ${savedState.equipments.length} equipment${warnSuffix}`);
 
         if (typeof onSuccess === 'function') {
-          await onSuccess(newState);
+          await onSuccess(savedState);
         } else {
           setTimeout(() => location.reload(), 600);
         }
@@ -2330,10 +2513,31 @@
     }
   };
 
+  const MOBILE_BOUNCE_SELECTOR = [
+    'button', 'a.mobile-quick-item', 'a.app-switch-btn', 'a.login-switch-pill',
+    '.btn', '.ios-btn', '.lab-btn', '.nav-pill', '.nav-pill-mobile',
+    '.mobile-nav-item', '.mobile-nav-fab', '.mobile-quick-item',
+    '.mobile-hero-pill', '.mobile-filter-pill', '.mobile-icon-circle-btn',
+    '.tab-btn', '.admin-tab', '.eq-card', '.cal-event-chip', '.demo-chip',
+    '.modal-close-btn', '.nav-action-btn', '.col-filter-trigger'
+  ].join(', ');
+
+  function triggerMobileTapBounce(el) {
+    if (!el || typeof window === 'undefined' || !window.matchMedia) return;
+    const isMobileOrTouch = window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches;
+    if (!isMobileOrTouch) return;
+    el.classList.remove('lab-tap-bounce');
+    void el.offsetWidth;
+    el.classList.add('lab-tap-bounce');
+    clearTimeout(el._labBounceTimer);
+    el._labBounceTimer = setTimeout(() => el.classList.remove('lab-tap-bounce'), 380);
+  }
+
   document.addEventListener('click', (e) => {
-    const target = e.target.closest('button, .btn, .ios-btn, .lab-btn, .nav-pill, .app-switch-btn, .demo-chip, .modal-close-btn');
+    const target = e.target && e.target.closest ? e.target.closest(MOBILE_BOUNCE_SELECTOR) : null;
     if (target) {
       LabHaptic.tap();
+      triggerMobileTapBounce(target);
     }
   }, { passive: true });
 
@@ -2444,8 +2648,10 @@
 
     SCHEMA_VERSION: 2,
     MAX_FILES_PER_RECORD: 5,
-    MAX_PDF_RAW_BYTES: 700 * 1024,
+    MAX_PDF_RAW_BYTES: 2 * 1024 * 1024,
     MAX_DOC_BYTES: 950 * 1024,
+    MAX_CHUNK_CHARS: 750 * 1024,
+    MAX_ENCODED_FILE_BYTES: 3 * 1024 * 1024,
     _syncedBookingHashes: new Map(),
     _syncedRecordHashes: new Map(),
     _lastMasterHash: '',
@@ -2624,6 +2830,67 @@
       }
     },
 
+    _reassembleAttachmentDocs(docItems) {
+      const grouped = {};
+      const chunkMap = {};
+      const legacy = {};
+
+      (docItems || []).forEach(item => {
+        const d = item && item.data;
+        if (!d) return;
+        const docId = String(item.id || '');
+        const rid = String(d.recordId || docId.split('__f')[0]);
+        if (!rid) return;
+
+        if (d.isChunk) {
+          const fIdx = Number(d.fileIndex || 0);
+          const cIdx = Number(d.chunkIndex || 0);
+          const key = `${rid}__f${fIdx}`;
+          if (!chunkMap[key]) chunkMap[key] = {};
+          chunkMap[key][cIdx] = typeof d.chunkData === 'string' ? d.chunkData : '';
+          return;
+        }
+
+        if (d.file) {
+          if (!grouped[rid]) grouped[rid] = [];
+          grouped[rid].push({
+            idx: Number(d.fileIndex || 0),
+            chunked: !!d.chunked,
+            chunkCount: Number(d.chunkCount || 0),
+            file: d.file
+          });
+        } else if (Array.isArray(d.files)) {
+          legacy[rid] = d.files;
+        }
+      });
+
+      const res = { ...legacy };
+      for (const [rid, items] of Object.entries(grouped)) {
+        const assembled = [];
+        items.sort((a, b) => a.idx - b.idx).forEach(entry => {
+          if (entry.chunked && entry.chunkCount > 0) {
+            const key = `${rid}__f${entry.idx}`;
+            const parts = chunkMap[key] || {};
+            const joined = [];
+            let complete = true;
+            for (let c = 0; c < entry.chunkCount; c++) {
+              if (typeof parts[c] !== 'string') { complete = false; break; }
+              joined.push(parts[c]);
+            }
+            if (complete) {
+              assembled.push({ ...entry.file, data: joined.join('') });
+            } else {
+              console.warn(`[LabFirebase] Incomplete chunked attachment ${key}`);
+            }
+          } else {
+            assembled.push(entry.file);
+          }
+        });
+        if (assembled.length > 0) res[rid] = assembled;
+      }
+      return res;
+    },
+
     async syncAttachmentToCloud(recordId, files, silent = false) {
       if (!recordId || !Array.isArray(files) || files.length === 0) return false;
       if (!this.db) {
@@ -2633,7 +2900,13 @@
       try {
         const rid = String(recordId).trim();
         const col = this.db.collection('lab_attachments');
-        const processed = [];
+        const docsToWrite = [];
+        const maxEncodedBytes = this.MAX_ENCODED_FILE_BYTES || (3 * 1024 * 1024);
+        const chunkChars = this.MAX_CHUNK_CHARS || (750 * 1024);
+        const tsVal = (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue)
+          ? firebase.firestore.FieldValue.serverTimestamp()
+          : Date.now();
+        let fileIdx = 0;
 
         for (const f of files.slice(0, this.MAX_FILES_PER_RECORD)) {
           let entry = f;
@@ -2646,33 +2919,69 @@
             };
           }
           const clean = this.sanitizePayload(entry);
-          const docPayload = {
-            recordId: rid,
-            fileIndex: processed.length,
-            file: clean,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          };
-          if (this._byteSize({ recordId: rid, fileIndex: processed.length, file: clean }) > this.MAX_DOC_BYTES) {
+          const dataStr = typeof clean.data === 'string' ? clean.data : '';
+          if (dataStr.length > maxEncodedBytes) {
             if (!silent) {
               LabAlert.error(
-                `"${f.name || 'PDF'}" exceeds the 700 KB cloud limit (encoded > 950 KB). Compress the PDF before uploading.`,
+                `"${f.name || 'PDF'}" exceeds the 2 MB per-file cloud limit (encoded > 3 MB). Compress the PDF before uploading.`,
                 'File Too Large for Cloud'
               );
             }
             return false;
           }
-          processed.push(docPayload);
+
+          if (this._byteSize({ recordId: rid, fileIndex: fileIdx, file: clean }) <= this.MAX_DOC_BYTES) {
+            docsToWrite.push({
+              id: `${rid}__f${fileIdx}`,
+              data: {
+                recordId: rid,
+                fileIndex: fileIdx,
+                file: clean,
+                updatedAt: tsVal
+              }
+            });
+          } else {
+            const chunks = [];
+            for (let offset = 0; offset < dataStr.length; offset += chunkChars) {
+              chunks.push(dataStr.slice(offset, offset + chunkChars));
+            }
+            docsToWrite.push({
+              id: `${rid}__f${fileIdx}`,
+              data: {
+                recordId: rid,
+                fileIndex: fileIdx,
+                chunked: true,
+                chunkCount: chunks.length,
+                file: { ...clean, data: '' },
+                updatedAt: tsVal
+              }
+            });
+            chunks.forEach((chunkStr, cIdx) => {
+              docsToWrite.push({
+                id: `${rid}__f${fileIdx}__c${cIdx}`,
+                data: {
+                  recordId: rid,
+                  fileIndex: fileIdx,
+                  chunkIndex: cIdx,
+                  isChunk: true,
+                  chunkData: chunkStr,
+                  updatedAt: tsVal
+                }
+              });
+            });
+          }
+          fileIdx++;
         }
 
         const existingSnap = await col.where('recordId', '==', rid).get();
         const ops = [];
-        const targetIds = new Set(processed.map((_, idx) => `${rid}__f${idx}`));
+        const targetIds = new Set(docsToWrite.map(d => d.id));
         existingSnap.forEach(d => {
           if (!targetIds.has(d.id)) ops.push({ type: 'delete', ref: d.ref });
         });
         ops.push({ type: 'delete', ref: col.doc(rid) });
-        processed.forEach((docPayload, idx) => {
-          ops.push({ type: 'set', ref: col.doc(`${rid}__f${idx}`), data: docPayload });
+        docsToWrite.forEach(docItem => {
+          ops.push({ type: 'set', ref: col.doc(docItem.id), data: docItem.data });
         });
         await this._commitOps(ops);
         return true;
@@ -2693,18 +3002,11 @@
         const rid = String(recordId).trim();
         const col = this.db.collection('lab_attachments');
         const snap = await col.where('recordId', '==', rid).get();
-        const v2Files = [];
-        let legacyFiles = null;
-        snap.forEach(doc => {
-          const d = doc.data();
-          if (!d) return;
-          if (d.file) v2Files.push({ idx: d.fileIndex || 0, file: d.file });
-          else if (Array.isArray(d.files)) legacyFiles = d.files;
-        });
-        if (v2Files.length > 0) {
-          return v2Files.sort((a, b) => a.idx - b.idx).map(x => x.file);
-        }
-        if (legacyFiles) return legacyFiles;
+        const docItems = [];
+        snap.forEach(doc => docItems.push({ id: doc.id, data: doc.data() }));
+        const map = this._reassembleAttachmentDocs(docItems);
+        if (Array.isArray(map[rid]) && map[rid].length > 0) return map[rid];
+
         const legacyDoc = await col.doc(rid).get();
         if (legacyDoc.exists) {
           const d = legacyDoc.data();
@@ -2724,24 +3026,9 @@
       }
       try {
         const snapshot = await this.db.collection('lab_attachments').get();
-        const grouped = {};
-        const legacy = {};
-        snapshot.forEach(doc => {
-          const d = doc.data();
-          if (!d) return;
-          const rid = String(d.recordId || doc.id.split('__f')[0]);
-          if (d.file) {
-            if (!grouped[rid]) grouped[rid] = [];
-            grouped[rid].push({ idx: d.fileIndex || 0, file: d.file });
-          } else if (Array.isArray(d.files)) {
-            legacy[rid] = d.files;
-          }
-        });
-        const res = { ...legacy };
-        for (const [rid, items] of Object.entries(grouped)) {
-          res[rid] = items.sort((a, b) => a.idx - b.idx).map(x => x.file);
-        }
-        return res;
+        const docItems = [];
+        snapshot.forEach(doc => docItems.push({ id: doc.id, data: doc.data() }));
+        return this._reassembleAttachmentDocs(docItems);
       } catch (err) {
         console.warn("[LabFirebase] fetchAllAttachmentsFromCloud notice:", err);
         return {};
@@ -2940,8 +3227,11 @@
             if (localB.durationMins) mergedB.durationMins = localB.durationMins;
             cloudNeedsUpdate = true;
           } else if (remCopy.finishDetails && !localB.finishDetails) {
-            mergedB.finishDetails = remCopy.finishDetails;
-            if (!mergedB.deleted) mergedB.status = 'Finished';
+            const localRescheduledFuture = localIsNewer && remCopy.finishDetails.autoFinished && localB.end && (new Date(localB.end).getTime() > Date.now());
+            if (!localRescheduledFuture) {
+              mergedB.finishDetails = remCopy.finishDetails;
+              if (!mergedB.deleted) mergedB.status = 'Finished';
+            }
           } else if (remCopy.finishDetails && localB.finishDetails) {
             mergedB.finishDetails = localIsNewer
               ? { ...remCopy.finishDetails, ...localB.finishDetails }
@@ -3150,6 +3440,9 @@
             auditLogs: finalAudit
           };
         }
+
+        const mergedAutoFinished = LabStateBridge.autoFinishExpiredBookings(merged);
+        if (mergedAutoFinished) cloudNeedsUpdate = true;
 
         const mergedSig = this.getSignature(merged);
         if (mergedSig !== curSig) {
@@ -3417,9 +3710,352 @@
     }
   };
 
+  const LabCommandBar = {
+    _el: null,
+    _input: null,
+    _list: null,
+    _items: [],
+    _activeIndex: 0,
+    _lastFocus: null,
+
+    _isBookPlus() {
+      return !!(window.app && typeof window.app.showView === 'function');
+    },
+
+    _isCarePlus() {
+      return typeof window.showPage === 'function';
+    },
+
+    getActions() {
+      const isAdmin = LabAuth.isAdmin();
+      const actions = [];
+
+      if (this._isBookPlus()) {
+        actions.push(
+          { id: 'bp-dash', label: 'Go to Dashboard', icon: 'fa-solid fa-chart-line', hint: 'View', run: () => window.app.showView('dashboard-view') },
+          { id: 'bp-eq', label: 'Go to Equipments', icon: 'fa-solid fa-microscope', hint: 'View', run: () => window.app.showView('equipment-view') },
+          { id: 'bp-dt', label: 'Go to Data Table', icon: 'fa-solid fa-table-list', hint: 'View', run: () => window.app.showView('data-table-view') },
+          { id: 'bp-new', label: 'New Equipment Booking', icon: 'fa-solid fa-calendar-plus', hint: 'Action', run: () => window.app.openAddEntry && window.app.openAddEntry() },
+          { id: 'bp-alerts', label: 'Open Notifications & Schedule', icon: 'fa-solid fa-bell', hint: 'Modal', run: () => window.app.showWarningsModal && window.app.showWarningsModal() },
+          { id: 'bp-reset', label: 'Reset Active Filters', icon: 'fa-solid fa-rotate-left', hint: 'Filter', run: () => {
+            if (window.app.clearEquipmentFilters) window.app.clearEquipmentFilters();
+            if (window.app.clearDataTableFilters) window.app.clearDataTableFilters();
+          } },
+          { id: 'bp-switch', label: 'Switch to MPIR Lab Care+', icon: 'fa-solid fa-screwdriver-wrench', hint: 'Suite', run: () => { LabAuth.syncSession(); window.location.href = 'CarePlus.html'; } }
+        );
+        if (isAdmin) {
+          actions.push(
+            { id: 'bp-admin', label: 'Go to Admin Console', icon: 'fa-solid fa-sliders', hint: 'Admin', run: () => window.app.showView('admin-view') },
+            { id: 'bp-backup', label: 'Export Unified Backup (.json)', icon: 'fa-solid fa-download', hint: 'Admin', run: () => (window.app.exportBackup ? window.app.exportBackup() : LabStateBridge.exportCombinedBackup()) }
+          );
+        }
+        actions.push(
+          { id: 'bp-pwd', label: 'Change Password', icon: 'fa-solid fa-key', hint: 'Account', run: () => window.app.openChangePasswordModal && window.app.openChangePasswordModal() }
+        );
+      } else if (this._isCarePlus()) {
+        actions.push(
+          { id: 'cp-dash', label: 'Go to Dashboard', icon: 'fa-solid fa-chart-line', hint: 'View', run: () => window.showPage('dashboard') },
+          { id: 'cp-rec', label: 'Go to Maintenance Records', icon: 'fa-solid fa-table-list', hint: 'View', run: () => window.showPage('records') },
+          { id: 'cp-add', label: 'Add Maintenance / Calibration Record', icon: 'fa-solid fa-plus-circle', hint: 'Action', run: () => window.showPage('addRecord') },
+          { id: 'cp-alerts', label: 'Open 90-Day Maintenance Alerts', icon: 'fa-solid fa-bell', hint: 'Modal', run: () => typeof window.openUpcomingModal === 'function' && window.openUpcomingModal() },
+          { id: 'cp-reset', label: 'Reset Records Filters', icon: 'fa-solid fa-rotate-left', hint: 'Filter', run: () => typeof window.clearFilters === 'function' && window.clearFilters() },
+          { id: 'cp-switch', label: 'Switch to MPIR Lab Book+', icon: 'fa-solid fa-book', hint: 'Suite', run: () => { LabAuth.syncSession(); window.location.href = 'index.html'; } }
+        );
+        if (isAdmin) {
+          actions.push(
+            { id: 'cp-admin', label: 'Go to Admin Settings', icon: 'fa-solid fa-sliders', hint: 'Admin', run: () => window.showPage('settings') },
+            { id: 'cp-backup', label: 'Export Unified Backup (.json)', icon: 'fa-solid fa-download', hint: 'Admin', run: () => (typeof window.backupData === 'function' ? window.backupData() : LabStateBridge.exportCombinedBackup()) }
+          );
+        }
+        actions.push(
+          { id: 'cp-pwd', label: 'Change Password', icon: 'fa-solid fa-key', hint: 'Account', run: () => typeof window.openChangePasswordModal === 'function' && window.openChangePasswordModal() }
+        );
+      }
+
+      actions.push(
+        { id: 'suite-fs', label: 'Toggle Fullscreen Mode', icon: 'fa-solid fa-expand', hint: 'Display', run: () => LabFullscreen.toggle() }
+      );
+      return actions;
+    },
+
+    _ensureDom() {
+      if (this._el) return;
+      const backdrop = document.createElement('div');
+      backdrop.id = 'lab-command-bar';
+      backdrop.className = 'lab-cmd-backdrop hidden';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Quick Command Palette');
+      backdrop.innerHTML = `
+        <div class="lab-cmd-dialog">
+          <div class="lab-cmd-input-wrap">
+            <i class="fa-solid fa-magnifying-glass" style="color: var(--color-text-muted);"></i>
+            <input type="text" class="lab-cmd-input" id="lab-cmd-search" placeholder="Type a command or jump to view..." autocomplete="off" aria-label="Search commands">
+            <span class="lab-cmd-kbd">ESC</span>
+          </div>
+          <div class="lab-cmd-list" id="lab-cmd-list" role="listbox"></div>
+          <div class="lab-cmd-footer">
+            <span><kbd class="lab-cmd-kbd">↑↓</kbd> Navigate · <kbd class="lab-cmd-kbd">Enter</kbd> Select</span>
+            <span><kbd class="lab-cmd-kbd">/</kbd> Focus Search</span>
+          </div>
+        </div>
+      `;
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) this.close();
+      });
+      document.body.appendChild(backdrop);
+
+      this._el = backdrop;
+      this._input = backdrop.querySelector('#lab-cmd-search');
+      this._list = backdrop.querySelector('#lab-cmd-list');
+
+      this._input.addEventListener('input', () => {
+        this._activeIndex = 0;
+        this.renderList();
+      });
+
+      this._input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (this._items.length > 0) {
+            this._activeIndex = (this._activeIndex + 1) % this._items.length;
+            this._updateActiveItem();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (this._items.length > 0) {
+            this._activeIndex = (this._activeIndex - 1 + this._items.length) % this._items.length;
+            this._updateActiveItem();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          this.execute(this._activeIndex);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          this.close();
+        }
+      });
+    },
+
+    _updateActiveItem() {
+      if (!this._list) return;
+      const btns = this._list.querySelectorAll('.lab-cmd-item');
+      btns.forEach((b, idx) => {
+        const isActive = idx === this._activeIndex;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive && typeof b.scrollIntoView === 'function') {
+          b.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    },
+
+    renderList() {
+      if (!this._list) return;
+      const q = (this._input ? this._input.value : '').trim().toLowerCase();
+      const all = this.getActions();
+      this._items = q ? all.filter(a => a.label.toLowerCase().includes(q) || (a.hint || '').toLowerCase().includes(q)) : all;
+
+      if (this._items.length === 0) {
+        this._list.innerHTML = `<div style="padding: 1.5rem 1rem; text-align: center; font-size: 0.82rem; color: var(--color-text-muted);">No matching commands found.</div>`;
+        return;
+      }
+
+      if (this._activeIndex >= this._items.length) this._activeIndex = 0;
+
+      this._list.innerHTML = this._items.map((item, idx) => `
+        <button type="button" class="lab-cmd-item${idx === this._activeIndex ? ' active' : ''}" data-cmd-idx="${idx}" role="option" aria-selected="${idx === this._activeIndex ? 'true' : 'false'}">
+          <span style="display:flex; align-items:center; gap:0.65rem;">
+            <i class="${LabSmart.escapeHtml(item.icon)}" style="width:16px; text-align:center; color: var(--color-brand-primary);"></i>
+            <span>${LabSmart.escapeHtml(item.label)}</span>
+          </span>
+          <span class="lab-cmd-kbd">${LabSmart.escapeHtml(item.hint || '')}</span>
+        </button>
+      `).join('');
+
+      this._list.querySelectorAll('.lab-cmd-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+          this.execute(idx);
+        });
+      });
+    },
+
+    execute(idx) {
+      const item = this._items[idx];
+      if (!item) return;
+      this.close();
+      try {
+        LabHaptic.tap();
+        item.run();
+      } catch (e) { }
+    },
+
+    isOpen() {
+      return !!(this._el && !this._el.classList.contains('hidden'));
+    },
+
+    open() {
+      if (!LabAuth.getCurrentUser()) return;
+      this._ensureDom();
+      this._lastFocus = document.activeElement;
+      this._activeIndex = 0;
+      this._input.value = '';
+      this.renderList();
+      this._el.classList.remove('hidden');
+      setTimeout(() => this._input && this._input.focus(), 10);
+    },
+
+    close() {
+      if (!this._el) return;
+      this._el.classList.add('hidden');
+      if (this._lastFocus && typeof this._lastFocus.focus === 'function') {
+        try { this._lastFocus.focus(); } catch (e) { }
+      }
+      this._lastFocus = null;
+    },
+
+    toggle() {
+      if (this.isOpen()) this.close();
+      else this.open();
+    }
+  };
+
+  const LabKeyboardUX = {
+    _inited: false,
+
+    _isVisible(el) {
+      if (!el || el.classList.contains('hidden')) return false;
+      const st = window.getComputedStyle(el);
+      if (st.display === 'none' || st.visibility === 'hidden') return false;
+      return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    },
+
+    getTopmostModal() {
+      if (LabCommandBar.isOpen()) return LabCommandBar._el;
+      const candidates = Array.from(document.querySelectorAll('[role="dialog"], .modal'));
+      const openModals = candidates.filter(m => {
+        if (m.id === 'lab-command-bar') return false;
+        if (m.classList.contains('hidden')) return false;
+        if (m.style && m.style.display === 'none') return false;
+        return this._isVisible(m);
+      });
+      return openModals.length > 0 ? openModals[openModals.length - 1] : null;
+    },
+
+    closeTopmostModal() {
+      if (LabCommandBar.isOpen()) {
+        LabCommandBar.close();
+        return true;
+      }
+      const modal = this.getTopmostModal();
+      if (!modal) return false;
+
+      const id = modal.id || '';
+      const careClosers = {
+        changePasswordModal: 'closeChangePasswordModal',
+        firebaseConfigModal: 'closeFirebaseConfigModal',
+        calendarModal: 'closeCalendarModal',
+        poViewerModal: 'closePOViewerModal',
+        historyModal: 'closeHistoryModal',
+        upcomingModal: 'closeUpcomingModal'
+      };
+      if (careClosers[id] && typeof window[careClosers[id]] === 'function') {
+        window[careClosers[id]]();
+        return true;
+      }
+      if (id.startsWith('modal-') && window.app && typeof window.app.closeModal === 'function') {
+        window.app.closeModal(id.replace(/^modal-/, ''));
+        if (id === 'modal-docs') modal.style.display = 'none';
+        return true;
+      }
+      modal.classList.add('hidden');
+      if (modal.style && modal.style.display && modal.style.display !== 'none') {
+        modal.style.display = 'none';
+      }
+      return true;
+    },
+
+    focusVisibleSearch() {
+      const priorityIds = ['search-input', 'log-search-input', 'filterSearch', 'calModalSearch', 'upcomingSearchInput', 'admin-users-search', 'adminEquipSearch'];
+      for (const id of priorityIds) {
+        const el = document.getElementById(id);
+        if (el && this._isVisible(el)) {
+          el.focus();
+          if (typeof el.select === 'function') el.select();
+          return true;
+        }
+      }
+      const fallback = Array.from(document.querySelectorAll('input[type="search"], input[placeholder*="Search" i]')).find(el => this._isVisible(el));
+      if (fallback) {
+        fallback.focus();
+        return true;
+      }
+      return false;
+    },
+
+    init() {
+      if (this._inited) return;
+      this._inited = true;
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!(e.target && e.target.isContentEditable);
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          LabCommandBar.toggle();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (document.querySelector('.swal2-container')) return;
+          if (this.closeTopmostModal()) {
+            e.preventDefault();
+          }
+          return;
+        }
+
+        if (e.key === '/' && !isTyping && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (LabCommandBar.isOpen()) return;
+          if (this.focusVisibleSearch()) {
+            e.preventDefault();
+          }
+          return;
+        }
+
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.getAttribute && e.target.getAttribute('role') === 'button') {
+          if (tag !== 'BUTTON' && tag !== 'A' && tag !== 'INPUT') {
+            e.preventDefault();
+            e.target.click();
+          }
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          const modal = this.getTopmostModal();
+          if (!modal) return;
+          const focusables = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => this._isVisible(el));
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    }
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     LabTheme.init();
     LabFullscreen.init();
+    LabKeyboardUX.init();
     LabStateBridge.hydrateFromIDB().finally(() => {
       if (LabFirebase.isConfigured()) LabFirebase.init();
     });
@@ -3457,6 +4093,8 @@
   window.LabFirebase = LabFirebase;
   window.LabAvatar = LabAvatar;
   window.LabFullscreen = LabFullscreen;
+  window.LabCommandBar = LabCommandBar;
+  window.LabKeyboardUX = LabKeyboardUX;
   if (typeof window.escapeHtml !== 'function') {
     window.escapeHtml = (s) => LabSmart.escapeHtml(s);
   }

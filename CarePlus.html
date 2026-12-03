@@ -12,13 +12,13 @@
       corePlugins: { preflight: false }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="THSarabunNew.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script defer src="THSarabunNew.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -806,7 +806,7 @@
           <div class="login-input-group">
             <i class="fa-solid fa-lock login-input-icon"></i>
             <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
-            <button type="button" class="login-password-toggle" onclick="LabSmart.togglePassword('loginPassword', this)" title="Show/Hide Password">
+            <button type="button" class="login-password-toggle" onclick="LabSmart.togglePassword('loginPassword', this)" title="Show/Hide Password" aria-label="Toggle password visibility">
               <i class="fa-solid fa-eye"></i>
             </button>
           </div>
@@ -824,7 +824,7 @@
 
   <div id="mainApp" class="hidden min-h-screen flex flex-col page-transition">
 
-    <nav class="sticky top-2 md:top-4 z-40 mx-2 md:mx-4 lg:mx-8">
+    <nav class="sticky top-2 md:top-4 z-40 mx-2 md:mx-4 lg:mx-8" aria-label="Primary Navigation">
       <div
         class="glass glass-dark rounded-2xl shadow-sm px-4 lg:px-6 py-3 flex items-center justify-between backdrop-blur-xl" style="border-top: 4px solid #0284C7;">
         <div class="flex items-center gap-3 md:gap-5 min-w-0">
@@ -852,7 +852,13 @@
         <div class="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0">
           <div id="nav-active-presence" class="hidden sm:flex items-center"></div>
 
-          <button class="nav-action-btn relative hidden sm:flex mobile-hide-top-dup" id="nav-notify-btn-cp" onclick="openUpcomingModal()" title="Maintenance & Calibration Alerts (Next 90 Days)">
+          <button type="button" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-sky-500 hover:text-sky-700 transition cursor-pointer"
+            onclick="LabCommandBar.open()" title="Quick Command Palette (Ctrl+K)" aria-label="Open quick command palette">
+            <i class="fa-solid fa-magnifying-glass text-[11px]"></i>
+            <span class="lab-cmd-kbd">Ctrl+K</span>
+          </button>
+
+          <button class="nav-action-btn relative hidden sm:flex mobile-hide-top-dup" id="nav-notify-btn-cp" onclick="openUpcomingModal()" title="Maintenance & Calibration Alerts (Next 90 Days)" aria-label="Open 90-day maintenance alerts">
             <i class="fa-solid fa-bell"></i>
             <span id="nav-notify-badge-cp" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow-xs">0</span>
           </button>
@@ -861,7 +867,7 @@
             <i class="fa-solid fa-book"></i> <span>Lab Book+</span>
           </a>
 
-          <div class="flex items-center gap-1.5 sm:gap-2 cursor-pointer hover:opacity-85 transition-opacity" onclick="openChangePasswordModal()" title="Change Password">
+          <div class="flex items-center gap-1.5 sm:gap-2 cursor-pointer hover:opacity-85 transition-opacity" role="button" tabindex="0" onclick="openChangePasswordModal()" title="Change Password" aria-label="Open account password settings">
             <div id="nav-user-avatar"></div>
             <div class="hidden lg:flex flex-col items-end mr-1 md:mr-2">
               <span id="userDisplay" class="text-xs md:text-sm font-bold text-gray-800 blue:text-slate-100 whitespace-nowrap">User</span>
@@ -870,19 +876,19 @@
             </div>
           </div>
 
-          <button onclick="LabFullscreen.toggle()" title="Toggle Fullscreen"
+          <button onclick="LabFullscreen.toggle()" title="Toggle Fullscreen" aria-label="Toggle fullscreen mode"
             class="nav-action-btn lab-fullscreen-btn hidden sm:flex mobile-hide-top-dup"
             style="color: #0284C7; border-color: rgba(2, 132, 199, 0.35); background: rgba(2, 132, 199, 0.08);">
             <i class="fa-solid fa-expand"></i>
           </button>
 
-          <button onclick="openChangePasswordModal()" title="Change Password"
+          <button onclick="openChangePasswordModal()" title="Change Password" aria-label="Change password"
             class="nav-action-btn"
             style="color: var(--color-brand-primary); border-color: rgba(15, 118, 110, 0.35); background: rgba(15, 118, 110, 0.08);">
             <i class="fa-solid fa-lock"></i>
           </button>
 
-          <button onclick="logout()" title="Logout"
+          <button onclick="logout()" title="Logout" aria-label="Sign out"
             class="nav-action-btn" style="color: var(--color-accent-rose); border-color: rgba(244, 63, 94, 0.3);">
             <i class="fa-solid fa-right-from-bracket"></i>
           </button>
@@ -900,11 +906,12 @@
         <button onclick="showPage('settings')" id="settingsBtnMobile"
           class="nav-pill-mobile flex-1 hidden">⚙️ Set</button>
         <button onclick="openChangePasswordModal()" id="pwdBtnMobile"
-          class="nav-pill-mobile flex-1 text-teal-700 dark:text-teal-300 font-bold" title="Change Password">🔒</button>
+          class="nav-pill-mobile flex-1 text-teal-700 dark:text-teal-300 font-bold" title="Change Password" aria-label="Change password">🔒</button>
       </div>
     </nav>
 
-    <div class="flex-1 w-full max-w-[98%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="main-content" role="main" class="flex-1 w-full max-w-[98%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <h1 class="sr-only">MPIR Lab Care+ Maintenance &amp; Calibration Suite</h1>
 
       <div id="dashboardPage" class="page space-y-8">
 
@@ -918,14 +925,14 @@
               <div class="mobile-greeting-sub">Welcome to MPIR Lab Care+ Maintenance</div>
             </div>
             <div class="mobile-greeting-actions">
-              <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen">
+              <button type="button" class="mobile-icon-circle-btn lab-fullscreen-btn" onclick="LabFullscreen.toggle()" title="Toggle Fullscreen" aria-label="Toggle fullscreen">
                 <i class="fa-solid fa-expand"></i>
               </button>
-              <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="90-Day Maintenance Alerts">
+              <button type="button" class="mobile-icon-circle-btn" onclick="openUpcomingModal()" title="90-Day Maintenance Alerts" aria-label="Open 90-day maintenance alerts">
                 <i class="fa-regular fa-bell"></i>
                 <span id="cp-mob-notify-dot" class="hidden" style="position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef4444;border:1.5px solid #fff;"></span>
               </button>
-              <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:#99F6E4;background:#F0FDFA;" title="Switch to Lab Book+">
+              <a href="index.html" onclick="LabAuth.syncSession()" class="mobile-icon-circle-btn" style="color:#0F766E;border-color:#99F6E4;background:#F0FDFA;" title="Switch to Lab Book+" aria-label="Switch to Lab Book+">
                 <i class="fa-solid fa-book"></i>
               </a>
             </div>
@@ -942,15 +949,15 @@
               </div>
             </div>
             <div class="mobile-hero-pills">
-              <span class="mobile-hero-pill" onclick="quickFilterCareRecords('complete')">
+              <span class="mobile-hero-pill" role="button" tabindex="0" onclick="quickFilterCareRecords('complete')">
                 <span class="dot" style="background:#34D399; box-shadow:0 0 6px #34D399;"></span>
                 <span id="cpMobHeroComplete">0 Complete</span>
               </span>
-              <span class="mobile-hero-pill" onclick="quickFilterCareRecords('pending')">
+              <span class="mobile-hero-pill" role="button" tabindex="0" onclick="quickFilterCareRecords('pending')">
                 <span class="dot" style="background:#FBBF24; box-shadow:0 0 6px #FBBF24;"></span>
                 <span id="cpMobHeroPending">0 Pending</span>
               </span>
-              <span class="mobile-hero-pill" onclick="openUpcomingModal()">
+              <span class="mobile-hero-pill" role="button" tabindex="0" onclick="openUpcomingModal()">
                 <span class="dot" style="background:#FB7185; box-shadow:0 0 6px #FB7185;"></span>
                 <span id="cpMobHeroUpcoming">0 Due in 90d</span>
               </span>
@@ -1515,19 +1522,19 @@
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Start Date</label>
-                <input type="date" id="serviceDate" required
+                <input type="date" id="serviceDate" required title="Select service start date"
                   class="w-full glass-input px-4 py-3 rounded-xl"
                   onchange="if(document.getElementById('serviceEndDate') && !document.getElementById('serviceEndDate').value) document.getElementById('serviceEndDate').value = this.value;">
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">End Date (If Multi-Day)</label>
-                <input type="date" id="serviceEndDate"
+                <input type="date" id="serviceEndDate" title="Select service end date (optional)"
                   class="w-full glass-input px-4 py-3 rounded-xl" placeholder="Leave blank for single-day job">
               </div>
               <div id="nextServiceDateContainer" class="hidden space-y-1">
                 <label class="text-xs font-bold text-blue-500 uppercase ml-1">Next Calibration
                   Due</label>
-                <input type="date" id="nextServiceDate"
+                <input type="date" id="nextServiceDate" title="Select next calibration due date"
                   class="w-full glass-input px-4 py-3 rounded-xl border-blue-200 bg-blue-50/30">
               </div>
               <div class="space-y-1">
@@ -1553,11 +1560,19 @@
                 </select>
               </div>
               <div class="space-y-1 md:col-span-2">
-                <label class="text-xs font-bold text-gray-500 uppercase ml-1">PO Documents (Up to 5
-                  PDFs · Max 700 KB/file)</label>
-                <div class="relative">
-                  <input type="file" id="poFileUpload" accept="application/pdf" multiple
-                    class="w-full glass-input px-4 py-3 rounded-xl text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+                <label for="poFileUpload" class="text-xs font-bold text-gray-500 uppercase ml-1">PO Documents (Up to 5
+                  PDFs · Max 2 MB/file)</label>
+                <div class="relative flex items-center gap-3 w-full glass-input px-3.5 py-2.5 rounded-xl text-sm cursor-pointer hover:border-blue-400 transition"
+                  onclick="document.getElementById('poFileUpload').click()"
+                  title="Choose PDF files (up to 5 files, max 2 MB per file)">
+                  <input type="file" id="poFileUpload" accept="application/pdf" multiple class="hidden"
+                    aria-label="Choose PDF files" title="Choose PDF files" />
+                  <button type="button" onclick="event.stopPropagation(); document.getElementById('poFileUpload').click();"
+                    class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-sm font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 transition shrink-0"
+                    title="Choose PDF files">
+                    <i class="fa-solid fa-file-arrow-up"></i> Choose Files
+                  </button>
+                  <span id="poFileStatusText" class="text-sm text-gray-500 truncate select-none">No file chosen</span>
                 </div>
                 <div id="poFilesList" class="text-xs font-medium mt-2 ml-2 space-y-1"></div>
                 <div id="existingPoLabel" class="text-xs font-medium mt-2 ml-2 hidden"></div>
@@ -1814,7 +1829,7 @@
                 class="ios-btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs sm:text-sm shadow-md flex items-center gap-1.5">
                 <i class="fa-solid fa-upload"></i> Import Unified JSON
               </button>
-              <input type="file" id="importFile" class="hidden" accept=".json" onchange="importData(this)">
+              <input type="file" id="importFile" class="hidden" accept=".json" title="Choose JSON backup file" onchange="importData(this)">
             </div>
           </div>
 
@@ -1950,7 +1965,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </main>
   </div>
 
   <nav class="mobile-bottom-nav no-print" id="cp-mobile-bottom-nav" aria-label="Care+ Mobile Bottom Navigation">
@@ -1963,7 +1978,7 @@
       <span>Records</span>
     </button>
     <div class="mobile-fab-wrap">
-      <button type="button" class="mobile-fab-btn" id="cp-bnav-fab-add" onclick="showPage('addRecord')" title="Add Maintenance / Calibration Record">
+      <button type="button" class="mobile-fab-btn" id="cp-bnav-fab-add" onclick="showPage('addRecord')" title="Add Maintenance / Calibration Record" aria-label="Add maintenance record">
         <i class="fa-solid fa-plus"></i>
       </button>
       <span class="mobile-fab-label">Add</span>
@@ -1978,13 +1993,13 @@
     </button>
   </nav>
 
-  <div id="changePasswordModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="changePasswordModal" role="dialog" aria-modal="true" aria-label="Change Password" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="glass ios-card rounded-3xl shadow-2xl w-[95%] max-w-md p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-gray-200/50 dark:border-slate-700/50 pb-3">
         <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
           <i class="fa-solid fa-key text-teal-600"></i> Change Password
         </h3>
-        <button type="button" onclick="closeChangePasswordModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
+        <button type="button" onclick="closeChangePasswordModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
       </div>
       <form onsubmit="submitChangePassword(event)" class="space-y-3 text-xs">
         <div>
@@ -2017,13 +2032,13 @@
     </div>
   </div>
 
-  <div id="firebaseConfigModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div id="firebaseConfigModal" role="dialog" aria-modal="true" aria-label="Firebase Configuration" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="glass ios-card rounded-3xl shadow-2xl w-[95%] max-w-lg p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-gray-200/50 dark:border-slate-700/50 pb-3">
         <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
           <i class="fa-solid fa-cloud text-teal-600"></i> Firebase Spark Plan Config
         </h3>
-        <button onclick="closeFirebaseConfigModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
+        <button onclick="closeFirebaseConfigModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
       </div>
       <p class="text-xs text-gray-500 dark:text-slate-400 leading-relaxed">
         Enter your Firebase Web App config (from Firebase Console &gt; Project settings &gt; General &gt; Your apps) to enable Cloud Real-time Sync on Spark Plan.
@@ -2056,7 +2071,7 @@
     </div>
   </div>
 
-  <div id="calendarModal"
+  <div id="calendarModal" role="dialog" aria-modal="true" aria-label="Schedule Details"
     class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
     <div
       class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl w-[98%] max-w-5xl h-[90vh] max-h-[920px] flex flex-col overflow-hidden border border-white/60 dark:border-slate-800 transition-all">
@@ -2066,7 +2081,7 @@
           <h3 class="text-xl font-bold text-gray-800">Tasks</h3>
         </div>
         <div class="flex items-center gap-2 self-end md:self-auto">
-          <button onclick="closeCalendarModal()"
+          <button onclick="closeCalendarModal()" aria-label="Close modal"
             class="w-9 h-9 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-white transition shadow-xs text-base" title="Close">✕</button>
         </div>
       </div>
@@ -2099,7 +2114,7 @@
     </div>
   </div>
 
-  <div id="poViewerModal"
+  <div id="poViewerModal" role="dialog" aria-modal="true" aria-label="Document Viewer"
     class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl w-[98%] max-w-6xl md:w-full h-[85vh] flex flex-col overflow-hidden">
       <div class="flex justify-between items-center px-6 py-4 border-b">
@@ -2107,7 +2122,7 @@
           <span class="bg-blue-100 text-blue-600 p-1.5 rounded-lg text-sm">📄</span>
           Document Viewer
         </h3>
-        <button onclick="closePOViewerModal()"
+        <button onclick="closePOViewerModal()" aria-label="Close modal"
           class="text-gray-400 hover:text-red-500 text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 transition-colors">✕</button>
       </div>
       <div class="flex flex-1 overflow-hidden">
@@ -2124,13 +2139,13 @@
     </div>
   </div>
 
-  <div id="historyModal"
+  <div id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle"
     class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div
       class="glass glass-dark rounded-3xl shadow-2xl w-[95%] max-w-md md:w-full overflow-hidden transform scale-100 transition-all">
       <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-white/40">
         <h3 id="historyModalTitle" class="text-xl font-bold text-gray-800">Equipment History</h3>
-        <button onclick="closeHistoryModal()"
+        <button onclick="closeHistoryModal()" aria-label="Close modal"
           class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 text-gray-500 font-bold transition">✕</button>
       </div>
 
@@ -2622,8 +2637,8 @@
       const rawFiles = Array.from(e.target.files);
       if (!Array.isArray(tempPoFiles)) tempPoFiles = [];
       const maxFiles = (window.LabFirebase && LabFirebase.MAX_FILES_PER_RECORD) || 5;
-      const maxRawBytes = (window.LabFirebase && LabFirebase.MAX_PDF_RAW_BYTES) || (700 * 1024);
-      const maxDocBytes = (window.LabFirebase && LabFirebase.MAX_DOC_BYTES) || (950 * 1024);
+      const maxRawBytes = (window.LabFirebase && LabFirebase.MAX_PDF_RAW_BYTES) || (2 * 1024 * 1024);
+      const maxEncodedBytes = (window.LabFirebase && LabFirebase.MAX_ENCODED_FILE_BYTES) || (3 * 1024 * 1024);
 
       if (tempPoFiles.length + rawFiles.length > maxFiles) {
         LabAlert.error(`You can upload up to ${maxFiles} files total (currently ${tempPoFiles.length} selected).`, 'Upload Limit Exceeded');
@@ -2637,8 +2652,9 @@
       }
       const oversized = rawFiles.find(file => file.size > maxRawBytes);
       if (oversized) {
-        const kb = Math.round(oversized.size / 1024);
-        LabAlert.error(`"${oversized.name}" is ${kb} KB (max ${Math.round(maxRawBytes / 1024)} KB per PDF for 5-year cloud storage). Compress the PDF first.`, 'File Too Large');
+        const mb = (oversized.size / (1024 * 1024)).toFixed(2);
+        const maxMb = (maxRawBytes / (1024 * 1024)).toFixed(0);
+        LabAlert.error(`"${oversized.name}" is ${mb} MB (max ${maxMb} MB per PDF). Compress the PDF first.`, 'File Too Large');
         e.target.value = '';
         return;
       }
@@ -2668,8 +2684,8 @@
           mimeType: entry.mimeType || 'application/pdf', origSize: entry.origSize || file.size,
           compSize: entry.compSize, ratio: entry.ratio, data: entry.data
         };
-        if ((cleanEntry.data || '').length > maxDocBytes) {
-          LabAlert.error(`"${file.name}" exceeds the 950 KB encoded cloud document limit even after compression.`, 'File Too Large');
+        if ((cleanEntry.data || '').length > maxEncodedBytes) {
+          LabAlert.error(`"${file.name}" exceeds the 2 MB per-file cloud limit even after compression.`, 'File Too Large');
           continue;
         }
         tempPoFiles.push(cleanEntry);
@@ -2680,9 +2696,17 @@
       e.target.value = '';
     }
 
+    function updatePoFileStatusText(countOverride = null) {
+      const statusEl = document.getElementById('poFileStatusText');
+      if (!statusEl) return;
+      const count = countOverride !== null ? countOverride : (Array.isArray(tempPoFiles) ? tempPoFiles.length : 0);
+      statusEl.textContent = count > 0 ? `${count} file${count === 1 ? '' : 's'} selected` : 'No file chosen';
+    }
+
     function renderPoFilesList() {
       const list = document.getElementById('poFilesList');
       list.innerHTML = '';
+      updatePoFileStatusText(tempPoFiles.length);
       tempPoFiles.forEach((file, index) => {
         const badge = (file.compressed && file.ratio)
           ? `<span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold px-2 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800">Saved ${file.ratio} (${Math.round((file.compSize || 0) / 1024)} KB)</span>`
@@ -2706,7 +2730,7 @@
       if (label) {
         if (tempPoFiles.length > 0) {
           label.classList.remove('hidden');
-          label.innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">${tempPoFiles.length} file(s)</span> ${editId ? `<button type="button" onclick="deleteAttachedPO('${editId}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>` : ''}`;
+          label.innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">${tempPoFiles.length} file(s)</span> ${editId ? `<button type="button" onclick="deleteAttachedPO('${escapeHtml(String(editId))}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>` : ''}`;
         } else {
           label.classList.add('hidden');
         }
@@ -3016,7 +3040,7 @@
 
           <div class="pt-2 mt-2.5 border-t border-gray-200/50 dark:border-slate-800/70 flex flex-wrap items-center justify-between gap-2 text-xs min-w-0">
             <span class="text-gray-400 dark:text-slate-400 text-[11px] truncate max-w-[220px]">Reporter: <strong class="text-gray-600 dark:text-slate-300 font-medium">${escapeHtml(r.reporter || '-')}</strong></span>
-            <button type="button" onclick="closeUpcomingModal(); loadEditForm('${r.id}');" class="px-2.5 py-1 rounded-lg text-xs font-bold text-teal-600 dark:text-teal-400 hover:text-teal-700 hover:bg-teal-50 dark:hover:bg-slate-800 transition flex items-center gap-1 shrink-0">
+            <button type="button" onclick="closeUpcomingModal(); loadEditForm('${escapeHtml(String(r.id))}');" class="px-2.5 py-1 rounded-lg text-xs font-bold text-teal-600 dark:text-teal-400 hover:text-teal-700 hover:bg-teal-50 dark:hover:bg-slate-800 transition flex items-center gap-1 shrink-0">
               <i class="fa-solid fa-pen-to-square"></i> View / Edit Record →
             </button>
           </div>
@@ -3969,7 +3993,7 @@ function loadDashboard() {
 
         <div class="flex items-center gap-2 self-end sm:self-center whitespace-nowrap shrink-0 flex-wrap sm:flex-nowrap pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200/50 dark:border-slate-700/50 w-full sm:w-auto justify-end">
           ${poFilesCount > 0 ? `
-          <button type="button" onclick="viewPO(${i.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 flex items-center gap-1.5 transition">
+          <button type="button" onclick="viewPO('${escapeHtml(String(i.id))}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 flex items-center gap-1.5 transition">
             <i class="fa-solid fa-file-lines"></i> PO (${poFilesCount})
           </button>` : ''}
 
@@ -4027,7 +4051,7 @@ function loadDashboard() {
               }
 
               const poBtn = poFilesCount > 0 ?
-                `<button onclick="viewPO(${i.id})" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 px-2 py-0.5 rounded-lg border border-blue-200 dark:border-blue-800 flex items-center gap-1 transition shadow-2xs whitespace-nowrap mx-auto">
+                `<button onclick="viewPO('${escapeHtml(String(i.id))}')" class="text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 px-2 py-0.5 rounded-lg border border-blue-200 dark:border-blue-800 flex items-center gap-1 transition shadow-2xs whitespace-nowrap mx-auto">
                   📄 PO (${poFilesCount})
                 </button>` :
                 `<span class="text-[10px] text-gray-300 dark:text-slate-600 italic">-</span>`;
@@ -4816,6 +4840,25 @@ function loadDashboard() {
         }
       }
 
+      if (pageData.length === 0) {
+        const emptyTr = document.createElement('tr');
+        emptyTr.innerHTML = `
+          <td colspan="10" class="p-0">
+            <div class="lab-empty-state">
+              <div class="lab-empty-state-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+              <p class="text-sm font-bold text-slate-700 dark:text-slate-200 m-0">No maintenance records match your filters</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 m-0">Clear active filters to see all records or add a new entry.</p>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+                <button type="button" onclick="clearFilters()" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"><i class="fa-solid fa-rotate-left mr-1"></i> Reset Filters</button>
+                <button type="button" onclick="showPage('addRecord')" class="ios-btn bg-sky-600 hover:bg-sky-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-xs cursor-pointer"><i class="fa-solid fa-plus mr-1"></i> Add Record</button>
+              </div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(emptyTr);
+        return;
+      }
+
       pageData.forEach((r, i) => {
         const stLower = String(r.calendar_status || 'pending').toLowerCase();
         let statusBadge = stLower === 'complete'
@@ -4827,7 +4870,7 @@ function loadDashboard() {
         let poBtn = '';
         const poFilesCount = getRecordPoCount(r);
         if (poFilesCount > 0) {
-          poBtn = `<button onclick="viewPO(${r.id})" class="text-blue-600 hover:text-blue-800 text-xs font-bold bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg shadow-sm border border-blue-100 transition whitespace-nowrap w-full mb-1">📄 VIEW PO (${poFilesCount})</button>`;
+          poBtn = `<button onclick="viewPO('${escapeHtml(String(r.id))}')" class="text-blue-600 hover:text-blue-800 text-xs font-bold bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg shadow-sm border border-blue-100 transition whitespace-nowrap w-full mb-1">📄 VIEW PO (${poFilesCount})</button>`;
         } else {
           poBtn = '<span class="text-gray-300 block mb-1">-</span>';
         }
@@ -4854,9 +4897,9 @@ function loadDashboard() {
         let actionButtons = `<span class="text-xs text-gray-400 italic">View Only</span>`;
         if (canEdit) {
           actionButtons = `
-        <div class="flex items-center justify-center gap-2 opacity-50 group-hover:opacity-100 transition-opacity">
-          <button onclick="fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit">✏️</button>
-          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center transition shadow-sm" title="Delete">✕</button>
+        <div class="flex items-center justify-center gap-2 opacity-75 sm:opacity-60 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
+          <button onclick="fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit" aria-label="Edit record">✏️</button>
+          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center transition shadow-sm" title="Delete" aria-label="Delete record">✕</button>
         </div>
       `;
         }
@@ -4902,31 +4945,44 @@ function loadDashboard() {
       }
     }
     async function backupData() {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only Administrators can export backups.', 'Access Denied');
+        return;
+      }
       saveCarePlusState();
-      await LabStateBridge.exportCombinedBackup();
-      addCarePlusAudit('Backup', 'Unified backup exported for both systems');
+      const ok = await LabStateBridge.exportCombinedBackup();
+      if (ok) addCarePlusAudit('Backup', 'Unified backup exported for both systems');
     }
 
-    function importData(input) {
+    async function importData(input) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only Administrators can import backups.', 'Access Denied');
+        if (input) input.value = '';
+        return;
+      }
       if (!input || !input.files || !input.files[0]) return;
-      LabStateBridge.importCombinedBackup(input.files[0], async (newState) => {
-        records = newState.records || [];
-        users = newState.users || [];
-        buildings = newState.buildings || [];
-        equipment = newState.equipments || newState.equipment || [];
-        window.equipment = equipment;
-        technicians = newState.technicians || [];
-        reporters = newState.reporters || [];
-        _lastCpChartSig = null;
-        if (window.LabPoStorage) {
-          try { poFilesDb = { ...(await LabPoStorage.getAll()) }; } catch (e) { }
-        }
-        loadSettings();
-        renderCarePlusAudit(true);
-        loadDashboard();
-        loadRecords();
-      });
-      input.value = '';
+      const file = input.files[0];
+      try {
+        await LabStateBridge.importCombinedBackup(file, async (newState) => {
+          records = newState.records || [];
+          users = newState.users || [];
+          buildings = newState.buildings || [];
+          equipment = newState.equipments || newState.equipment || [];
+          window.equipment = equipment;
+          technicians = newState.technicians || [];
+          reporters = newState.reporters || [];
+          const refreshedUser = LabAuth.getCurrentUser();
+          if (refreshedUser) currentUser = { ...refreshedUser, email: refreshedUser.username };
+          _lastCpChartSig = null;
+          if (window.LabPoStorage) {
+            try { poFilesDb = { ...(await LabPoStorage.getAll()) }; } catch (e) { }
+          }
+          addCarePlusAudit('Import', `Unified backup restored (${(newState.bookings || []).length} bookings, ${records.length} records)`);
+          refreshAllCarePlusViews();
+        });
+      } finally {
+        input.value = '';
+      }
     }
 
     async function handleAdminPurgeClick() {
@@ -6361,15 +6417,19 @@ function loadDashboard() {
       }
 
       const hasExistingFiles = (Array.isArray(r.po_files) && r.po_files.length > 0) || Boolean(r.po_file);
+      const safeRecId = escapeHtml(String(r.id));
       if (r.po_files && r.po_files.length > 0) {
         document.getElementById('existingPoLabel').classList.remove('hidden');
-        document.getElementById('existingPoLabel').innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">${r.po_files.length} file(s)</span> <button type="button" onclick="deleteAttachedPO('${r.id}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>`;
+        document.getElementById('existingPoLabel').innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">${r.po_files.length} file(s)</span> <button type="button" onclick="deleteAttachedPO('${safeRecId}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>`;
+        updatePoFileStatusText(r.po_files.length);
       } else if (r.po_file) {
         document.getElementById('existingPoLabel').classList.remove('hidden');
-        document.getElementById('existingPoLabel').innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">1 file(s)</span> <button type="button" onclick="deleteAttachedPO('${r.id}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>`;
+        document.getElementById('existingPoLabel').innerHTML = `✓ Attached: <span class="text-gray-600 dark:text-slate-300">1 file(s)</span> <button type="button" onclick="deleteAttachedPO('${safeRecId}')" class="ml-3 px-2 py-0.5 bg-red-100 text-red-600 rounded hover:bg-red-200 transition text-[10px] uppercase font-bold tracking-wider">Delete</button>`;
+        updatePoFileStatusText(1);
       } else {
         document.getElementById('existingPoLabel').classList.add('hidden');
         document.getElementById('existingPoLabel').innerHTML = '✓ Current file attached';
+        updatePoFileStatusText(0);
       }
 
       const localFiles = poFilesDb[r.id] || poFilesDb[String(r.id)] || poFilesDb[Number(r.id)];
@@ -6431,6 +6491,7 @@ function loadDashboard() {
       window._poExplicitlyModified = false;
       document.getElementById('poFilesList').innerHTML = '';
       document.getElementById('existingPoLabel').classList.add('hidden');
+      updatePoFileStatusText(0);
       document.getElementById('formTitle').innerText = 'New Record';
       document.getElementById('saveBtn').innerText = 'Save Record';
 
@@ -7011,7 +7072,7 @@ function loadDashboard() {
       }).join('');
     }
   </script>
-  <div id="upcomingModal"
+  <div id="upcomingModal" role="dialog" aria-modal="true" aria-label="Next 90 Days Maintenance Schedule"
     class="hidden fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4">
     <div
       class="glass glass-dark rounded-3xl shadow-2xl w-[98%] max-w-4xl h-[88vh] flex flex-col overflow-hidden page-transition border border-white/20 dark:border-slate-700/60">
@@ -7026,7 +7087,7 @@ function loadDashboard() {
             Upcoming maintenance and calibration schedule for the next 90 days (color-coded by type and status).
           </p>
         </div>
-        <button onclick="closeUpcomingModal()"
+        <button onclick="closeUpcomingModal()" aria-label="Close modal"
           class="w-9 h-9 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-600 text-gray-500 dark:text-slate-300 transition text-sm font-bold shadow-xs">✕</button>
       </div>
 
