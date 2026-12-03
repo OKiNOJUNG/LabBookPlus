@@ -3023,7 +3023,7 @@
                   onclick="app.openDocsModal('design')">
                   <i class="fa-solid fa-layer-group text-sky-600"></i> System Design
                 </button>
-                <a href="docs.html" target="_blank" class="btn"
+                <a href="docs.html" target="_blank" rel="noopener noreferrer" class="btn"
                   style="background: #0f766e; color: #fff; font-size: 0.8rem; padding: 0.4rem 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
                   <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Full Portal
                 </a>
@@ -3760,7 +3760,7 @@
               <i class="fa-solid fa-layer-group"></i> System Design
             </button>
           </div>
-          <a href="docs.html" target="_blank" class="btn btn-outline"
+          <a href="docs.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline"
             style="padding: 0.35rem 0.75rem; font-size: 0.8rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;"
             title="Open Fullscreen in New Tab">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> <span>Fullscreen</span>
@@ -4063,10 +4063,13 @@
             if (adminVisible) {
               this.renderAdminData();
             } else if (equipVisible) {
+              this.populateEquipmentFilterDropdowns();
               this.renderEquipmentGrid();
             } else if (dtVisible) {
+              this.populateDataTableFilters();
               this.renderDataTable();
             } else if (dashVisible) {
+              this.populateCalendarDropdowns();
               this.initCalendar();
               this.renderCharts();
               this.updateDashboardMetrics();
@@ -4132,6 +4135,22 @@
         ));
         this.state.deletedBookingIds = deletedBkList;
 
+        const deletedBldList = Array.from(new Set(
+          (Array.isArray(currentState.deletedBuildingIds) ? currentState.deletedBuildingIds : [])
+          .concat(Array.isArray(this.state.deletedBuildingIds) ? this.state.deletedBuildingIds : [])
+          .map(x => String(x || '').trim())
+          .filter(Boolean)
+        ));
+        this.state.deletedBuildingIds = deletedBldList;
+
+        const deletedUsrList = Array.from(new Set(
+          (Array.isArray(currentState.deletedUserIds) ? currentState.deletedUserIds : [])
+          .concat(Array.isArray(this.state.deletedUserIds) ? this.state.deletedUserIds : [])
+          .map(x => String(x || '').trim())
+          .filter(Boolean)
+        ));
+        this.state.deletedUserIds = deletedUsrList;
+
         if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deduplicateEquipments === 'function') {
           this.state.equipments = LabStateBridge.deduplicateEquipments(this.state.equipments);
         }
@@ -4146,6 +4165,8 @@
           ...stateWithoutSession,
           deletedEquipmentIds: deletedList,
           deletedBookingIds: deletedBkList,
+          deletedBuildingIds: deletedBldList,
+          deletedUserIds: deletedUsrList,
           equipments: this.state.equipments,
           records: this.state.records || currentState.records || []
         };
@@ -4157,7 +4178,8 @@
           this.state.deletedEquipmentIds = saved.deletedEquipmentIds || deletedList;
           this.state.deletedBookingIds = saved.deletedBookingIds || deletedBkList;
           this.state.buildings = saved.buildings || [];
-          this.state.deletedBuildingIds = saved.deletedBuildingIds || [];
+          this.state.deletedBuildingIds = saved.deletedBuildingIds || deletedBldList;
+          this.state.deletedUserIds = saved.deletedUserIds || deletedUsrList;
         }
       },
 
@@ -4182,6 +4204,10 @@
       },
 
       showView(viewId) {
+        if (viewId === 'admin-view' && (!this.state.user || this.state.user.role !== 'admin')) {
+          if (window.LabAlert) LabAlert.error('Administrator access required.', 'Access Denied');
+          viewId = 'dashboard-view';
+        }
         const currentActive = document.querySelector('#app > div:not(.hidden):not(.modal)');
         if (currentActive && currentActive.id !== 'form-view' && currentActive.id !== 'login-view') {
           this.previousView = currentActive.id;
@@ -4641,6 +4667,20 @@
         this.openModal('user-warnings');
       },
 
+      refreshAllRelatedViews() {
+        this._lastChartSig = null;
+        this.renderAdminData();
+        if (typeof this.populateCalendarDropdowns === 'function') this.populateCalendarDropdowns(true);
+        if (typeof this.populateEquipmentFilterDropdowns === 'function') this.populateEquipmentFilterDropdowns();
+        if (typeof this.populateDataTableFilters === 'function') this.populateDataTableFilters();
+        if (typeof this.renderEquipmentGrid === 'function') this.renderEquipmentGrid();
+        if (typeof this.renderDataTable === 'function') this.renderDataTable(false);
+        if (typeof this.updateUI === 'function') this.updateUI();
+        if (typeof this.initCalendar === 'function') this.initCalendar();
+        if (typeof this.renderCharts === 'function') this.renderCharts(true);
+        if (typeof this.updateDashboardMetrics === 'function') this.updateDashboardMetrics();
+      },
+
       renderAdminLocations() {
         const tbody = document.getElementById('admin-locations-tbody');
         if (!tbody) return;
@@ -4663,7 +4703,8 @@
         </tr>`).join('');
       },
       adminEditLocation(id) {
-        const b = this.state.buildings.find(x => String(x.id) === String(id));
+        if (!LabAuth.isAdmin()) return;
+        const b = (this.state.buildings || []).find(x => String(x.id) === String(id));
         if (!b) return;
         document.getElementById('adminLocId').value = b.id;
         document.getElementById('adminLocName').value = b.name;
@@ -4675,42 +4716,37 @@
         setTimeout(() => document.getElementById('adminLocName')?.focus(), 250);
       },
       adminSaveLocation() {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can manage locations.', 'Access Denied');
+          return;
+        }
         const id = document.getElementById('adminLocId').value;
-        const rawName = (document.getElementById('adminLocName').value || '').trim();
-        if (!rawName) {
+        const name = (document.getElementById('adminLocName').value || '').trim();
+        if (!name) {
           if (window.LabAlert && typeof LabAlert.warning === 'function') {
             LabAlert.warning('Please enter a location name.');
           }
           return;
         }
-        const name = window.LabStateBridge && typeof LabStateBridge.normalizeBuildingName === 'function'
-          ? LabStateBridge.normalizeBuildingName(rawName)
-          : rawName;
 
         if (id) {
           if ((this.state.buildings || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
             if (window.LabAlert) LabAlert.error('This location name already exists.');
             return;
           }
-          const b = this.state.buildings.find(x => String(x.id) === String(id));
+          const b = (this.state.buildings || []).find(x => String(x.id) === String(id));
           if (b) {
             const oldName = b.name;
             b.name = name;
             b.updatedAt = Date.now();
-            (this.state.equipments || []).forEach(e => {
-              if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
-                e.location = name;
-              }
-            });
-            const recList = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
-            recList.forEach(r => {
-              if (r.building === oldName ||
-                (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
-                (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
-                r.building = name;
-              }
-            });
-            this.state.records = recList;
+            this.state.records = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+            if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
+              LabStateBridge.propagateEntityChange(this.state, 'location_rename', { id, oldName, newName: name });
+            }
+            this.saveState();
+            if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+              LabStateBridge.addAuditLog('Update Location', `Updated location "${oldName}" to "${name}"`, this.state.user?.name);
+            }
           }
           if (window.LabAlert) LabAlert.toast('success', 'Location updated successfully.');
         } else {
@@ -4719,14 +4755,18 @@
             return;
           }
           this.state.buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
+          this.saveState();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Add Location', `Added location "${name}"`, this.state.user?.name);
+          }
           if (window.LabAlert) LabAlert.toast('success', 'New location added successfully.');
         }
-        this.saveState();
         if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
-          LabStateBridge.flushSync();
+          LabStateBridge.flushSync(true);
         }
-        this.renderAdminLocations();
+        this.loadState();
         this.adminCancelLocation();
+        this.refreshAllRelatedViews();
       },
       adminCancelLocation() {
         document.getElementById('adminLocId').value = '';
@@ -4735,22 +4775,37 @@
         document.getElementById('btnCancelLoc').classList.add('hidden');
       },
       adminDeleteLocation(id) {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can delete locations.', 'Access Denied');
+          return;
+        }
         const b = (this.state.buildings || []).find(x => String(x.id) === String(id));
         if (!b) return;
         const inUseCount = (this.state.equipments || []).filter(e => String(e.building_id) === String(id)).length;
         const msg = inUseCount > 0
-          ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) assigned here)`
+          ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) assigned here will become unassigned)`
           : `Delete location "${b.name}"?`;
         const doDelete = () => {
-          this.state.buildings = this.state.buildings.filter(x => String(x.id) !== String(id));
+          const strId = String(id).trim();
+          this.state.buildings = (this.state.buildings || []).filter(x => String(x.id) !== strId);
+          if (!Array.isArray(this.state.deletedBuildingIds)) this.state.deletedBuildingIds = [];
+          if (!this.state.deletedBuildingIds.includes(strId)) this.state.deletedBuildingIds.push(strId);
+          if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
+            LabStateBridge.propagateEntityChange(this.state, 'location_delete', { id: strId, oldName: b.name });
+          }
           if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
-            LabStateBridge.trackDeletedBuildingId(id);
+            LabStateBridge.trackDeletedBuildingId(strId);
           }
           this.saveState();
-          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Delete Location', `Deleted location "${b.name}"`, this.state.user?.name);
           }
-          this.renderAdminLocations();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
+            LabStateBridge.flushSync(true);
+          }
+          this.loadState();
+          this.adminCancelLocation();
+          this.refreshAllRelatedViews();
           if (window.LabAlert) LabAlert.toast('success', 'Location deleted successfully.');
         };
         if (window.LabAlert && typeof LabAlert.confirm === 'function') {
@@ -4769,12 +4824,16 @@
         this.eqAdminPage_ = this.eqAdminPage_ || 0;
         const locSelect = document.getElementById('adminEqLoc');
         if (locSelect) {
+          const prevVal = locSelect.value;
           const sortedBuildings = [...(this.state.buildings || [])].sort((a, b) => {
             const nameA = (typeof a === 'object' ? a.name : a) || '';
             const nameB = (typeof b === 'object' ? b.name : b) || '';
             return nameA.localeCompare(nameB, 'en', { numeric: true, sensitivity: 'base' });
           });
-          locSelect.innerHTML = '<option value="">--Select Location--</option>' + sortedBuildings.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
+          locSelect.innerHTML = '<option value="">--Select Location--</option>' + sortedBuildings.map(b => `<option value="${escapeHtml(String(b.id))}">${escapeHtml(b.name)}</option>`).join('');
+          if (prevVal && sortedBuildings.some(b => String(b.id) === String(prevVal))) {
+            locSelect.value = prevVal;
+          }
         }
         const tbody = document.getElementById('admin-eq-tbody');
         if (!tbody) return;
@@ -4799,20 +4858,24 @@
         if (page.length === 0) {
           tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-6">No equipment found matching criteria.</td></tr>`;
         } else {
-          tbody.innerHTML = page.map((eq, idx) => `
+          tbody.innerHTML = page.map((eq, idx) => {
+            const locLabel = this.getLocName(eq.building_id, this.state.buildings);
+            const safeId = escapeHtml(String(eq.id || ''));
+            return `
           <tr style="border-bottom: 1px solid var(--border-color);">
             <td style="font-weight: 600; color: #64748b;">${start + idx + 1}</td>
-            <td style="font-weight: 600;">${eq.name}</td>
-            <td><span class="badge" style="font-size: 0.75rem; background: rgba(15, 118, 110, 0.1); color: #0F766E;">${eq.model || '-'}</span></td>
-            <td>${eq.serial || '-'}</td>
-            <td>${this.getLocName(eq.building_id, this.state.buildings)}</td>
-            <td>${eq.custodian || '-'}</td>
+            <td style="font-weight: 600;">${escapeHtml(eq.name)}</td>
+            <td><span class="badge" style="font-size: 0.75rem; background: rgba(15, 118, 110, 0.1); color: #0F766E;">${escapeHtml(eq.model || '-')}</span></td>
+            <td>${escapeHtml(eq.serial || '-')}</td>
+            <td>${escapeHtml(locLabel === 'Unknown' ? '-' : locLabel)}</td>
+            <td>${escapeHtml(eq.custodian || '-')}</td>
             <td style="text-align: right; white-space: nowrap;">
-              <button class="btn btn-outline btn-icon-only" onclick="app.showEqHistoryModal('${eq.id}')" title="View History" style="margin-right: 0.5rem;"><i class="fa-solid fa-clock-rotate-left"></i></button>
-              <button class="btn btn-outline btn-icon-only" onclick="app.adminEditEquipment('${eq.id}')" title="Edit" style="margin-right: 0.5rem;"><i class="fa-solid fa-pen-to-square"></i></button>
-              <button class="btn btn-outline btn-icon-only text-danger" onclick="app.adminDeleteEquipment('${eq.id}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+              <button class="btn btn-outline btn-icon-only" onclick="app.showEqHistoryModal('${safeId}')" title="View History" style="margin-right: 0.5rem;"><i class="fa-solid fa-clock-rotate-left"></i></button>
+              <button class="btn btn-outline btn-icon-only" onclick="app.adminEditEquipment('${safeId}')" title="Edit" style="margin-right: 0.5rem;"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button class="btn btn-outline btn-icon-only text-danger" onclick="app.adminDeleteEquipment('${safeId}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
             </td>
-          </tr>`).join('');
+          </tr>`;
+          }).join('');
         }
 
         const pageInfo = document.getElementById('admin-eq-page-info');
@@ -4823,16 +4886,17 @@
         if (nextBtn) nextBtn.disabled = this.eqAdminPage_ >= maxPage;
       },
       adminEditEquipment(id) {
-        const e = this.state.equipments.find(x => x.id === id);
+        if (!LabAuth.isAdmin()) return;
+        const e = (this.state.equipments || []).find(x => String(x.id) === String(id));
         if (!e) return;
         document.getElementById('adminEqId').value = e.id;
         document.getElementById('adminEqName').value = e.name;
         if (document.getElementById('adminEqModel')) {
           document.getElementById('adminEqModel').value = (e.model && e.model !== '-') ? e.model : '';
         }
-        document.getElementById('adminEqLoc').value = e.building_id;
-        document.getElementById('adminEqSerial').value = e.serial || '';
-        document.getElementById('adminEqCustodian').value = e.custodian || '';
+        document.getElementById('adminEqLoc').value = e.building_id || '';
+        document.getElementById('adminEqSerial').value = (e.serial && e.serial !== '-' && e.serial !== 'N/A') ? e.serial : '';
+        document.getElementById('adminEqCustodian').value = (e.custodian && e.custodian !== '-') ? e.custodian : '';
         document.getElementById('btnSaveEq').textContent = 'Update';
         document.getElementById('btnCancelEq').classList.remove('hidden');
 
@@ -4841,54 +4905,84 @@
         setTimeout(() => document.getElementById('adminEqName')?.focus(), 250);
       },
       adminSaveEquipment() {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can manage equipment.', 'Access Denied');
+          return;
+        }
         const id = document.getElementById('adminEqId').value;
         const name = document.getElementById('adminEqName').value.trim();
         const model = (document.getElementById('adminEqModel')?.value || '').trim();
-        const bid = parseInt(document.getElementById('adminEqLoc').value);
+        const rawBid = (document.getElementById('adminEqLoc').value || '').trim();
+        const bid = /^\d+$/.test(rawBid) ? Number(rawBid) : rawBid;
         const serial = document.getElementById('adminEqSerial').value.trim();
         const custodian = document.getElementById('adminEqCustodian').value.trim();
 
-        if (name && bid) {
-          const locName = this.getLocName(bid, this.state.buildings) || '';
-          if (id) {
-            const e = this.state.equipments.find(x => x.id === id);
-            if (e) {
-              e.name = name;
-              e.model = model || '-';
-              e.building_id = bid;
-              e.location = locName;
-              e.serial = serial || '-';
-              e.custodian = custodian || '-';
+        if (!name || !bid) {
+          if (window.LabAlert) LabAlert.warning('Please enter equipment name and select a location.');
+          return;
+        }
+        if ((this.state.equipments || []).some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+          if (window.LabAlert) LabAlert.error('This equipment name already exists.');
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        const locName = this.getLocName(bid, this.state.buildings);
+        const resolvedLoc = locName === 'Unknown' ? '' : locName;
+
+        if (id) {
+          const e = (this.state.equipments || []).find(x => String(x.id) === String(id));
+          if (e) {
+            const oldName = e.name;
+            e.name = name;
+            e.model = model || '-';
+            e.building_id = bid;
+            e.location = resolvedLoc;
+            e.serial = serial || '-';
+            e.custodian = custodian || '-';
+            e.updatedAt = nowIso;
+            this.state.records = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+            if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
+              LabStateBridge.propagateEntityChange(this.state, 'equipment_update', {
+                id: e.id, oldName, newName: name, buildingId: bid, locationName: resolvedLoc, model: e.model
+              });
             }
-            if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-              LabStateBridge.unblockEquipment(id);
-            }
-          } else {
-            let maxNum = 0;
-            (this.state.equipments || []).forEach(item => {
-              const m = String(item.id || '').match(/EQ-(\d+)/i);
-              if (m) {
-                const n = parseInt(m[1], 10);
-                if (!isNaN(n) && n > maxNum) maxNum = n;
-              }
-            });
-            const newId = 'EQ-' + String(Math.max(maxNum + 1, (this.state.equipments || []).length + 1)).padStart(3, '0');
-            this.state.equipments.push({ id: newId, name, model: model || '-', building_id: bid, location: locName, serial: serial || '-', custodian: custodian || '-' });
-            if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-              LabStateBridge.unblockEquipment(newId);
-            }
+          }
+          if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+            LabStateBridge.unblockEquipment(id);
           }
           this.state.equipment = this.state.equipments;
           this.saveState();
-          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Update Equipment', `Updated equipment "${name}" (${resolvedLoc || '-'})`, this.state.user?.name);
           }
-          this.renderAdminEquipments();
-          this.adminCancelEquipment();
-          if (window.LabAlert) LabAlert.toast('success', 'Equipment saved successfully.');
         } else {
-          if (window.LabAlert) LabAlert.warning('Please enter equipment name and select a location.');
+          let maxNum = 0;
+          (this.state.equipments || []).forEach(item => {
+            const m = String(item.id || '').match(/EQ-(\d+)/i);
+            if (m) {
+              const n = parseInt(m[1], 10);
+              if (!isNaN(n) && n > maxNum) maxNum = n;
+            }
+          });
+          const newId = 'EQ-' + String(Math.max(maxNum + 1, (this.state.equipments || []).length + 1)).padStart(3, '0');
+          this.state.equipments.push({ id: newId, name, model: model || '-', building_id: bid, location: resolvedLoc, serial: serial || '-', custodian: custodian || '-', updatedAt: nowIso });
+          if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+            LabStateBridge.unblockEquipment(newId);
+          }
+          this.state.equipment = this.state.equipments;
+          this.saveState();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Add Equipment', `Added equipment "${name}" (${resolvedLoc || '-'})`, this.state.user?.name);
+          }
         }
+        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+          LabStateBridge.flushSync(true);
+        }
+        this.loadState();
+        this.adminCancelEquipment();
+        this.refreshAllRelatedViews();
+        if (window.LabAlert) LabAlert.toast('success', 'Equipment saved successfully.');
       },
       adminCancelEquipment() {
         document.getElementById('adminEqId').value = '';
@@ -4903,6 +4997,10 @@
         document.getElementById('btnCancelEq').classList.add('hidden');
       },
       adminDeleteEquipment(id) {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can delete equipment.', 'Access Denied');
+          return;
+        }
         const eq = (this.state.equipments || []).find(e => String(e.id) === String(id));
         const eqName = eq ? eq.name : '';
 
@@ -4933,12 +5031,11 @@
 
           this.saveState();
           if (typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+            LabStateBridge.flushSync(true);
           }
-          this.renderAdminEquipments();
-          if (typeof this.renderAdminActivityAudit === 'function') {
-            this.renderAdminActivityAudit(true);
-          }
+          this.loadState();
+          this.adminCancelEquipment();
+          this.refreshAllRelatedViews();
           if (window.LabAlert) {
             LabAlert.toast('success', `Equipment "${eqName || id}" deleted.`);
           }
@@ -4979,27 +5076,31 @@
             }
           });
           const isAdmin = this.state.user && this.state.user.role === 'admin';
+          const encUser = encodeJsArg(u.username || '');
+          const encIdOrUser = encodeJsArg(u.id || u.username || '');
+          const safeUid = escapeHtml(String(u.id || ''));
           const clearBtn = (isAdmin && wCount > 0)
-            ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="margin-left: 0.35rem; width: 22px; height: 22px; font-size: 0.65rem; border-radius: 6px; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center;" onclick="event.stopPropagation(); app.adminClearUserWarnings('${u.id || u.username}')" title="Clear warnings for ${escapeHtml(u.name || u.username)}"><i class="fa-solid fa-trash-can"></i></button>`
+            ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="margin-left: 0.35rem; width: 22px; height: 22px; font-size: 0.65rem; border-radius: 6px; vertical-align: middle; display: inline-flex; align-items: center; justify-content: center;" onclick="event.stopPropagation(); app.adminClearUserWarnings(decodeURIComponent('${encIdOrUser}'))" title="Clear warnings for ${escapeHtml(u.name || u.username)}"><i class="fa-solid fa-trash-can"></i></button>`
             : '';
-          const wBadge = wCount > 0 ? `<span class="badge badge-danger font-bold cursor-pointer" onclick="app.showAdminHistory('${u.username}')" title="Click to view warning history">${wCount} Warnings</span>${clearBtn}` : '<span class="text-muted">0</span>';
+          const wBadge = wCount > 0 ? `<span class="badge badge-danger font-bold cursor-pointer" onclick="app.showAdminHistory(decodeURIComponent('${encUser}'))" title="Click to view warning history">${wCount} Warnings</span>${clearBtn}` : '<span class="text-muted">0</span>';
           return `
         <tr style="border-bottom: 1px solid var(--border-color);">
           <td style="font-weight: 600; color: #64748b;">${idx + 1}</td>
-          <td>${u.username}</td>
-          <td>${u.name}</td>
-          <td>${u.role}</td>
+          <td>${escapeHtml(u.username)}</td>
+          <td>${escapeHtml(u.name)}</td>
+          <td>${escapeHtml(u.role)}</td>
           <td>${wBadge}</td>
           <td style="text-align: right; white-space: nowrap;">
-            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.showAdminHistory('${u.username}')" title="Warning History" style="margin-right: 0.5rem;"><i class="fa-solid fa-history"></i></button>
-            <button class="btn btn-outline btn-icon-only" onclick="app.adminEditUser('${u.id}')" title="Edit" style="margin-right: 0.5rem;"><i class="fa-solid fa-pen-to-square"></i></button>
-            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.adminDeleteUser('${u.id}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
+            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.showAdminHistory(decodeURIComponent('${encUser}'))" title="Warning History" style="margin-right: 0.5rem;"><i class="fa-solid fa-history"></i></button>
+            <button class="btn btn-outline btn-icon-only" onclick="app.adminEditUser('${safeUid}')" title="Edit" style="margin-right: 0.5rem;"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.adminDeleteUser('${safeUid}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>
           </td>
         </tr>`;
         }).join('');
       },
       adminEditUser(id) {
-        const u = this.state.users.find(x => String(x.id) === String(id));
+        if (!LabAuth.isAdmin()) return;
+        const u = (this.state.users || []).find(x => String(x.id) === String(id));
         if (!u) return;
         document.getElementById('adminUserId').value = u.id;
         document.getElementById('adminUserEmail').value = u.username;
@@ -5019,35 +5120,77 @@
         setTimeout(() => document.getElementById('adminUserEmail')?.focus(), 250);
       },
       adminSaveUser() {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can manage users.', 'Access Denied');
+          return;
+        }
         const id = document.getElementById('adminUserId').value;
         const username = document.getElementById('adminUserEmail').value.trim();
         const name = document.getElementById('adminUserName').value.trim();
         const password = document.getElementById('adminUserPass').value.trim();
         const role = document.getElementById('adminUserRole').value;
 
-        if (username && name && password) {
-          if (id) {
-            const u = this.state.users.find(x => String(x.id) === String(id));
-            if (u) {
-              u.username = username;
-              u.name = name;
-              u.password = password;
-              u.role = role;
+        if (!username || !name || !password) {
+          if (window.LabAlert) LabAlert.toast('warning', 'Please fill in all required fields.');
+          return;
+        }
+        if ((this.state.users || []).some(x => String(x.id) !== String(id) && (x.username || '').trim().toLowerCase() === username.toLowerCase())) {
+          if (window.LabAlert) LabAlert.error('This email / username already exists.');
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        if (id) {
+          const u = (this.state.users || []).find(x => String(x.id) === String(id));
+          if (u) {
+            const oldUsername = u.username;
+            const oldName = u.name;
+            u.username = username;
+            u.name = name;
+            u.password = password;
+            u.role = role;
+            u.updatedAt = nowIso;
+            this.state.records = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+            if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
+              LabStateBridge.propagateEntityChange(this.state, 'user_update', {
+                id: u.id, oldUsername, newUsername: username, oldName, newName: name
+              });
             }
-          } else {
-            const newId = 'U-' + String(this.state.users.length + 1).padStart(3, '0');
-            this.state.users.push({ id: newId, username, password, name, role });
+            if (this.state.user && (String(this.state.user.id) === String(id) || (this.state.user.username || '').toLowerCase() === oldUsername.toLowerCase())) {
+              this.state.user = { ...u };
+              try {
+                localStorage.setItem('labUserSession', u.username);
+                sessionStorage.setItem('labUserSession', u.username);
+              } catch (e) { }
+            }
           }
           this.saveState();
-          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Update User', `Updated user "${name}" (${username})`, this.state.user?.name);
           }
-          this.renderAdminUsers();
-          this.adminCancelUser();
-          if (window.LabAlert) LabAlert.toast('success', 'User saved successfully.');
         } else {
-          if (window.LabAlert) LabAlert.toast('warning', 'Please fill in all required fields.');
+          let maxNum = 0;
+          (this.state.users || []).forEach(item => {
+            const m = String(item.id || '').match(/U-(\d+)/i);
+            if (m) {
+              const n = parseInt(m[1], 10);
+              if (!isNaN(n) && n > maxNum) maxNum = n;
+            }
+          });
+          const newId = 'U-' + String(Math.max(maxNum + 1, (this.state.users || []).length + 1)).padStart(3, '0');
+          this.state.users.push({ id: newId, username, password, name, role, updatedAt: nowIso });
+          this.saveState();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Add User', `Added user "${name}" (${username})`, this.state.user?.name);
+          }
         }
+        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+          LabStateBridge.flushSync(true);
+        }
+        this.loadState();
+        this.adminCancelUser();
+        this.refreshAllRelatedViews();
+        if (window.LabAlert) LabAlert.toast('success', 'User saved successfully.');
       },
       adminCancelUser() {
         document.getElementById('adminUserId').value = '';
@@ -5064,7 +5207,11 @@
         document.getElementById('btnCancelUser').classList.add('hidden');
       },
       adminDeleteUser(id) {
-        const u = this.state.users.find(x => String(x.id) === String(id));
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can delete users.', 'Access Denied');
+          return;
+        }
+        const u = (this.state.users || []).find(x => String(x.id) === String(id));
         if (!u) return;
         if (u.username === 'admin@lab.com') {
           if (window.LabAlert) LabAlert.error('Cannot delete the system Super Administrator.', 'Action Denied');
@@ -5075,6 +5222,27 @@
           return;
         }
 
+        const doDelete = () => {
+          const strId = String(id).trim();
+          this.state.users = (this.state.users || []).filter(x => String(x.id) !== strId);
+          if (!Array.isArray(this.state.deletedUserIds)) this.state.deletedUserIds = [];
+          if (!this.state.deletedUserIds.includes(strId)) this.state.deletedUserIds.push(strId);
+          if (window.LabStateBridge && typeof LabStateBridge.trackDeletedUserId === 'function') {
+            LabStateBridge.trackDeletedUserId(strId);
+          }
+          this.saveState();
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+            LabStateBridge.addAuditLog('Delete User', `Deleted user "${u.name}" (${u.username})`, this.state.user?.name);
+          }
+          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+            LabStateBridge.flushSync(true);
+          }
+          this.loadState();
+          this.adminCancelUser();
+          this.refreshAllRelatedViews();
+          if (window.LabAlert) LabAlert.toast('success', 'User deleted successfully.');
+        };
+
         if (window.LabAlert) {
           LabAlert.confirm({
             title: 'Confirm Delete User?',
@@ -5082,22 +5250,10 @@
             confirmText: 'Delete User',
             confirmColor: '#EF4444'
           }).then(confirmed => {
-            if (confirmed) {
-              this.state.users = this.state.users.filter(x => String(x.id) !== String(id));
-              this.saveState();
-              if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-                LabStateBridge.flushSync();
-              }
-              this.renderAdminUsers();
-              LabAlert.toast('success', 'User deleted successfully.');
-            }
+            if (confirmed) doDelete();
           });
-        } else {
-          if (confirm(`Delete user ${u.name}?`)) {
-            this.state.users = this.state.users.filter(x => String(x.id) !== String(id));
-            this.saveState();
-            this.renderAdminUsers();
-          }
+        } else if (confirm(`Delete user ${u.name}?`)) {
+          doDelete();
         }
       },
 
@@ -6010,13 +6166,13 @@
               }
               const durStr = totalMins >= 60 ? `${Math.floor(totalMins / 60)}h ${totalMins % 60 ? (totalMins % 60) + 'm' : ''}` : `${totalMins}m`;
 
-              html += `<div class="cal-event-chip ${bgClass} whitespace-normal break-words leading-tight py-1 px-1.5 mb-1 border border-black/5 rounded text-[9px] sm:text-[11px] shadow-xs cursor-pointer hover:opacity-90 transition" onclick="event.stopPropagation(); app.showBookingDetails('${b.id}')" title="${eqName} | Booked by: ${b.user} | Location: ${locName} | Time: ${timeStr} | Duration: ${durStr}">
+              html += `<div class="cal-event-chip ${bgClass} whitespace-normal break-words leading-tight py-1 px-1.5 mb-1 border border-black/5 rounded text-[9px] sm:text-[11px] shadow-xs cursor-pointer hover:opacity-90 transition" onclick="event.stopPropagation(); app.showBookingDetails('${escapeHtml(String(b.id))}')" title="${escapeHtml(eqName)} | Booked by: ${escapeHtml(b.user)} | Location: ${escapeHtml(locName)} | Time: ${timeStr} | Duration: ${durStr}">
                 <div class="flex justify-between items-center gap-1 font-bold">
-                  <span class="truncate">${eqName}</span>
+                  <span class="truncate">${escapeHtml(eqName)}</span>
                   <span class="text-[8px] opacity-90 whitespace-nowrap">${durStr}</span>
                 </div>
                 <div class="text-[8px] sm:text-[9px] opacity-90 mt-0.5 border-t border-white/20 pt-0.5 truncate">
-                  ⏰ ${timeStr} &bull; 👤 ${b.user}
+                  ⏰ ${timeStr} &bull; 👤 ${escapeHtml(b.user)}
                 </div>
               </div>`;
             }
@@ -6091,12 +6247,12 @@
                 const durStr = durHours > 0 ? `${durHours} hr ${durRemMins > 0 ? durRemMins + ' min' : ''}` : `${durRemMins} min`;
 
                 listHtml += `
-                <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700/60 rounded-xl p-3 flex justify-between items-center hover:shadow-md transition cursor-pointer" onclick="app.showBookingDetails('${b.id}')">
+                <div class="bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700/60 rounded-xl p-3 flex justify-between items-center hover:shadow-md transition cursor-pointer" onclick="app.showBookingDetails('${escapeHtml(String(b.id))}')">
                   <div class="flex items-center gap-3 overflow-hidden">
                     <div class="text-xl text-teal-600 dark:text-teal-400 opacity-90"><i class="fa-solid fa-flask"></i></div>
                     <div>
-                      <div class="font-bold text-gray-800 dark:text-slate-100 text-sm truncate">${eqName}</div>
-                      <div class="text-[10px] text-gray-500 dark:text-slate-400 font-medium">📍 ${locName} &bull; 👤 ${b.user} &bull; ⏰ ${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')} &bull; ⏳ ${durStr}</div>
+                      <div class="font-bold text-gray-800 dark:text-slate-100 text-sm truncate">${escapeHtml(eqName)}</div>
+                      <div class="text-[10px] text-gray-500 dark:text-slate-400 font-medium">📍 ${escapeHtml(locName)} &bull; 👤 ${escapeHtml(b.user)} &bull; ⏰ ${moment(b.start).format('HH:mm')} - ${moment(b.end).format('HH:mm')} &bull; ⏳ ${durStr}</div>
                     </div>
                   </div>
                   <div>${badge}</div>
@@ -8699,15 +8855,16 @@
           bkTbody.innerHTML = page.map(b => {
             const eqName = this.getBookingEquipmentName(b);
             const status = this.getBookingStatus(b);
+            const safeBkId = escapeHtml(String(b.id || ''));
             const btnAction = b.deleted ?
-              `<button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${b.id}')" title="View Audit"><i class="fa-solid fa-eye"></i></button>` :
-              `<button class="btn btn-outline btn-icon-only" onclick="app.editBooking('${b.id}')" title="Edit Booking" style="margin-right: 0.35rem;"><i class="fa-solid fa-pen-to-square"></i></button>
-            <button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${b.id}')" title="View Audit" style="margin-right: 0.35rem;"><i class="fa-solid fa-eye"></i></button>
-            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.deleteBooking('${b.id}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>`;
+              `<button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${safeBkId}')" title="View Audit"><i class="fa-solid fa-eye"></i></button>` :
+              `<button class="btn btn-outline btn-icon-only" onclick="app.editBooking('${safeBkId}')" title="Edit Booking" style="margin-right: 0.35rem;"><i class="fa-solid fa-pen-to-square"></i></button>
+            <button class="btn btn-outline btn-icon-only" onclick="app.showBookingDetails('${safeBkId}')" title="View Audit" style="margin-right: 0.35rem;"><i class="fa-solid fa-eye"></i></button>
+            <button class="btn btn-outline btn-icon-only text-danger" onclick="app.deleteBooking('${safeBkId}')" title="Delete"><i class="fa-solid fa-trash-can"></i></button>`;
 
             return `<tr>
-            <td>${b.id}</td><td>${moment(b.start).format('DD/MM/YYYY')}</td>
-            <td>${eqName}</td><td>${b.user || b.userName || b.userEmail || '-'}</td><td>${this.getBadgeHTML(status)}</td>
+            <td>${safeBkId}</td><td>${moment(b.start).format('DD/MM/YYYY')}</td>
+            <td>${escapeHtml(eqName)}</td><td>${escapeHtml(b.user || b.userName || b.userEmail || '-')}</td><td>${this.getBadgeHTML(status)}</td>
             <td style="text-align: right; white-space: nowrap;">${btnAction}</td>
           </tr>`;
           }).join('');
@@ -9093,6 +9250,10 @@
 
       saveEquipment(e) {
         e.preventDefault();
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can manage equipment.', 'Access Denied');
+          return;
+        }
         const id = document.getElementById('admin-eq-id').value;
         const modelVal = (document.getElementById('admin-eq-model')?.value || '').trim();
         const existing = id ? this.state.equipments.find(e => e.id === id) : null;
@@ -9103,27 +9264,33 @@
           (b.name && b.name.toLowerCase() === locVal.toLowerCase()) ||
           (b.name && (locVal.toLowerCase().includes(b.name.toLowerCase()) || b.name.toLowerCase().includes(locVal.toLowerCase())))
         );
-        if (!matchedBuilding && (/production\s*trial|p16/i.test(locVal))) {
-          matchedBuilding = (this.state.buildings || []).find(b => String(b.id) === '6') || { id: 6, name: 'PP2_Production Trial Unit (P16)' };
-        }
 
-        const resolvedBuildingId = matchedBuilding ? matchedBuilding.id : (existing?.building_id || 1);
-        const resolvedLocName = matchedBuilding ? matchedBuilding.name : (locVal || 'Main Building');
+        const resolvedBuildingId = matchedBuilding ? matchedBuilding.id : (existing?.building_id || '');
+        const resolvedLocName = matchedBuilding ? matchedBuilding.name : locVal;
+        const nowIso = new Date().toISOString();
 
         const eq = {
           id: id || 'EQ-' + Date.now(),
           name: document.getElementById('admin-eq-name').value.trim(),
           model: modelVal || (existing?.model || '-'),
-          serial: document.getElementById('admin-eq-serial').value.trim(),
+          serial: document.getElementById('admin-eq-serial').value.trim() || '-',
           building_id: resolvedBuildingId,
           location: resolvedLocName,
-          custodian: document.getElementById('admin-eq-custodian').value.trim(),
-          fields: []
+          custodian: document.getElementById('admin-eq-custodian').value.trim() || '-',
+          fields: [],
+          updatedAt: nowIso
         };
         if (id) {
           const idx = this.state.equipments.findIndex(e => e.id === id);
-          eq.fields = this.state.equipments[idx].fields || [];
+          const oldName = this.state.equipments[idx]?.name;
+          eq.fields = this.state.equipments[idx]?.fields || [];
           this.state.equipments[idx] = eq;
+          this.state.records = this.state.records || (typeof LabStateBridge !== 'undefined' && LabStateBridge.getState()?.records) || [];
+          if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
+            LabStateBridge.propagateEntityChange(this.state, 'equipment_update', {
+              id: eq.id, oldName, newName: eq.name, buildingId: resolvedBuildingId, locationName: resolvedLocName, model: eq.model
+            });
+          }
         } else {
           this.state.equipments.push(eq);
         }
@@ -9135,13 +9302,21 @@
         }
 
         this.saveState();
+        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
+          LabStateBridge.flushSync(true);
+        }
         this.closeModal('eq');
 
         Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'Equipment Saved', showConfirmButton: false, timer: 1500 });
-        this.renderAdminData();
+        this.loadState();
+        this.refreshAllRelatedViews();
       },
 
       deleteEquipment() {
+        if (!LabAuth.isAdmin()) {
+          if (window.LabAlert) LabAlert.error('Only administrators can delete equipment.', 'Access Denied');
+          return;
+        }
         const id = document.getElementById('admin-eq-id').value;
         const eq = (this.state.equipments || []).find(e => String(e.id) === String(id));
         const eqName = eq ? eq.name : '';
@@ -9173,13 +9348,11 @@
 
           this.saveState();
           if (typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+            LabStateBridge.flushSync(true);
           }
           this.closeModal('eq');
-          this.renderAdminData();
-          if (typeof this.renderAdminActivityAudit === 'function') {
-            this.renderAdminActivityAudit(true);
-          }
+          this.loadState();
+          this.refreshAllRelatedViews();
           if (window.LabAlert) {
             LabAlert.toast('success', `Equipment "${eqName || id}" deleted.`);
           } else if (typeof Swal !== 'undefined') {
@@ -9236,16 +9409,17 @@
         });
 
         const isAdmin = this.state.user && this.state.user.role === 'admin';
+        const encUserKey = encodeJsArg(user.id || user.username || '');
         if (actionsBox) {
           actionsBox.innerHTML = (isAdmin && warnings.length > 0)
-            ? `<button type="button" class="btn btn-outline btn-icon-only text-danger shrink-0 inline-flex items-center justify-center" onclick="app.adminClearUserWarnings('${user.id || user.username}')" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 8px;" title="Clear All Warnings"><i class="fa-solid fa-trash-can"></i></button>`
+            ? `<button type="button" class="btn btn-outline btn-icon-only text-danger shrink-0 inline-flex items-center justify-center" onclick="app.adminClearUserWarnings(decodeURIComponent('${encUserKey}'))" style="width: 32px; height: 32px; font-size: 0.85rem; border-radius: 8px;" title="Clear All Warnings"><i class="fa-solid fa-trash-can"></i></button>`
             : '';
         }
 
         if (warnings.length > 0) {
           tbody.innerHTML = warnings.map((w, idx) => {
             const delBtn = isAdmin
-              ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="width: 22px; height: 22px; font-size: 0.65rem; border-radius: 4px;" onclick="app.adminDeleteSingleWarning('${user.id || user.username}', ${idx})" title="Delete Warning"><i class="fa-solid fa-trash-can"></i></button>`
+              ? `<button type="button" class="btn btn-outline btn-icon-only text-danger" style="width: 22px; height: 22px; font-size: 0.65rem; border-radius: 4px;" onclick="app.adminDeleteSingleWarning(decodeURIComponent('${encUserKey}'), ${idx})" title="Delete Warning"><i class="fa-solid fa-trash-can"></i></button>`
               : '';
             return `<tr>
             <td>${moment(w.warnedAt).format('DD/MM/YYYY HH:mm')}</td>

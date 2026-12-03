@@ -2303,18 +2303,18 @@
           });
           records = Array.from(seenRec.values());
         }
-        if (Array.isArray(state.technicians) && state.technicians.length > 0) {
+        if (Array.isArray(state.technicians)) {
           technicians = state.technicians;
         } else if ((!technicians || technicians.length === 0) && Array.isArray(_backupData.technicians)) {
           technicians = JSON.parse(JSON.stringify(_backupData.technicians));
         }
-        if (Array.isArray(state.reporters) && state.reporters.length > 0) {
+        if (Array.isArray(state.reporters)) {
           reporters = state.reporters;
         } else if ((!reporters || reporters.length === 0) && Array.isArray(_backupData.reporters)) {
           reporters = JSON.parse(JSON.stringify(_backupData.reporters));
         }
         let rawEq = state.equipments || state.equipment;
-        if (!Array.isArray(rawEq) || rawEq.length === 0) {
+        if (!Array.isArray(rawEq)) {
           rawEq = _backupData.equipments || _backupData.equipment || [];
         }
         if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deduplicateEquipments === 'function') {
@@ -2323,7 +2323,7 @@
           equipment = rawEq;
         }
         window.equipment = equipment;
-        if (Array.isArray(state.buildings) && state.buildings.length > 0) {
+        if (Array.isArray(state.buildings)) {
           buildings = state.buildings;
         } else if ((!buildings || buildings.length === 0) && Array.isArray(_backupData.buildings)) {
           buildings = JSON.parse(JSON.stringify(_backupData.buildings));
@@ -2367,7 +2367,7 @@
       }
     }
 
-    function saveCarePlusState() {
+    function saveCarePlusState(extraOverrides = {}) {
       if (typeof LabStateBridge === 'undefined') return;
       const prevState = LabStateBridge.getState() || {};
       const auditList = getCarePlusAuditLog();
@@ -2394,7 +2394,8 @@
         buildings,
         auditLogs: auditList,
         deletedEquipmentIds: deletedList,
-        deletedRecordIds: deletedRecordList
+        deletedRecordIds: deletedRecordList,
+        ...extraOverrides
       });
     }
 
@@ -3152,6 +3153,10 @@
     }
 
     function showPage(page, skipFormReset = false) {
+      if (page === 'settings' && !LabAuth.isAdmin()) {
+        if (window.LabAlert) LabAlert.error('Administrator access required.', 'Access Denied');
+        page = 'dashboard';
+      }
       LabHaptic.tap();
       document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
       document.getElementById(page + 'Page')?.classList.remove('hidden');
@@ -3969,7 +3974,7 @@ function loadDashboard() {
           </button>` : ''}
 
           ${canEdit ? `
-          <button type="button" onclick="updateCalStatus(${i.id}, '${isComplete ? 'pending' : 'complete'}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'}">
+          <button type="button" onclick="updateCalStatus('${escapeHtml(String(i.id))}', '${isComplete ? 'pending' : 'complete'}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'}">
             <span>${isComplete ? '⏳ Mark Pending' : '✓ Mark Complete'}</span>
           </button>` : `
           <span class="text-xs text-gray-400 dark:text-slate-500 py-1.5 px-3 bg-gray-100/80 dark:bg-slate-800/80 rounded-xl border border-gray-200/60 dark:border-slate-700/60" title="Created by ${escapeHtml(creatorDisplay)}">
@@ -4068,7 +4073,7 @@ function loadDashboard() {
                 <td class="py-3 px-3.5 text-center whitespace-nowrap">
                   ${canEdit ? `
                   <div class="inline-flex items-center gap-1">
-                    <button onclick="updateCalStatus(${i.id}, '${isComplete ? 'pending' : 'complete'}')" class="px-2.5 py-1 rounded-xl text-xs font-bold transition-all border flex items-center gap-1 mx-auto whitespace-nowrap ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'}">
+                    <button onclick="updateCalStatus('${escapeHtml(String(i.id))}', '${isComplete ? 'pending' : 'complete'}')" class="px-2.5 py-1 rounded-xl text-xs font-bold transition-all border flex items-center gap-1 mx-auto whitespace-nowrap ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'}">
                       <span>${isComplete ? '⏳ Mark Pending' : '✓ Mark Complete'}</span>
                     </button>
                   </div>` : `
@@ -4850,8 +4855,8 @@ function loadDashboard() {
         if (canEdit) {
           actionButtons = `
         <div class="flex items-center justify-center gap-2 opacity-50 group-hover:opacity-100 transition-opacity">
-          <button onclick="fullEditRecord(${r.id})" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit">✏️</button>
-          <button onclick="deleteRecord(${r.id})" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center transition shadow-sm" title="Delete">✕</button>
+          <button onclick="fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit">✏️</button>
+          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center transition shadow-sm" title="Delete">✕</button>
         </div>
       `;
         }
@@ -5458,6 +5463,40 @@ function loadDashboard() {
       renderCarePlusAudit();
     }
 
+    function refreshAllCarePlusViews() {
+      _lastCpChartSig = null;
+      renderAdminUsers();
+      renderAdminLocations();
+      renderAdminCompanies();
+      renderAdminEquipment();
+      renderAdminReporters();
+      if (typeof renderCarePlusAudit === 'function') renderCarePlusAudit();
+      if (typeof initDashboardFilters === 'function') initDashboardFilters();
+      if (typeof updateDashboard === 'function') updateDashboard();
+      if (typeof loadRecords === 'function') loadRecords();
+      const bSel = document.getElementById('buildingSelect');
+      if (bSel && !document.getElementById('editRecordId')?.value) {
+        const curB = bSel.value;
+        const sortedB = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
+        bSel.innerHTML = '<option value="">Select location</option>' + sortedB.map(b => `<option value="${escapeHtml(String(b.id))}">${escapeHtml(b.name)}</option>`).join('');
+        if (curB && sortedB.some(b => String(b.id) === String(curB))) bSel.value = curB;
+      }
+      const tSel = document.getElementById('technicianSelect');
+      if (tSel && !document.getElementById('editRecordId')?.value) {
+        const curT = tSel.value;
+        const sortedT = [...(technicians || [])].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' }));
+        tSel.innerHTML = '<option value="">Select Provider</option>' + sortedT.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (curT && sortedT.includes(curT)) tSel.value = curT;
+      }
+      const rSel = document.getElementById('reporterSelect');
+      if (rSel && !document.getElementById('editRecordId')?.value) {
+        const curR = rSel.value;
+        const sortedR = [...(reporters || [])].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' }));
+        rSel.innerHTML = '<option value="">Select Reporter</option>' + sortedR.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        if (curR && sortedR.includes(curR)) rSel.value = curR;
+      }
+    }
+
     function renderAdminUsers() {
       const searchInput = document.getElementById('adminUserSearch');
       const clearBtn = document.getElementById('btnClearUserSearch');
@@ -5500,13 +5539,14 @@ function loadDashboard() {
             </div>
           </td>
           <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="adminEditUser('${u.id}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteUser('${u.id}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminEditUser('${escapeHtml(String(u.id))}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
+            <button onclick="adminDeleteUser('${escapeHtml(String(u.id))}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
           </td>
         </tr>`).join('');
     }
 
     function adminEditUser(id) {
+      if (!LabAuth.isAdmin()) return;
       const u = users.find(x => String(x.id) === String(id));
       if (!u) return;
       const emailInput = document.getElementById('adminUserEmail');
@@ -5530,6 +5570,10 @@ function loadDashboard() {
     }
 
     function adminSaveUser() {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can manage users.', 'Access Denied');
+        return;
+      }
       const emailInput = document.getElementById('adminUserEmail');
       const e = emailInput.value.trim();
       const id = emailInput.dataset.editId;
@@ -5540,29 +5584,56 @@ function loadDashboard() {
         LabAlert.warning('Please enter Email, Name, and Password.');
         return;
       }
+      if (users.some(x => String(x.id) !== String(id || '') && (x.username || '').trim().toLowerCase() === e.toLowerCase())) {
+        LabAlert.error('This email already exists');
+        return;
+      }
+      const nowIso = new Date().toISOString();
       if (id) {
         const u = users.find(x => String(x.id) === String(id));
         if (u) {
+          const oldUsername = u.username;
+          const oldName = u.name;
           u.username = e;
           u.name = n;
           u.password = p;
           u.role = r;
-          u.updatedAt = new Date().toISOString();
+          u.updatedAt = nowIso;
+          const shared = LabStateBridge.getState() || {};
+          const propState = { ...shared, equipments: equipment, equipment, records, reporters, bookings: shared.bookings || [] };
+          LabStateBridge.propagateEntityChange(propState, 'user_update', {
+            id: u.id, oldUsername, newUsername: e, oldName, newName: n
+          });
+          reporters = propState.reporters || reporters;
+          if (currentUser && (String(currentUser.id) === String(id) || (currentUser.username || currentUser.email || '').toLowerCase() === oldUsername.toLowerCase())) {
+            currentUser = { ...u, email: u.username };
+            try {
+              localStorage.setItem('labUserSession', u.username);
+              sessionStorage.setItem('labUserSession', u.username);
+            } catch (err) { }
+            const disp = document.getElementById('userDisplay');
+            if (disp) disp.textContent = u.name;
+          }
+          saveCarePlusState({ bookings: propState.bookings, reportersUpdatedAt: propState.reportersUpdatedAt });
+          addCarePlusAudit('Update User', `Updated user "${n}" (${e})`);
         }
-        saveCarePlusState();
         LabAlert.toast('success', 'User updated successfully');
       } else {
-        if (users.some(x => x.username.toLowerCase() === e.toLowerCase())) {
-          LabAlert.error('This email already exists');
-          return;
-        }
-        const newId = 'U-' + String(Date.now()).slice(-6);
-        users.push({ id: newId, username: e, name: n, password: p, role: r, updatedAt: new Date().toISOString() });
+        let maxNum = 0;
+        users.forEach(item => {
+          const m = String(item.id || '').match(/U-(\d+)/i);
+          if (m) { const num = parseInt(m[1], 10); if (!isNaN(num) && num > maxNum) maxNum = num; }
+        });
+        const newId = 'U-' + String(Math.max(maxNum + 1, users.length + 1)).padStart(3, '0');
+        users.push({ id: newId, username: e, name: n, password: p, role: r, updatedAt: nowIso });
         saveCarePlusState();
+        addCarePlusAudit('Add User', `Added new user "${n}" (${e})`);
         LabAlert.toast('success', 'New user added successfully');
       }
-      renderAdminUsers();
+      if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+      loadCarePlusState();
       adminCancelUser();
+      refreshAllCarePlusViews();
     }
 
     function adminCancelUser() {
@@ -5574,6 +5645,8 @@ function loadDashboard() {
 
       document.getElementById('adminUserName').value = '';
       document.getElementById('adminUserPass').value = '';
+      const roleSel = document.getElementById('adminUserRole');
+      if (roleSel) roleSel.value = 'user';
 
       const btn = document.getElementById('btnSaveUser');
       btn.textContent = 'Add';
@@ -5582,6 +5655,10 @@ function loadDashboard() {
     }
 
     function adminDeleteUser(id) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can delete users.', 'Access Denied');
+        return;
+      }
       const u = users.find(x => String(x.id) === String(id));
       if (!u) return;
       if (u.username === 'admin@lab.com') {
@@ -5594,9 +5671,17 @@ function loadDashboard() {
       }
       LabAlert.confirm(`Delete user "${u.name}" (${u.username})?`, 'This action will be saved to the database.', 'Delete User', 'Cancel').then(confirmed => {
         if (confirmed) {
-          users = users.filter(x => String(x.id) !== String(id));
+          const strId = String(id).trim();
+          users = users.filter(x => String(x.id) !== strId);
+          if (window.LabStateBridge && typeof LabStateBridge.trackDeletedUserId === 'function') {
+            LabStateBridge.trackDeletedUserId(strId);
+          }
           saveCarePlusState();
-          renderAdminUsers();
+          addCarePlusAudit('Delete User', `Deleted user "${u.name}" (${u.username})`);
+          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+          loadCarePlusState();
+          adminCancelUser();
+          refreshAllCarePlusViews();
           LabAlert.toast('success', 'User deleted successfully');
         }
       });
@@ -5633,13 +5718,14 @@ function loadDashboard() {
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(b.name)}</td>
           <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="adminEditLocation('${b.id}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteLocation('${b.id}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminEditLocation('${escapeHtml(String(b.id))}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
+            <button onclick="adminDeleteLocation('${escapeHtml(String(b.id))}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
           </td>
         </tr>`).join('');
     }
 
     function adminEditLocation(id) {
+      if (!LabAuth.isAdmin()) return;
       const b = buildings.find(x => String(x.id) === String(id));
       if (!b) return;
       document.getElementById('adminLocName').value = b.name;
@@ -5656,15 +5742,16 @@ function loadDashboard() {
     }
 
     function adminSaveLocation() {
-      const rawName = document.getElementById('adminLocName').value.trim();
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can manage locations.', 'Access Denied');
+        return;
+      }
+      const name = document.getElementById('adminLocName').value.trim();
       const id = document.getElementById('adminLocId').value;
-      if (!rawName) {
+      if (!name) {
         LabAlert.warning('Please enter a location name');
         return;
       }
-      const name = window.LabStateBridge && typeof LabStateBridge.normalizeBuildingName === 'function'
-        ? LabStateBridge.normalizeBuildingName(rawName)
-        : rawName;
 
       if (id) {
         if (buildings.some(x => String(x.id) !== String(id) && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
@@ -5676,41 +5763,27 @@ function loadDashboard() {
           const oldName = b.name;
           b.name = name;
           b.updatedAt = Date.now();
-          records.forEach(r => {
-            if (r.building === oldName ||
-              (String(id) === '6' && (r.building === 'Production Trial Unit' || r.building === 'Production Trial Unit (P16)')) ||
-              (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase())) {
-              r.building = name;
-            }
-          });
-          equipment.forEach(e => {
-            if (String(e.building_id) === String(id) || (oldName && e.location && e.location.toLowerCase() === oldName.toLowerCase())) {
-              e.location = name;
-            }
-          });
+          const shared = LabStateBridge.getState() || {};
+          const propState = { ...shared, equipments: equipment, equipment, records, bookings: shared.bookings || [] };
+          LabStateBridge.propagateEntityChange(propState, 'location_rename', { id, oldName, newName: name });
+          saveCarePlusState({ bookings: propState.bookings });
+          addCarePlusAudit('Update Location', `Updated location "${oldName}" to "${name}"`);
         }
-        saveCarePlusState();
-        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-          LabStateBridge.flushSync();
-        }
-        addCarePlusAudit('Update Location', `Updated location "${id}" to "${name}"`);
         LabAlert.toast('success', 'Location updated successfully');
       } else {
-        if (buildings.some(x => (x.name || '').toLowerCase() === name.toLowerCase())) {
+        if (buildings.some(x => (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
           LabAlert.error('This location name already exists');
           return;
         }
         buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
         saveCarePlusState();
-        if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-          LabStateBridge.flushSync();
-        }
         addCarePlusAudit('Add Location', `Added new location "${name}"`);
         LabAlert.toast('success', 'New location added successfully');
       }
-      renderAdminLocations();
-      renderAdminEquipment();
+      if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+      loadCarePlusState();
       adminCancelLocation();
+      refreshAllCarePlusViews();
     }
 
     function adminCancelLocation() {
@@ -5723,25 +5796,31 @@ function loadDashboard() {
     }
 
     function adminDeleteLocation(id) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can delete locations.', 'Access Denied');
+        return;
+      }
       const b = buildings.find(x => String(x.id) === String(id));
       if (!b) return;
       const inUseCount = equipment.filter(e => String(e.building_id) === String(id)).length;
       const msg = inUseCount > 0
-        ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) currently assigned here)`
+        ? `Delete location "${b.name}"?\n(${inUseCount} equipment item(s) currently assigned here will become unassigned)`
         : `Delete location "${b.name}"?`;
       LabAlert.confirm(msg, 'This action will be saved to the database.', 'Delete Location', 'Cancel').then(confirmed => {
         if (confirmed) {
-          buildings = buildings.filter(x => String(x.id) !== String(id));
+          const strId = String(id).trim();
+          buildings = buildings.filter(x => String(x.id) !== strId);
+          const propState = { equipments: equipment, equipment };
+          LabStateBridge.propagateEntityChange(propState, 'location_delete', { id: strId, oldName: b.name });
           if (window.LabStateBridge && typeof LabStateBridge.trackDeletedBuildingId === 'function') {
-            LabStateBridge.trackDeletedBuildingId(id);
+            LabStateBridge.trackDeletedBuildingId(strId);
           }
           saveCarePlusState();
-          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
-          }
           addCarePlusAudit('Delete Location', `Deleted location "${b.name}"`);
-          renderAdminLocations();
-          renderAdminEquipment();
+          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+          loadCarePlusState();
+          adminCancelLocation();
+          refreshAllCarePlusViews();
           LabAlert.toast('success', 'Location deleted successfully');
         }
       });
@@ -5774,17 +5853,21 @@ function loadDashboard() {
         return;
       }
 
-      tbody.innerHTML = filteredComps.map(t => `
+      tbody.innerHTML = filteredComps.map(t => {
+        const enc = encodeJsArg(t);
+        return `
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(t)}</td>
           <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="adminEditCompany(decodeURIComponent('${encodeURIComponent(t)}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteCompany(decodeURIComponent('${encodeURIComponent(t)}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminEditCompany(decodeURIComponent('${enc}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
+            <button onclick="adminDeleteCompany(decodeURIComponent('${enc}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
           </td>
-        </tr>`).join('');
+        </tr>`;
+      }).join('');
     }
 
     function adminEditCompany(name) {
+      if (!LabAuth.isAdmin()) return;
       document.getElementById('adminCompName').value = name;
       document.getElementById('adminCompOldName').value = name;
 
@@ -5799,37 +5882,42 @@ function loadDashboard() {
     }
 
     function adminSaveCompany() {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can manage providers.', 'Access Denied');
+        return;
+      }
       const name = document.getElementById('adminCompName').value.trim();
       const oldName = document.getElementById('adminCompOldName').value.trim();
       if (!name) {
         LabAlert.warning('Please enter a provider / company name');
         return;
       }
+      const nowIso = new Date().toISOString();
       if (oldName) {
-        const index = technicians.indexOf(oldName);
-        if (index !== -1) {
-          technicians[index] = name;
+        if (technicians.some(t => t !== oldName && t.trim().toLowerCase() === name.toLowerCase())) {
+          LabAlert.error('This provider name already exists');
+          return;
         }
-        records.forEach(r => {
-          if (Array.isArray(r.technicians) && r.technicians.includes(oldName)) {
-            r.technicians = r.technicians.map(t => t === oldName ? name : t);
-          }
-        });
-        saveCarePlusState();
+        const index = technicians.findIndex(t => t === oldName || t.toLowerCase() === oldName.toLowerCase());
+        if (index !== -1) technicians[index] = name;
+        LabStateBridge.propagateEntityChange({ records }, 'provider_rename', { oldName, newName: name });
+        saveCarePlusState({ techniciansUpdatedAt: nowIso });
         addCarePlusAudit('Update Provider', `Updated provider "${oldName}" to "${name}"`);
         LabAlert.toast('success', 'Provider updated successfully');
       } else {
-        if (technicians.some(t => t.toLowerCase() === name.toLowerCase())) {
+        if (technicians.some(t => t.trim().toLowerCase() === name.toLowerCase())) {
           LabAlert.error('This provider name already exists');
           return;
         }
         technicians.push(name);
-        saveCarePlusState();
+        saveCarePlusState({ techniciansUpdatedAt: nowIso });
         addCarePlusAudit('Add Provider', `Added new provider "${name}"`);
         LabAlert.toast('success', 'New provider added successfully');
       }
-      renderAdminCompanies();
+      if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+      loadCarePlusState();
       adminCancelCompany();
+      refreshAllCarePlusViews();
     }
 
     function adminCancelCompany() {
@@ -5842,12 +5930,19 @@ function loadDashboard() {
     }
 
     function adminDeleteCompany(name) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can delete providers.', 'Access Denied');
+        return;
+      }
       LabAlert.confirm(`Delete provider "${name}"?`, 'This action will be saved to the database.', 'Delete Provider', 'Cancel').then(confirmed => {
         if (confirmed) {
           technicians = technicians.filter(t => t !== name);
-          saveCarePlusState();
+          saveCarePlusState({ techniciansUpdatedAt: new Date().toISOString() });
           addCarePlusAudit('Delete Provider', `Deleted provider "${name}"`);
-          renderAdminCompanies();
+          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+          loadCarePlusState();
+          adminCancelCompany();
+          refreshAllCarePlusViews();
           LabAlert.toast('success', 'Provider deleted successfully');
         }
       });
@@ -5858,7 +5953,7 @@ function loadDashboard() {
       if (locSelect) {
         const currentVal = locSelect.value;
         const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
-        locSelect.innerHTML = sortedBuildings.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
+        locSelect.innerHTML = sortedBuildings.map(b => `<option value="${escapeHtml(String(b.id))}">${escapeHtml(b.name)}</option>`).join('');
         if (currentVal && buildings.some(b => String(b.id) === String(currentVal))) {
           locSelect.value = currentVal;
         }
@@ -5893,25 +5988,33 @@ function loadDashboard() {
         return;
       }
 
-      tbody.innerHTML = filteredEquip.map(e => `
+      tbody.innerHTML = filteredEquip.map(e => {
+        const encName = encodeJsArg(e.name || '');
+        const safeId = escapeHtml(String(e.id || ''));
+        return `
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
           <td class="p-3 font-medium text-gray-700">${escapeHtml(e.name)}</td>
           <td class="p-3 text-gray-500 text-xs">${escapeHtml(e.model || '-')}</td>
           <td class="p-3 text-gray-500 text-xs uppercase tracking-wide">${escapeHtml(buildings.find(b => String(b.id) === String(e.building_id))?.name || '-')}</td>
           <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="viewEquipmentHistory(decodeURIComponent('${encodeURIComponent(e.name)}'))" class="text-teal-600 hover:text-teal-800 mr-3 font-bold bg-teal-50 px-2 py-1 rounded text-xs">History</button>
-            <button onclick="adminEditEquipment('${e.id}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteEquipment('${e.id}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="viewEquipmentHistory(decodeURIComponent('${encName}'))" class="text-teal-600 hover:text-teal-800 mr-3 font-bold bg-teal-50 px-2 py-1 rounded text-xs">History</button>
+            <button onclick="adminEditEquipment('${safeId}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
+            <button onclick="adminDeleteEquipment('${safeId}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
           </td>
-        </tr>`).join('');
+        </tr>`;
+      }).join('');
     }
 
     function adminSaveEquipment() {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can manage equipment.', 'Access Denied');
+        return;
+      }
       const name = document.getElementById('adminEquipName').value.trim();
       const modelVal = (document.getElementById('adminEquipModel')?.value || '').trim();
       const model = modelVal || '-';
-      const bidVal = document.getElementById('adminEquipLoc').value;
-      const bid = parseInt(bidVal) || bidVal;
+      const bidVal = (document.getElementById('adminEquipLoc').value || '').trim();
+      const bid = /^\d+$/.test(bidVal) ? Number(bidVal) : bidVal;
       const id = document.getElementById('adminEquipId').value;
       if (!name) {
         LabAlert.warning('Please enter an equipment name');
@@ -5921,57 +6024,65 @@ function loadDashboard() {
         LabAlert.warning('Please select an equipment location');
         return;
       }
+      if (equipment.some(x => String(x.id) !== String(id || '') && (x.name || '').trim().toLowerCase() === name.toLowerCase())) {
+        LabAlert.error('This equipment name already exists');
+        return;
+      }
       const bObj = (buildings || []).find(b => String(b.id) === String(bid));
       const locName = bObj ? bObj.name : '';
+      const nowIso = new Date().toISOString();
       if (id) {
         const index = equipment.findIndex(x => String(x.id) === String(id));
         if (index !== -1) {
           const oldName = equipment[index].name;
-          const nowIso = new Date().toISOString();
           equipment[index].name = name;
           equipment[index].model = model;
           equipment[index].building_id = bid;
-          equipment[index].location = locName || equipment[index].location || '';
+          equipment[index].location = locName || '';
           equipment[index].updatedAt = nowIso;
           if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
             LabStateBridge.unblockEquipment(id);
           }
-
-          records.forEach(r => {
-            if (r.equipment_name === oldName || String(r.equipment_id) === String(id)) {
-              if (oldName !== name) r.equipment_name = name;
-              if (model && model !== '-') r.model = model;
-              r.updatedAt = nowIso;
-            }
+          const shared = LabStateBridge.getState() || {};
+          const propState = { ...shared, equipments: equipment, equipment, records, bookings: shared.bookings || [] };
+          LabStateBridge.propagateEntityChange(propState, 'equipment_update', {
+            id, oldName, newName: name, buildingId: bid, locationName: locName, model
           });
-          saveCarePlusState();
-          addCarePlusAudit('Update Equipment', `Updated equipment ${name} (Model: ${model})`);
+          saveCarePlusState({ bookings: propState.bookings });
+          addCarePlusAudit('Update Equipment', `Updated equipment "${name}" (Model: ${model}, Location: ${locName || '-'})`);
         }
       } else {
-        const newId = 'EQ-' + String(Date.now()).slice(-6);
-        equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin', updatedAt: new Date().toISOString() });
+        let maxNum = 0;
+        equipment.forEach(item => {
+          const m = String(item.id || '').match(/EQ-(\d+)/i);
+          if (m) { const num = parseInt(m[1], 10); if (!isNaN(num) && num > maxNum) maxNum = num; }
+        });
+        const newId = 'EQ-' + String(Math.max(maxNum + 1, equipment.length + 1)).padStart(3, '0');
+        equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin', updatedAt: nowIso });
         if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
           LabStateBridge.unblockEquipment(newId);
         }
         saveCarePlusState();
-        addCarePlusAudit('Add Equipment', `Added new equipment ${name} (Model: ${model})`);
+        addCarePlusAudit('Add Equipment', `Added new equipment "${name}" (Model: ${model}, Location: ${locName || '-'})`);
       }
+      if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
       const sInput = document.getElementById('adminEquipSearch');
       if (sInput) sInput.value = '';
-      LabAlert.toast('success', 'Equipment saved successfully');
-      renderAdminEquipment();
-      renderAdminLocations();
+      loadCarePlusState();
       adminCancelEquipment();
+      refreshAllCarePlusViews();
+      LabAlert.toast('success', 'Equipment saved successfully');
     }
 
     function adminEditEquipment(id) {
+      if (!LabAuth.isAdmin()) return;
       const e = equipment.find(x => String(x.id) === String(id));
       if (!e) return;
       document.getElementById('adminEquipName').value = e.name;
       if (document.getElementById('adminEquipModel')) {
         document.getElementById('adminEquipModel').value = e.model && e.model !== '-' ? e.model : '';
       }
-      document.getElementById('adminEquipLoc').value = e.building_id;
+      document.getElementById('adminEquipLoc').value = e.building_id || '';
       document.getElementById('adminEquipId').value = e.id;
 
       const btn = document.getElementById('btnSaveEquip');
@@ -5997,6 +6108,10 @@ function loadDashboard() {
     }
 
     function adminDeleteEquipment(id) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can delete equipment.', 'Access Denied');
+        return;
+      }
       const e = equipment.find(x => String(x.id) === String(id));
       const name = e ? e.name : '';
       LabAlert.confirm(`Delete equipment "${name || id}"?`, 'This item will be removed from both systems immediately.', 'Delete Equipment', 'Cancel').then(confirmed => {
@@ -6010,12 +6125,13 @@ function loadDashboard() {
           equipment = equipment.filter(item => item && !LabStateBridge.isEquipmentDeleted(item, [targetId]));
           window.equipment = equipment;
 
-          addCarePlusAudit('Delete Equipment', `Deleted equipment ${name || id}`);
+          addCarePlusAudit('Delete Equipment', `Deleted equipment "${name || id}"`);
           if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
-            LabStateBridge.flushSync();
+            LabStateBridge.flushSync(true);
           }
-          renderAdminEquipment();
-          renderAdminLocations();
+          loadCarePlusState();
+          adminCancelEquipment();
+          refreshAllCarePlusViews();
           LabAlert.toast('success', 'Equipment deleted successfully');
         }
       });
@@ -6048,17 +6164,21 @@ function loadDashboard() {
         return;
       }
 
-      tbody.innerHTML = filteredReps.map(r => `
+      tbody.innerHTML = filteredReps.map(r => {
+        const enc = encodeJsArg(r);
+        return `
         <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(r)}</td>
           <td class="p-3 text-right whitespace-nowrap">
-            <button onclick="adminEditReporter(decodeURIComponent('${encodeURIComponent(r)}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteReporter(decodeURIComponent('${encodeURIComponent(r)}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminEditReporter(decodeURIComponent('${enc}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
+            <button onclick="adminDeleteReporter(decodeURIComponent('${enc}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
           </td>
-        </tr>`).join('');
+        </tr>`;
+      }).join('');
     }
 
     function adminEditReporter(name) {
+      if (!LabAuth.isAdmin()) return;
       document.getElementById('adminReporterName').value = name;
       document.getElementById('adminReporterOldName').value = name;
       const btn = document.getElementById('btnSaveReporter');
@@ -6072,34 +6192,42 @@ function loadDashboard() {
     }
 
     function adminSaveReporter() {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can manage reporters.', 'Access Denied');
+        return;
+      }
       const name = document.getElementById('adminReporterName').value.trim();
       const oldName = document.getElementById('adminReporterOldName').value.trim();
       if (!name) {
         LabAlert.warning('Please enter a reporter name');
         return;
       }
+      const nowIso = new Date().toISOString();
       if (oldName) {
-        const index = reporters.indexOf(oldName);
-        if (index !== -1) {
-          reporters[index] = name;
+        if (reporters.some(r => r !== oldName && r.trim().toLowerCase() === name.toLowerCase())) {
+          LabAlert.error('This reporter name already exists');
+          return;
         }
-
-        records.forEach(r => { if (r.reporter === oldName) r.reporter = name; });
-        saveCarePlusState();
+        const index = reporters.findIndex(r => r === oldName || r.toLowerCase() === oldName.toLowerCase());
+        if (index !== -1) reporters[index] = name;
+        LabStateBridge.propagateEntityChange({ records }, 'reporter_rename', { oldName, newName: name });
+        saveCarePlusState({ reportersUpdatedAt: nowIso });
         addCarePlusAudit('Update Reporter', `Updated reporter "${oldName}" to "${name}"`);
         LabAlert.toast('success', 'Reporter updated successfully');
       } else {
-        if (reporters.some(r => r.toLowerCase() === name.toLowerCase())) {
+        if (reporters.some(r => r.trim().toLowerCase() === name.toLowerCase())) {
           LabAlert.error('This reporter name already exists');
           return;
         }
         reporters.push(name);
-        saveCarePlusState();
+        saveCarePlusState({ reportersUpdatedAt: nowIso });
         addCarePlusAudit('Add Reporter', `Added new reporter "${name}"`);
         LabAlert.toast('success', 'New reporter added successfully');
       }
-      renderAdminReporters();
+      if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+      loadCarePlusState();
       adminCancelReporter();
+      refreshAllCarePlusViews();
     }
 
     function adminCancelReporter() {
@@ -6112,12 +6240,19 @@ function loadDashboard() {
     }
 
     function adminDeleteReporter(name) {
+      if (!LabAuth.isAdmin()) {
+        LabAlert.error('Only administrators can delete reporters.', 'Access Denied');
+        return;
+      }
       LabAlert.confirm(`Delete reporter "${name}"?`, 'This action will be saved to the database.', 'Delete Reporter', 'Cancel').then(confirmed => {
         if (confirmed) {
           reporters = reporters.filter(r => r !== name);
-          saveCarePlusState();
+          saveCarePlusState({ reportersUpdatedAt: new Date().toISOString() });
           addCarePlusAudit('Delete Reporter', `Deleted reporter "${name}"`);
-          renderAdminReporters();
+          if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') LabStateBridge.flushSync(true);
+          loadCarePlusState();
+          adminCancelReporter();
+          refreshAllCarePlusViews();
           LabAlert.toast('success', 'Reporter deleted successfully');
         }
       });
@@ -6337,7 +6472,6 @@ function loadDashboard() {
           if (bObj && String(e.building_id) === String(bObj.id)) return true;
           if (String(e.building_id) === String(bid)) return true;
           if (bName && e.location && e.location.toLowerCase() === bName) return true;
-          if (String(bid) === '6' && e.name && (/vacuum\s*packager|packing\s*machine/i.test(e.name))) return true;
           return false;
         })
         .sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, { numeric: true, sensitivity: 'base' }));
@@ -6736,7 +6870,7 @@ function loadDashboard() {
                     <span class="text-[10px] bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-mono shrink-0">${sizeStr}</span>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
-                    <a href="${currentPoBlobUrl}" target="_blank" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-bold transition flex items-center gap-1.5" title="Open document in new tab">
+                    <a href="${currentPoBlobUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-xs font-bold transition flex items-center gap-1.5" title="Open document in new tab">
                       <i class="fa-solid fa-up-right-from-square"></i> <span class="hidden sm:inline">Open Tab</span>
                     </a>
                     <a href="${currentPoBlobUrl}" download="${escapeHtml(targetName)}" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-400 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs font-bold transition flex items-center gap-1.5" title="Download file">

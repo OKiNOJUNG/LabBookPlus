@@ -11,6 +11,10 @@
       .replace(/'/g, '&#39;');
   };
 
+  window.encodeJsArg = function (str) {
+    return encodeURIComponent(str === null || str === undefined ? '' : String(str)).replace(/'/g, '%27');
+  };
+
   const SEED_DATA = {
     users: [
       { id: "U-001", username: "admin@lab.com", password: "admin321", role: "admin", name: "Administrator" },
@@ -505,16 +509,146 @@
 
     normalizeBuildingName(name) {
       if (!name || typeof name !== 'string') return '';
-      const trimmed = name.trim();
-      if (!trimmed) return '';
-      const stripped = trimmed.replace(/^PP2[_\s-]+/i, '').trim();
-      const lower = stripped.toLowerCase();
-      if (lower === 'micro lab') return 'Micro Lab';
-      if (lower === 'micro analytical lab') return 'Micro Analytical Lab';
-      if (stripped === 'Production Trial Unit' || stripped === 'Production Trial Unit (P16)') {
-        return 'PP2_Production Trial Unit (P16)';
+      return name.trim();
+    },
+
+    trackDeletedUserId(id) {
+      if (id === undefined || id === null) return;
+      const strId = String(id).trim();
+      if (!strId) return;
+      try {
+        const state = this.getStateInternal();
+        let deletedIds = Array.isArray(state.deletedUserIds) ? [...state.deletedUserIds] : [];
+        if (!deletedIds.includes(strId)) deletedIds.push(strId);
+        const remaining = (state.users || []).filter(u => u && String(u.id).trim() !== strId);
+        const updated = { ...state, deletedUserIds: deletedIds, users: remaining };
+        const saved = this.saveState(updated);
+        if (typeof this.flushSync === 'function') this.flushSync();
+        return saved;
+      } catch (e) {
+        console.warn("[LabStateBridge] trackDeletedUserId error:", e);
       }
-      return 'PP2_' + stripped;
+    },
+
+    propagateEntityChange(state, type, payload = {}) {
+      if (!state || typeof state !== 'object') return state;
+      const nowIso = new Date().toISOString();
+      const eqCI = (a, b) => !!a && !!b && String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+
+      if (type === 'location_rename') {
+        const { id, oldName, newName } = payload;
+        const sid = String(id || '').trim();
+        (state.equipments || []).forEach(e => {
+          if (!e) return;
+          if ((sid && String(e.building_id) === sid) || eqCI(e.location, oldName) || eqCI(e.building, oldName)) {
+            e.location = newName;
+            if (e.building !== undefined) e.building = newName;
+            e.updatedAt = nowIso;
+          }
+        });
+        state.equipment = state.equipments || [];
+        (state.records || []).forEach(r => {
+          if (!r) return;
+          const eqMatch = (state.equipments || []).find(e => e && (String(e.id) === String(r.equipment_id) || eqCI(e.name, r.equipment_name)));
+          if (eqCI(r.building, oldName) || (sid && eqMatch && String(eqMatch.building_id) === sid)) {
+            r.building = newName;
+            r.updatedAt = nowIso;
+          }
+        });
+        (state.bookings || []).forEach(b => {
+          if (!b) return;
+          if ((sid && String(b.building_id) === sid) || eqCI(b.location, oldName)) {
+            b.location = newName;
+            b.updatedAt = nowIso;
+          }
+        });
+      } else if (type === 'location_delete') {
+        const { id, oldName } = payload;
+        const sid = String(id || '').trim();
+        (state.equipments || []).forEach(e => {
+          if (!e) return;
+          if ((sid && String(e.building_id) === sid) || eqCI(e.location, oldName)) {
+            e.building_id = '';
+            e.location = '';
+            if (e.building !== undefined) e.building = '';
+            e.updatedAt = nowIso;
+          }
+        });
+        state.equipment = state.equipments || [];
+      } else if (type === 'equipment_update') {
+        const { id, oldName, newName, buildingId, locationName, model } = payload;
+        const sid = String(id || '').trim();
+        (state.bookings || []).forEach(b => {
+          if (!b) return;
+          if ((sid && (String(b.eqId || '') === sid || String(b.equipmentId || '') === sid)) || eqCI(b.equipmentName || b.equipment, oldName)) {
+            if (newName) { b.equipmentName = newName; b.equipment = newName; }
+            if (buildingId !== undefined && buildingId !== '') b.building_id = buildingId;
+            if (locationName) b.location = locationName;
+            b.updatedAt = nowIso;
+          }
+        });
+        (state.records || []).forEach(r => {
+          if (!r) return;
+          if ((sid && String(r.equipment_id || '') === sid) || eqCI(r.equipment_name, oldName)) {
+            if (newName) r.equipment_name = newName;
+            if (locationName) r.building = locationName;
+            if (model && model !== '-') r.model = model;
+            r.updatedAt = nowIso;
+          }
+        });
+      } else if (type === 'user_update') {
+        const { oldUsername, newUsername, oldName, newName } = payload;
+        (state.bookings || []).forEach(b => {
+          if (!b) return;
+          let changed = false;
+          if (newName && eqCI(b.user, oldName)) { b.user = newName; changed = true; }
+          if (newName && eqCI(b.userName, oldName)) { b.userName = newName; changed = true; }
+          if (newUsername && eqCI(b.user, oldUsername)) { b.user = newName || newUsername; changed = true; }
+          if (newUsername && eqCI(b.userEmail, oldUsername)) { b.userEmail = newUsername; changed = true; }
+          if (newUsername && eqCI(b.creatorUsername, oldUsername)) { b.creatorUsername = newUsername; changed = true; }
+          if (changed) b.updatedAt = nowIso;
+        });
+        if (oldName && newName && oldName !== newName) {
+          (state.equipments || []).forEach(e => {
+            if (e && eqCI(e.custodian, oldName)) {
+              e.custodian = newName;
+              e.updatedAt = nowIso;
+            }
+          });
+          state.equipment = state.equipments || [];
+          if (Array.isArray(state.reporters)) {
+            let repChanged = false;
+            state.reporters = state.reporters.map(rep => {
+              if (eqCI(rep, oldName)) { repChanged = true; return newName; }
+              return rep;
+            });
+            if (repChanged) state.reportersUpdatedAt = nowIso;
+          }
+          (state.records || []).forEach(r => {
+            if (r && eqCI(r.reporter, oldName)) {
+              r.reporter = newName;
+              r.updatedAt = nowIso;
+            }
+          });
+        }
+      } else if (type === 'provider_rename') {
+        const { oldName, newName } = payload;
+        (state.records || []).forEach(r => {
+          if (r && Array.isArray(r.technicians) && r.technicians.some(t => eqCI(t, oldName))) {
+            r.technicians = r.technicians.map(t => eqCI(t, oldName) ? newName : t);
+            r.updatedAt = nowIso;
+          }
+        });
+      } else if (type === 'reporter_rename') {
+        const { oldName, newName } = payload;
+        (state.records || []).forEach(r => {
+          if (r && eqCI(r.reporter, oldName)) {
+            r.reporter = newName;
+            r.updatedAt = nowIso;
+          }
+        });
+      }
+      return state;
     },
 
     trackDeletedBuildingId(id) {
@@ -717,10 +851,10 @@
           } else if (!existing.id && rawId) {
             existing.id = rawId;
           }
-          if (rawName && (!existing.name || existing.name.length < rawName.length)) {
+          if (rawName && !existing.name) {
             existing.name = rawName;
           }
-          if ((!existing.building_id || existing.building_id === 1) && item.building_id) {
+          if ((existing.building_id === undefined || existing.building_id === null) && item.building_id !== undefined) {
             existing.building_id = item.building_id;
           }
           if ((!existing.model || existing.model === '-') && (item.model && item.model !== '-')) {
@@ -748,7 +882,7 @@
             ...item,
             id: id,
             name: rawName,
-            building_id: item.building_id || item.location_id || 5,
+            building_id: item.building_id !== undefined ? item.building_id : (item.location_id !== undefined ? item.location_id : 5),
             model: (item.model && item.model !== '') ? item.model : '-',
             serial: (item.serial && item.serial !== '') ? item.serial : 'N/A',
             custodian: (item.custodian && item.custodian !== '') ? item.custodian : 'Admin'
@@ -846,29 +980,21 @@
 
         let modified = false;
 
-        if (Array.isArray(state.deletedEquipmentIds)) {
-          const unblockNames = ['vacuum packager', 'packing machine', 'eq-016', 'eq-017', '16', '17'];
-          const cleanedDeletedIds = state.deletedEquipmentIds.filter(id => {
-            if (!id) return false;
-            const sId = String(id).trim().toLowerCase();
-            if (unblockNames.includes(sId)) return false;
-            return !SEED_DATA.equipments.some(se => (se.name || '').trim().toLowerCase() === sId);
-          });
-          if (cleanedDeletedIds.length !== state.deletedEquipmentIds.length) {
-            state.deletedEquipmentIds = cleanedDeletedIds;
-            modified = true;
-          }
-        }
-
-        if (!Array.isArray(state.users) || state.users.length === 0) {
+        const deletedUserIds = Array.isArray(state.deletedUserIds) ? state.deletedUserIds.map(x => String(x).trim()).filter(Boolean) : [];
+        if (!Array.isArray(state.users) || (state.users.length === 0 && deletedUserIds.length === 0)) {
           state.users = JSON.parse(JSON.stringify(SEED_DATA.users));
           modified = true;
         } else {
+          if (deletedUserIds.length > 0) {
+            const beforeUserLen = state.users.length;
+            state.users = state.users.filter(u => u && !deletedUserIds.includes(String(u.id).trim()));
+            if (state.users.length !== beforeUserLen) modified = true;
+          }
           state.users.forEach(u => { if (u && u.activeSession) { delete u.activeSession; modified = true; } });
         }
 
         const deletedBuildingIds = Array.isArray(state.deletedBuildingIds) ? state.deletedBuildingIds.map(x => String(x).trim()) : [];
-        if (!Array.isArray(state.buildings) || state.buildings.length === 0) {
+        if (!Array.isArray(state.buildings) || (state.buildings.length === 0 && deletedBuildingIds.length === 0)) {
           state.buildings = JSON.parse(JSON.stringify(SEED_DATA.buildings));
           modified = true;
         } else {
@@ -882,57 +1008,16 @@
 
           state.buildings.forEach(b => {
             if (!b || !b.name) return;
-            const oldName = b.name;
-            const newName = this.normalizeBuildingName(oldName);
-            if (newName !== oldName) {
-              b.name = newName;
+            const trimmed = this.normalizeBuildingName(b.name);
+            if (trimmed !== b.name) {
+              b.name = trimmed;
               modified = true;
-
-              if (Array.isArray(state.records)) {
-                state.records.forEach(r => {
-                  if (r && (r.building === oldName || (oldName && r.building && r.building.toLowerCase() === oldName.toLowerCase()))) {
-                    r.building = newName;
-                    modified = true;
-                  }
-                });
-              }
-
-              if (Array.isArray(state.equipments)) {
-                state.equipments.forEach(e => {
-                  if (e && (String(e.building_id) === String(b.id) || e.location === oldName || e.building === oldName)) {
-                    e.location = newName;
-                    if (e.building) e.building = newName;
-                    modified = true;
-                  }
-                });
-              }
-              if (Array.isArray(state.equipment)) {
-                state.equipment.forEach(e => {
-                  if (e && (String(e.building_id) === String(b.id) || e.location === oldName || e.building === oldName)) {
-                    e.location = newName;
-                    if (e.building) e.building = newName;
-                    modified = true;
-                  }
-                });
-              }
-            }
-          });
-        }
-
-        if (Array.isArray(state.records)) {
-          state.records.forEach(r => {
-            if (r && r.building) {
-              const normBld = this.normalizeBuildingName(r.building);
-              if (normBld !== r.building) {
-                r.building = normBld;
-                modified = true;
-              }
             }
           });
         }
 
         let eqList = state.equipments || state.equipment;
-        if (!Array.isArray(eqList) || eqList.length === 0) {
+        if (!Array.isArray(eqList) || (eqList.length === 0 && (!Array.isArray(state.deletedEquipmentIds) || state.deletedEquipmentIds.length === 0))) {
           eqList = JSON.parse(JSON.stringify(SEED_DATA.equipments));
           modified = true;
         }
@@ -948,17 +1033,6 @@
           }
         }
 
-        const vpExists = eqList.some(e => (e.name || '').toLowerCase().includes('vacuum packager') || String(e.id).toLowerCase() === 'eq-016');
-        if (!vpExists) {
-          const seedVP = SEED_DATA.equipments.find(e => e.id === 'EQ-016');
-          if (seedVP) { eqList.push(JSON.parse(JSON.stringify(seedVP))); modified = true; }
-        }
-        const pmExists = eqList.some(e => (e.name || '').toLowerCase().includes('packing machine') || String(e.id).toLowerCase() === 'eq-017');
-        if (!pmExists) {
-          const seedPM = SEED_DATA.equipments.find(e => e.id === 'EQ-017');
-          if (seedPM) { eqList.push(JSON.parse(JSON.stringify(seedPM))); modified = true; }
-        }
-
         eqList.forEach((e, idx) => {
           if (!e || typeof e !== 'object') return;
           if (!e.id) e.id = 'EQ-' + String(idx + 1).padStart(3, '0');
@@ -970,15 +1044,15 @@
         state.equipments = eqList;
         state.equipment = eqList;
 
-        if (!Array.isArray(state.records) || state.records.length === 0) {
+        if (!Array.isArray(state.records)) {
           state.records = JSON.parse(JSON.stringify(SEED_DATA.records || []));
           modified = true;
         }
-        if (!Array.isArray(state.technicians) || state.technicians.length === 0) {
+        if (!Array.isArray(state.technicians) || (state.technicians.length === 0 && !state.techniciansUpdatedAt)) {
           state.technicians = JSON.parse(JSON.stringify(SEED_DATA.technicians));
           modified = true;
         }
-        if (!Array.isArray(state.reporters) || state.reporters.length === 0) {
+        if (!Array.isArray(state.reporters) || (state.reporters.length === 0 && !state.reportersUpdatedAt)) {
           state.reporters = JSON.parse(JSON.stringify(SEED_DATA.reporters));
           modified = true;
         }
@@ -1017,8 +1091,7 @@
                   String(e.id || '').toLowerCase() === rawTarget.toLowerCase() ||
                   String(e.name || '').toLowerCase() === rawTarget.toLowerCase()
                 );
-                const lowerRaw = rawTarget.toLowerCase();
-                if (isCurrentlyActive || lowerRaw.includes('vacuum') || lowerRaw.includes('packing')) {
+                if (isCurrentlyActive) {
                   return;
                 }
                 const found = (eqList || []).find(e =>
@@ -1153,11 +1226,13 @@
                 match = SEED_DATA.equipments.find(e => (e.name || '').trim().toLowerCase() === candName);
               }
             }
-            if (match && !eqList.some(e => String(e.id) === String(match.id))) {
+            if (match && !this.isEquipmentDeleted(match, state.deletedEquipmentIds) && !eqList.some(e => String(e.id) === String(match.id))) {
               eqList.push(JSON.parse(JSON.stringify(match)));
               state.equipments = eqList;
               state.equipment = eqList;
               modified = true;
+            } else if (match && this.isEquipmentDeleted(match, state.deletedEquipmentIds)) {
+              match = null;
             }
           }
 
@@ -1353,6 +1428,25 @@
           merged.deletedEquipmentIds = combinedDeleted;
         }
 
+        let combinedDeletedUsers = Array.from(new Set(
+          (isRestore ? [] : (Array.isArray(current.deletedUserIds) ? current.deletedUserIds : []))
+            .concat(Array.isArray(partialOrFull.deletedUserIds) ? partialOrFull.deletedUserIds : [])
+            .map(x => String(x || '').trim())
+            .filter(Boolean)
+        ));
+        let targetUsers = partialOrFull.users || merged.users;
+        if (Array.isArray(targetUsers)) {
+          const explicitlyPresentUsers = new Set();
+          targetUsers.forEach(u => {
+            if (u && u.id !== undefined && u.id !== null) explicitlyPresentUsers.add(String(u.id).trim());
+          });
+          combinedDeletedUsers = combinedDeletedUsers.filter(del => !explicitlyPresentUsers.has(del));
+          merged.deletedUserIds = combinedDeletedUsers;
+          merged.users = targetUsers.filter(u => u && !combinedDeletedUsers.includes(String(u.id).trim()));
+        } else {
+          merged.deletedUserIds = combinedDeletedUsers;
+        }
+
         delete merged.poFilesDb;
         delete merged.user;
 
@@ -1536,6 +1630,9 @@
           deletedRecordIds: state.deletedRecordIds || [],
           deletedBuildingIds: state.deletedBuildingIds || [],
           deletedEquipmentIds: state.deletedEquipmentIds || [],
+          deletedUserIds: state.deletedUserIds || [],
+          techniciansUpdatedAt: state.techniciansUpdatedAt || null,
+          reportersUpdatedAt: state.reportersUpdatedAt || null,
           poFilesDb: poFilesDb || {}
         };
 
@@ -1636,7 +1733,10 @@
           deletedBookingIds: importedDelBookings,
           deletedRecordIds: importedDelRecords,
           deletedBuildingIds: Array.isArray(payload.deletedBuildingIds) ? payload.deletedBuildingIds : [],
-          deletedEquipmentIds: Array.isArray(payload.deletedEquipmentIds) ? payload.deletedEquipmentIds : []
+          deletedEquipmentIds: Array.isArray(payload.deletedEquipmentIds) ? payload.deletedEquipmentIds : [],
+          deletedUserIds: Array.isArray(payload.deletedUserIds) ? payload.deletedUserIds : [],
+          techniciansUpdatedAt: payload.techniciansUpdatedAt || new Date().toISOString(),
+          reportersUpdatedAt: payload.reportersUpdatedAt || new Date().toISOString()
         };
 
         this.saveState(newState, true, false, true);
@@ -2791,7 +2891,8 @@
       const delRec = (data.deletedRecordIds || []).join('|');
       const delBld = (data.deletedBuildingIds || []).join('|');
       const delEq = (data.deletedEquipmentIds || []).join('|');
-      return `${b}##${r}##${u}##${e}##${loc}##${tech}##${rep}##${a}##${delBk}##${delRec}##${delBld}##${delEq}`;
+      const delUsr = (data.deletedUserIds || []).join('|');
+      return `${b}##${r}##${u}##${e}##${loc}##${tech}:${data.techniciansUpdatedAt || ''}##${rep}:${data.reportersUpdatedAt || ''}##${a}##${delBk}##${delRec}##${delBld}##${delEq}##${delUsr}`;
     },
 
     _parseTime(val) {
@@ -2933,6 +3034,7 @@
         let mergedEquip = current.equipments || [];
         let combinedDeletedIds = current.deletedEquipmentIds || [];
         let combinedDeletedBuildingIds = current.deletedBuildingIds || [];
+        let combinedDeletedUserIds = current.deletedUserIds || [];
 
         if (remoteMaster) {
           combinedDeletedIds = Array.from(new Set(
@@ -2940,7 +3042,25 @@
               .map(x => String(x || '').trim()).filter(Boolean)
           ));
           rawRemEquip = Array.isArray(rm.equipments) ? rm.equipments : (Array.isArray(rm.equipment) ? rm.equipment : []);
-          mergedEquip = LabStateBridge.deduplicateEquipments([...(current.equipments || []), ...rawRemEquip])
+          const eqMap = new Map();
+          (current.equipments || []).forEach(e => {
+            if (!e || !e.id || LabStateBridge.isEquipmentDeleted(e, combinedDeletedIds)) return;
+            eqMap.set(String(e.id).trim(), { ...e, id: String(e.id).trim() });
+          });
+          rawRemEquip.forEach(re => {
+            if (!re || !re.id || LabStateBridge.isEquipmentDeleted(re, combinedDeletedIds)) return;
+            const idStr = String(re.id).trim();
+            if (!eqMap.has(idStr)) {
+              eqMap.set(idStr, { ...re, id: idStr });
+            } else {
+              const le = eqMap.get(idStr);
+              const lT = this._parseTime(le.updatedAt), rT = this._parseTime(re.updatedAt);
+              const localIsNewer = (lT > 0 && lT >= rT) || (inCooldown && this._itemHash(le) !== this._itemHash(re));
+              if (lT > rT) cloudNeedsUpdate = true;
+              eqMap.set(idStr, localIsNewer ? { ...re, ...le, id: idStr } : { ...le, ...re, id: idStr });
+            }
+          });
+          mergedEquip = LabStateBridge.deduplicateEquipments(Array.from(eqMap.values()))
             .filter(e => !LabStateBridge.isEquipmentDeleted(e, combinedDeletedIds));
 
           combinedDeletedBuildingIds = Array.from(new Set(
@@ -2963,18 +3083,46 @@
               }
             });
 
+          combinedDeletedUserIds = Array.from(new Set(
+            (current.deletedUserIds || []).concat(Array.isArray(rm.deletedUserIds) ? rm.deletedUserIds : [])
+              .map(x => String(x || '').trim()).filter(Boolean)
+          ));
           const userMap = new Map();
-          (current.users || []).forEach(u => { if (u && u.username) userMap.set(u.username.toLowerCase(), { ...u }); });
+          const getUserKey = (u) => u.id !== undefined && u.id !== null && String(u.id).trim() ? String(u.id).trim() : String(u.username || '').toLowerCase();
+          (current.users || []).forEach(u => {
+            if (!u || !u.username || combinedDeletedUserIds.includes(String(u.id || '').trim())) return;
+            userMap.set(getUserKey(u), { ...u });
+          });
           (Array.isArray(rm.users) ? rm.users : []).forEach(ru => {
-            if (!ru || !ru.username) return;
-            const k = ru.username.toLowerCase();
+            if (!ru || !ru.username || combinedDeletedUserIds.includes(String(ru.id || '').trim())) return;
+            const k = getUserKey(ru);
             if (!userMap.has(k)) userMap.set(k, { ...ru });
             else {
               const lu = userMap.get(k);
               const lT = this._parseTime(lu.updatedAt), rT = this._parseTime(ru.updatedAt);
-              userMap.set(k, (lT > 0 && lT >= rT) ? { ...ru, ...lu } : { ...lu, ...ru });
+              const localIsNewer = (lT > 0 && lT >= rT) || (inCooldown && this._itemHash(lu) !== this._itemHash(ru));
+              if (lT > rT) cloudNeedsUpdate = true;
+              userMap.set(k, localIsNewer ? { ...ru, ...lu } : { ...lu, ...ru });
             }
           });
+
+          const localTechTs = this._parseTime(current.techniciansUpdatedAt);
+          const remTechTs = this._parseTime(rm.techniciansUpdatedAt);
+          const keepLocalTech = (localTechTs > 0 && localTechTs >= remTechTs) || (inCooldown && localTechTs > 0);
+          if (localTechTs > remTechTs) cloudNeedsUpdate = true;
+          const mergedTechs = keepLocalTech
+            ? (current.technicians || [])
+            : (Array.isArray(rm.technicians) ? rm.technicians : (current.technicians || []));
+          const mergedTechTs = keepLocalTech ? current.techniciansUpdatedAt : (rm.techniciansUpdatedAt || current.techniciansUpdatedAt || null);
+
+          const localRepTs = this._parseTime(current.reportersUpdatedAt);
+          const remRepTs = this._parseTime(rm.reportersUpdatedAt);
+          const keepLocalRep = (localRepTs > 0 && localRepTs >= remRepTs) || (inCooldown && localRepTs > 0);
+          if (localRepTs > remRepTs) cloudNeedsUpdate = true;
+          const mergedReps = keepLocalRep
+            ? (current.reporters || [])
+            : (Array.isArray(rm.reporters) ? rm.reporters : (current.reporters || []));
+          const mergedRepTs = keepLocalRep ? current.reportersUpdatedAt : (rm.reportersUpdatedAt || current.reportersUpdatedAt || null);
 
           const audMap = new Map();
           (current.auditLogs || []).forEach(a => { if (a && a.id) audMap.set(String(a.id), a); });
@@ -2989,13 +3137,16 @@
             records: recRes.list,
             deletedRecordIds: combinedDeletedRecordIds,
             users: userMap.size > 0 ? Array.from(userMap.values()) : (current.users || []),
+            deletedUserIds: combinedDeletedUserIds,
             deletedEquipmentIds: combinedDeletedIds,
             equipments: mergedEquip,
             equipment: mergedEquip,
             deletedBuildingIds: combinedDeletedBuildingIds,
             buildings: Array.from(bldMap.values()),
-            technicians: Array.isArray(rm.technicians) && rm.technicians.length > 0 ? rm.technicians : (current.technicians || []),
-            reporters: Array.isArray(rm.reporters) && rm.reporters.length > 0 ? rm.reporters : (current.reporters || []),
+            technicians: mergedTechs,
+            techniciansUpdatedAt: mergedTechTs,
+            reporters: mergedReps,
+            reportersUpdatedAt: mergedRepTs,
             auditLogs: finalAudit
           };
         }
@@ -3021,7 +3172,8 @@
             (rm.deletedEquipmentIds || []).length < combinedDeletedIds.length ||
             (rm.deletedRecordIds || []).length < combinedDeletedRecordIds.length ||
             (rm.deletedBookingIds || []).length < combinedDeletedBookingIds.length ||
-            (rm.deletedBuildingIds || []).length < combinedDeletedBuildingIds.length
+            (rm.deletedBuildingIds || []).length < combinedDeletedBuildingIds.length ||
+            (rm.deletedUserIds || []).length < combinedDeletedUserIds.length
           ));
         if (needsRepair && this._lastCleanedSig !== mergedSig) {
           this._lastCleanedSig = mergedSig;
