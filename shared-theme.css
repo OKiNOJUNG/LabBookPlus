@@ -1588,7 +1588,8 @@ div[id$="Modal"].hidden {
     position: relative;
 }
 
-.modal-content.wide {
+.modal-content.wide,
+#calendarModal>div {
     max-width: 820px !important;
 }
 
@@ -1628,12 +1629,43 @@ div[id$="Modal"].hidden {
     transition: all 0.25s ease !important;
 }
 
+.modal-close-btn-sm {
+    width: 1.75rem !important;
+    height: 1.75rem !important;
+    font-size: 0.75rem !important;
+}
+
+html.dark .modal-close-btn,
+html.dark .modal-header .btn-outline {
+    background: #1E293B !important;
+    border-color: #334155 !important;
+    color: #94A3B8 !important;
+}
+
 .modal-close-btn:hover,
 .modal-header .btn-icon-only:hover {
     background: #FEE2E2 !important;
     color: #EF4444 !important;
     border-color: #FECACA !important;
     transform: rotate(90deg) !important;
+}
+
+html.dark .modal-close-btn:hover,
+html.dark .modal-header .btn-icon-only:hover {
+    background: rgba(239, 68, 68, 0.2) !important;
+    color: #F87171 !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+    transform: rotate(90deg) !important;
+}
+
+.x-rotate-btn {
+    transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, rotate 0.25s ease !important;
+    cursor: pointer;
+}
+
+.x-rotate-btn:hover {
+    rotate: 90deg;
+    color: #EF4444 !important;
 }
 
 /* --- 4. Premium Rounded Buttons & Micro-Animations --- */

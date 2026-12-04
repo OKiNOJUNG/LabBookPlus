@@ -1545,8 +1545,11 @@
                   class="w-full glass-input px-4 py-3 rounded-xl" placeholder="0.00">
               </div>
               <div class="space-y-1">
-                <label class="text-xs font-bold text-gray-500 uppercase ml-1">Provider</label>
-                <select id="technicianSelect" class="w-full glass-input px-4 py-3 rounded-xl"></select>
+                <label for="technicianSelect" class="text-xs font-bold text-gray-500 uppercase ml-1">Provider</label>
+                <input type="text" id="technicianSelect" list="providerOptionsList" autocomplete="off"
+                  placeholder="Select or type a new provider..."
+                  class="w-full glass-input px-4 py-3 rounded-xl">
+                <datalist id="providerOptionsList"></datalist>
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Reporter</label>
@@ -1608,7 +1611,7 @@
                 <input type="text" id="adminUserSearch" oninput="renderAdminUsers()" placeholder="Search users (Email, Name, Role)..."
                   class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                 <button type="button" onclick="document.getElementById('adminUserSearch').value=''; renderAdminUsers();"
-                  class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearUserSearch">✕</button>
+                  class="x-rotate-btn absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs hidden" id="btnClearUserSearch" aria-label="Clear user search">✕</button>
               </div>
               <span id="adminUserCount" class="text-xs text-gray-500 font-medium whitespace-nowrap bg-gray-100 px-2 py-1 rounded-md"></span>
             </div>
@@ -1673,14 +1676,14 @@
               <button onclick="adminSaveLocation()" id="btnSaveLoc"
                 class="ios-btn bg-blue-600 text-white px-4 py-2 text-sm shadow-md">Add</button>
               <button onclick="adminCancelLocation()" id="btnCancelLoc"
-                class="hidden text-gray-500 px-2 text-sm font-bold">✕</button>
+                class="x-rotate-btn hidden text-gray-500 px-2 text-sm font-bold" aria-label="Cancel edit location">✕</button>
             </div>
             <div class="relative mb-3">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
               <input type="text" id="adminLocSearch" oninput="renderAdminLocations()" placeholder="Search locations..."
                 class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
               <button type="button" onclick="document.getElementById('adminLocSearch').value=''; renderAdminLocations();"
-                class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearLocSearch">✕</button>
+                class="x-rotate-btn absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs hidden" id="btnClearLocSearch" aria-label="Clear location search">✕</button>
             </div>
             <div class="max-h-60 overflow-y-auto overflow-x-auto pr-1 custom-scroll">
               <table class="w-full text-sm glass-table min-w-[320px]" id="adminLocationTable">
@@ -1703,14 +1706,14 @@
               <button onclick="adminSaveCompany()" id="btnSaveComp"
                 class="ios-btn bg-blue-600 text-white px-4 py-2 text-sm shadow-md">Add</button>
               <button onclick="adminCancelCompany()" id="btnCancelComp"
-                class="hidden text-gray-500 px-2 text-sm font-bold">✕</button>
+                class="x-rotate-btn hidden text-gray-500 px-2 text-sm font-bold" aria-label="Cancel edit provider">✕</button>
             </div>
             <div class="relative mb-3">
               <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
               <input type="text" id="adminCompSearch" oninput="renderAdminCompanies()" placeholder="Search providers / companies..."
                 class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
               <button type="button" onclick="document.getElementById('adminCompSearch').value=''; renderAdminCompanies();"
-                class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearCompSearch">✕</button>
+                class="x-rotate-btn absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs hidden" id="btnClearCompSearch" aria-label="Clear provider search">✕</button>
             </div>
             <div class="max-h-60 overflow-y-auto overflow-x-auto pr-1 custom-scroll">
               <table class="w-full text-sm glass-table min-w-[320px]" id="adminCompanyTable">
@@ -1731,7 +1734,7 @@
                 <input type="text" id="adminEquipSearch" oninput="renderAdminEquipment()" placeholder="Search equipment (name, model, location)..."
                   class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
                 <button type="button" onclick="document.getElementById('adminEquipSearch').value=''; renderAdminEquipment();"
-                  class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearEquipSearch">✕</button>
+                  class="x-rotate-btn absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs hidden" id="btnClearEquipSearch" aria-label="Clear equipment search">✕</button>
               </div>
               <span id="adminEquipCount" class="text-xs text-gray-500 font-medium whitespace-nowrap bg-gray-100 px-2 py-1 rounded-md"></span>
             </div>
@@ -1797,7 +1800,7 @@
             <input type="text" id="adminReporterSearch" oninput="renderAdminReporters()" placeholder="Search reporters..."
               class="glass-input w-full pl-8 pr-7 py-1.5 text-xs rounded-lg">
             <button type="button" onclick="document.getElementById('adminReporterSearch').value=''; renderAdminReporters();"
-              class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs hidden" id="btnClearReporterSearch">✕</button>
+              class="x-rotate-btn absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500 text-xs hidden" id="btnClearReporterSearch" aria-label="Clear reporter search">✕</button>
           </div>
           <div class="max-h-60 overflow-y-auto overflow-x-auto custom-scroll">
             <table class="w-full text-sm glass-table min-w-[320px]" id="adminReporterTable">
@@ -2001,7 +2004,7 @@
         <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
           <i class="fa-solid fa-key text-teal-600"></i> Change Password
         </h3>
-        <button type="button" onclick="closeChangePasswordModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
+        <button type="button" onclick="closeChangePasswordModal()" aria-label="Close modal" title="Close" class="modal-close-btn"><i class="fa-solid fa-times"></i></button>
       </div>
       <form onsubmit="submitChangePassword(event)" class="space-y-3 text-xs">
         <div>
@@ -2040,7 +2043,7 @@
         <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
           <i class="fa-solid fa-cloud text-teal-600"></i> Firebase Spark Plan Config
         </h3>
-        <button onclick="closeFirebaseConfigModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center text-gray-500 hover:text-red-500 text-base font-bold">✕</button>
+        <button type="button" onclick="closeFirebaseConfigModal()" aria-label="Close modal" title="Close" class="modal-close-btn"><i class="fa-solid fa-times"></i></button>
       </div>
       <p class="text-xs text-gray-500 dark:text-slate-400 leading-relaxed">
         Enter your Firebase Web App config (from Firebase Console &gt; Project settings &gt; General &gt; Your apps) to enable Cloud Real-time Sync on Spark Plan.
@@ -2073,46 +2076,57 @@
     </div>
   </div>
 
-  <div id="calendarModal" role="dialog" aria-modal="true" aria-label="Schedule Details"
-    class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
+  <div id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="modalDateTitle"
+    onclick="if(event.target === this) closeCalendarModal();"
+    class="hidden fixed inset-0 bg-black/50 backdrop-blur-[4px] z-[9999] flex items-center justify-center p-4">
     <div
-      class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-2xl w-[98%] max-w-5xl h-[90vh] max-h-[920px] flex flex-col overflow-hidden border border-white/60 dark:border-slate-800 transition-all">
-      <div class="px-5 py-4 border-b border-gray-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-white/70 dark:bg-slate-900/70">
-        <div id="modalDateTitle" class="flex-1 min-w-0">
-          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Schedule for</span>
-          <h3 class="text-xl font-bold text-gray-800">Tasks</h3>
+      class="modal-content wide bg-white dark:bg-slate-900 p-5 sm:p-8 w-full max-h-[90vh] flex flex-col overflow-hidden transition-all">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-gray-100 dark:border-slate-800">
+        <div class="flex items-center justify-between flex-wrap gap-2 w-full mr-2 min-w-0">
+          <h3 class="m-0 text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 min-w-0">
+            <i class="fa-solid fa-calendar-day text-teal-600 shrink-0"></i>
+            <span id="modalDateTitle" class="truncate">Daily Tasks</span>
+          </h3>
+          <div id="calModalHeaderAction" class="shrink-0"></div>
         </div>
-        <div class="flex items-center gap-2 self-end md:self-auto">
-          <button onclick="closeCalendarModal()" aria-label="Close modal"
-            class="w-9 h-9 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-white transition shadow-xs text-base" title="Close">✕</button>
-        </div>
+        <button type="button" onclick="closeCalendarModal()" aria-label="Close modal" title="Close"
+          class="modal-close-btn shrink-0">
+          <i class="fa-solid fa-times"></i>
+        </button>
       </div>
 
+      <div id="calModalSummaryBar" class="flex items-center gap-1.5 flex-wrap text-xs mb-2.5"></div>
+
       <div id="calendarModalToolbar"
-        class="px-4 sm:px-5 py-2.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        class="pb-3 mb-1 border-b border-gray-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 flex-wrap" id="calModalFilterTabs"></div>
         <div class="flex items-center gap-2 flex-grow sm:flex-grow-0 justify-end">
-          <div class="relative flex-grow sm:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none z-10"></i>
-            <input type="text" id="calModalSearch" placeholder="Search equipment, provider, model..."
+          <div class="relative flex-grow sm:w-52">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none z-10"></i>
+            <input type="text" id="calModalSearch" placeholder="Search equipment, provider..."
               oninput="filterCalendarModal()"
-              style="padding-left: 2.5rem !important;"
-              class="w-full text-xs pr-3 py-1.5 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-gray-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500 shadow-2xs">
+              style="padding-left: 2.15rem !important;"
+              class="w-full text-xs pr-3 py-1.5 rounded-lg border border-gray-200 dark:border-slate-700 bg-gray-50/80 dark:bg-slate-800 text-gray-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-teal-500">
           </div>
-          <div class="inline-flex rounded-xl p-0.5 bg-gray-200/80 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-semibold shrink-0">
+          <div class="inline-flex rounded-lg p-0.5 bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-xs font-semibold shrink-0">
             <button type="button" id="btnCalViewCards" onclick="setCalendarModalView('cards')"
-              class="px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold" title="Card View (Like Book+ Events)">
+              class="px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold" title="Card View">
               <i class="fa-solid fa-grip-vertical"></i> <span class="hidden sm:inline">Cards</span>
             </button>
             <button type="button" id="btnCalViewTable" onclick="setCalendarModalView('table')"
-              class="px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200" title="Table View">
+              class="px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200" title="Table View">
               <i class="fa-solid fa-table"></i> <span class="hidden sm:inline">Table</span>
             </button>
           </div>
         </div>
       </div>
 
-      <div id="calendarModalContent" class="p-3 sm:p-5 flex-1 overflow-y-auto overflow-x-hidden custom-scroll space-y-2.5"></div>
+      <div id="calendarModalContent" class="space-y-2 mt-2 max-h-[54vh] overflow-y-auto overflow-x-hidden custom-scroll pr-0.5"></div>
+
+      <div class="flex justify-end gap-2 mt-4 pt-3 border-t border-gray-100 dark:border-slate-800">
+        <button type="button" onclick="closeCalendarModal()"
+          class="px-4 py-2 rounded-lg text-sm font-medium border border-teal-700 text-teal-700 dark:border-teal-500 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/40 transition cursor-pointer">Close</button>
+      </div>
     </div>
   </div>
 
@@ -2124,8 +2138,8 @@
           <span class="bg-blue-100 text-blue-600 p-1.5 rounded-lg text-sm">📄</span>
           Document Viewer
         </h3>
-        <button onclick="closePOViewerModal()" aria-label="Close modal"
-          class="text-gray-400 hover:text-red-500 text-2xl font-bold leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50 transition-colors">✕</button>
+        <button type="button" onclick="closePOViewerModal()" aria-label="Close modal" title="Close"
+          class="modal-close-btn"><i class="fa-solid fa-times"></i></button>
       </div>
       <div class="flex flex-1 overflow-hidden">
 
@@ -2147,8 +2161,8 @@
       class="glass glass-dark rounded-3xl shadow-2xl w-[95%] max-w-md md:w-full overflow-hidden transform scale-100 transition-all">
       <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-white/40">
         <h3 id="historyModalTitle" class="text-xl font-bold text-gray-800">Equipment History</h3>
-        <button onclick="closeHistoryModal()" aria-label="Close modal"
-          class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 text-gray-500 font-bold transition">✕</button>
+        <button type="button" onclick="closeHistoryModal()" aria-label="Close modal" title="Close"
+          class="modal-close-btn"><i class="fa-solid fa-times"></i></button>
       </div>
 
       <div class="flex gap-2 p-4 bg-white/50 border-b border-gray-100">
@@ -2718,7 +2732,7 @@
             <span class="text-blue-700 dark:text-blue-400 font-medium truncate">${escapeHtml(file.name)}</span>
             ${badge}
           </div>
-          <button type="button" onclick="removeTempPoFile(${index})" class="text-red-500 hover:text-red-700 font-bold px-1.5 hover:bg-red-50 dark:hover:bg-red-900/30 rounded transition">✕</button>
+          <button type="button" onclick="removeTempPoFile(${index})" class="x-rotate-btn text-red-500 hover:text-red-700 font-bold px-1.5 hover:bg-red-50 dark:hover:bg-red-900/30 rounded" aria-label="Remove file">✕</button>
         </div>`;
       });
     }
@@ -3743,11 +3757,11 @@ function loadDashboard() {
       const btnTable = document.getElementById('btnCalViewTable');
       if (btnCards && btnTable) {
         if (view === 'cards') {
-          btnCards.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
-          btnTable.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
+          btnCards.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
+          btnTable.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
         } else {
-          btnTable.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
-          btnCards.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
+          btnTable.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
+          btnCards.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
         }
       }
       renderCalendarModalContent();
@@ -3805,9 +3819,9 @@ function loadDashboard() {
       currentCalModalFilter = 'all';
       currentCalModalHighlightId = highlightId;
 
-      const dateObj = new Date(dateStr);
+      const dateObj = new Date(dateStr + 'T00:00:00');
       const dateFormatted = !isNaN(dateObj.getTime())
-        ? dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
+        ? dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
         : dateStr;
 
       const totalCount = currentCalModalItems.length;
@@ -3817,29 +3831,34 @@ function loadDashboard() {
 
       const modalTitle = document.getElementById('modalDateTitle');
       if (modalTitle) {
-        modalTitle.innerHTML = `
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 w-full">
-            <div>
-              <span class="text-[10px] text-gray-400 dark:text-slate-400 font-bold uppercase tracking-wider block">Schedule for</span>
-              <h3 class="text-xl sm:text-2xl font-black text-gray-800 dark:text-slate-100 flex items-center gap-2">
-                <span>🗓️</span> <span>${dateFormatted}</span>
-              </h3>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap text-xs">
-              <span class="px-2.5 py-1 rounded-xl font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                <strong>${totalCount}</strong> Tasks
-              </span>
-              <span class="px-2.5 py-1 rounded-xl font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block mr-1"></span><strong>${pendingCount}</strong> Pending
-              </span>
-              <span class="px-2.5 py-1 rounded-xl font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mr-1"></span><strong>${completeCount}</strong> Complete
-              </span>
-              <span class="px-2.5 py-1 rounded-xl font-bold font-mono bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
-                ฿${formatCurrency(totalCost)}
-              </span>
-            </div>
-          </div>
+        modalTitle.innerHTML = `Events on ${dateFormatted} <span class="text-xs font-normal text-gray-500 dark:text-slate-400">(${totalCount} ${totalCount === 1 ? 'item' : 'items'})</span>`;
+      }
+
+      const headerAction = document.getElementById('calModalHeaderAction');
+      if (headerAction) {
+        headerAction.innerHTML = `
+          <button type="button" onclick="openAddRecordForDate('${escapeHtml(dateStr)}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 shadow-sm hover:shadow transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-plus text-[11px]"></i>
+            <span>+ Add Record for This Date</span>
+          </button>`;
+      }
+
+      const summaryBar = document.getElementById('calModalSummaryBar');
+      if (summaryBar) {
+        summaryBar.innerHTML = `
+          <span class="px-2.5 py-0.5 rounded-lg font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+            <strong>${totalCount}</strong> Tasks
+          </span>
+          <span class="px-2.5 py-0.5 rounded-lg font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block mr-1"></span><strong>${pendingCount}</strong> Pending
+          </span>
+          <span class="px-2.5 py-0.5 rounded-lg font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mr-1"></span><strong>${completeCount}</strong> Complete
+          </span>
+          <span class="px-2.5 py-0.5 rounded-lg font-semibold font-mono bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
+            ฿${formatCurrency(totalCost)}
+          </span>
         `;
       }
 
@@ -3850,11 +3869,11 @@ function loadDashboard() {
       const btnTable = document.getElementById('btnCalViewTable');
       if (btnCards && btnTable) {
         if (currentCalModalView === 'cards') {
-          btnCards.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
-          btnTable.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
+          btnCards.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
+          btnTable.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
         } else {
-          btnTable.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
-          btnCards.className = 'px-2.5 py-1 rounded-lg transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
+          btnTable.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 bg-white dark:bg-slate-700 shadow-xs text-teal-700 dark:text-teal-300 font-bold';
+          btnCards.className = 'px-2.5 py-1 rounded-md transition-all text-xs flex items-center gap-1 text-gray-500 dark:text-slate-400 hover:text-gray-800 dark:hover:text-slate-200';
         }
       }
 
@@ -3876,6 +3895,17 @@ function loadDashboard() {
       }
     }
 
+    function openAddRecordForDate(dateStr) {
+      closeCalendarModal();
+      showPage('addRecord');
+      setTimeout(() => {
+        const s = document.getElementById('serviceDate');
+        const e = document.getElementById('serviceEndDate');
+        if (s && dateStr) s.value = dateStr;
+        if (e && dateStr) e.value = dateStr;
+      }, 50);
+    }
+
     function renderCalendarModalTabs() {
       const tabsEl = document.getElementById('calModalFilterTabs');
       if (!tabsEl) return;
@@ -3894,9 +3924,9 @@ function loadDashboard() {
         const isActive = currentCalModalFilter === t.id;
         const dotHtml = t.dot ? `<span class="w-2 h-2 rounded-full ${t.dot}"></span>` : (t.icon ? `<i class="fa-solid ${t.icon} text-xs"></i>` : '');
         const activeCls = isActive
-          ? 'bg-teal-600 text-white shadow-xs font-bold'
-          : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-750 border border-gray-200 dark:border-slate-700';
-        return `<button type="button" onclick="setCalendarModalFilter('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5 transition-all ${activeCls}">
+          ? 'bg-teal-600 text-white shadow-xs font-bold border border-teal-600'
+          : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-700 font-medium';
+        return `<button type="button" onclick="setCalendarModalFilter('${t.id}')" class="px-2.5 py-1 rounded-lg text-xs flex items-center gap-1.5 transition-all cursor-pointer ${activeCls}">
           ${dotHtml} <span>${t.label}</span>
         </button>`;
       }).join('');
@@ -3978,27 +4008,27 @@ function loadDashboard() {
         : 'bg-gray-50/90 dark:bg-slate-800/90 border-gray-200/80 dark:border-slate-700/80 hover:shadow-sm';
 
       return `
-      <div id="schedule-item-${i.id}" class="p-3.5 sm:p-4 ${cardHighlightClass} border rounded-xl flex flex-col sm:flex-row justify-between sm:items-center gap-3 transition">
-        <div class="space-y-1.5 flex-1 min-w-0">
+      <div id="schedule-item-${i.id}" class="p-3.5 ${cardHighlightClass} border rounded-xl flex flex-col sm:flex-row justify-between sm:items-center gap-3 transition">
+        <div class="space-y-1 flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
             <strong class="text-gray-900 dark:text-slate-100 text-sm sm:text-base font-bold whitespace-normal break-words">🔧 ${escapeHtml(i.equipment_name || 'Equipment')}</strong>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${typeStyle} text-[10px] font-bold capitalize border shrink-0">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${typeStyle} text-[11px] font-bold capitalize border shrink-0">
               ${typeIcon} ${escapeHtml(i.type || '-')}
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${statusBadgeClass} shrink-0">
-              ${i.calendar_status || 'pending'}
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase border ${statusBadgeClass} shrink-0">
+              ${escapeHtml(i.calendar_status || 'pending')}
             </span>
             ${model ? `<span class="text-[11px] font-semibold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40 border border-teal-200/80 dark:border-teal-800/60 px-2 py-0.5 rounded-full shrink-0">🏷️ ${escapeHtml(model)}</span>` : ''}
-            ${isHighlighted ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-teal-600 text-white animate-pulse shrink-0">SELECTED</span>` : ''}
+            ${isHighlighted ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-600 text-white animate-pulse shrink-0">SELECTED</span>` : ''}
           </div>
 
-          <div class="text-xs text-gray-600 dark:text-slate-300 flex flex-wrap gap-x-3.5 gap-y-1">
+          <div class="text-xs text-gray-600 dark:text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
             <span>📍 <strong>Location:</strong> ${escapeHtml(i.building || '-')}</span>
             <span>👤 <strong>Reporter:</strong> ${escapeHtml(i.reporter || '-')}</span>
-            <span>🏢 <strong>Provider:</strong> ${escapeHtml((i.technicians && i.technicians[0]) || '-')}</span>
+            <span>🏢 <strong>Provider:</strong> ${escapeHtml((i.technicians && i.technicians[0]) || i.technician || '-')}</span>
           </div>
 
-          <div class="text-xs text-gray-600 dark:text-slate-300 flex flex-wrap gap-x-3.5 gap-y-1">
+          <div class="text-xs text-gray-600 dark:text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
             <span>📅 <strong>Service Dates:</strong> <span class="font-bold text-teal-700 dark:text-teal-400">${dateRangeStr}</span></span>
             <span>💰 <strong>Est. Cost:</strong> <span class="font-mono font-bold text-gray-800 dark:text-slate-200">฿${formatCurrency(i.maintenance_cost)}</span></span>
             <span>📌 <strong>Status:</strong> <span class="font-semibold capitalize">${escapeHtml(i.calendar_status || 'Pending')}</span></span>
@@ -4007,17 +4037,20 @@ function loadDashboard() {
           ${i.notes ? `<div class="text-xs text-gray-500 dark:text-slate-400 whitespace-normal break-words">📝 <strong>Notes:</strong> ${escapeHtml(i.notes)}</div>` : ''}
         </div>
 
-        <div class="flex items-center gap-2 self-end sm:self-center whitespace-nowrap shrink-0 flex-wrap sm:flex-nowrap pt-2 sm:pt-0 border-t sm:border-t-0 border-gray-200/50 dark:border-slate-700/50 w-full sm:w-auto justify-end">
+        <div class="flex items-center gap-2 self-end sm:self-center whitespace-nowrap shrink-0 flex-wrap sm:flex-nowrap">
           ${poFilesCount > 0 ? `
-          <button type="button" onclick="viewPO('${escapeHtml(String(i.id))}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-950/40 hover:bg-blue-100 flex items-center gap-1.5 transition">
+          <button type="button" onclick="viewPO('${escapeHtml(String(i.id))}')" class="px-3 py-2 rounded-lg text-xs font-medium border border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-400 bg-white dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/40 flex items-center gap-1.5 transition cursor-pointer">
             <i class="fa-solid fa-file-lines"></i> PO (${poFilesCount})
           </button>` : ''}
 
           ${canEdit ? `
-          <button type="button" onclick="updateCalStatus('${escapeHtml(String(i.id))}', '${isComplete ? 'pending' : 'complete'}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800'}">
+          <button type="button" onclick="updateCalStatus('${escapeHtml(String(i.id))}', '${isComplete ? 'pending' : 'complete'}')" class="px-3 py-2 rounded-lg text-xs font-semibold transition-all border flex items-center gap-1.5 cursor-pointer ${isComplete ? 'bg-amber-50 text-amber-700 border-amber-300 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800' : 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'}">
             <span>${isComplete ? '⏳ Mark Pending' : '✓ Mark Complete'}</span>
+          </button>
+          <button type="button" onclick="closeCalendarModal(); fullEditRecord('${escapeHtml(String(i.id))}')" class="px-3 py-2 rounded-lg text-xs font-medium border border-teal-700 text-teal-700 dark:border-teal-500 dark:text-teal-300 bg-transparent hover:bg-teal-50 dark:hover:bg-teal-950/40 flex items-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
           </button>` : `
-          <span class="text-xs text-gray-400 dark:text-slate-500 py-1.5 px-3 bg-gray-100/80 dark:bg-slate-800/80 rounded-xl border border-gray-200/60 dark:border-slate-700/60" title="Created by ${escapeHtml(creatorDisplay)}">
+          <span class="text-xs text-gray-400 dark:text-slate-500 py-2 px-3 bg-gray-100/80 dark:bg-slate-800/80 rounded-lg border border-gray-200/60 dark:border-slate-700/60" title="Created by ${escapeHtml(creatorDisplay)}">
             <i class="fa-solid fa-lock text-[10px] mr-1"></i> View Only
           </span>`}
         </div>
@@ -5127,7 +5160,7 @@ function loadDashboard() {
           actionButtons = `
         <div class="flex items-center justify-center gap-2 opacity-75 sm:opacity-60 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
           <button onclick="fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit" aria-label="Edit record">✏️</button>
-          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center transition shadow-sm" title="Delete" aria-label="Delete record">✕</button>
+          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="x-rotate-btn w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center shadow-sm" title="Delete" aria-label="Delete record">✕</button>
         </div>
       `;
         }
@@ -5765,13 +5798,7 @@ function loadDashboard() {
         bSel.innerHTML = '<option value="">Select location</option>' + sortedB.map(b => `<option value="${escapeHtml(String(b.id))}">${escapeHtml(b.name)}</option>`).join('');
         if (curB && sortedB.some(b => String(b.id) === String(curB))) bSel.value = curB;
       }
-      const tSel = document.getElementById('technicianSelect');
-      if (tSel && !document.getElementById('editRecordId')?.value) {
-        const curT = tSel.value;
-        const sortedT = [...(technicians || [])].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true, sensitivity: 'base' }));
-        tSel.innerHTML = '<option value="">Select Provider</option>' + sortedT.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
-        if (curT && sortedT.includes(curT)) tSel.value = curT;
-      }
+      populateProviderDatalist();
       const rSel = document.getElementById('reporterSelect');
       if (rSel && !document.getElementById('editRecordId')?.value) {
         const curR = rSel.value;
@@ -5824,7 +5851,7 @@ function loadDashboard() {
           </td>
           <td class="p-3 text-right whitespace-nowrap">
             <button onclick="adminEditUser('${escapeHtml(String(u.id))}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteUser('${escapeHtml(String(u.id))}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminDeleteUser('${escapeHtml(String(u.id))}')" class="x-rotate-btn text-red-400 hover:text-red-600 font-bold text-xs" aria-label="Delete user">✕</button>
           </td>
         </tr>`).join('');
     }
@@ -6003,7 +6030,7 @@ function loadDashboard() {
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(b.name)}</td>
           <td class="p-3 text-right whitespace-nowrap">
             <button onclick="adminEditLocation('${escapeHtml(String(b.id))}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteLocation('${escapeHtml(String(b.id))}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminDeleteLocation('${escapeHtml(String(b.id))}')" class="x-rotate-btn text-red-400 hover:text-red-600 font-bold text-xs" aria-label="Delete location">✕</button>
           </td>
         </tr>`).join('');
     }
@@ -6144,7 +6171,7 @@ function loadDashboard() {
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(t)}</td>
           <td class="p-3 text-right whitespace-nowrap">
             <button onclick="adminEditCompany(decodeURIComponent('${enc}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteCompany(decodeURIComponent('${enc}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminDeleteCompany(decodeURIComponent('${enc}'))" class="x-rotate-btn text-red-400 hover:text-red-600 font-bold text-xs" aria-label="Delete provider">✕</button>
           </td>
         </tr>`;
       }).join('');
@@ -6283,7 +6310,7 @@ function loadDashboard() {
           <td class="p-3 text-right whitespace-nowrap">
             <button onclick="viewEquipmentHistory(decodeURIComponent('${encName}'))" class="text-teal-600 hover:text-teal-800 mr-3 font-bold bg-teal-50 px-2 py-1 rounded text-xs">History</button>
             <button onclick="adminEditEquipment('${safeId}')" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteEquipment('${safeId}')" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminDeleteEquipment('${safeId}')" class="x-rotate-btn text-red-400 hover:text-red-600 font-bold text-xs" aria-label="Delete equipment">✕</button>
           </td>
         </tr>`;
       }).join('');
@@ -6455,7 +6482,7 @@ function loadDashboard() {
           <td class="p-3 text-gray-700 font-medium">${escapeHtml(r)}</td>
           <td class="p-3 text-right whitespace-nowrap">
             <button onclick="adminEditReporter(decodeURIComponent('${enc}'))" class="text-blue-500 hover:text-blue-700 mr-3 font-bold text-xs">Edit</button>
-            <button onclick="adminDeleteReporter(decodeURIComponent('${enc}'))" class="text-red-400 hover:text-red-600 font-bold text-xs">✕</button>
+            <button onclick="adminDeleteReporter(decodeURIComponent('${enc}'))" class="x-rotate-btn text-red-400 hover:text-red-600 font-bold text-xs" aria-label="Delete reporter">✕</button>
           </td>
         </tr>`;
       }).join('');
@@ -6616,13 +6643,8 @@ function loadDashboard() {
 
       const tSel = document.getElementById('technicianSelect');
       const techVal = (Array.isArray(r.technicians) ? r.technicians[0] : r.technician) || '';
+      populateProviderDatalist();
       if (tSel) {
-        if (techVal && !Array.from(tSel.options).some(o => o.value === techVal)) {
-          const opt = document.createElement('option');
-          opt.value = techVal;
-          opt.textContent = techVal;
-          tSel.appendChild(opt);
-        }
         tSel.value = techVal;
       }
 
@@ -6726,9 +6748,9 @@ function loadDashboard() {
       const bSel = document.getElementById('buildingSelect');
       const sortedBuildings = [...(buildings || [])].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { numeric: true, sensitivity: 'base' }));
       bSel.innerHTML = '<option value="">Select location</option>' + sortedBuildings.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join('');
+      populateProviderDatalist();
       const tSel = document.getElementById('technicianSelect');
-      const sortedTechs = [...technicians].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
-      tSel.innerHTML = '<option value="">Select Provider</option>' + sortedTechs.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+      if (tSel) tSel.value = '';
       const rSel = document.getElementById('reporterSelect');
       const sortedReps = [...reporters].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
       rSel.innerHTML = '<option value="">Select Reporter</option>' + sortedReps.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
@@ -6744,6 +6766,23 @@ function loadDashboard() {
         const matchRep = reporters.find(r => r.toLowerCase() === currentUser.name.toLowerCase());
         if (matchRep) rSel.value = matchRep;
       }
+    }
+
+    function populateProviderDatalist() {
+      const dl = document.getElementById('providerOptionsList');
+      if (!dl) return;
+      const seen = new Map();
+      (technicians || []).forEach(t => {
+        const s = String(t || '').trim();
+        if (s && !seen.has(s.toLowerCase())) seen.set(s.toLowerCase(), s);
+      });
+      (records || []).forEach(r => {
+        const t = (Array.isArray(r?.technicians) ? r.technicians[0] : r?.technician) || '';
+        const s = String(t).trim();
+        if (s && !seen.has(s.toLowerCase())) seen.set(s.toLowerCase(), s);
+      });
+      const sorted = Array.from(seen.values()).sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' }));
+      dl.innerHTML = sorted.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
     }
 
     function updateEquipmentOptions(forceIncludeEqName = '') {
@@ -6788,6 +6827,7 @@ function loadDashboard() {
       const sDateVal = document.getElementById('serviceDate').value;
       const eDateVal = document.getElementById('serviceEndDate')?.value || sDateVal;
       const nowIso = new Date().toISOString();
+      const providerInputVal = (document.getElementById('technicianSelect')?.value || '').trim();
       const recordData = {
         equipment_id: eqObjPre ? eqObjPre.id : (existingRec ? (existingRec.equipment_id || '') : ''),
         equipment_name: selectedEqVal,
@@ -6797,14 +6837,32 @@ function loadDashboard() {
         end_date: eDateVal >= sDateVal ? eDateVal : sDateVal,
         next_service_date: document.getElementById('nextServiceDate').value,
         maintenance_cost: document.getElementById('maintenanceCost').value,
-        technicians: [document.getElementById('technicianSelect').value],
+        technicians: providerInputVal ? [providerInputVal] : [],
         reporter: document.getElementById('reporterSelect').value,
         calendar_status: document.getElementById('recordStatus').value,
         model: (eqObjPre && eqObjPre.model && eqObjPre.model !== '-') ? eqObjPre.model : (existingRec && existingRec.model ? existingRec.model : '-'),
         updatedAt: nowIso
       };
 
+      const ensureCustomProviderSaved = () => {
+        if (!providerInputVal) return;
+        const exists = (technicians || []).some(t => String(t).trim().toLowerCase() === providerInputVal.toLowerCase());
+        if (!exists) {
+          technicians.push(providerInputVal);
+          if (window.LabStateBridge) {
+            const st = LabStateBridge.getState();
+            st.technicians = [...technicians];
+            st.techniciansUpdatedAt = nowIso;
+            LabStateBridge.saveState(st);
+          }
+          populateProviderDatalist();
+          if (typeof initDashboardFilters === 'function') initDashboardFilters();
+          if (typeof renderAdminCompanies === 'function') renderAdminCompanies();
+        }
+      };
+
       const proceedSave = () => {
+        ensureCustomProviderSaved();
         if (editId) {
           const index = records.findIndex(r => String(r.id).trim() === editId);
           if (index !== -1) {
@@ -7315,8 +7373,8 @@ function loadDashboard() {
             Upcoming maintenance and calibration schedule for the next 90 days (color-coded by type and status).
           </p>
         </div>
-        <button onclick="closeUpcomingModal()" aria-label="Close modal"
-          class="w-9 h-9 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-600 text-gray-500 dark:text-slate-300 transition text-sm font-bold shadow-xs">✕</button>
+        <button type="button" onclick="closeUpcomingModal()" aria-label="Close modal" title="Close"
+          class="modal-close-btn shrink-0"><i class="fa-solid fa-times"></i></button>
       </div>
 
       <div class="px-4 py-3 bg-gray-50/95 dark:bg-slate-900/95 border-b border-gray-100 dark:border-slate-800 flex flex-col gap-2.5">
@@ -7358,7 +7416,7 @@ function loadDashboard() {
         <i class="fa-solid fa-filter text-teal-600 dark:text-teal-400"></i>
         <span id="colFilterTitle">Filter Column</span>
       </div>
-      <button type="button" onclick="closeColumnFilter()" class="w-6 h-6 rounded-full hover:bg-gray-200 dark:hover:bg-slate-700 text-gray-400 hover:text-gray-600 flex items-center justify-center text-xs">✕</button>
+      <button type="button" onclick="closeColumnFilter()" aria-label="Close filter" title="Close" class="modal-close-btn modal-close-btn-sm"><i class="fa-solid fa-times"></i></button>
     </div>
     <div class="p-2.5 border-b border-gray-100 dark:border-slate-800">
       <div class="relative">
