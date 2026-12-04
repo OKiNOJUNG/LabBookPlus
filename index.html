@@ -2402,8 +2402,8 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="glass ios-card p-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="glass ios-card p-6 lg:col-span-8">
           <div class="flex justify-between items-center mb-1">
             <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
               <i class="fa-solid fa-chart-column text-teal-600"></i> Monthly Usage by Equipment (Hours)
@@ -2411,53 +2411,19 @@
             <span class="text-xs text-gray-400 font-medium">Top 8 Equipment</span>
           </div>
           <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Total operational hours logged across top equipment for the active period.</p>
-          <div style="height: 280px;"><canvas id="chart-monthly"></canvas></div>
+          <div id="chart-monthly-wrap" style="height: 340px;"><canvas id="chart-monthly"></canvas></div>
         </div>
 
-        <div class="glass ios-card p-6">
+        <div class="glass ios-card p-6 lg:col-span-4">
           <div class="flex justify-between items-center mb-1">
             <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <i class="fa-solid fa-chart-pie text-sky-600"></i> Booking Status & Availability
+              <i class="fa-solid fa-chart-pie text-sky-600"></i> Booking Status &amp; Availability
             </h3>
-            <span class="text-xs text-gray-400 font-medium">Usage Status Distribution</span>
+            <span class="text-xs text-gray-400 font-medium">Distribution</span>
           </div>
           <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Operational breakdown across Finished, In Use, and Advance bookings.</p>
-          <div style="height: 280px; display: flex; justify-content: center;"><canvas
+          <div style="height: 340px; display: flex; justify-content: center;"><canvas
               id="chart-status"></canvas></div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="glass ios-card p-6">
-          <div class="flex justify-between items-center mb-1">
-            <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <i class="fa-solid fa-building text-emerald-600"></i> Usage by Lab Area
-            </h3>
-          </div>
-          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Workload and booking frequency distributed across lab facilities.</p>
-          <div style="height: 240px;"><canvas id="chart-area"></canvas></div>
-        </div>
-
-        <div class="glass ios-card p-6">
-          <div class="flex justify-between items-center mb-1">
-            <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <i class="fa-solid fa-users text-purple-600"></i> Top Active Researchers
-            </h3>
-          </div>
-          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Ranking of most frequent lab users and research investigators.</p>
-          <div style="height: 240px; display: flex; justify-content: center;"><canvas
-              id="chart-users"></canvas></div>
-        </div>
-
-        <div class="glass ios-card p-6">
-          <div class="flex justify-between items-center mb-1">
-            <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <i class="fa-solid fa-compass-drafting text-amber-600"></i> Project Classification
-            </h3>
-          </div>
-          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Equipment time allocation grouped by research project codes.</p>
-          <div style="height: 240px; display: flex; justify-content: center;"><canvas
-              id="chart-time"></canvas></div>
         </div>
       </div>
 
@@ -2465,39 +2431,36 @@
         <div class="glass ios-card p-6">
           <div class="flex justify-between items-center mb-1">
             <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Peak Usage Hours Heatmap
+              <i class="fa-solid fa-building text-emerald-600"></i> Usage by Lab Area
             </h3>
-            <span
-              class="text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-full font-bold">Smart
-              Analysis</span>
+            <span class="text-xs text-gray-400 font-medium">Sessions &amp; Share</span>
           </div>
-          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Hourly booking concentration identifying high-demand lab time windows.</p>
-          <div style="height: 260px;"><canvas id="chart-hourly"></canvas></div>
+          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Workload and booking frequency distributed across lab facilities.</p>
+          <div id="chart-area-wrap" style="height: 320px;"><canvas id="chart-area"></canvas></div>
         </div>
 
-        <div class="glass ios-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex justify-between items-center mb-1">
-              <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Smart Equipment
-                Recommendations
-              </h3>
-              <span
-                class="text-xs bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-full font-bold">Live
-                AI Advisor</span>
-            </div>
-            <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">AI-driven equipment scheduling recommendations and availability optimization.</p>
-            <div class="space-y-3" id="dashSmartRecs">
-
-            </div>
+        <div class="glass ios-card p-6">
+          <div class="flex justify-between items-center mb-1">
+            <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+              <i class="fa-solid fa-users text-purple-600"></i> Top Active Researchers
+            </h3>
+            <span class="text-xs text-gray-400 font-medium">Top 8 Users</span>
           </div>
-          <div
-            class="mt-4 pt-3 border-t border-gray-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-gray-400">
-            <span><i class="fa-solid fa-bolt text-teal-500 mr-1"></i>
-              Auto-updated based on active filters</span>
-            <span class="font-bold text-teal-600 dark:text-teal-400">Lab Book+ AI Engine</span>
-          </div>
+          <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Ranking of most frequent lab users and research investigators.</p>
+          <div id="chart-users-wrap" style="height: 320px;"><canvas id="chart-users"></canvas></div>
         </div>
+      </div>
+
+      <div class="glass ios-card p-6">
+        <div class="flex justify-between items-center mb-1">
+          <h3 class="text-base font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Peak Usage Hours Heatmap
+          </h3>
+          <span
+            class="text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2.5 py-1 rounded-full font-bold">Hourly Demand</span>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-slate-400 mb-3">Hourly booking concentration identifying high-demand lab time windows across the day.</p>
+        <div style="height: 320px;"><canvas id="chart-hourly"></canvas></div>
       </div>
     </div>
 
@@ -6361,6 +6324,10 @@
         this.charts = this.charts || {};
 
         const filtered = this.getFilteredBookings();
+        const isDark = document.documentElement.classList.contains('dark');
+        const tickColor = isDark ? '#cbd5e1' : '#334155';
+        const mutedTickColor = isDark ? '#94a3b8' : '#64748b';
+        const gridColor = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.07)';
 
         const eqUsage = {};
         filtered.forEach(b => {
@@ -6385,24 +6352,19 @@
         const areaCounts = {};
         filtered.forEach(b => {
           const eq = this.findEquipment(b);
-          if (eq) {
-            const locName = this.getLocName(eq.building_id, this.state.buildings) || 'Other';
-            areaCounts[locName] = (areaCounts[locName] || 0) + 1;
-          }
+          const locName = eq
+            ? (this.getLocName(eq.building_id, this.state.buildings) || 'Other')
+            : (b.location || 'Other');
+          areaCounts[locName] = (areaCounts[locName] || 0) + 1;
         });
+        const sortedAreas = Object.entries(areaCounts).sort((a, b) => b[1] - a[1]);
 
         const userCounts = {};
         filtered.forEach(b => {
           const uName = b.user || 'Unknown';
           userCounts[uName] = (userCounts[uName] || 0) + 1;
         });
-        const sortedUsers = Object.entries(userCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
-
-        const typeCounts = { 'Internal': 0, 'External': 0 };
-        filtered.forEach(b => {
-          const tp = b.type === 'External' ? 'External' : 'Internal';
-          typeCounts[tp]++;
-        });
+        const sortedUsers = Object.entries(userCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
 
         const hourBuckets = {
           '08:00': 0, '09:00': 0, '10:00': 0, '11:00': 0,
@@ -6427,11 +6389,11 @@
         });
 
         const chartSig = JSON.stringify({
+          dark: isDark,
           eq: sortedEq,
           st: statusCounts,
-          ar: areaCounts,
+          ar: sortedAreas,
           us: sortedUsers,
-          tp: typeCounts,
           hr: hourBuckets
         });
 
@@ -6448,31 +6410,43 @@
           this._dlRegistered = true;
         }
 
+        const setWrapHeight = (wrapId, minH, rowCount, rowPx = 38, pad = 64) => {
+          const wrap = document.getElementById(wrapId);
+          if (wrap) wrap.style.height = `${Math.max(minH, Math.max(1, rowCount) * rowPx + pad)}px`;
+        };
+        setWrapHeight('chart-monthly-wrap', 340, sortedEq.length, 40, 68);
+        setWrapHeight('chart-area-wrap', 320, sortedAreas.length, 36, 64);
+        setWrapHeight('chart-users-wrap', 320, sortedUsers.length, 38, 64);
+
+        const truncateLabel = (str, maxLen = 28) => {
+          const s = String(str || '');
+          return s.length > maxLen ? s.slice(0, maxLen - 1) + '…' : s;
+        };
+
         const piePercentFormatter = (value, ctx) => {
           const dataArr = (ctx && ctx.dataset && Array.isArray(ctx.dataset.data)) ? ctx.dataset.data : [];
           const total = dataArr.reduce((acc, n) => acc + (Number(n) || 0), 0);
           if (!value || !total) return '';
           const pct = Math.round((value / total) * 100);
-          return pct >= 5 ? `${value} (${pct}%)` : `${value}`;
+          return `${value} (${pct}%)`;
         };
 
         const upsertChart = (id, config) => {
           const canvas = document.getElementById(id);
           if (!canvas) return;
           const existing = this.charts[id];
-          if (existing && existing.canvas === canvas && existing.config.type === config.type) {
+          if (existing && existing.canvas === canvas && existing.config.type === config.type && existing.$isDark === isDark && (existing.options?.indexAxis || 'x') === (config.options?.indexAxis || 'x')) {
             existing.data.labels = config.data.labels;
             if (existing.data.datasets.length === config.data.datasets.length) {
               config.data.datasets.forEach((ds, idx) => {
-                Object.assign(existing.data.datasets[idx], ds);
+                existing.data.datasets[idx].data = ds.data;
+                if (ds.backgroundColor !== undefined) existing.data.datasets[idx].backgroundColor = ds.backgroundColor;
               });
             } else {
               existing.data.datasets = config.data.datasets;
             }
-            if (config.options && config.options.plugins && config.options.plugins.datalabels) {
-              existing.options.plugins = existing.options.plugins || {};
-              existing.options.plugins.datalabels = config.options.plugins.datalabels;
-            }
+            existing.$rawLabels = config.$rawLabels || null;
+            existing.resize();
             existing.update('none');
             return;
           }
@@ -6481,48 +6455,79 @@
           }
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
+          const rawLabels = config.$rawLabels || null;
+          delete config.$rawLabels;
           if (config.options) {
             config.options.animation = { duration: 250 };
           }
-          this.charts[id] = new Chart(ctx, config);
+          const inst = new Chart(ctx, config);
+          inst.$isDark = isDark;
+          inst.$rawLabels = rawLabels;
+          this.charts[id] = inst;
+        };
+
+        const barShareFormatter = (val, ctx) => {
+          const n = Number(val) || 0;
+          if (n <= 0) return '';
+          const arr = (ctx && ctx.dataset && Array.isArray(ctx.dataset.data)) ? ctx.dataset.data : [];
+          const sum = arr.reduce((acc, x) => acc + (Number(x) || 0), 0);
+          const pct = sum > 0 ? Math.round((n / sum) * 100) : 0;
+          return `${n} (${pct}%)`;
         };
 
         upsertChart('chart-monthly', {
           type: 'bar',
+          $rawLabels: sortedEq.length ? sortedEq.map(x => x[0]) : ['No Data'],
           data: {
-            labels: sortedEq.length ? sortedEq.map(x => x[0]) : ['No Data'],
+            labels: sortedEq.length ? sortedEq.map(x => truncateLabel(x[0], 30)) : ['No Data'],
             datasets: [{
               label: 'Usage Hours',
               data: sortedEq.length ? sortedEq.map(x => Number((x[1] / 60).toFixed(1))) : [0],
               backgroundColor: '#0F766E',
-              borderRadius: 8
+              hoverBackgroundColor: '#14B8A6',
+              borderRadius: 6,
+              maxBarThickness: 26
             }]
           },
           options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 24 } },
+            layout: { padding: { top: 6, right: 64, bottom: 4, left: 4 } },
             plugins: {
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
-                align: 'top',
-                offset: 2,
-                color: '#0F766E',
+                align: 'right',
+                offset: 6,
+                clip: false,
+                clamp: true,
+                color: isDark ? '#5eead4' : '#0F766E',
                 font: { weight: 'bold', size: 11 },
                 formatter: (val) => (val && Number(val) > 0) ? `${val}h` : ''
               },
               tooltip: {
                 callbacks: {
-                  label: (context) => ` ${context.parsed.y} Hours`
+                  title: (items) => {
+                    const item = items && items[0];
+                    const raw = item && item.chart && item.chart.$rawLabels;
+                    return (raw && raw[item.dataIndex]) || (item ? item.label : '');
+                  },
+                  label: (context) => ` ${context.parsed.x} Hours`
                 }
               }
             },
             scales: {
-              y: {
+              x: {
                 beginAtZero: true,
-                title: { display: true, text: 'Hours', color: '#64748b', font: { size: 11, weight: 'bold' } },
-                grid: { color: 'rgba(200,200,200,0.15)' }
+                grace: '14%',
+                title: { display: true, text: 'Hours', color: mutedTickColor, font: { size: 11, weight: 'bold' } },
+                ticks: { color: mutedTickColor, font: { size: 11 } },
+                grid: { color: gridColor }
+              },
+              y: {
+                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false },
+                grid: { display: false }
               }
             }
           }
@@ -6536,96 +6541,164 @@
               data: Object.values(statusCounts),
               backgroundColor: ['#0284C7', '#F59E0B', '#10B981'],
               borderWidth: 2,
-              borderColor: '#ffffff'
+              borderColor: isDark ? '#0f172a' : '#ffffff'
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '56%',
+            layout: { padding: { top: 8, bottom: 6, left: 10, right: 10 } },
             plugins: {
-              legend: { position: 'bottom' },
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: tickColor,
+                  padding: 14,
+                  boxWidth: 12,
+                  font: { size: 11, weight: '600' },
+                  generateLabels: (chart) => {
+                    const ds = chart.data.datasets[0];
+                    const vals = ds.data || [];
+                    const sum = vals.reduce((acc, n) => acc + (Number(n) || 0), 0);
+                    return (chart.data.labels || []).map((lbl, idx) => {
+                      const v = Number(vals[idx]) || 0;
+                      const pct = sum > 0 ? Math.round((v / sum) * 100) : 0;
+                      return {
+                        text: `${lbl}: ${v} (${pct}%)`,
+                        fillStyle: ds.backgroundColor[idx],
+                        strokeStyle: ds.backgroundColor[idx],
+                        fontColor: tickColor,
+                        hidden: !chart.getDataVisibility(idx),
+                        index: idx
+                      };
+                    });
+                  }
+                }
+              },
               datalabels: {
+                display: 'auto',
+                clamp: true,
                 color: '#ffffff',
+                backgroundColor: 'rgba(15, 23, 42, 0.72)',
+                borderRadius: 6,
+                padding: { top: 3, bottom: 3, left: 6, right: 6 },
                 font: { weight: 'bold', size: 11 },
-                textShadowBlur: 4,
-                textShadowColor: 'rgba(0,0,0,0.35)',
                 formatter: piePercentFormatter
               }
             }
           }
         });
 
+        const areaPalette = ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#6366F1', '#14B8A6'];
         upsertChart('chart-area', {
-          type: 'pie',
+          type: 'bar',
+          $rawLabels: sortedAreas.length ? sortedAreas.map(x => x[0]) : ['No Data'],
           data: {
-            labels: Object.keys(areaCounts).length ? Object.keys(areaCounts) : ['No Data'],
+            labels: sortedAreas.length ? sortedAreas.map(x => truncateLabel(x[0], 26)) : ['No Data'],
             datasets: [{
-              data: Object.keys(areaCounts).length ? Object.values(areaCounts) : [0],
-              backgroundColor: ['#0F766E', '#0284C7', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#6366F1']
+              label: 'Bookings',
+              data: sortedAreas.length ? sortedAreas.map(x => x[1]) : [0],
+              backgroundColor: sortedAreas.length ? sortedAreas.map((_, i) => areaPalette[i % areaPalette.length]) : ['#94a3b8'],
+              borderRadius: 6,
+              maxBarThickness: 24
             }]
           },
           options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 6, right: 76, bottom: 4, left: 4 } },
             plugins: {
-              legend: { position: 'bottom' },
+              legend: { display: false },
               datalabels: {
-                color: '#ffffff',
+                anchor: 'end',
+                align: 'right',
+                offset: 6,
+                clip: false,
+                clamp: true,
+                color: tickColor,
                 font: { weight: 'bold', size: 11 },
-                textShadowBlur: 4,
-                textShadowColor: 'rgba(0,0,0,0.35)',
-                formatter: piePercentFormatter
+                formatter: barShareFormatter
+              },
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const item = items && items[0];
+                    const raw = item && item.chart && item.chart.$rawLabels;
+                    return (raw && raw[item.dataIndex]) || (item ? item.label : '');
+                  },
+                  label: (ctx) => ` ${ctx.parsed.x} Sessions`
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grace: '16%',
+                ticks: { precision: 0, color: mutedTickColor, font: { size: 11 } },
+                grid: { color: gridColor }
+              },
+              y: {
+                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false },
+                grid: { display: false }
               }
             }
           }
         });
 
+        const userPalette = ['#8B5CF6', '#10B981', '#0284C7', '#F59E0B', '#EC4899', '#6366F1', '#14B8A6', '#0F766E'];
         upsertChart('chart-users', {
-          type: 'doughnut',
+          type: 'bar',
+          $rawLabels: sortedUsers.length ? sortedUsers.map(x => x[0]) : ['No Data'],
           data: {
-            labels: sortedUsers.length ? sortedUsers.map(x => x[0]) : ['No Data'],
+            labels: sortedUsers.length ? sortedUsers.map(x => truncateLabel(x[0], 26)) : ['No Data'],
             datasets: [{
+              label: 'Bookings',
               data: sortedUsers.length ? sortedUsers.map(x => x[1]) : [0],
-              backgroundColor: ['#8B5CF6', '#10B981', '#F59E0B', '#0284C7', '#EC4899']
+              backgroundColor: sortedUsers.length ? sortedUsers.map((_, i) => userPalette[i % userPalette.length]) : ['#94a3b8'],
+              borderRadius: 6,
+              maxBarThickness: 24
             }]
           },
           options: {
+            indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { top: 6, right: 76, bottom: 4, left: 4 } },
             plugins: {
-              legend: { position: 'bottom' },
+              legend: { display: false },
               datalabels: {
-                color: '#ffffff',
+                anchor: 'end',
+                align: 'right',
+                offset: 6,
+                clip: false,
+                clamp: true,
+                color: tickColor,
                 font: { weight: 'bold', size: 11 },
-                textShadowBlur: 4,
-                textShadowColor: 'rgba(0,0,0,0.35)',
-                formatter: piePercentFormatter
+                formatter: barShareFormatter
+              },
+              tooltip: {
+                callbacks: {
+                  title: (items) => {
+                    const item = items && items[0];
+                    const raw = item && item.chart && item.chart.$rawLabels;
+                    return (raw && raw[item.dataIndex]) || (item ? item.label : '');
+                  },
+                  label: (ctx) => ` ${ctx.parsed.x} Sessions`
+                }
               }
-            }
-          }
-        });
-
-        upsertChart('chart-time', {
-          type: 'polarArea',
-          data: {
-            labels: ['Internal', 'External'],
-            datasets: [{
-              data: [typeCounts['Internal'], typeCounts['External']],
-              backgroundColor: ['rgba(15, 118, 110, 0.72)', 'rgba(245, 158, 11, 0.72)']
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { position: 'bottom' },
-              datalabels: {
-                color: '#0f172a',
-                backgroundColor: 'rgba(255,255,255,0.88)',
-                borderRadius: 4,
-                padding: { top: 2, bottom: 2, left: 5, right: 5 },
-                font: { weight: 'bold', size: 11 },
-                formatter: piePercentFormatter
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                grace: '16%',
+                ticks: { precision: 0, color: mutedTickColor, font: { size: 11 } },
+                grid: { color: gridColor }
+              },
+              y: {
+                ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false },
+                grid: { display: false }
               }
             }
           }
@@ -6639,25 +6712,40 @@
               label: 'Booking Sessions',
               data: Object.values(hourBuckets),
               backgroundColor: '#6366F1',
-              borderRadius: 6
+              hoverBackgroundColor: '#4F46E5',
+              borderRadius: 6,
+              maxBarThickness: 44
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { top: 22 } },
+            layout: { padding: { top: 30, right: 8, bottom: 4, left: 4 } },
             plugins: {
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
                 align: 'top',
-                offset: 2,
-                color: '#4338CA',
+                offset: 4,
+                clip: false,
+                clamp: true,
+                color: isDark ? '#a5b4fc' : '#4338CA',
                 font: { weight: 'bold', size: 11 },
                 formatter: (val) => (val && Number(val) > 0) ? String(val) : ''
               }
             },
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            scales: {
+              x: {
+                ticks: { color: tickColor, font: { size: 11, weight: '600' } },
+                grid: { display: false }
+              },
+              y: {
+                beginAtZero: true,
+                grace: '18%',
+                ticks: { precision: 0, color: mutedTickColor, font: { size: 11 } },
+                grid: { color: gridColor }
+              }
+            }
           }
         });
       },
@@ -6684,9 +6772,9 @@
         const mobBusy = document.getElementById('mobHeroBusyCount');
         const mobCare = document.getElementById('mobHeroCareCount');
         if (mobTotal) mobTotal.textContent = totalEquips;
-        if (mobAvail) mobAvail.textContent = `${availNowCount} Available`;
-        if (mobBusy) mobBusy.textContent = `${activeNowCount} In Use`;
-        if (mobCare) mobCare.textContent = `${careNowCount} Care+`;
+        if (mobAvail) mobAvail.textContent = availNowCount;
+        if (mobBusy) mobBusy.textContent = activeNowCount;
+        if (mobCare) mobCare.textContent = careNowCount;
 
         const elEquip = document.getElementById('dashKpiEquip');
         const elEquipSub = document.getElementById('dashKpiEquipSub');
@@ -6713,7 +6801,14 @@
           elTodaySub.innerText = `${upcomingToday} upcoming today`;
         }
 
-        const totalMins = filtered.reduce((acc, b) => acc + (Number(b.durationMins) || 0), 0);
+        const totalMins = filtered.reduce((acc, b) => {
+          let mins = Number(b.durationMins);
+          if (isNaN(mins) || mins <= 0) {
+            const diff = new Date(b.end) - new Date(b.start);
+            mins = !isNaN(diff) && diff > 0 ? Math.round(diff / 60000) : 0;
+          }
+          return acc + mins;
+        }, 0);
         const totalHours = Math.round(totalMins / 60);
         const elHours = document.getElementById('dashKpiHours');
         const elHoursSub = document.getElementById('dashKpiHoursSub');
@@ -6726,48 +6821,6 @@
         const elUtilSub = document.getElementById('dashKpiUtilSub');
         if (elUtil) elUtil.innerText = `${utilRate}%`;
         if (elUtilSub) elUtilSub.innerText = utilRate > 75 ? '🔥 High Demand Period' : '🟢 Normal Availability';
-
-        const elRecs = document.getElementById('dashSmartRecs');
-        if (elRecs) {
-          const eqCounts = {};
-          filtered.forEach(b => {
-            const eid = String(b.eqId || b.equipmentId || '');
-            if (eid) eqCounts[eid] = (eqCounts[eid] || 0) + 1;
-          });
-          const topEqId = Object.entries(eqCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
-          const topEq = equips.find(e => String(e.id) === String(topEqId));
-          const availEq = equips.find(e => !this.isEquipmentInUse(e.id) && !this.isEquipmentInMaintenance(e.name, e.id));
-
-          elRecs.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200/60 dark:border-teal-800/40 flex items-start gap-3">
-              <span class="text-xl">💡</span>
-              <div>
-                <h4 class="text-xs font-bold text-teal-800 dark:text-teal-300">High Demand Equipment</h4>
-                <p class="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
-                  ${topEq ? `<strong>${escapeHtml(topEq.name)}</strong> has highest bookings. Recommend booking at least 2 days in advance.` : 'Sufficient booking data to forecast utilization trends.'}
-                </p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200/60 dark:border-blue-800/40 flex items-start gap-3">
-              <span class="text-xl">⚡</span>
-              <div>
-                <h4 class="text-xs font-bold text-blue-800 dark:text-blue-300">Available Units & Recommendation</h4>
-                <p class="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
-                  ${availEq ? `Equipment <strong>${escapeHtml(availEq.name)}</strong> is available immediately. Ready to book or scan QR.` : 'All equipment currently fully booked.'}
-                </p>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 flex items-start gap-3">
-              <span class="text-xl">🛠️</span>
-              <div>
-                <h4 class="text-xs font-bold text-amber-800 dark:text-amber-300">Lab Care+ Maintenance Sync</h4>
-                <p class="text-xs text-gray-600 dark:text-slate-300 mt-0.5">
-                  Usage hours are synchronized to automatically evaluate preventive maintenance and calibration schedules.
-                </p>
-              </div>
-            </div>
-          `;
-        }
       },
 
       exportToPDF() {
@@ -6793,12 +6846,17 @@
 
         const tableColumn = ["Date/Time", "Equipment", "User", "Duration", "Project", "Type", "Status"];
 
-        const sorted = [...this.state.bookings].filter(b => !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled').sort((a, b) => new Date(b.start) - new Date(a.start));
+        const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+        const sorted = [...this.state.bookings].filter(b => b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id))).sort((a, b) => new Date(b.start) - new Date(a.start));
         const tableRows = sorted.map(b => {
-          const eq = (this.state.equipments || []).find(e => String(e.id) === String(b.eqId || b.equipmentId));
-          const eqName = eq ? eq.name : 'Unknown';
+          const eqName = this.getBookingEquipmentName(b);
           const status = this.getBookingStatus(b);
-          const durStr = `${Math.floor((b.durationMins || 0) / 60)}h ${(b.durationMins || 0) % 60}m`;
+          let mins = Number(b.durationMins);
+          if (isNaN(mins) || mins <= 0) {
+            const diff = new Date(b.end) - new Date(b.start);
+            mins = !isNaN(diff) && diff > 0 ? Math.round(diff / 60000) : 0;
+          }
+          const durStr = `${Math.floor(mins / 60)}h ${mins % 60}m`;
           return [
             moment(b.start).format('DD/MM/YYYY HH:mm'),
             eqName,
@@ -6827,7 +6885,8 @@
           LabAlert.toast('error', 'XLSX library not loaded');
           return;
         }
-        const sorted = [...this.state.bookings].filter(b => !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled').sort((a, b) => new Date(b.start) - new Date(a.start));
+        const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+        const sorted = [...this.state.bookings].filter(b => b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id))).sort((a, b) => new Date(b.start) - new Date(a.start));
         const ws = XLSX.utils.json_to_sheet(sorted.map(b => {
           const eq = this.findEquipment(b);
           const eqName = this.getBookingEquipmentName(b);

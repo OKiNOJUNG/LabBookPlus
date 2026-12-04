@@ -1133,6 +1133,16 @@
               ⚖️</div>
           </div>
           <div class="glass ios-card p-3 sm:p-4 flex justify-between items-center relative overflow-hidden">
+            <div class="absolute right-0 top-0 w-16 h-16 bg-teal-400/20 rounded-bl-full -mr-2 -mt-2 pointer-events-none"></div>
+            <div>
+              <p class="text-gray-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-0.5">Preventive Maintenance</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-teal-600 dark:text-teal-400" id="cardPM">0</h2>
+            </div>
+            <div
+              class="w-10 h-10 bg-teal-100/80 dark:bg-teal-950/50 rounded-xl flex items-center justify-center text-xl shadow-xs">
+              🛡️</div>
+          </div>
+          <div class="glass ios-card p-3 sm:p-4 flex justify-between items-center relative overflow-hidden">
             <div class="absolute right-0 top-0 w-16 h-16 bg-pink-400/20 rounded-bl-full -mr-2 -mt-2 pointer-events-none"></div>
             <div>
               <p class="text-gray-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-0.5">Spare parts</p>
@@ -1142,17 +1152,8 @@
               class="w-10 h-10 bg-pink-100/80 dark:bg-pink-950/50 rounded-xl flex items-center justify-center text-xl shadow-xs">
               ⚙️</div>
           </div>
-          <div class="glass ios-card p-3 sm:p-4 flex justify-between items-center relative overflow-hidden">
-            <div class="absolute right-0 top-0 w-16 h-16 bg-indigo-400/20 rounded-bl-full -mr-2 -mt-2 pointer-events-none"></div>
-            <div>
-              <p class="text-gray-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider mb-0.5">Installation</p>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-indigo-400" id="cardInstallations">0</h2>
-            </div>
-            <div
-              class="w-10 h-10 bg-indigo-100/80 dark:bg-indigo-950/50 rounded-xl flex items-center justify-center text-xl shadow-xs">
-              📦</div>
-          </div>
           <div class="glass ios-card p-3 sm:p-4 flex justify-between items-center relative overflow-hidden cursor-pointer hover:bg-red-50/50 dark:hover:bg-red-950/30 transition-colors col-span-2 sm:col-span-1"
+            role="button" tabindex="0" aria-label="View upcoming next 90 days maintenance schedule"
             onclick="openUpcomingModal()">
             <div class="absolute right-0 top-0 w-16 h-16 bg-red-400/20 rounded-bl-full -mr-2 -mt-2 pointer-events-none"></div>
             <div>
@@ -1168,7 +1169,7 @@
         <div class="glass ios-card p-4 sm:p-6 md:p-8">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3 sm:gap-4">
             <h3 class="text-lg sm:text-xl font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
-              <span class="bg-blue-500  w-2 h-6 rounded-full inline-block"></span><font color="grey">Schedule & Tasks</font>
+              <span class="bg-blue-500 w-2 h-6 rounded-full inline-block"></span><span>Schedule &amp; Tasks</span>
             </h3>
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
@@ -1216,43 +1217,44 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="glass ios-card p-6 lg:col-span-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="glass ios-card p-6 lg:col-span-7">
             <div>
               <h3 class="text-lg font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
                 <span class="w-2 h-5 bg-blue-500 rounded-full inline-block"></span>
                 Monthly Activity
               </h3>
               <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5 mb-4">
-                Total maintenance, calibration, and repair activities logged per month over the year.
+                Total maintenance, calibration, PM, spare parts, and installation activities logged per month.
               </p>
             </div>
-            <div class="h-72"><canvas id="monthlyChart"></canvas></div>
+            <div style="height: 360px;"><canvas id="monthlyChart"></canvas></div>
           </div>
-          <div class="glass ios-card p-6">
+          <div class="glass ios-card p-6 lg:col-span-5">
             <div>
               <h3 class="text-lg font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
                 <span class="w-2 h-5 bg-indigo-500 rounded-full inline-block"></span>
                 Type Split
               </h3>
               <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5 mb-4">
-                Proportion of task categories: Calibration, Preventive Maintenance, and Repair.
+                Proportion of task categories: Repair, Calibration, Preventive Maintenance, Spare parts, and Installation.
               </p>
             </div>
-            <div class="h-72 flex justify-center"><canvas id="typeChart"></canvas></div>
+            <div style="height: 360px;" class="flex justify-center"><canvas id="typeChart"></canvas></div>
           </div>
         </div>
         <div class="glass ios-card p-6">
-          <div>
+          <div class="flex justify-between items-center mb-1">
             <h3 class="text-lg font-bold text-gray-800 dark:text-slate-100 flex items-center gap-2">
               <span class="w-2 h-5 bg-emerald-500 rounded-full inline-block"></span>
               Location Distribution
             </h3>
-            <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5 mb-4">
-              Distribution of service records across laboratory facilities and buildings.
-            </p>
+            <span class="text-xs text-gray-400 font-medium">Records &amp; Share</span>
           </div>
-          <div class="h-64"><canvas id="locationChart"></canvas></div>
+          <p class="text-xs text-gray-500 dark:text-slate-400 mt-0.5 mb-4">
+            Distribution of service records across laboratory facilities and buildings.
+          </p>
+          <div id="locationChartWrap" style="height: 320px;"><canvas id="locationChart"></canvas></div>
         </div>
 
         <div class="glass ios-card p-4 sm:p-6 mt-6">
@@ -3385,15 +3387,29 @@ function loadDashboard() {
       updateDashboard();
     }
 
+    function normalizeCareType(r) {
+      const t = String((r && r.type) || '').trim().toLowerCase();
+      if (t === 'repair') return 'repair';
+      if (t === 'pm' || t === 'preventive maintenance' || t === 'preventive') return 'pm';
+      if (t === 'spare_parts' || t === 'spare parts' || t.includes('spare')) return 'spare_parts';
+      if (t === 'installation' || t.includes('install')) return 'installation';
+      if (t === 'calibration' || t.includes('calib')) return 'calibration';
+      return 'other';
+    }
+
     function updateDashboardCards(data) {
       const sourceData = (data || records).filter(isCareRecordActive);
 
-      document.getElementById('cardTotalRecords').innerText = sourceData.length;
-      document.getElementById('cardRepairs').innerText = sourceData.filter(r => r.type === 'repair').length;
-      document.getElementById('cardCalibrations').innerText = sourceData.filter(r => r.type === 'calibration').length;
-      document.getElementById('cardSpareParts').innerText = sourceData.filter(r => r.type === 'spare_parts').length;
-      const cardInst = document.getElementById('cardInstallations');
-      if (cardInst) cardInst.innerText = sourceData.filter(r => r.type === 'installation' || (r.type || '').toLowerCase().includes('install')).length;
+      const elTotal = document.getElementById('cardTotalRecords');
+      const elRep = document.getElementById('cardRepairs');
+      const elCal = document.getElementById('cardCalibrations');
+      const elPM = document.getElementById('cardPM');
+      const elSpare = document.getElementById('cardSpareParts');
+      if (elTotal) elTotal.innerText = sourceData.length;
+      if (elRep) elRep.innerText = sourceData.filter(r => normalizeCareType(r) === 'repair').length;
+      if (elCal) elCal.innerText = sourceData.filter(r => normalizeCareType(r) === 'calibration').length;
+      if (elPM) elPM.innerText = sourceData.filter(r => normalizeCareType(r) === 'pm').length;
+      if (elSpare) elSpare.innerText = sourceData.filter(r => normalizeCareType(r) === 'spare_parts').length;
 
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -3682,7 +3698,7 @@ function loadDashboard() {
                   ${model ? `<span class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.2 rounded border border-teal-200">🏷️ ${escapeHtml(model)}</span>` : ''}
                   ${dateRangeLabel}
                 </div>
-                <div class="text-[10px] text-gray-500 font-medium">📍 ${escapeHtml(i.building || 'N/A')} | 🏢 ${escapeHtml(i.technicians[0] || '-')}</div>
+                <div class="text-[10px] text-gray-500 font-medium">📍 ${escapeHtml(i.building || 'N/A')} | 🏢 ${escapeHtml((i.technicians && i.technicians[0]) || i.technician || '-')}</div>
               </div>
             </div>
             <div class="text-[10px] font-bold uppercase tracking-wide border px-2 py-1 rounded-md ${statusColor}">
@@ -4178,10 +4194,72 @@ function loadDashboard() {
     let _lastCpChartSig = null;
     let _cpDataLabelsRegistered = false;
 
+    const monthlyStackTotalPlugin = {
+      id: 'monthlyStackTotal',
+      afterDatasetsDraw(chart) {
+        const { ctx, data, scales } = chart;
+        if (!scales || !scales.x || !scales.y) return;
+        const isDark = document.documentElement.classList.contains('dark');
+        const totals = (data.labels || []).map((_, idx) => {
+          let sum = 0;
+          data.datasets.forEach((ds, dsIdx) => {
+            if (chart.isDatasetVisible(dsIdx)) sum += Number(ds.data[idx]) || 0;
+          });
+          return sum;
+        });
+        ctx.save();
+        ctx.font = "700 11px 'Inter', sans-serif";
+        ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        totals.forEach((total, idx) => {
+          if (total <= 0) return;
+          const x = scales.x.getPixelForValue(idx);
+          const y = scales.y.getPixelForValue(total);
+          ctx.fillText(String(total), x, y - 5);
+        });
+        ctx.restore();
+      }
+    };
+
+    const costStackTotalPlugin = {
+      id: 'costStackTotal',
+      afterDatasetsDraw(chart) {
+        const { ctx, data, scales } = chart;
+        if (!scales || !scales.x || !scales.y) return;
+        const isDark = document.documentElement.classList.contains('dark');
+        const totals = (data.labels || []).map((_, idx) => {
+          let sum = 0;
+          data.datasets.forEach((ds, dsIdx) => {
+            if (chart.isDatasetVisible(dsIdx)) sum += Number(ds.data[idx]) || 0;
+          });
+          return sum;
+        });
+        ctx.save();
+        ctx.font = "700 11px 'Inter', sans-serif";
+        ctx.fillStyle = isDark ? '#e2e8f0' : '#0f172a';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        totals.forEach((total, idx) => {
+          if (total <= 0) return;
+          const x = scales.x.getPixelForValue(total);
+          const y = scales.y.getPixelForValue(idx);
+          ctx.fillText('฿' + formatCurrency(Math.round(total)), x + 8, y);
+        });
+        ctx.restore();
+      }
+    };
+
     function renderCharts(data, force = false) {
+      if (typeof Chart === 'undefined') return;
       const sourceData = (data || records).filter(isCareRecordActive);
+      const isDark = document.documentElement.classList.contains('dark');
+      const tickColor = isDark ? '#cbd5e1' : '#334155';
+      const mutedTickColor = isDark ? '#94a3b8' : '#64748b';
+      const gridColor = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.07)';
 
       const sig = JSON.stringify({
+        dark: isDark,
         limit: typeof costChartLimit === 'number' ? costChartLimit : 10,
         blds: (buildings || []).map(b => b.name),
         recs: sourceData.map(r => `${r.id}:${r.type}:${r.service_date}:${r.building}:${r.equipment_name}:${r.maintenance_cost}:${r.calendar_status}:${r.updatedAt || ''}`).sort()
@@ -4197,7 +4275,7 @@ function loadDashboard() {
         _cpDataLabelsRegistered = true;
       }
       Chart.defaults.font.family = "'Inter', sans-serif";
-      Chart.defaults.color = '#6b7280';
+      Chart.defaults.color = mutedTickColor;
 
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const repairData = new Array(12).fill(0);
@@ -4210,33 +4288,25 @@ function loadDashboard() {
         const d = new Date(r.service_date);
         const m = d.getMonth();
         if (isNaN(m)) return;
-        if (r.type === 'repair') repairData[m]++;
-        else if (r.type === 'pm') pmData[m]++;
-        else if (r.type === 'spare_parts') spareData[m]++;
-        else if (r.type === 'installation') installData[m]++;
-        else calibData[m]++;
+        const nt = normalizeCareType(r);
+        if (nt === 'repair') repairData[m]++;
+        else if (nt === 'pm') pmData[m]++;
+        else if (nt === 'spare_parts') spareData[m]++;
+        else if (nt === 'installation') installData[m]++;
+        else if (nt === 'calibration') calibData[m]++;
       });
 
-      const commonLabelOptions = {
-        color: '#4b5563',
-        font: { weight: 'bold', size: 10 },
-        formatter: (value) => value > 0 ? value : '',
-        anchor: 'end',
-        align: 'top',
-        offset: 2
-      };
-
       const monthlyDatasets = [
-        { label: 'Repairs', data: repairData, backgroundColor: 'rgba(251, 146, 60, 0.85)', borderRadius: 4 },
-        { label: 'Calibrations', data: calibData, backgroundColor: 'rgba(192, 132, 252, 0.85)', borderRadius: 4 },
-        { label: 'PM', data: pmData, backgroundColor: 'rgba(20, 184, 166, 0.85)', borderRadius: 4 },
-        { label: 'Spare parts', data: spareData, backgroundColor: 'rgba(236, 72, 153, 0.85)', borderRadius: 4 },
-        { label: 'Installation', data: installData, backgroundColor: 'rgba(99, 102, 241, 0.85)', borderRadius: 4 }
+        { label: 'Repairs', data: repairData, backgroundColor: 'rgba(251, 146, 60, 0.88)', borderRadius: 4 },
+        { label: 'Calibrations', data: calibData, backgroundColor: 'rgba(192, 132, 252, 0.88)', borderRadius: 4 },
+        { label: 'PM', data: pmData, backgroundColor: 'rgba(20, 184, 166, 0.88)', borderRadius: 4 },
+        { label: 'Spare parts', data: spareData, backgroundColor: 'rgba(236, 72, 153, 0.88)', borderRadius: 4 },
+        { label: 'Installation', data: installData, backgroundColor: 'rgba(99, 102, 241, 0.88)', borderRadius: 4 }
       ];
 
       const monthlyCanvas = document.getElementById('monthlyChart');
       if (monthlyCanvas) {
-        if (charts.monthly && charts.monthly.canvas === monthlyCanvas) {
+        if (charts.monthly && charts.monthly.canvas === monthlyCanvas && charts.monthly.$isDark === isDark) {
           charts.monthly.data.labels = months;
           monthlyDatasets.forEach((ds, idx) => {
             if (charts.monthly.data.datasets[idx]) {
@@ -4249,86 +4319,219 @@ function loadDashboard() {
           charts.monthly = new Chart(monthlyCanvas, {
             type: 'bar',
             data: { labels: months, datasets: monthlyDatasets },
+            plugins: [monthlyStackTotalPlugin],
             options: {
-              responsive: true, maintainAspectRatio: false,
+              responsive: true,
+              maintainAspectRatio: false,
+              layout: { padding: { top: 28, right: 8, bottom: 4, left: 4 } },
               scales: {
-                y: { stacked: true, beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } },
-                x: { stacked: true, grid: { display: false } }
+                y: {
+                  stacked: true,
+                  beginAtZero: true,
+                  grace: '16%',
+                  ticks: { precision: 0, color: mutedTickColor, font: { size: 11 } },
+                  grid: { color: gridColor }
+                },
+                x: {
+                  stacked: true,
+                  ticks: { color: tickColor, font: { size: 11, weight: '600' } },
+                  grid: { display: false }
+                }
               },
               animation: { duration: 280 },
               plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { color: tickColor, boxWidth: 12, padding: 12, font: { size: 11, weight: '600' } }
+                },
                 datalabels: {
-                  ...commonLabelOptions,
+                  display: (ctx) => {
+                    const val = Number(ctx.dataset.data[ctx.dataIndex]) || 0;
+                    if (val <= 0) return false;
+                    const el = ctx.chart.getDatasetMeta(ctx.datasetIndex)?.data?.[ctx.dataIndex];
+                    return !el || Math.abs(el.height || 0) >= 18;
+                  },
                   color: '#ffffff',
                   anchor: 'center',
                   align: 'center',
                   offset: 0,
+                  clamp: true,
                   font: { weight: 'bold', size: 10 },
-                  textShadowColor: 'rgba(0, 0, 0, 0.4)',
-                  textShadowBlur: 2
+                  textShadowColor: 'rgba(0, 0, 0, 0.45)',
+                  textShadowBlur: 3,
+                  formatter: (value) => value > 0 ? String(value) : ''
                 }
               }
             }
           });
+          charts.monthly.$isDark = isDark;
         }
       }
 
-      const totalRepairs = sourceData.filter(r => r.type === 'repair').length;
-      const totalCalibs = sourceData.filter(r => r.type === 'calibration').length;
-      const totalPM = sourceData.filter(r => r.type === 'pm').length;
-      const totalSpare = sourceData.filter(r => r.type === 'spare_parts').length;
-      const totalInstall = sourceData.filter(r => r.type === 'installation' || (r.type || '').toLowerCase().includes('install')).length;
-      const totalAll = totalRepairs + totalCalibs + totalPM + totalSpare + totalInstall;
+      const totalRepairs = sourceData.filter(r => normalizeCareType(r) === 'repair').length;
+      const totalCalibs = sourceData.filter(r => normalizeCareType(r) === 'calibration').length;
+      const totalPM = sourceData.filter(r => normalizeCareType(r) === 'pm').length;
+      const totalSpare = sourceData.filter(r => normalizeCareType(r) === 'spare_parts').length;
+      const totalInstall = sourceData.filter(r => normalizeCareType(r) === 'installation').length;
 
       const typeCanvas = document.getElementById('typeChart');
       if (typeCanvas) {
         const typeDataArr = [totalRepairs, totalCalibs, totalPM, totalSpare, totalInstall];
-        if (charts.type && charts.type.canvas === typeCanvas) {
+        const typeFormatter = (value, ctx) => {
+          const vals = (ctx && ctx.dataset && Array.isArray(ctx.dataset.data)) ? ctx.dataset.data : [];
+          const sum = vals.reduce((acc, n) => acc + (Number(n) || 0), 0);
+          if (!value || !sum) return '';
+          return `${value} (${((value / sum) * 100).toFixed(1)}%)`;
+        };
+        if (charts.type && charts.type.canvas === typeCanvas && charts.type.$isDark === isDark) {
           charts.type.data.datasets[0].data = typeDataArr;
-          charts.type.options.plugins.datalabels.formatter = (value) => (value === 0 || totalAll === 0) ? '' : ((value / totalAll) * 100).toFixed(1) + '%';
           charts.type.update('none');
         } else {
           if (charts.type) charts.type.destroy();
           charts.type = new Chart(typeCanvas, {
             type: 'doughnut',
-            data: { labels: ['Repair', 'Calibration', 'PM', 'Spare parts', 'Installation'], datasets: [{ data: typeDataArr, backgroundColor: ['#fb923c', '#c084fc', '#14b8a6', '#ec4899', '#6366f1'], borderWidth: 0 }] },
+            data: {
+              labels: ['Repair', 'Calibration', 'PM', 'Spare parts', 'Installation'],
+              datasets: [{
+                data: typeDataArr,
+                backgroundColor: ['#fb923c', '#c084fc', '#14b8a6', '#ec4899', '#6366f1'],
+                borderWidth: 2,
+                borderColor: isDark ? '#0f172a' : '#ffffff'
+              }]
+            },
             options: {
-              responsive: true, maintainAspectRatio: false, cutout: '60%', animation: { duration: 280 },
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '54%',
+              layout: { padding: { top: 8, bottom: 6, left: 8, right: 8 } },
+              animation: { duration: 280 },
               plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: {
+                    color: tickColor,
+                    padding: 10,
+                    boxWidth: 11,
+                    font: { size: 11, weight: '600' },
+                    generateLabels: (chart) => {
+                      const ds = chart.data.datasets[0];
+                      const vals = ds.data || [];
+                      const sum = vals.reduce((acc, n) => acc + (Number(n) || 0), 0);
+                      return (chart.data.labels || []).map((lbl, idx) => {
+                        const v = Number(vals[idx]) || 0;
+                        const pct = sum > 0 ? ((v / sum) * 100).toFixed(1) : '0.0';
+                        return {
+                          text: `${lbl}: ${v} (${pct}%)`,
+                          fillStyle: ds.backgroundColor[idx],
+                          strokeStyle: ds.backgroundColor[idx],
+                          fontColor: tickColor,
+                          hidden: !chart.getDataVisibility(idx),
+                          index: idx
+                        };
+                      });
+                    }
+                  }
+                },
                 datalabels: {
-                  color: '#ffffff', font: { weight: 'bold', size: 12 },
-                  formatter: (value) => (value === 0 || totalAll === 0) ? '' : ((value / totalAll) * 100).toFixed(1) + '%'
+                  display: 'auto',
+                  clamp: true,
+                  color: '#ffffff',
+                  backgroundColor: 'rgba(15, 23, 42, 0.74)',
+                  borderRadius: 6,
+                  padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                  font: { weight: 'bold', size: 10 },
+                  formatter: typeFormatter
                 }
               }
             }
           });
+          charts.type.$isDark = isDark;
         }
       }
 
-      const locLabels = buildings.map(b => b.name.split(' '));
-      const locData = locLabels.map((nameArr, index) => sourceData.filter(r => r.building === buildings[index].name).length);
+      const locCountsMap = new Map();
+      (buildings || []).forEach(b => {
+        if (b && b.name) locCountsMap.set(b.name, 0);
+      });
+      sourceData.forEach(r => {
+        const bName = (r.building || '').trim() || 'Unassigned';
+        locCountsMap.set(bName, (locCountsMap.get(bName) || 0) + 1);
+      });
+      const locEntries = Array.from(locCountsMap.entries())
+        .filter(([_, count]) => count > 0 || (buildings || []).length <= 12)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en', { numeric: true }));
+      const locLabels = locEntries.length ? locEntries.map(x => x[0]) : ['No Data'];
+      const locData = locEntries.length ? locEntries.map(x => x[1]) : [0];
+
+      const locWrap = document.getElementById('locationChartWrap');
+      if (locWrap) {
+        locWrap.style.height = `${Math.max(300, locLabels.length * 36 + 64)}px`;
+      }
 
       const locCanvas = document.getElementById('locationChart');
       if (locCanvas) {
-        if (charts.loc && charts.loc.canvas === locCanvas) {
+        const locFormatter = (val, ctx) => {
+          const n = Number(val) || 0;
+          if (n <= 0) return '';
+          const arr = (ctx && ctx.dataset && Array.isArray(ctx.dataset.data)) ? ctx.dataset.data : [];
+          const sum = arr.reduce((acc, x) => acc + (Number(x) || 0), 0);
+          const pct = sum > 0 ? Math.round((n / sum) * 100) : 0;
+          return `${n} (${pct}%)`;
+        };
+        if (charts.loc && charts.loc.canvas === locCanvas && charts.loc.$isDark === isDark && charts.loc.options?.indexAxis === 'y') {
           charts.loc.data.labels = locLabels;
           charts.loc.data.datasets[0].data = locData;
+          charts.loc.resize();
           charts.loc.update('none');
         } else {
           if (charts.loc) charts.loc.destroy();
           charts.loc = new Chart(locCanvas, {
             type: 'bar',
-            data: { labels: locLabels, datasets: [{ label: 'Items', data: locData, backgroundColor: '#60a5fa', borderRadius: 6 }] },
+            data: {
+              labels: locLabels,
+              datasets: [{
+                label: 'Records',
+                data: locData,
+                backgroundColor: '#3b82f6',
+                hoverBackgroundColor: '#2563eb',
+                borderRadius: 6,
+                maxBarThickness: 24
+              }]
+            },
             options: {
-              responsive: true, maintainAspectRatio: false,
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              layout: { padding: { top: 6, right: 78, bottom: 4, left: 4 } },
               scales: {
-                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-                y: { grid: { color: 'rgba(0,0,0,0.05)' } }
+                x: {
+                  beginAtZero: true,
+                  grace: '16%',
+                  ticks: { precision: 0, color: mutedTickColor, font: { size: 11 } },
+                  grid: { color: gridColor }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: 11, weight: '600' }, autoSkip: false }
+                }
               },
               animation: { duration: 280 },
-              plugins: { datalabels: commonLabelOptions }
+              plugins: {
+                legend: { display: false },
+                datalabels: {
+                  anchor: 'end',
+                  align: 'right',
+                  offset: 6,
+                  clip: false,
+                  clamp: true,
+                  color: tickColor,
+                  font: { weight: 'bold', size: 11 },
+                  formatter: locFormatter
+                }
+              }
             }
           });
+          charts.loc.$isDark = isDark;
         }
       }
 
@@ -4336,7 +4539,7 @@ function loadDashboard() {
       sourceData.forEach(r => {
         const eqName = r.equipment_name || 'Unknown';
         const cost = parseFloat(r.maintenance_cost) || 0;
-        const type = (r.type || '').toLowerCase();
+        const type = normalizeCareType(r);
 
         if (!equipCostMap.has(eqName)) {
           equipCostMap.set(eqName, {
@@ -4354,8 +4557,8 @@ function loadDashboard() {
         if (type === 'repair') entry.repair += cost;
         else if (type === 'calibration') entry.calibration += cost;
         else if (type === 'pm') entry.pm += cost;
-        else if (type === 'spare_parts' || type === 'spare parts') entry.spare_parts += cost;
-        else if (type === 'installation' || type.includes('install')) entry.installation += cost;
+        else if (type === 'spare_parts') entry.spare_parts += cost;
+        else if (type === 'installation') entry.installation += cost;
         entry.total += cost;
       });
 
@@ -4385,12 +4588,13 @@ function loadDashboard() {
 
       const chartContainer = document.getElementById('costChartContainer');
       if (chartContainer) {
-        const targetHeight = Math.max(340, displayList.length * 36 + 60);
+        const targetHeight = Math.max(380, displayList.length * 42 + 84);
         chartContainer.style.height = `${targetHeight}px`;
       }
 
       const labels = displayList.map(item => {
-        return (item.model && item.model !== '-') ? `${item.name} (${item.model})` : item.name;
+        const full = (item.model && item.model !== '-') ? `${item.name} (${item.model})` : item.name;
+        return full.length > 34 ? full.slice(0, 33) + '…' : full;
       });
 
       const costRepair = displayList.map(item => item.repair);
@@ -4400,28 +4604,40 @@ function loadDashboard() {
       const costInstall = displayList.map(item => item.installation);
 
       const costDatasets = [
-        { label: 'Repair', data: costRepair, backgroundColor: '#fb923c', borderRadius: 4 },
-        { label: 'Calibration', data: costCalib, backgroundColor: '#c084fc', borderRadius: 4 },
-        { label: 'PM', data: costPM, backgroundColor: '#14b8a6', borderRadius: 4 },
-        { label: 'Spare parts', data: costSpare, backgroundColor: '#ec4899', borderRadius: 4 },
-        { label: 'Installation', data: costInstall, backgroundColor: '#6366f1', borderRadius: 4 }
+        { label: 'Repair', data: costRepair, backgroundColor: '#fb923c', borderRadius: 4, maxBarThickness: 26 },
+        { label: 'Calibration', data: costCalib, backgroundColor: '#c084fc', borderRadius: 4, maxBarThickness: 26 },
+        { label: 'PM', data: costPM, backgroundColor: '#14b8a6', borderRadius: 4, maxBarThickness: 26 },
+        { label: 'Spare parts', data: costSpare, backgroundColor: '#ec4899', borderRadius: 4, maxBarThickness: 26 },
+        { label: 'Installation', data: costInstall, backgroundColor: '#6366f1', borderRadius: 4, maxBarThickness: 26 }
       ];
 
       const costCanvas = document.getElementById('costChart');
       if (costCanvas) {
-        if (charts.cost && charts.cost.canvas === costCanvas) {
+        const costTooltipAfterBody = (items) => {
+          if (!items || items.length === 0) return '';
+          const idx = items[0].dataIndex;
+          const list = (items[0].chart && items[0].chart.$displayList) || [];
+          const item = list[idx];
+          return item ? `--------------------\nTotal: ฿${item.total.toLocaleString()}` : '';
+        };
+        const costTooltipTitle = (items) => {
+          if (!items || items.length === 0) return '';
+          const idx = items[0].dataIndex;
+          const list = (items[0].chart && items[0].chart.$displayList) || [];
+          const item = list[idx];
+          if (!item) return items[0]?.label || '';
+          return (item.model && item.model !== '-') ? `${item.name} (${item.model})` : item.name;
+        };
+
+        if (charts.cost && charts.cost.canvas === costCanvas && charts.cost.$isDark === isDark) {
           charts.cost.data.labels = labels;
           costDatasets.forEach((ds, idx) => {
             if (charts.cost.data.datasets[idx]) {
               charts.cost.data.datasets[idx].data = ds.data;
             }
           });
-          charts.cost.options.plugins.tooltip.callbacks.afterBody = function (items) {
-            if (!items || items.length === 0) return '';
-            const idx = items[0].dataIndex;
-            const item = displayList[idx];
-            return item ? `--------------------\nTotal: ฿${item.total.toLocaleString()}` : '';
-          };
+          charts.cost.$displayList = displayList;
+          charts.cost.resize();
           charts.cost.update('none');
         } else {
           if (charts.cost) charts.cost.destroy();
@@ -4431,16 +4647,20 @@ function loadDashboard() {
               labels: labels,
               datasets: costDatasets
             },
+            plugins: [costStackTotalPlugin],
             options: {
               indexAxis: 'y',
               responsive: true,
               maintainAspectRatio: false,
+              layout: { padding: { top: 8, right: 98, bottom: 4, left: 4 } },
               scales: {
                 x: {
                   stacked: true,
                   beginAtZero: true,
-                  grid: { color: 'rgba(0,0,0,0.06)' },
+                  grace: '12%',
+                  grid: { color: gridColor },
                   ticks: {
+                    color: mutedTickColor,
                     callback: (val) => '฿' + (val >= 1000 ? (val / 1000).toLocaleString() + 'k' : val)
                   }
                 },
@@ -4448,6 +4668,7 @@ function loadDashboard() {
                   stacked: true,
                   grid: { display: false },
                   ticks: {
+                    color: tickColor,
                     font: { size: 11, weight: '600' },
                     autoSkip: false
                   }
@@ -4455,35 +4676,42 @@ function loadDashboard() {
               },
               animation: { duration: 280 },
               plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: { color: tickColor, boxWidth: 12, padding: 12, font: { size: 11, weight: '600' } }
+                },
                 tooltip: {
                   callbacks: {
+                    title: costTooltipTitle,
                     label: function (ctx) {
                       const val = ctx.parsed.x || 0;
                       if (val <= 0) return null;
                       return `${ctx.dataset.label}: ฿${val.toLocaleString()}`;
                     },
-                    afterBody: function (items) {
-                      if (!items || items.length === 0) return '';
-                      const idx = items[0].dataIndex;
-                      const item = displayList[idx];
-                      return item ? `--------------------\nTotal: ฿${item.total.toLocaleString()}` : '';
-                    }
+                    afterBody: costTooltipAfterBody
                   }
                 },
                 datalabels: {
                   display: function (ctx) {
-                    const val = ctx.dataset.data[ctx.dataIndex] || 0;
-                    return val >= 10000;
+                    const val = Number(ctx.dataset.data[ctx.dataIndex]) || 0;
+                    if (val <= 0) return false;
+                    const el = ctx.chart.getDatasetMeta(ctx.datasetIndex)?.data?.[ctx.dataIndex];
+                    return !el || Math.abs(el.width || 0) >= 42;
                   },
                   color: '#ffffff',
-                  font: { weight: 'bold', size: 9 },
-                  formatter: (val) => val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val,
+                  font: { weight: 'bold', size: 10 },
+                  textShadowColor: 'rgba(0, 0, 0, 0.45)',
+                  textShadowBlur: 3,
+                  formatter: (val) => val >= 1000 ? (val / 1000).toFixed(val >= 10000 ? 0 : 1) + 'k' : String(Math.round(val)),
                   anchor: 'center',
-                  align: 'center'
+                  align: 'center',
+                  clamp: true
                 }
               }
             }
           });
+          charts.cost.$isDark = isDark;
+          charts.cost.$displayList = displayList;
         }
       }
     }
@@ -4510,7 +4738,7 @@ function loadDashboard() {
         activeBtn.classList.add(...activeClasses);
       }
 
-      renderCharts(null, true);
+      renderCharts(getDashboardFilteredRecords(false), true);
     }
 
     let recordsSortColumn = null;
@@ -6990,7 +7218,7 @@ function loadDashboard() {
         r.type === 'repair' ? 'Repair' : (r.type === 'calibration' ? 'Calibration' : (r.type === 'spare_parts' ? 'Spare parts' : (r.type === 'installation' ? 'Installation' : 'PM'))),
         r.service_date,
         r.maintenance_cost ? parseFloat(r.maintenance_cost).toLocaleString() : '-',
-        r.technicians[0] || '',
+        (r.technicians && r.technicians[0]) || r.technician || '',
         r.reporter || '',
         r.calendar_status === 'complete' ? 'Complete' : (r.calendar_status === 'cancelled' ? 'Cancelled' : 'Pending')
       ]);
@@ -7011,7 +7239,7 @@ function loadDashboard() {
         "Date": r.service_date,
         "Next Due": r.next_service_date || '-',
         "Cost": parseFloat(r.maintenance_cost || 0),
-        "Provider": r.technicians[0] || '',
+        "Provider": (r.technicians && r.technicians[0]) || r.technician || '',
         "Reporter": r.reporter || '',
         "Status": r.calendar_status,
         "PO File": r.po_file || ''
