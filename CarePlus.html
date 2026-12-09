@@ -2313,10 +2313,13 @@
             role: v.role
           }));
         }
-        if (Array.isArray(state.records) && state.records.length > 0) {
-          records = state.records;
+        const delRecSet = new Set((Array.isArray(state.deletedRecordIds) ? state.deletedRecordIds : []).map(x => String(x || '').trim()).filter(Boolean));
+        if (Array.isArray(state.records) && (state.records.length > 0 || delRecSet.size > 0)) {
+          records = state.records.filter(r => r && !r.deleted && !delRecSet.has(String(r.id).trim()));
         } else if ((!records || records.length === 0) && Array.isArray(_backupData.records) && _backupData.records.length > 0) {
-          records = JSON.parse(JSON.stringify(_backupData.records));
+          records = JSON.parse(JSON.stringify(_backupData.records)).filter(r => r && !delRecSet.has(String(r.id).trim()));
+        } else if (Array.isArray(state.records)) {
+          records = [];
         }
         if (Array.isArray(records) && records.length > 1) {
           const seenRec = new Map();
@@ -5045,7 +5048,13 @@ function loadDashboard() {
           return recordsSortDirection === 'asc' ? cmp : -cmp;
         });
       } else {
-        filteredRecords.sort((a, b) => (b.id || 0) - (a.id || 0));
+        const getLatestRecTs = (r) => {
+          if (!r) return 0;
+          const idNum = Number(r.id) || 0;
+          const updTs = r.updatedAt ? (Date.parse(r.updatedAt) || 0) : 0;
+          return Math.max(idNum, updTs);
+        };
+        filteredRecords.sort((a, b) => getLatestRecTs(b) - getLatestRecTs(a));
       }
 
       currentPage = 1;
@@ -5154,8 +5163,8 @@ function loadDashboard() {
         if (canEdit) {
           actionButtons = `
         <div class="flex items-center justify-center gap-2 opacity-75 sm:opacity-60 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
-          <button onclick="fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit" aria-label="Edit record">✏️</button>
-          <button onclick="deleteRecord('${escapeHtml(String(r.id))}')" class="x-rotate-btn w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center shadow-sm" title="Delete" aria-label="Delete record">✕</button>
+          <button type="button" onclick="event.stopPropagation(); fullEditRecord('${escapeHtml(String(r.id))}')" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-500 flex items-center justify-center transition shadow-sm" title="Edit" aria-label="Edit record">✏️</button>
+          <button type="button" onclick="event.stopPropagation(); deleteRecord('${escapeHtml(String(r.id))}')" class="x-rotate-btn w-8 h-8 rounded-full bg-red-50 hover:bg-red-500 hover:text-white text-red-500 flex items-center justify-center shadow-sm" title="Delete" aria-label="Delete record">✕</button>
         </div>
       `;
         }
@@ -7019,33 +7028,46 @@ function loadDashboard() {
       proceedSave();
     }
     function deleteRecord(id) {
-      const delRec = records.find(r => String(r.id).trim() === String(id).trim());
+      const targetId = String(id || '').trim();
+      if (!targetId) return;
+      const delRec = (records || []).find(r => r && String(r.id).trim() === targetId);
       if (delRec && !canUserEditRecord(delRec)) {
         if (window.LabAlert) LabAlert.error('You do not have permission to delete this record (Creator or Admin only).', 'Access Denied');
         return;
       }
       LabAlert.confirm('Delete maintenance/inspection record?', 'This record cannot be recovered once deleted.', 'Delete Record', 'Cancel').then(async confirmed => {
-        if (confirmed) {
-          records = records.filter(r => String(r.id).trim() !== String(id).trim());
+        if (!confirmed) return;
+        try {
+          records = (records || []).filter(r => r && String(r.id).trim() !== targetId);
           delete poFilesDb[id];
-          delete poFilesDb[String(id)];
-          if (!isNaN(Number(id))) delete poFilesDb[Number(id)];
-          deletePoFileFromIDB(id);
-          if (window.LabFirebase) {
-            await LabFirebase.deleteAttachmentFromCloud(id);
-          }
+          delete poFilesDb[targetId];
+          if (!isNaN(Number(targetId))) delete poFilesDb[Number(targetId)];
+          try { deletePoFileFromIDB(targetId); } catch (e) { }
+
           if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deleteRecordById === 'function') {
-            LabStateBridge.deleteRecordById(id);
+            LabStateBridge.deleteRecordById(targetId);
           } else {
             saveCarePlusState();
           }
+
           _lastCpChartSig = null;
-          addCarePlusAudit('Delete Record', `Deleted record ID:${id}${delRec ? ' - ' + delRec.equipment_name : ''}`);
+          addCarePlusAudit('Delete Record', `Deleted record ID:${targetId}${delRec ? ' - ' + delRec.equipment_name : ''}`);
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.flushSync === 'function') {
+            LabStateBridge.flushSync(true);
+          }
+
           loadRecords();
-          updateDashboard();
-          renderCharts(null, true);
-          renderCalendar();
-          LabAlert.toast('success', 'Record deleted and Dashboard updated');
+          try { updateDashboard(); } catch (e) { console.warn('[CarePlus] updateDashboard after delete:', e); }
+          try { renderCharts(null, true); } catch (e) { console.warn('[CarePlus] renderCharts after delete:', e); }
+          try { renderCalendar(); } catch (e) { console.warn('[CarePlus] renderCalendar after delete:', e); }
+          if (window.LabAlert) LabAlert.toast('success', 'Record deleted and Dashboard updated');
+
+          if (window.LabFirebase && typeof LabFirebase.deleteAttachmentFromCloud === 'function') {
+            LabFirebase.deleteAttachmentFromCloud(targetId).catch(err => console.warn('[CarePlus] Cloud attachment cleanup notice:', err));
+          }
+        } catch (err) {
+          console.error('[CarePlus] deleteRecord error:', err);
+          if (window.LabAlert) LabAlert.error('Failed to delete record. Please try again.', 'Delete Error');
         }
       });
     }

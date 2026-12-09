@@ -695,6 +695,111 @@
       return true;
     },
 
+    cleanupTestDataV1(state) {
+      if (!state || typeof state !== 'object') return false;
+      if (state.patchesApplied && state.patchesApplied.cleanup_test_data_v1) return false;
+
+      const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
+      const testEqNameRe = /^(Care Balance 900|Test Rotavap 50L( Pro)?|New Incubator)$/i;
+      const testBldNameRe = /^(PP2_)?(Care Room X[12]|Room Test (Alpha|Beta))$/i;
+      const testUserRe = /^(cp\.qa@lab\.com|qa\.tester@lab\.com)$/i;
+      const testAuditRe = /Care Room X|Room Test (Alpha|Beta)|Care Balance 900|Test Rotavap 50L|Vendor Test Corp|Reporter QA|cp\.qa@lab\.com|qa\.tester@lab\.com/i;
+
+      state.deletedEquipmentIds = Array.isArray(state.deletedEquipmentIds) ? [...state.deletedEquipmentIds] : [];
+      state.deletedEquipmentAt = { ...(state.deletedEquipmentAt || {}) };
+      const curEq = Array.isArray(state.equipments) ? state.equipments : (Array.isArray(state.equipment) ? state.equipment : []);
+      const removedEqIds = ['EQ-092'];
+      const cleanEq = curEq.filter(e => {
+        if (!e) return false;
+        const isTest = String(e.id || '').trim().toUpperCase() === 'EQ-092' || testEqNameRe.test(String(e.name || '').trim());
+        if (isTest && e.id) removedEqIds.push(String(e.id).trim());
+        return !isTest;
+      });
+      removedEqIds.forEach(rid => {
+        this._eqIdVariants(rid).forEach(v => {
+          if (!state.deletedEquipmentIds.includes(v)) state.deletedEquipmentIds.push(v);
+          state.deletedEquipmentAt[v] = nowMs;
+        });
+      });
+      state.equipments = cleanEq;
+      state.equipment = cleanEq;
+
+      state.deletedBuildingIds = Array.isArray(state.deletedBuildingIds) ? [...state.deletedBuildingIds] : [];
+      state.deletedBuildingAt = { ...(state.deletedBuildingAt || {}) };
+      const removedBldIds = ['1796781631344'];
+      if (Array.isArray(state.buildings)) {
+        state.buildings = state.buildings.filter(b => {
+          if (!b) return false;
+          const isTest = String(b.id) === '1796781631344' || testBldNameRe.test(String(b.name || '').trim());
+          if (isTest && b.id !== undefined && b.id !== null) removedBldIds.push(String(b.id).trim());
+          return !isTest;
+        });
+      }
+      removedBldIds.forEach(bid => {
+        if (!state.deletedBuildingIds.includes(bid)) state.deletedBuildingIds.push(bid);
+        state.deletedBuildingAt[bid] = nowMs;
+      });
+
+      state.deletedUserIds = Array.isArray(state.deletedUserIds) ? [...state.deletedUserIds] : [];
+      state.deletedUserAt = { ...(state.deletedUserAt || {}) };
+      const removedUsrIds = [];
+      if (Array.isArray(state.users)) {
+        state.users = state.users.filter(u => {
+          if (!u) return false;
+          const isTest = testUserRe.test(String(u.username || '').trim());
+          if (isTest && u.id) removedUsrIds.push(String(u.id).trim());
+          return !isTest;
+        });
+      }
+      removedUsrIds.forEach(uid => {
+        if (!state.deletedUserIds.includes(uid)) state.deletedUserIds.push(uid);
+        state.deletedUserAt[uid] = nowMs;
+      });
+
+      if (Array.isArray(state.technicians)) {
+        const hadTestTech = state.technicians.some(t => /^Vendor Test Corp$/i.test(String(t || '').trim()));
+        const cleanTechs = state.technicians.filter(t => t && !/^Vendor Test Corp$/i.test(String(t).trim()));
+        const seenLower = new Set(cleanTechs.map(t => String(t).trim().toLowerCase()));
+        let restoredFromRec = false;
+        (state.records || []).forEach(r => {
+          if (r && !r.deleted && Array.isArray(r.technicians)) {
+            r.technicians.forEach(t => {
+              const name = String(t || '').trim();
+              if (name && !/^Vendor Test Corp$/i.test(name) && !seenLower.has(name.toLowerCase())) {
+                seenLower.add(name.toLowerCase());
+                cleanTechs.push(name);
+                restoredFromRec = true;
+              }
+            });
+          }
+        });
+        if (hadTestTech || restoredFromRec) {
+          state.technicians = cleanTechs;
+          state.techniciansUpdatedAt = nowIso;
+        }
+      }
+
+      if (Array.isArray(state.reporters)) {
+        const cleanReps = state.reporters.filter(r => r && !/^Reporter QA$/i.test(String(r).trim()));
+        if (cleanReps.length !== state.reporters.length) {
+          state.reporters = cleanReps;
+          state.reportersUpdatedAt = nowIso;
+        }
+      }
+
+      if (Array.isArray(state.auditLogs)) {
+        state.auditLogs = state.auditLogs.filter(a => {
+          if (!a) return false;
+          if (String(a.id) === '1796781631344') return false;
+          return !testAuditRe.test(String(a.details || ''));
+        });
+      }
+
+      state.patchesApplied = { ...(state.patchesApplied || {}), cleanup_test_data_v1: nowIso };
+      return true;
+    },
+
     propagateEntityChange(state, type, payload = {}) {
       if (!state || typeof state !== 'object') return state;
       const nowIso = new Date().toISOString();
@@ -1022,7 +1127,8 @@
     deleteRecordById(id) {
       const state = this.getStateInternal();
       let deletedIds = Array.isArray(state.deletedRecordIds) ? [...state.deletedRecordIds] : [];
-      const strId = String(id).trim();
+      const strId = String(id || '').trim();
+      if (!strId) return state;
       if (!deletedIds.includes(strId)) {
         deletedIds.push(strId);
       }
@@ -1034,8 +1140,15 @@
         records: remainingRecords
       };
       const saved = this.saveState(updated);
+      if (window.LabFirebase && typeof LabFirebase.isConfigured === 'function' && LabFirebase.isConfigured()) {
+        try {
+          if (typeof LabFirebase.deleteDocsBatch === 'function') {
+            LabFirebase.deleteDocsBatch('lab_records', [strId]).catch(() => {});
+          }
+        } catch (e) { }
+      }
       if (typeof this.flushSync === 'function') {
-        this.flushSync();
+        this.flushSync(true);
       }
       return saved;
     },
@@ -1261,6 +1374,7 @@
         if (!state || typeof state !== 'object') {
           state = JSON.parse(JSON.stringify(SEED_DATA));
           this.ensureRotavap20LInP16(state);
+          this.cleanupTestDataV1(state);
           this.saveState(state, true);
           return state;
         }
@@ -1365,6 +1479,10 @@
         }
 
         if (this.ensureRotavap20LInP16(state)) {
+          eqList = state.equipments || [];
+          modified = true;
+        }
+        if (this.cleanupTestDataV1(state)) {
           eqList = state.equipments || [];
           modified = true;
         }
@@ -2865,6 +2983,7 @@
     MAX_ENCODED_FILE_BYTES: 3 * 1024 * 1024,
     _syncedBookingHashes: new Map(),
     _syncedRecordHashes: new Map(),
+    _deletedRecordSynced: new Set(),
     _lastMasterHash: '',
     _listenersAttached: false,
     _migrating: false,
@@ -3014,11 +3133,17 @@
         const recCol = this.db.collection('lab_records');
         const recOps = [];
         const liveRecIds = new Set();
+        const deletedRecIds = new Set(
+          (Array.isArray(sanitized.deletedRecordIds) ? sanitized.deletedRecordIds : [])
+            .map(x => String(x || '').trim())
+            .filter(Boolean)
+        );
         for (const r of records) {
           if (!r || r.id == null || r.deleted) continue;
           const idStr = String(r.id).trim();
-          if (!idStr) continue;
+          if (!idStr || deletedRecIds.has(idStr)) continue;
           liveRecIds.add(idStr);
+          this._deletedRecordSynced.delete(idStr);
           const h = this._itemHash(r);
           if (forceFull || this._syncedRecordHashes.get(idStr) !== h) {
             recOps.push({ type: 'set', ref: recCol.doc(idStr), data: { ...r, id: idStr } });
@@ -3029,6 +3154,13 @@
           if (!liveRecIds.has(oldId)) {
             recOps.push({ type: 'delete', ref: recCol.doc(oldId) });
             this._syncedRecordHashes.delete(oldId);
+            this._deletedRecordSynced.add(oldId);
+          }
+        }
+        for (const delId of deletedRecIds) {
+          if (!liveRecIds.has(delId) && !this._deletedRecordSynced.has(delId)) {
+            recOps.push({ type: 'delete', ref: recCol.doc(delId) });
+            this._deletedRecordSynced.add(delId);
           }
         }
 
@@ -3697,9 +3829,13 @@
           const finalAudit = Array.from(audMap.values()).sort((x, y) => new Date(y.timestamp) - new Date(x.timestamp)).slice(0, 300);
 
           const remoteHasRotavapPatch = !!(rm.patchesApplied && rm.patchesApplied.rotavap20L_p16_v2);
+          const remoteHasCleanupPatch = !!(rm.patchesApplied && rm.patchesApplied.cleanup_test_data_v1);
           const mergedPatches = { ...(rm.patchesApplied || {}), ...(current.patchesApplied || {}) };
           if (!remoteHasRotavapPatch) {
             delete mergedPatches.rotavap20L_p16_v2;
+          }
+          if (!remoteHasCleanupPatch) {
+            delete mergedPatches.cleanup_test_data_v1;
           }
           if (Object.keys(mergedPatches).length > Object.keys(rm.patchesApplied || {}).length) {
             cloudNeedsUpdate = true;
@@ -3733,6 +3869,13 @@
           if (LabStateBridge.ensureRotavap20LInP16(merged)) {
             mergedEquip = merged.equipments || [];
             combinedDeletedIds = merged.deletedEquipmentIds || [];
+            cloudNeedsUpdate = true;
+          }
+          if (LabStateBridge.cleanupTestDataV1(merged)) {
+            mergedEquip = merged.equipments || [];
+            combinedDeletedIds = merged.deletedEquipmentIds || [];
+            combinedDeletedBuildingIds = merged.deletedBuildingIds || [];
+            combinedDeletedUserIds = merged.deletedUserIds || [];
             cloudNeedsUpdate = true;
           }
         }

@@ -7392,9 +7392,41 @@
         tbody.innerHTML = '';
 
         const delBkSet = new Set((this.state.deletedBookingIds || []).map(x => String(x)));
+        const getLatestBookingTs = (bk) => {
+          if (!bk) return 0;
+          let maxTs = 0;
+          if (Array.isArray(bk.history)) {
+            bk.history.forEach(h => {
+              if (!h || !h.timestamp) return;
+              if (String(h.by || '').trim().toLowerCase() === 'system') return;
+              const t = Date.parse(h.timestamp);
+              if (!isNaN(t) && t > maxTs) maxTs = t;
+            });
+          }
+          if (bk.createdAt) {
+            const ct = Date.parse(bk.createdAt);
+            if (!isNaN(ct) && ct > maxTs) maxTs = ct;
+          }
+          if (maxTs === 0 && bk.id) {
+            const m = String(bk.id).match(/(\d{13})/);
+            if (m) {
+              const idTs = Number(m[1]);
+              if (isFinite(idTs) && idTs > 1500000000000) maxTs = idTs;
+            }
+          }
+          if (maxTs === 0 && bk.start) {
+            const st = Date.parse(bk.start);
+            if (!isNaN(st)) maxTs = st;
+          }
+          return maxTs;
+        };
         const sorted = [...(this.state.bookings || [])]
           .filter(b => b && !b.deleted && b.status !== 'Deleted' && b.status !== 'Cancelled' && !delBkSet.has(String(b.id)))
-          .sort((a, b) => new Date(b.start) - new Date(a.start));
+          .sort((a, b) => {
+            const diff = getLatestBookingTs(b) - getLatestBookingTs(a);
+            if (diff !== 0) return diff;
+            return (Date.parse(b.start) || 0) - (Date.parse(a.start) || 0);
+          });
 
         let cntBooked = 0, cntInUse = 0, cntFinished = 0;
         sorted.forEach(b => {
@@ -7502,6 +7534,7 @@
         }
 
         const pageInfo = document.getElementById('log-page-info');
+        const pageCurrent = document.getElementById('log-page-current');
         const prevBtn = document.getElementById('log-prev-btn');
         const nextBtn = document.getElementById('log-next-btn');
 
@@ -7509,6 +7542,9 @@
           const startEntry = totalItems === 0 ? 0 : startIndex + 1;
           const endEntry = Math.min(startIndex + pageSize, totalItems);
           pageInfo.textContent = `Showing ${startEntry} - ${endEntry} of ${totalItems} (Page ${this.dataTablePage} of ${totalPages})`;
+        }
+        if (pageCurrent) {
+          pageCurrent.textContent = `${this.dataTablePage} / ${totalPages}`;
         }
         if (prevBtn) prevBtn.disabled = this.dataTablePage <= 1;
         if (nextBtn) nextBtn.disabled = this.dataTablePage >= totalPages;
@@ -8028,6 +8064,7 @@
                 status: finishDetailsData ? 'Finished' : (currentStart.toDate() > nowDt ? 'Booked' : 'InUse'),
                 finishDetails: finishDetailsData || null,
                 deleted: false,
+                createdAt: oldBookingForDiff?.createdAt || nowIso,
                 updatedAt: nowIso,
                 history: historyEntry
               });
@@ -8058,6 +8095,7 @@
         }
 
         this._lastChartSig = null;
+        this.dataTablePage = 1;
         this.saveState();
         if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
           LabStateBridge.flushSync();
@@ -8422,6 +8460,7 @@
         });
 
         this._lastChartSig = null;
+        this.dataTablePage = 1;
         this.saveState();
         if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
           LabStateBridge.flushSync(true);
@@ -8552,6 +8591,7 @@
         });
 
         this._lastChartSig = null;
+        this.dataTablePage = 1;
         this.saveState();
         if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
           LabStateBridge.flushSync(true);
