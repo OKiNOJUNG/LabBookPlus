@@ -499,6 +499,7 @@ html, body {
 }
 
 body {
+    margin: 0;
     font-family: var(--font-sans);
     background-color: var(--color-bg-base);
     color: var(--color-text-main);
@@ -1593,6 +1594,13 @@ div[id$="Modal"].hidden {
     max-width: 820px !important;
 }
 
+#upcomingModal>div {
+    max-width: 620px !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 88vh !important;
+}
+
 .modal-header {
     display: flex;
     align-items: center;
@@ -2422,21 +2430,10 @@ body.theme-careplus {
     box-shadow: 0 4px 12px var(--sys-fab-shadow, rgba(15, 118, 110, 0.35)) !important;
 }
 
-html.lab-fullscreen-active .container,
-html.lab-fullscreen-active #mainApp>div,
-html.lab-fullscreen-active #mainApp>main {
-    max-width: 100% !important;
-    width: 100% !important;
-    padding-left: 0.75rem !important;
-    padding-right: 0.75rem !important;
-}
-
 /* Responsive Breakpoints, Single-Direction Vertical Scroll & Top Bar De-duplication */
 #app,
 #mainApp,
-#app > .container,
 #mainApp > div,
-#mainApp > main,
 .page,
 .ios-card,
 .glass {
@@ -2445,10 +2442,66 @@ html.lab-fullscreen-active #mainApp>main {
 }
 
 #app > .container,
+#mainApp > main {
+    box-sizing: border-box;
+    overflow-x: clip;
+}
+
 #mainApp > div,
-#mainApp > main,
 .page {
     overflow-x: clip;
+}
+
+/* Unified Balanced Page Side Margins (1 step tighter margin than legacy ~80%/1400px framing) */
+@media screen and (min-width: 1024px) {
+    html:not(.lab-fullscreen-active) #app > .container,
+    html:not(.lab-fullscreen-active) #mainApp > main {
+        width: min(88%, 1540px) !important;
+        max-width: 1540px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    html:not(.lab-fullscreen-active) #navbar.navbar-container,
+    html:not(.lab-fullscreen-active) #mainApp > nav {
+        margin-left: 2rem;
+        margin-right: 2rem;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+    html:not(.lab-fullscreen-active) #app > .container,
+    html:not(.lab-fullscreen-active) #mainApp > main {
+        width: 94% !important;
+        max-width: 100% !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #app > .container,
+    #mainApp > main {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Fullscreen override placed after responsive rules so fullscreen expands cleanly */
+html.lab-fullscreen-active #app > .container,
+html.lab-fullscreen-active .container,
+html.lab-fullscreen-active #mainApp > div,
+html.lab-fullscreen-active #mainApp > main,
+body.lab-fullscreen-active #app > .container,
+body.lab-fullscreen-active #mainApp > main {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
 }
 
 /* Preserve horizontal scrolling strictly for Data Tables */

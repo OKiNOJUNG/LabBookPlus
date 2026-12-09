@@ -910,7 +910,7 @@
       </div>
     </nav>
 
-    <main id="main-content" role="main" class="flex-1 w-full max-w-[98%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main id="main-content" role="main" class="flex-1 w-full mx-auto px-4 sm:px-6 lg:px-5 py-8">
       <h1 class="sr-only">MPIR Lab Care+ Maintenance &amp; Calibration Suite</h1>
 
       <div id="dashboardPage" class="page space-y-8">
@@ -2405,11 +2405,7 @@
       if (typeof LabStateBridge.deduplicateEquipments === 'function') {
         equipment = LabStateBridge.deduplicateEquipments(equipment);
       }
-      const deletedList = prevState.deletedEquipmentIds || [];
       const deletedRecordList = prevState.deletedRecordIds || [];
-      if (Array.isArray(deletedList) && deletedList.length > 0 && typeof LabStateBridge.isEquipmentDeleted === 'function') {
-        equipment = equipment.filter(e => !LabStateBridge.isEquipmentDeleted(e, deletedList));
-      }
       if (Array.isArray(deletedRecordList) && deletedRecordList.length > 0) {
         records = (records || []).filter(r => r && !deletedRecordList.includes(String(r.id).trim()));
       }
@@ -2424,7 +2420,6 @@
         equipments: equipment,
         buildings,
         auditLogs: auditList,
-        deletedEquipmentIds: deletedList,
         deletedRecordIds: deletedRecordList,
         ...extraOverrides
       });
@@ -3840,7 +3835,7 @@ function loadDashboard() {
           <button type="button" onclick="openAddRecordForDate('${escapeHtml(dateStr)}')"
             class="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 shadow-sm hover:shadow transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-plus text-[11px]"></i>
-            <span>+ Add Record for This Date</span>
+            <span>Add Record for This Date</span>
           </button>`;
       }
 
@@ -5925,18 +5920,21 @@ function loadDashboard() {
             const disp = document.getElementById('userDisplay');
             if (disp) disp.textContent = u.name;
           }
+          if (window.LabStateBridge && typeof LabStateBridge.unblockUser === 'function') {
+            LabStateBridge.unblockUser(id);
+          }
           saveCarePlusState({ bookings: propState.bookings, reportersUpdatedAt: propState.reportersUpdatedAt });
           addCarePlusAudit('Update User', `Updated user "${n}" (${e})`);
         }
         LabAlert.toast('success', 'User updated successfully');
       } else {
-        let maxNum = 0;
-        users.forEach(item => {
-          const m = String(item.id || '').match(/U-(\d+)/i);
-          if (m) { const num = parseInt(m[1], 10); if (!isNaN(num) && num > maxNum) maxNum = num; }
-        });
-        const newId = 'U-' + String(Math.max(maxNum + 1, users.length + 1)).padStart(3, '0');
+        const newId = (window.LabStateBridge && typeof LabStateBridge.nextUniqueUserId === 'function')
+          ? LabStateBridge.nextUniqueUserId()
+          : ('U-' + String(Date.now()).slice(-6));
         users.push({ id: newId, username: e, name: n, password: p, role: r, updatedAt: nowIso });
+        if (window.LabStateBridge && typeof LabStateBridge.unblockUser === 'function') {
+          LabStateBridge.unblockUser(newId);
+        }
         saveCarePlusState();
         addCarePlusAudit('Add User', `Added new user "${n}" (${e})`);
         LabAlert.toast('success', 'New user added successfully');
@@ -6077,6 +6075,9 @@ function loadDashboard() {
           const shared = LabStateBridge.getState() || {};
           const propState = { ...shared, equipments: equipment, equipment, records, bookings: shared.bookings || [] };
           LabStateBridge.propagateEntityChange(propState, 'location_rename', { id, oldName, newName: name });
+          if (window.LabStateBridge && typeof LabStateBridge.unblockBuilding === 'function') {
+            LabStateBridge.unblockBuilding(id);
+          }
           saveCarePlusState({ bookings: propState.bookings });
           addCarePlusAudit('Update Location', `Updated location "${oldName}" to "${name}"`);
         }
@@ -6086,7 +6087,11 @@ function loadDashboard() {
           LabAlert.error('This location name already exists');
           return;
         }
-        buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
+        const newBldId = Date.now();
+        buildings.push({ id: newBldId, name, updatedAt: newBldId });
+        if (window.LabStateBridge && typeof LabStateBridge.unblockBuilding === 'function') {
+          LabStateBridge.unblockBuilding(newBldId);
+        }
         saveCarePlusState();
         addCarePlusAudit('Add Location', `Added new location "${name}"`);
         LabAlert.toast('success', 'New location added successfully');
@@ -6352,7 +6357,7 @@ function loadDashboard() {
           equipment[index].location = locName || '';
           equipment[index].updatedAt = nowIso;
           if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-            LabStateBridge.unblockEquipment(id);
+            LabStateBridge.unblockEquipment(id, name);
           }
           const shared = LabStateBridge.getState() || {};
           const propState = { ...shared, equipments: equipment, equipment, records, bookings: shared.bookings || [] };
@@ -6363,15 +6368,12 @@ function loadDashboard() {
           addCarePlusAudit('Update Equipment', `Updated equipment "${name}" (Model: ${model}, Location: ${locName || '-'})`);
         }
       } else {
-        let maxNum = 0;
-        equipment.forEach(item => {
-          const m = String(item.id || '').match(/EQ-(\d+)/i);
-          if (m) { const num = parseInt(m[1], 10); if (!isNaN(num) && num > maxNum) maxNum = num; }
-        });
-        const newId = 'EQ-' + String(Math.max(maxNum + 1, equipment.length + 1)).padStart(3, '0');
+        const newId = (window.LabStateBridge && typeof LabStateBridge.nextUniqueEquipmentId === 'function')
+          ? LabStateBridge.nextUniqueEquipmentId()
+          : ('EQ-' + String(Date.now()).slice(-6));
         equipment.unshift({ id: newId, name: name, model: model, building_id: bid, location: locName, serial: 'N/A', custodian: 'Admin', updatedAt: nowIso });
         if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-          LabStateBridge.unblockEquipment(newId);
+          LabStateBridge.unblockEquipment(newId, name);
         }
         saveCarePlusState();
         addCarePlusAudit('Add Equipment', `Added new equipment "${name}" (Model: ${model}, Location: ${locName || '-'})`);
@@ -7361,11 +7363,12 @@ function loadDashboard() {
   <div id="upcomingModal" role="dialog" aria-modal="true" aria-label="Next 90 Days Maintenance Schedule"
     class="hidden fixed inset-0 bg-black/75 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4">
     <div
-      class="glass glass-dark rounded-3xl shadow-2xl w-[98%] max-w-4xl h-[88vh] flex flex-col overflow-hidden page-transition border border-white/20 dark:border-slate-700/60">
+      class="glass glass-dark rounded-3xl shadow-2xl w-full max-w-[620px] max-h-[88vh] flex flex-col overflow-hidden page-transition border border-white/20 dark:border-slate-700/60"
+      style="max-width: 620px; border-radius: 20px;">
 
-      <div class="p-4 sm:p-5 border-b border-gray-100 dark:border-slate-800 flex justify-between items-center bg-white/80 dark:bg-slate-800/80 backdrop-blur-md">
+      <div class="pb-3.5 mb-3 border-b border-gray-100 dark:border-slate-800 flex justify-between items-center bg-transparent">
         <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-gray-800 dark:text-slate-100 flex items-center gap-2.5">
+          <h3 class="text-lg font-extrabold text-gray-800 dark:text-slate-100 flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-red-500 to-amber-500 text-white flex items-center justify-center text-sm shadow-sm font-normal">⏰</span>
             <span>Next 90 Days Schedule</span>
           </h3>
@@ -7377,8 +7380,8 @@ function loadDashboard() {
           class="modal-close-btn shrink-0"><i class="fa-solid fa-times"></i></button>
       </div>
 
-      <div class="px-4 py-3 bg-gray-50/95 dark:bg-slate-900/95 border-b border-gray-100 dark:border-slate-800 flex flex-col gap-2.5">
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+      <div class="px-3 py-2.5 mb-3 rounded-xl bg-gray-50/95 dark:bg-slate-900/95 border border-gray-100 dark:border-slate-800 flex flex-col gap-2">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
           <div class="relative flex-1">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none z-10"></i>
             <input type="text" id="upcomingSearchInput" placeholder="Search equipment, model, location, technician..." oninput="handleUpcomingSearch(this.value)"
@@ -7400,10 +7403,10 @@ function loadDashboard() {
         </div>
       </div>
 
-      <div id="upcomingModalContent" class="p-3 sm:p-5 flex-1 overflow-y-auto overflow-x-hidden custom-scroll space-y-2.5 bg-slate-100/50 dark:bg-slate-950/40 w-full box-border">
+      <div id="upcomingModalContent" class="p-2.5 sm:p-3 flex-1 overflow-y-auto overflow-x-hidden custom-scroll space-y-2.5 rounded-xl bg-slate-100/50 dark:bg-slate-950/40 w-full box-border" style="max-height: 380px;">
       </div>
 
-      <div class="p-3 bg-white/70 dark:bg-slate-900/70 border-t border-gray-100 dark:border-slate-800 flex justify-between items-center text-xs text-gray-500 dark:text-slate-400">
+      <div class="pt-3.5 mt-3.5 border-t border-gray-100 dark:border-slate-800 flex justify-between items-center text-xs text-gray-500 dark:text-slate-400">
         <span id="upcomingSummaryText">0 tasks</span>
         <button onclick="closeUpcomingModal()" class="px-4 py-1.5 bg-gray-200 hover:bg-gray-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl font-bold text-gray-700 dark:text-slate-200 text-xs transition">Close</button>
       </div>

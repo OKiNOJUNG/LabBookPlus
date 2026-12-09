@@ -4115,13 +4115,51 @@
 
       saveState() {
         const currentState = LabStateBridge.getState() || {};
+        const mergeTsMap = (a, b) => {
+          const out = { ...(a || {}) };
+          Object.entries(b || {}).forEach(([k, v]) => {
+            const tA = Number(out[k]) || 0;
+            const tB = Number(v) || 0;
+            if (tB > tA) out[k] = tB;
+          });
+          return out;
+        };
+
+        if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deduplicateEquipments === 'function') {
+          this.state.equipments = LabStateBridge.deduplicateEquipments(this.state.equipments);
+        }
+
+        const activeEqKeys = new Set();
+        (this.state.equipments || []).forEach(e => {
+          if (!e) return;
+          if (e.id && typeof LabStateBridge !== 'undefined' && typeof LabStateBridge._eqIdVariants === 'function') {
+            LabStateBridge._eqIdVariants(e.id).forEach(v => activeEqKeys.add(v.toLowerCase()));
+          } else if (e.id) {
+            activeEqKeys.add(String(e.id).trim().toLowerCase());
+          }
+          if (e.name) activeEqKeys.add(String(e.name).trim().toLowerCase());
+        });
+        const isActiveEqKey = (raw) => {
+          const d = String(raw || '').trim().toLowerCase();
+          if (!d) return false;
+          if (activeEqKeys.has(d)) return true;
+          if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge._eqIdVariants === 'function') {
+            return LabStateBridge._eqIdVariants(d).some(v => activeEqKeys.has(v.toLowerCase()));
+          }
+          return false;
+        };
+
         const deletedList = Array.from(new Set(
           (Array.isArray(currentState.deletedEquipmentIds) ? currentState.deletedEquipmentIds : [])
           .concat(Array.isArray(this.state.deletedEquipmentIds) ? this.state.deletedEquipmentIds : [])
           .map(x => String(x || '').trim())
           .filter(Boolean)
-        ));
+        )).filter(del => !isActiveEqKey(del));
         this.state.deletedEquipmentIds = deletedList;
+
+        const deletedEqAt = mergeTsMap(currentState.deletedEquipmentAt, this.state.deletedEquipmentAt);
+        Object.keys(deletedEqAt).forEach(k => { if (isActiveEqKey(k)) deletedEqAt[k] = 0; });
+        this.state.deletedEquipmentAt = deletedEqAt;
 
         const deletedBkList = Array.from(new Set(
           (Array.isArray(currentState.deletedBookingIds) ? currentState.deletedBookingIds : [])
@@ -4131,38 +4169,50 @@
         ));
         this.state.deletedBookingIds = deletedBkList;
 
+        const activeBldIds = new Set((this.state.buildings || []).filter(Boolean).map(b => String(b.id).trim()));
         const deletedBldList = Array.from(new Set(
           (Array.isArray(currentState.deletedBuildingIds) ? currentState.deletedBuildingIds : [])
           .concat(Array.isArray(this.state.deletedBuildingIds) ? this.state.deletedBuildingIds : [])
           .map(x => String(x || '').trim())
           .filter(Boolean)
-        ));
+        )).filter(del => !activeBldIds.has(del));
         this.state.deletedBuildingIds = deletedBldList;
 
+        const deletedBldAt = mergeTsMap(currentState.deletedBuildingAt, this.state.deletedBuildingAt);
+        activeBldIds.forEach(bid => { if (Object.prototype.hasOwnProperty.call(deletedBldAt, bid)) deletedBldAt[bid] = 0; });
+        this.state.deletedBuildingAt = deletedBldAt;
+
+        const activeUsrIds = new Set((this.state.users || []).filter(Boolean).map(u => String(u.id).trim()));
         const deletedUsrList = Array.from(new Set(
           (Array.isArray(currentState.deletedUserIds) ? currentState.deletedUserIds : [])
           .concat(Array.isArray(this.state.deletedUserIds) ? this.state.deletedUserIds : [])
           .map(x => String(x || '').trim())
           .filter(Boolean)
-        ));
+        )).filter(del => !activeUsrIds.has(del));
         this.state.deletedUserIds = deletedUsrList;
 
-        if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.deduplicateEquipments === 'function') {
-          this.state.equipments = LabStateBridge.deduplicateEquipments(this.state.equipments);
-        }
+        const deletedUsrAt = mergeTsMap(currentState.deletedUserAt, this.state.deletedUserAt);
+        activeUsrIds.forEach(uid => { if (Object.prototype.hasOwnProperty.call(deletedUsrAt, uid)) deletedUsrAt[uid] = 0; });
+        this.state.deletedUserAt = deletedUsrAt;
+
         if (deletedList.length > 0 && typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.isEquipmentDeleted === 'function') {
           this.state.equipments = (this.state.equipments || []).filter(e => !LabStateBridge.isEquipmentDeleted(e, deletedList));
         }
         this.state.equipment = this.state.equipments;
 
+        const mergedPatches = { ...(currentState.patchesApplied || {}), ...(this.state.patchesApplied || {}) };
         const { user: _omitUser, ...stateWithoutSession } = this.state;
         const merged = {
           ...currentState,
           ...stateWithoutSession,
           deletedEquipmentIds: deletedList,
+          deletedEquipmentAt: deletedEqAt,
           deletedBookingIds: deletedBkList,
           deletedBuildingIds: deletedBldList,
+          deletedBuildingAt: deletedBldAt,
           deletedUserIds: deletedUsrList,
+          deletedUserAt: deletedUsrAt,
+          patchesApplied: mergedPatches,
           equipments: this.state.equipments,
           records: this.state.records || currentState.records || []
         };
@@ -4172,10 +4222,14 @@
           this.state.equipments = saved.equipments || saved.equipment || [];
           this.state.equipment = this.state.equipments;
           this.state.deletedEquipmentIds = saved.deletedEquipmentIds || deletedList;
+          this.state.deletedEquipmentAt = saved.deletedEquipmentAt || deletedEqAt;
           this.state.deletedBookingIds = saved.deletedBookingIds || deletedBkList;
           this.state.buildings = saved.buildings || [];
           this.state.deletedBuildingIds = saved.deletedBuildingIds || deletedBldList;
+          this.state.deletedBuildingAt = saved.deletedBuildingAt || deletedBldAt;
           this.state.deletedUserIds = saved.deletedUserIds || deletedUsrList;
+          this.state.deletedUserAt = saved.deletedUserAt || deletedUsrAt;
+          this.state.patchesApplied = saved.patchesApplied || mergedPatches;
         }
       },
 
@@ -4686,6 +4740,10 @@
             if (window.LabStateBridge && typeof LabStateBridge.propagateEntityChange === 'function') {
               LabStateBridge.propagateEntityChange(this.state, 'location_rename', { id, oldName, newName: name });
             }
+            if (window.LabStateBridge && typeof LabStateBridge.unblockBuilding === 'function') {
+              LabStateBridge.unblockBuilding(id);
+            }
+            this.state.deletedBuildingIds = (this.state.deletedBuildingIds || []).filter(x => String(x).trim() !== String(id).trim());
             this.saveState();
             if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
               LabStateBridge.addAuditLog('Update Location', `Updated location "${oldName}" to "${name}"`, this.state.user?.name);
@@ -4697,7 +4755,12 @@
             if (window.LabAlert) LabAlert.error('This location name already exists.');
             return;
           }
-          this.state.buildings.push({ id: Date.now(), name, updatedAt: Date.now() });
+          const newBldId = Date.now();
+          this.state.buildings.push({ id: newBldId, name, updatedAt: newBldId });
+          if (window.LabStateBridge && typeof LabStateBridge.unblockBuilding === 'function') {
+            LabStateBridge.unblockBuilding(newBldId);
+          }
+          this.state.deletedBuildingIds = (this.state.deletedBuildingIds || []).filter(x => String(x).trim() !== String(newBldId));
           this.saveState();
           if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
             LabStateBridge.addAuditLog('Add Location', `Added location "${name}"`, this.state.user?.name);
@@ -4892,7 +4955,14 @@
             }
           }
           if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-            LabStateBridge.unblockEquipment(id);
+            LabStateBridge.unblockEquipment(id, name);
+          }
+          if (Array.isArray(this.state.deletedEquipmentIds)) {
+            const drop = new Set(
+              (window.LabStateBridge && typeof LabStateBridge._eqIdVariants === 'function' ? LabStateBridge._eqIdVariants(id) : [String(id)])
+                .map(v => v.toLowerCase()).concat([name.toLowerCase()])
+            );
+            this.state.deletedEquipmentIds = this.state.deletedEquipmentIds.filter(d => !drop.has(String(d || '').trim().toLowerCase()));
           }
           this.state.equipment = this.state.equipments;
           this.saveState();
@@ -4900,18 +4970,19 @@
             LabStateBridge.addAuditLog('Update Equipment', `Updated equipment "${name}" (${resolvedLoc || '-'})`, this.state.user?.name);
           }
         } else {
-          let maxNum = 0;
-          (this.state.equipments || []).forEach(item => {
-            const m = String(item.id || '').match(/EQ-(\d+)/i);
-            if (m) {
-              const n = parseInt(m[1], 10);
-              if (!isNaN(n) && n > maxNum) maxNum = n;
-            }
-          });
-          const newId = 'EQ-' + String(Math.max(maxNum + 1, (this.state.equipments || []).length + 1)).padStart(3, '0');
+          const newId = (window.LabStateBridge && typeof LabStateBridge.nextUniqueEquipmentId === 'function')
+            ? LabStateBridge.nextUniqueEquipmentId(this.state)
+            : ('EQ-' + String(Date.now()).slice(-6));
           this.state.equipments.push({ id: newId, name, model: model || '-', building_id: bid, location: resolvedLoc, serial: serial || '-', custodian: custodian || '-', updatedAt: nowIso });
           if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
-            LabStateBridge.unblockEquipment(newId);
+            LabStateBridge.unblockEquipment(newId, name);
+          }
+          if (Array.isArray(this.state.deletedEquipmentIds)) {
+            const drop = new Set(
+              (window.LabStateBridge && typeof LabStateBridge._eqIdVariants === 'function' ? LabStateBridge._eqIdVariants(newId) : [String(newId)])
+                .map(v => v.toLowerCase()).concat([name.toLowerCase()])
+            );
+            this.state.deletedEquipmentIds = this.state.deletedEquipmentIds.filter(d => !drop.has(String(d || '').trim().toLowerCase()));
           }
           this.state.equipment = this.state.equipments;
           this.saveState();
@@ -5100,21 +5171,23 @@
               } catch (e) { }
             }
           }
+          if (window.LabStateBridge && typeof LabStateBridge.unblockUser === 'function') {
+            LabStateBridge.unblockUser(id);
+          }
+          this.state.deletedUserIds = (this.state.deletedUserIds || []).filter(x => String(x).trim() !== String(id).trim());
           this.saveState();
           if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
             LabStateBridge.addAuditLog('Update User', `Updated user "${name}" (${username})`, this.state.user?.name);
           }
         } else {
-          let maxNum = 0;
-          (this.state.users || []).forEach(item => {
-            const m = String(item.id || '').match(/U-(\d+)/i);
-            if (m) {
-              const n = parseInt(m[1], 10);
-              if (!isNaN(n) && n > maxNum) maxNum = n;
-            }
-          });
-          const newId = 'U-' + String(Math.max(maxNum + 1, (this.state.users || []).length + 1)).padStart(3, '0');
+          const newId = (window.LabStateBridge && typeof LabStateBridge.nextUniqueUserId === 'function')
+            ? LabStateBridge.nextUniqueUserId(this.state)
+            : ('U-' + String(Date.now()).slice(-6));
           this.state.users.push({ id: newId, username, password, name, role, updatedAt: nowIso });
+          if (window.LabStateBridge && typeof LabStateBridge.unblockUser === 'function') {
+            LabStateBridge.unblockUser(newId);
+          }
+          this.state.deletedUserIds = (this.state.deletedUserIds || []).filter(x => String(x).trim() !== String(newId).trim());
           this.saveState();
           if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
             LabStateBridge.addAuditLog('Add User', `Added user "${name}" (${username})`, this.state.user?.name);
@@ -9520,15 +9593,28 @@
         let matchedBuilding = (this.state.buildings || []).find(b =>
           String(b.id) === locVal ||
           (b.name && b.name.toLowerCase() === locVal.toLowerCase()) ||
-          (b.name && (locVal.toLowerCase().includes(b.name.toLowerCase()) || b.name.toLowerCase().includes(locVal.toLowerCase())))
+          (b.name && locVal && (locVal.toLowerCase().includes(b.name.toLowerCase()) || b.name.toLowerCase().includes(locVal.toLowerCase())))
         );
+
+        if (!matchedBuilding && locVal) {
+          const newBldId = Date.now();
+          matchedBuilding = { id: newBldId, name: locVal, updatedAt: newBldId };
+          if (!Array.isArray(this.state.buildings)) this.state.buildings = [];
+          this.state.buildings.push(matchedBuilding);
+          if (window.LabStateBridge && typeof LabStateBridge.unblockBuilding === 'function') {
+            LabStateBridge.unblockBuilding(newBldId);
+          }
+        }
 
         const resolvedBuildingId = matchedBuilding ? matchedBuilding.id : (existing?.building_id || '');
         const resolvedLocName = matchedBuilding ? matchedBuilding.name : locVal;
         const nowIso = new Date().toISOString();
+        const resolvedId = id || ((window.LabStateBridge && typeof LabStateBridge.nextUniqueEquipmentId === 'function')
+          ? LabStateBridge.nextUniqueEquipmentId(this.state)
+          : ('EQ-' + Date.now()));
 
         const eq = {
-          id: id || 'EQ-' + Date.now(),
+          id: resolvedId,
           name: document.getElementById('admin-eq-name').value.trim(),
           model: modelVal || (existing?.model || '-'),
           serial: document.getElementById('admin-eq-serial').value.trim() || '-',
@@ -9554,12 +9640,21 @@
         }
         this.state.equipment = this.state.equipments;
 
+        if (window.LabStateBridge && typeof LabStateBridge.unblockEquipment === 'function') {
+          LabStateBridge.unblockEquipment(eq.id, eq.name);
+        }
         if (Array.isArray(this.state.deletedEquipmentIds)) {
-          const toRemove = [String(eq.id).toLowerCase(), (eq.name || '').toLowerCase()];
-          this.state.deletedEquipmentIds = this.state.deletedEquipmentIds.filter(d => !toRemove.includes(String(d).toLowerCase()));
+          const toRemove = new Set(
+            (window.LabStateBridge && typeof LabStateBridge._eqIdVariants === 'function' ? LabStateBridge._eqIdVariants(eq.id) : [String(eq.id)])
+              .map(v => v.toLowerCase()).concat([(eq.name || '').toLowerCase()])
+          );
+          this.state.deletedEquipmentIds = this.state.deletedEquipmentIds.filter(d => !toRemove.has(String(d || '').trim().toLowerCase()));
         }
 
         this.saveState();
+        if (typeof LabStateBridge !== 'undefined' && typeof LabStateBridge.addAuditLog === 'function') {
+          LabStateBridge.addAuditLog(id ? 'Update Equipment' : 'Add Equipment', `${id ? 'Updated' : 'Added'} equipment "${eq.name}" (${resolvedLocName || '-'})`, this.state.user?.name);
+        }
         if (window.LabStateBridge && typeof LabStateBridge.flushSync === 'function') {
           LabStateBridge.flushSync(true);
         }
