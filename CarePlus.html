@@ -1388,7 +1388,7 @@
         </div>
 
         <div class="glass rounded-3xl overflow-hidden shadow-sm">
-          <div class="overflow-x-auto">
+          <div id="recordsTableWrap" class="overflow-x-auto">
             <table class="w-full glass-table text-left border-collapse">
               <thead>
                 <tr class="text-xs font-bold tracking-wider uppercase border-b border-gray-200/50">
@@ -1467,23 +1467,28 @@
               <tbody id="recordsTableBody" class="text-sm"></tbody>
             </table>
           </div>
-        </div>
 
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-3 px-4 py-3">
-          <div class="text-xs sm:text-sm text-gray-500 font-medium text-center sm:text-left">
-            Showing <span id="startRow" class="font-bold text-gray-700">0</span> - <span
-              id="endRow" class="font-bold text-gray-700">0</span> of <span id="totalRows" class="font-bold text-gray-700">0</span>
-            <span class="ml-2 text-xs text-gray-400">(Page <span id="currentPageNum" class="font-semibold text-teal-600">1</span> / <span id="totalPagesNum" class="font-semibold text-teal-600">1</span>)</span>
-          </div>
-          <div class="flex gap-2">
-            <button id="btnPrevPage" onclick="prevPage()"
-              class="glass-input px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white transition flex items-center gap-1.5 shadow-sm">
-              <i class="fa-solid fa-chevron-left text-[10px]"></i> Previous
-            </button>
-            <button id="btnNextPage" onclick="nextPage()"
-              class="glass-input px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white transition flex items-center gap-1.5 shadow-sm">
-              Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
-            </button>
+          <div id="recordsPaginationBar"
+            class="px-4 py-3 border-t border-white/40 dark:border-slate-800/60 flex flex-col sm:flex-row justify-between items-center gap-3 bg-white/30 dark:bg-slate-900/30">
+            <div class="text-xs text-gray-500 dark:text-slate-400 font-medium text-center sm:text-left">
+              Showing <span id="startRow" class="font-bold text-gray-700 dark:text-slate-200">0</span> - <span
+                id="endRow" class="font-bold text-gray-700 dark:text-slate-200">0</span> of <span id="totalRows" class="font-bold text-gray-700 dark:text-slate-200">0</span>
+              <span class="ml-1">(Page <span id="currentPageNum">1</span> of <span id="totalPagesNum">1</span>)</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="btnPrevPage" onclick="prevPage()"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition flex items-center gap-1 whitespace-nowrap">
+                <i class="fa-solid fa-chevron-left text-[10px]"></i> Previous
+              </button>
+              <span id="records-page-current"
+                class="min-w-[56px] text-center px-2.5 py-1 text-xs font-extrabold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 rounded-md border border-teal-200 dark:border-teal-800 whitespace-nowrap">
+                1 / 1
+              </span>
+              <button type="button" id="btnNextPage" onclick="nextPage()"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition flex items-center gap-1 whitespace-nowrap">
+                Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1524,20 +1529,25 @@
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Start Date</label>
-                <input type="date" id="serviceDate" required title="Select service start date"
-                  class="w-full glass-input px-4 py-3 rounded-xl"
-                  onchange="if(document.getElementById('serviceEndDate') && !document.getElementById('serviceEndDate').value) document.getElementById('serviceEndDate').value = this.value;">
+                <input type="date" id="serviceDate" lang="en" required title="Select service start date"
+                  data-en-placeholder="dd/mm/yyyy"
+                  class="w-full glass-input px-4 py-3 rounded-xl en-date-input"
+                  onchange="if(document.getElementById('serviceEndDate') && !document.getElementById('serviceEndDate').value) document.getElementById('serviceEndDate').value = this.value; syncEnDateInputs();">
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">End Date (If Multi-Day)</label>
-                <input type="date" id="serviceEndDate" title="Select service end date (optional)"
-                  class="w-full glass-input px-4 py-3 rounded-xl" placeholder="Leave blank for single-day job">
+                <input type="date" id="serviceEndDate" lang="en" title="Select service end date (optional)"
+                  data-en-placeholder="dd/mm/yyyy"
+                  class="w-full glass-input px-4 py-3 rounded-xl en-date-input" placeholder="dd/mm/yyyy"
+                  oninput="syncEnDateInputs()" onchange="syncEnDateInputs()">
               </div>
               <div id="nextServiceDateContainer" class="hidden space-y-1">
                 <label class="text-xs font-bold text-blue-500 uppercase ml-1">Next Calibration
                   Due</label>
-                <input type="date" id="nextServiceDate" title="Select next calibration due date"
-                  class="w-full glass-input px-4 py-3 rounded-xl border-blue-200 bg-blue-50/30">
+                <input type="date" id="nextServiceDate" lang="en" title="Select next calibration due date"
+                  data-en-placeholder="dd/mm/yyyy"
+                  class="w-full glass-input px-4 py-3 rounded-xl border-blue-200 bg-blue-50/30 en-date-input"
+                  oninput="syncEnDateInputs()" onchange="syncEnDateInputs()">
               </div>
               <div class="space-y-1">
                 <label class="text-xs font-bold text-gray-500 uppercase ml-1">Cost (THB)</label>
@@ -2158,14 +2168,14 @@
   <div id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle"
     class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div
-      class="glass glass-dark rounded-3xl shadow-2xl w-[95%] max-w-md md:w-full overflow-hidden transform scale-100 transition-all">
+      class="glass glass-dark rounded-3xl shadow-2xl w-[95%] max-w-2xl flex flex-col overflow-hidden transform scale-100 transition-all">
       <div class="p-5 border-b border-gray-100 flex justify-between items-center bg-white/40">
         <h3 id="historyModalTitle" class="text-xl font-bold text-gray-800">Equipment History</h3>
         <button type="button" onclick="closeHistoryModal()" aria-label="Close modal" title="Close"
           class="modal-close-btn"><i class="fa-solid fa-times"></i></button>
       </div>
 
-      <div class="flex gap-2 p-4 bg-white/50 border-b border-gray-100">
+      <div class="flex flex-wrap gap-2 p-4 bg-white/50 border-b border-gray-100">
         <button onclick="switchHistoryTab('repair')" id="tabHistRepair"
           class="hist-tab flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-orange-100 text-orange-700 transition shadow-sm">🔧
           Repairs</button>
@@ -2183,7 +2193,28 @@
           Installation</button>
       </div>
 
-      <div id="historyModalContent" class="p-5 flex-1 overflow-y-auto bg-gray-50/50 custom-scroll space-y-3">
+      <div id="historyModalContent" class="p-5 bg-gray-50/50 space-y-3 overflow-visible">
+      </div>
+
+      <div id="historyModalPagination"
+        class="px-5 py-3 border-t border-gray-100 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 flex flex-col sm:flex-row justify-between items-center gap-3">
+        <div id="histPageInfo" class="text-xs text-gray-500 dark:text-slate-400 font-medium">
+          Showing 0 - 0 of 0 records
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="histPrevBtn" onclick="changeHistoryModalPage(-1)"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition flex items-center gap-1 whitespace-nowrap">
+            <i class="fa-solid fa-chevron-left text-[10px]"></i> Previous
+          </button>
+          <span id="histPageCurrent"
+            class="min-w-[56px] text-center px-2.5 py-1 text-xs font-extrabold text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/60 rounded-md border border-teal-200 dark:border-teal-800 whitespace-nowrap">
+            1 / 1
+          </span>
+          <button type="button" id="histNextBtn" onclick="changeHistoryModalPage(1)"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 text-gray-700 dark:text-slate-200 border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed shadow-xs transition flex items-center gap-1 whitespace-nowrap">
+            Next <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2284,8 +2315,34 @@
     let tempPoFiles = [];
 
     let currentPage = 1;
-    const rowsPerPage = 15;
+    const rowsPerPage = 10;
     let filteredRecords = [];
+
+    function formatCareDate(dateStr) {
+      if (!dateStr) return '-';
+      const s = String(dateStr).trim();
+      const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      if (m) {
+        const y = m[1];
+        const mo = parseInt(m[2], 10);
+        const d = parseInt(m[3], 10);
+        if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+          return `${String(d).padStart(2, '0')} ${months[mo - 1]} ${y}`;
+        }
+      }
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        return `${String(dt.getDate()).padStart(2, '0')} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+      return s;
+    }
+
+    function syncEnDateInputs() {
+      document.querySelectorAll('input[type="date"].en-date-input').forEach(el => {
+        el.classList.toggle('has-date-value', Boolean(el.value));
+      });
+    }
 
     function getEquipmentModel(r) {
       if (r && r.model && r.model !== '-') return r.model;
@@ -3854,7 +3911,7 @@ function loadDashboard() {
           <span class="px-2.5 py-0.5 rounded-lg font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/50">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mr-1"></span><strong>${completeCount}</strong> Complete
           </span>
-          <span class="px-2.5 py-0.5 rounded-lg font-semibold font-mono bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
+          <span class="px-2.5 py-0.5 rounded-lg font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/50">
             ฿${formatCurrency(totalCost)}
           </span>
         `;
@@ -3901,6 +3958,7 @@ function loadDashboard() {
         const e = document.getElementById('serviceEndDate');
         if (s && dateStr) s.value = dateStr;
         if (e && dateStr) e.value = dateStr;
+        syncEnDateInputs();
       }, 50);
     }
 
@@ -4028,7 +4086,7 @@ function loadDashboard() {
 
           <div class="text-xs text-gray-600 dark:text-slate-300 flex flex-wrap gap-x-3 gap-y-1">
             <span>📅 <strong>Service Dates:</strong> <span class="font-bold text-teal-700 dark:text-teal-400">${dateRangeStr}</span></span>
-            <span>💰 <strong>Est. Cost:</strong> <span class="font-mono font-bold text-gray-800 dark:text-slate-200">฿${formatCurrency(i.maintenance_cost)}</span></span>
+            <span>💰 <strong>Est. Cost:</strong> <span class="font-medium text-gray-700 dark:text-slate-200">฿${formatCurrency(i.maintenance_cost)}</span></span>
             <span>📌 <strong>Status:</strong> <span class="font-semibold capitalize">${escapeHtml(i.calendar_status || 'Pending')}</span></span>
           </div>
 
@@ -4129,7 +4187,7 @@ function loadDashboard() {
                     ${typeIcon} ${escapeHtml(i.type || '-')}
                   </span>
                 </td>
-                <td class="py-3 px-3.5 font-mono font-bold text-gray-900 dark:text-slate-100 whitespace-nowrap">
+                <td class="py-3 px-3.5 font-medium text-gray-700 dark:text-slate-100 whitespace-nowrap">
                   ฿${formatCurrency(i.maintenance_cost)}
                 </td>
                 <td class="py-3 px-3.5 text-gray-700 dark:text-slate-300 whitespace-normal break-words leading-snug">
@@ -5009,7 +5067,8 @@ function loadDashboard() {
         const d = new Date(r.service_date);
         const matchMonth = m ? (d.getMonth() + 1) == m : true;
         const matchYear = y ? d.getFullYear() == y : true;
-        const matchSearch = !s || (r.equipment_name && r.equipment_name.toLowerCase().includes(s)) || (r.building && r.building.toLowerCase().includes(s)) || (getEquipmentModel(r) && getEquipmentModel(r).toLowerCase().includes(s));
+        const formattedDateForSearch = formatCareDate(r.service_date).toLowerCase();
+        const matchSearch = !s || (r.equipment_name && r.equipment_name.toLowerCase().includes(s)) || (r.building && r.building.toLowerCase().includes(s)) || (getEquipmentModel(r) && getEquipmentModel(r).toLowerCase().includes(s)) || formattedDateForSearch.includes(s) || (r.service_date && String(r.service_date).toLowerCase().includes(s));
         const matchType = !t || r.type === t;
 
         if (!matchMonth || !matchYear || !matchSearch || !matchType) return false;
@@ -5083,8 +5142,10 @@ function loadDashboard() {
 
       const pageNumEl = document.getElementById('currentPageNum');
       const totalPagesEl = document.getElementById('totalPagesNum');
+      const pageBadgeEl = document.getElementById('records-page-current');
       if (pageNumEl) pageNumEl.innerText = currentPage;
       if (totalPagesEl) totalPagesEl.innerText = totalPages;
+      if (pageBadgeEl) pageBadgeEl.textContent = `${currentPage} / ${totalPages}`;
 
       const prevBtn = document.getElementById('btnPrevPage');
       const nextBtn = document.getElementById('btnNextPage');
@@ -5174,12 +5235,13 @@ function loadDashboard() {
 
         const tr = document.createElement('tr');
         tr.className = "group border-b border-gray-100 hover:bg-white/60 transition-colors";
-        const dateDisplay = (r.end_date && r.end_date !== r.service_date) ? `${r.service_date} ~ ${r.end_date}` : r.service_date;
+        const startFormatted = formatCareDate(r.service_date);
+        const dateDisplay = (r.end_date && r.end_date !== r.service_date) ? `${startFormatted} ~ ${formatCareDate(r.end_date)}` : startFormatted;
         tr.innerHTML = `
       <td class="px-3 py-4 text-center font-mono text-xs text-gray-400 font-semibold">${start + i + 1}</td>
       <td class="px-4 py-4 min-w-[220px] break-words whitespace-normal"><div class="font-semibold text-gray-800 flex flex-wrap items-center gap-1">${escapeHtml(r.equipment_name)}${modelTag}</div><div class="text-[10px] text-gray-400 font-bold uppercase tracking-wide">📍 ${escapeHtml(r.building || 'N/A')}</div></td>
       <td class="px-4 py-4 min-w-[120px]"><span class="w-2 h-2 rounded-full inline-block mr-2 ${typeColor}"></span><span class="text-sm text-gray-600">${escapeHtml(typeLabel)}</span></td>
-      <td class="px-4 py-4 min-w-[120px] text-gray-500 font-mono text-xs">${escapeHtml(dateDisplay)}</td>
+      <td class="px-4 py-4 min-w-[120px] font-medium text-gray-700 whitespace-nowrap">${escapeHtml(dateDisplay)}</td>
       <td class="px-4 py-4 min-w-[120px] text-right font-medium text-gray-700">฿${formatCurrency(r.maintenance_cost)}</td>
       <td class="px-4 py-4 min-w-[180px] break-words whitespace-normal text-gray-600 text-xs">${escapeHtml((r.technicians && r.technicians[0]) || r.technician || '-')}</td>
       <td class="px-4 py-4 min-w-[150px] break-words whitespace-normal text-gray-600 text-xs">${escapeHtml(r.reporter || '-')}</td>
@@ -5195,19 +5257,29 @@ function loadDashboard() {
       });
     }
 
-    function prevPage() {
-      if (currentPage > 1) {
-        currentPage--;
-        renderRecordsTable();
+    function changeRecordsPagePinned(delta) {
+      const totalPages = Math.ceil(filteredRecords.length / rowsPerPage) || 1;
+      const nextP = currentPage + delta;
+      if (nextP < 1 || nextP > totalPages) return;
+      const bar = document.getElementById('recordsPaginationBar');
+      const beforeTop = bar ? bar.getBoundingClientRect().top : null;
+      currentPage = nextP;
+      renderRecordsTable();
+      if (bar && beforeTop !== null) {
+        const afterTop = bar.getBoundingClientRect().top;
+        const diff = afterTop - beforeTop;
+        if (Math.abs(diff) > 0.5) {
+          window.scrollBy({ top: diff, left: 0, behavior: 'instant' });
+        }
       }
     }
 
+    function prevPage() {
+      changeRecordsPagePinned(-1);
+    }
+
     function nextPage() {
-      const totalPages = Math.ceil(filteredRecords.length / rowsPerPage) || 1;
-      if (currentPage < totalPages) {
-        currentPage++;
-        renderRecordsTable();
-      }
+      changeRecordsPagePinned(1);
     }
     async function backupData() {
       if (!LabAuth.isAdmin()) {
@@ -6650,6 +6722,7 @@ function loadDashboard() {
       document.getElementById('serviceDate').value = r.service_date || '';
       if (document.getElementById('serviceEndDate')) document.getElementById('serviceEndDate').value = r.end_date || r.service_date || '';
       if (document.getElementById('nextServiceDate')) document.getElementById('nextServiceDate').value = r.next_service_date || '';
+      syncEnDateInputs();
       document.getElementById('maintenanceCost').value = (r.maintenance_cost !== undefined && r.maintenance_cost !== null) ? r.maintenance_cost : '';
 
       const tSel = document.getElementById('technicianSelect');
@@ -6748,6 +6821,7 @@ function loadDashboard() {
       document.getElementById('addRecordForm').reset();
       document.getElementById('editRecordId').value = '';
       if (document.getElementById('serviceEndDate')) document.getElementById('serviceEndDate').value = '';
+      syncEnDateInputs();
       tempPoFiles = [];
       window._poExplicitlyModified = false;
       document.getElementById('poFilesList').innerHTML = '';
@@ -6773,6 +6847,7 @@ function loadDashboard() {
       if (sDate && !sDate.value) {
         sDate.value = LabSmart.getTodayDateString();
       }
+      syncEnDateInputs();
       if (typeof currentUser !== 'undefined' && currentUser && currentUser.name && rSel) {
         const matchRep = reporters.find(r => r.toLowerCase() === currentUser.name.toLowerCase());
         if (matchRep) rSel.value = matchRep;
@@ -7332,6 +7407,10 @@ function loadDashboard() {
       XLSX.writeFile(wb, "lab_records.xlsx");
     }
     let currentHistoryEquip = '';
+    let currentHistoryType = 'repair';
+    let currentHistoryRecords = [];
+    let currentHistoryPage = 1;
+    const HISTORY_PER_PAGE = 4;
 
     function viewEquipmentHistory(equipName) {
       currentHistoryEquip = equipName;
@@ -7345,6 +7424,7 @@ function loadDashboard() {
     }
 
     function switchHistoryTab(type) {
+      currentHistoryType = type;
       document.querySelectorAll('.hist-tab').forEach(t => {
         t.className = 'hist-tab flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-gray-100 text-gray-500 transition hover:bg-gray-200';
       });
@@ -7355,26 +7435,58 @@ function loadDashboard() {
       if (type === 'spare_parts') document.getElementById('tabHistSpare').className = 'hist-tab flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-pink-100 text-pink-700 transition shadow-sm';
       if (type === 'installation') document.getElementById('tabHistInstall').className = 'hist-tab flex-1 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-100 text-indigo-700 transition shadow-sm';
 
-      const histRecords = records.filter(r => r.equipment_name === currentHistoryEquip && r.type === type)
+      currentHistoryRecords = (records || [])
+        .filter(r => r && !r.deleted && r.equipment_name === currentHistoryEquip && r.type === type)
         .sort((a, b) => new Date(b.service_date) - new Date(a.service_date));
+      currentHistoryPage = 1;
+      renderHistoryModalPage();
+    }
 
+    function changeHistoryModalPage(delta) {
+      const totalPages = Math.max(1, Math.ceil((currentHistoryRecords || []).length / HISTORY_PER_PAGE));
+      const nextP = currentHistoryPage + delta;
+      if (nextP < 1 || nextP > totalPages) return;
+      currentHistoryPage = nextP;
+      renderHistoryModalPage();
+    }
+
+    function renderHistoryModalPage() {
       const content = document.getElementById('historyModalContent');
-      if (histRecords.length === 0) {
-        content.innerHTML = `<div class="text-center text-gray-400 mt-10 font-medium flex flex-col items-center"><span class="text-3xl mb-2">📄</span>No ${escapeHtml(type)} history found for this equipment</div>`;
+      const total = (currentHistoryRecords || []).length;
+      const totalPages = Math.max(1, Math.ceil(total / HISTORY_PER_PAGE));
+      currentHistoryPage = Math.min(Math.max(1, currentHistoryPage || 1), totalPages);
+      const startIdx = (currentHistoryPage - 1) * HISTORY_PER_PAGE;
+      const pageItems = (currentHistoryRecords || []).slice(startIdx, startIdx + HISTORY_PER_PAGE);
+
+      const infoEl = document.getElementById('histPageInfo');
+      const badgeEl = document.getElementById('histPageCurrent');
+      const prevBtn = document.getElementById('histPrevBtn');
+      const nextBtn = document.getElementById('histNextBtn');
+      if (infoEl) {
+        const s = total === 0 ? 0 : startIdx + 1;
+        const e = Math.min(startIdx + HISTORY_PER_PAGE, total);
+        infoEl.textContent = `Showing ${s} - ${e} of ${total} records (Page ${currentHistoryPage} of ${totalPages})`;
+      }
+      if (badgeEl) badgeEl.textContent = `${currentHistoryPage} / ${totalPages}`;
+      if (prevBtn) prevBtn.disabled = currentHistoryPage <= 1;
+      if (nextBtn) nextBtn.disabled = currentHistoryPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        content.innerHTML = `<div class="text-center text-gray-400 py-8 font-medium flex flex-col items-center"><span class="text-3xl mb-2">📄</span>No ${escapeHtml(currentHistoryType)} history found for this equipment</div>`;
         return;
       }
 
-      content.innerHTML = histRecords.map(r => {
+      content.innerHTML = pageItems.map(r => {
         const statusColor = r.calendar_status === 'complete' ? 'text-green-600 bg-green-50' : 'text-yellow-600 bg-yellow-50';
         return `
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center hover:shadow-md transition">
+    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-gray-100 flex justify-between items-center hover:shadow-md transition">
       <div>
-        <div class="font-bold text-gray-800 text-base">${escapeHtml(r.service_date)}</div>
+        <div class="font-bold text-gray-800 text-sm">${escapeHtml(formatCareDate(r.service_date))}</div>
         <div class="text-xs text-gray-500 mt-1 font-medium">Provider: <span class="text-gray-700">${escapeHtml((r.technicians && r.technicians[0]) || '-')}</span></div>
         <div class="text-xs text-gray-500 font-medium">Reporter: <span class="text-gray-700">${escapeHtml(r.reporter || '-')}</span></div>
       </div>
       <div class="text-right flex flex-col items-end">
-        <div class="font-mono font-bold text-gray-800 bg-gray-50 px-2 py-1 rounded-lg">฿${formatCurrency(r.maintenance_cost)}</div>
+        <div class="font-medium text-gray-700 bg-gray-50 px-2 py-1 rounded-lg">฿${formatCurrency(r.maintenance_cost)}</div>
         <div class="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-md mt-2 ${statusColor}">${escapeHtml(r.calendar_status)}</div>
       </div>
     </div>

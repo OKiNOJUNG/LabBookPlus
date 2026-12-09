@@ -2925,6 +2925,32 @@ html.dark .lab-skeleton {
     color: var(--color-text-muted);
 }
 
+/* English Date Input Hint Override (replaces OS-locale Thai วว/ดด/ปปปป mask when empty) */
+input[type="date"].en-date-input {
+    position: relative;
+}
+
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit,
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit-fields-wrapper,
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit-text,
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit-month-field,
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit-day-field,
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::-webkit-datetime-edit-year-field {
+    color: transparent !important;
+}
+
+input[type="date"].en-date-input:not(.has-date-value):not(:focus)::before {
+    content: attr(data-en-placeholder);
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
